@@ -15,15 +15,17 @@ You can view the full help menu at any time by running `apprise --help`.
 
 ### Message Composition
 
-| Flag | Long flag             | Description                                                                            |
-| :--- | :-------------------- | :------------------------------------------------------------------------------------- |
-| `-b` | `--body`              | The message body to send. If omitted, Apprise reads from `stdin`.                      |
-| `-t` | `--title`             | The message title (optional).                                                          |
-| `-n` | `--notification-type` | Notification type. Values: `info`, `success`, `warning`, `failure`. Default is `info`. |
-| `-i` | `--input-format`      | Input format. Values: `text`, `html`, `markdown`. Default is `text`.                   |
-| `-e` | `--interpret-escapes` | Interpret backslash escapes in `--body` (for example `\n`, `\r`).                      |
-| `-j` | `--interpret-emojis`  | Interpret emoji shortcodes in `--body` (for example `:smile:`).                        |
-| `-T` | `--theme`             | Set the default theme.                                                                 |
+| Flag | Long flag             | Description                                                                                                                                                                                                                                                                  |
+| :--- | :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-b` | `--body`              | The message body to send. If omitted, Apprise reads from `stdin`.                                                                                                                                                                                                            |
+| `-t` | `--title`             | The message title (optional).                                                                                                                                                                                                                                                |
+| `-n` | `--notification-type` | Notification type. Values: `info`, `success`, `warning`, `failure`. Default is `info`.                                                                                                                                                                                       |
+| `-i` | `--input-format`      | Input format. Values: `text`, `html`, `markdown`. Default is `text`.                                                                                                                                                                                                         |
+| `-e` | `--interpret-escapes` | Interpret backslash escapes in `--body` (for example `\n`, `\r`).                                                                                                                                                                                                            |
+| `-j` | `--interpret-emojis`  | Interpret emoji shortcodes in `--body` (for example `:smile:`).                                                                                                                                                                                                              |
+|      | `--email-input`       | Read an email from `stdin` (for example, one a mail server pipes in). Its subject becomes the title. Its sender, date and text become the body, and its files are sent as attachments. Can not be combined with `--body`. See the [System Mail](/guides/system-mail/) guide. |
+|      | `--email-attach-max`  | The most files sent on from an email read with `--email-input`. The body notes any left out. Set to `0` to send none. Default is `50`.                                                                                                                                       |
+| `-T` | `--theme`             | Set the default theme.                                                                                                                                                                                                                                                       |
 
 ### Configuration, Filtering, and Plugins
 
@@ -96,12 +98,41 @@ Apprise supports a persistent storage cache. You can tune it with the flags belo
 | :---- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
 | `-Da` | `--disable-async` | Send synchronously (one after the other) instead of in parallel.                                                                         |
 | `-d`  | `--dry-run`       | Trial run. Prints which services would be triggered to `stdout`. Does not send notifications.                                            |
+|       | `--exit-codes`    | How the result is reported as an exit code. Values: `apprise`, `sysexits`. Default is `apprise`. See [Exit Codes](#exit-codes).          |
 | `-l`  | `--details`       | Print details about currently supported services.                                                                                        |
 | `-tv` | `--template-var`  | Supply a value for a `${NAME}` used by a YAML configuration, written as `NAME=VALUE`. Repeat for more than one, but name each only once. |
 | `-v`  | `--verbose`       | Increase verbosity. You can stack it (for example `-vvvv`).                                                                              |
 | `-D`  | `--debug`         | Debug mode, useful for troubleshooting.                                                                                                  |
 | `-V`  | `--version`       | Print version and exit.                                                                                                                  |
 | `-h`  | `--help`          | Show the help message and exit.                                                                                                          |
+
+## Exit Codes
+
+By default (`--exit-codes=apprise`), Apprise exits with:
+
+| Code | Meaning                                                                               |
+| ---- | ------------------------------------------------------------------------------------- |
+| `0`  | Every notification was sent.                                                          |
+| `1`  | Every notification failed, or the notification could not start.                       |
+| `2`  | A command line argument is not valid.                                                 |
+| `3`  | Services were loaded, but none matched the `--tag` filter.                            |
+| `4`  | At least one notification was sent and at least one other was not.                    |
+| `5`  | Nothing was sent, and the only problem was that one or more services ran out of time. |
+
+### Mail Servers (sysexits)
+
+A mail server that pipes an email into a command (see the [System Mail](/guides/system-mail/) guide) only understands the codes from `sysexits.h`. With `--exit-codes=sysexits`, Apprise exits with these instead:
+
+| Code | Meaning                                                                                                               | Mail server                     |
+| ---- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `0`  | At least one notification was sent.                                                                                   | The email is done.              |
+| `65` | The email given with `--email-input` is not valid, has more than 10000 parts, or nests them more than 20 levels deep. | Returns it to the sender.       |
+| `67` | Services were loaded, but none matched the `--tag` filter.                                                            | Returns it to the sender.       |
+| `75` | Nothing could be sent, no service could be loaded, or the email could not be read this time.                          | Keeps it and tries again later. |
+| `2`  | A command line argument is not valid.                                                                                 | Returns it to the sender.       |
+
+- Apprise can not tell a temporary failure from a permanent one, so a failed notification is always reported as temporary (`75`).
+- An email that reached at least one service counts as sent. Trying again would send it a second time to every service that already has it.
 
 ## Template Variable Example
 

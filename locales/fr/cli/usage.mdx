@@ -15,15 +15,17 @@ Vous pouvez afficher le menu d'aide complet à tout moment avec `apprise --help`
 
 ### Composition du Message
 
-| Flag | Option longue         | Description                                                                                   |
-| :--- | :-------------------- | :-------------------------------------------------------------------------------------------- |
-| `-b` | `--body`              | Le corps du message à envoyer. Si omis, Apprise lit depuis `stdin`.                           |
-| `-t` | `--title`             | Le titre du message (optionnel).                                                              |
-| `-n` | `--notification-type` | Type de notification. Valeurs : `info`, `success`, `warning`, `failure`. Par défaut : `info`. |
-| `-i` | `--input-format`      | Format d'entrée. Valeurs : `text`, `html`, `markdown`. Par défaut : `text`.                   |
-| `-e` | `--interpret-escapes` | Interpréter les séquences d'échappement dans `--body` (par exemple `\n`, `\r`).               |
-| `-j` | `--interpret-emojis`  | Interpréter les shortcodes emoji dans `--body` (par exemple `:smile:`).                       |
-| `-T` | `--theme`             | Définir le thème par défaut.                                                                  |
+| Flag | Option longue         | Description                                                                                                                                                                                                                                                                                                                    |
+| :--- | :-------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-b` | `--body`              | Le corps du message à envoyer. Si omis, Apprise lit depuis `stdin`.                                                                                                                                                                                                                                                            |
+| `-t` | `--title`             | Le titre du message (optionnel).                                                                                                                                                                                                                                                                                               |
+| `-n` | `--notification-type` | Type de notification. Valeurs : `info`, `success`, `warning`, `failure`. Par défaut : `info`.                                                                                                                                                                                                                                  |
+| `-i` | `--input-format`      | Format d'entrée. Valeurs : `text`, `html`, `markdown`. Par défaut : `text`.                                                                                                                                                                                                                                                    |
+| `-e` | `--interpret-escapes` | Interpréter les séquences d'échappement dans `--body` (par exemple `\n`, `\r`).                                                                                                                                                                                                                                                |
+| `-j` | `--interpret-emojis`  | Interpréter les shortcodes emoji dans `--body` (par exemple `:smile:`).                                                                                                                                                                                                                                                        |
+|      | `--email-input`       | Lire un e-mail depuis `stdin` (par exemple, celui qu'un serveur de messagerie transmet). Son objet devient le titre. Son expéditeur, sa date et son texte deviennent le corps, et ses fichiers sont envoyés en pièces jointes. Ne peut pas être combiné avec `--body`. Voir le guide [Courrier Système](/guides/system-mail/). |
+|      | `--email-attach-max`  | Le nombre maximal de fichiers envoyés depuis un e-mail lu avec `--email-input`. Le corps signale ceux qui sont laissés de côté. Mettez `0` pour n'en envoyer aucun. Par défaut : `50`.                                                                                                                                         |
+| `-T` | `--theme`             | Définir le thème par défaut.                                                                                                                                                                                                                                                                                                   |
 
 ### Configuration, Filtrage et Plugins
 
@@ -93,16 +95,45 @@ Apprise prend en charge un cache de stockage persistant. Vous pouvez l'ajuster a
 
 ### Exécution et Diagnostic
 
-| Flag  | Option longue     | Description                                                                                                                                 |
-| :---- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `-Da` | `--disable-async` | Envoyer de manière synchrone (l'un après l'autre) plutôt qu'en parallèle.                                                                   |
-| `-d`  | `--dry-run`       | Exécution d'essai. Affiche quels services seraient déclenchés sur `stdout`. N'envoie aucune notification.                                   |
-| `-l`  | `--details`       | Afficher les détails des services actuellement pris en charge.                                                                              |
-| `-tv` | `--template-var`  | Fournir une valeur pour un `${NOM}` utilisé par une configuration YAML, sous la forme `NOM=VALEUR`. Répétable, mais une seule fois par nom. |
-| `-v`  | `--verbose`       | Augmenter la verbosité. Peut être empilé (par exemple `-vvvv`).                                                                             |
-| `-D`  | `--debug`         | Mode debug, utile pour le dépannage.                                                                                                        |
-| `-V`  | `--version`       | Afficher la version puis quitter.                                                                                                           |
-| `-h`  | `--help`          | Afficher le message d'aide puis quitter.                                                                                                    |
+| Flag  | Option longue     | Description                                                                                                                                               |
+| :---- | :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-Da` | `--disable-async` | Envoyer de manière synchrone (l'un après l'autre) plutôt qu'en parallèle.                                                                                 |
+| `-d`  | `--dry-run`       | Exécution d'essai. Affiche quels services seraient déclenchés sur `stdout`. N'envoie aucune notification.                                                 |
+|       | `--exit-codes`    | Comment le résultat est indiqué par le code de sortie. Valeurs : `apprise`, `sysexits`. Par défaut : `apprise`. Voir [Codes de Sortie](#codes-de-sortie). |
+| `-l`  | `--details`       | Afficher les détails des services actuellement pris en charge.                                                                                            |
+| `-tv` | `--template-var`  | Fournir une valeur pour un `${NOM}` utilisé par une configuration YAML, sous la forme `NOM=VALEUR`. Répétable, mais une seule fois par nom.               |
+| `-v`  | `--verbose`       | Augmenter la verbosité. Peut être empilé (par exemple `-vvvv`).                                                                                           |
+| `-D`  | `--debug`         | Mode debug, utile pour le dépannage.                                                                                                                      |
+| `-V`  | `--version`       | Afficher la version puis quitter.                                                                                                                         |
+| `-h`  | `--help`          | Afficher le message d'aide puis quitter.                                                                                                                  |
+
+## Codes de Sortie
+
+Par défaut (`--exit-codes=apprise`), Apprise se termine avec :
+
+| Code | Signification                                                                                    |
+| ---- | ------------------------------------------------------------------------------------------------ |
+| `0`  | Toutes les notifications ont été envoyées.                                                       |
+| `1`  | Toutes les notifications ont échoué, ou la notification n'a pas pu démarrer.                     |
+| `2`  | Un argument de la ligne de commande n'est pas valide.                                            |
+| `3`  | Des services ont été chargés, mais aucun ne correspond au filtre `--tag`.                        |
+| `4`  | Au moins une notification a été envoyée et au moins une autre ne l'a pas été.                    |
+| `5`  | Rien n'a été envoyé, et le seul problème est qu'un ou plusieurs services ont dépassé leur délai. |
+
+### Serveurs de Messagerie (sysexits)
+
+Un serveur de messagerie qui transmet un e-mail à une commande (voir le guide [Courrier Système](/guides/system-mail/)) ne comprend que les codes de `sysexits.h`. Avec `--exit-codes=sysexits`, Apprise se termine plutôt avec :
+
+| Code | Signification                                                                                                                | Serveur de messagerie              |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `0`  | Au moins une notification a été envoyée.                                                                                     | L'e-mail est traité.               |
+| `65` | L'e-mail fourni avec `--email-input` n'est pas valide, compte plus de 10000 parties, ou les imbrique sur plus de 20 niveaux. | Il le renvoie à l'expéditeur.      |
+| `67` | Des services ont été chargés, mais aucun ne correspond au filtre `--tag`.                                                    | Il le renvoie à l'expéditeur.      |
+| `75` | Rien n'a pu être envoyé, aucun service n'a pu être chargé, ou l'e-mail n'a pas pu être lu cette fois-ci.                     | Il le garde et réessaie plus tard. |
+| `2`  | Un argument de la ligne de commande n'est pas valide.                                                                        | Il le renvoie à l'expéditeur.      |
+
+- Apprise ne peut pas distinguer un échec temporaire d'un échec définitif : une notification qui échoue est donc toujours signalée comme temporaire (`75`).
+- Un e-mail qui a atteint au moins un service compte comme envoyé. Réessayer l'enverrait une seconde fois à chaque service qui l'a déjà reçu.
 
 ## Exemple de variable de substitution
 

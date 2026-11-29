@@ -16,6 +16,8 @@ If you are looking for reference material, APIs, or configuration syntax, see th
 
 - **[Using Apprise with Fail2Ban](./fail2ban/)**: Upgrade your Fail2Ban instance to send notifications to one or more of the <!-- SERVICES:COUNT --> supported services in Apprise!
 
+- **[Turning System Mail into Notifications](./system-mail/)**: Send the mail your Linux server writes to `root` (cron output, update reports, disk and RAID warnings) to any of the <!-- SERVICES:COUNT --> supported services.
+
 ## Growing This Section
 
 The Guides section will expand over time to cover additional platforms and use cases, such as:
