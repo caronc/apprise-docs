@@ -44,7 +44,7 @@ The Reminder section has the same fields as the Apprise API web page:
 - **Name**: what the reminder is called in your lists. Left empty, the title or the first line of the message is used.
 - **Send on**: a date you pick, or a public holiday. For a holiday, pick the country (it starts as your phone's own region setting; no location is used), an optional region, and the holiday itself.
 - **Time zone**: the time zone the date and time are read in. It starts as the one you last picked, or else your phone's. If neither is in the list, the field starts empty and a zone must be picked before saving.
-- **Date and time**: when it is sent. For a repeating reminder this is when it starts, and it can be left as **Now**. A time skipped when the clocks go forward is sent once they have (02:30 becomes 03:30), and a time that happens twice when they go back is sent the first time.
+- **Date and time**: when it is sent. A new reminder starts at the next full hour that is more than 15 minutes away: at 01:44 it starts at 02:00, and at 01:45 at 03:00. A holiday, or another day picked on the Reminders calendar, starts at 09:00. For a repeating reminder this is when it starts, and it can be left as **Now**. A time skipped when the clocks go forward is sent once they have (02:30 becomes 03:30), and a time that happens twice when they go back is sent the first time.
 - **Make recurring**: switch on to repeat it.
 - **Ends**: an optional last day for a repeating reminder.
 - **Every**: how often it repeats, for example every 2 weeks. Choose **Custom (crontab)** to type your own five-part crontab rule.

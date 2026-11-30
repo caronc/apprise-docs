@@ -9,14 +9,14 @@ When a reminder is not sent when you expected, its diagnostics show what the ser
 
 ## Getting the Diagnostics
 
-Select the bug icon (**Diagnostics**) on a reminder's card in the **Reminders** tab, or on a past send in its calendar. The dialog shows exactly what **Copy** will copy, and its **Redacted** switch picks how much:
+Select the bug icon (**Diagnostics**) on a reminder's card in the **Reminders** tab, or on any of its times in the calendar. The dialog shows exactly what **Copy** will copy, and its **Redacted** switch picks how much:
 
 - **Redacted** (on to start with) hides the reminder's name and tag, and keeps only the scheme of each URL and attachment address (such as `json://`), so how many there are, and of what kind, still shows.
 - Turned off, the name, tag, URLs and attachments are shown in full, with the passwords, tokens and other secrets in its URLs and attachment addresses still hidden.
 
 Either way, the reminder's title, body and the Config ID are left out. The text is copied inside a ` ```json ` block, so it reads well once pasted into a GitHub issue. Callers of the API get the same from `GET /reminder/{KEY}/{ID}/diagnostics`, adding `?privacy=yes` for the redacted version.
 
-Diagnostics describe the whole reminder, not one of its times, so its card and its past send in the calendar give the same diagnostics.
+Diagnostics describe the whole reminder, not one of its times, so its card and each of its times in the calendar give the same diagnostics.
 
 ## Times
 
@@ -36,17 +36,18 @@ Every time is an ISO 8601 date and time in UTC, such as `2026-11-17T14:00:00+00:
 
 ## Server
 
-| Field               | Meaning                                                                                                                        |
-| :------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
-| `time`              | The moment it was copied, on the server's own clock, with its offset. It matches the timestamps in the server's log.           |
-| `tz`                | The server's timezone (`TZ`). `time` should read in this timezone; when it does not, `TZ` is not set up as expected.           |
-| `scheduler_running` | Whether a scheduler was running. Without one, no reminder is sent.                                                             |
-| `grace`             | `APPRISE_REMINDER_GRACE`: how many seconds late a reminder may still be sent. Later than this, it is skipped.                  |
-| `idle_days`         | `APPRISE_REMINDER_IDLE_DAYS`: a configuration unused for this many days has its reminders paused. `0` turns this off.          |
-| `workers`           | `APPRISE_REMINDER_WORKERS`: how many reminders are sent at once.                                                               |
-| `urls_allowed`      | Whether reminders may send to their own URLs (`APPRISE_REMINDER_URLS_MAX` above `0`).                                          |
-| `attach_allowed`    | Whether attachments are turned on (`APPRISE_ATTACH_SIZE` above `0`).                                                           |
-| `auth_required`     | Whether logins are turned on (`APPRISE_AUTH_REQUIRED`). A configuration's access only affects its reminders while they are on. |
+| Field               | Meaning                                                                                                                                                  |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `time`              | The moment it was copied, on the server's own clock, with its offset. It matches the timestamps in the server's log.                                     |
+| `tz`                | The server's timezone (`TZ`). `time` should read in this timezone; when it does not, `TZ` is not set up as expected.                                     |
+| `scheduler_running` | Whether a scheduler was running. Without one, no reminder is sent.                                                                                       |
+| `scheduler_started` | When the running scheduler started, or `null` when none was running. Compared with `last.due`, it tells a server that was down from one that was asleep. |
+| `grace`             | `APPRISE_REMINDER_GRACE`: how many seconds late a reminder may still be sent. Later than this, it is skipped.                                            |
+| `idle_days`         | `APPRISE_REMINDER_IDLE_DAYS`: a configuration unused for this many days has its reminders paused. `0` turns this off.                                    |
+| `workers`           | `APPRISE_REMINDER_WORKERS`: how many reminders are sent at once.                                                                                         |
+| `urls_allowed`      | Whether reminders may send to their own URLs (`APPRISE_REMINDER_URLS_MAX` above `0`).                                                                    |
+| `attach_allowed`    | Whether attachments are turned on (`APPRISE_ATTACH_SIZE` above `0`).                                                                                     |
+| `auth_required`     | Whether logins are turned on (`APPRISE_AUTH_REQUIRED`). A configuration's access only affects its reminders while they are on.                           |
 
 ## Config
 
@@ -82,7 +83,7 @@ Two machines with different versions can work out different times, such as after
 | `runs`                 | How many times it has been due, counting ones skipped as late and failed sends.                                                                                            |
 | `skip`                 | Times it is not sent at.                                                                                                                                                   |
 | `next`                 | When it is next due, or `null` when nothing is left. A time before `copied` means it was due and had not been sent yet.                                                    |
-| `last`                 | How its latest send went: when (`at`), whether every service took it (`ok`), and why not (`reason`, see below).                                                            |
+| `last`                 | How its latest send went: when (`at`), when it was due (`due`), whether every service took it (`ok`), and why not (`reason`, see below).                                   |
 | `series`, `occurrence` | Only on a one-off that stands in for one time of a repeating reminder: that reminder's ID, and the time it replaces.                                                       |
 | `owner`                | Who added it: `admin`, or `user` for the configuration's own login.                                                                                                        |
 | `created`, `updated`   | When it was added, and last changed.                                                                                                                                       |
@@ -127,19 +128,21 @@ Findings
   - No scheduler was running, so no reminder was being sent.
 ```
 
-| Finding                                             | What to do                                                                                                                                           |
-| :-------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No scheduler was running                            | Start the scheduler. The container runs one; elsewhere, run `python manage.py scheduler` beside the web server (see [Deployment](/api/deployment/)). |
-| The server's clock ... does not match its timezone  | The process reads a different timezone than `TZ` names. Check how `TZ` is set for every process, including the scheduler.                            |
-| It is paused                                        | Resume it from its card.                                                                                                                             |
-| It was due ... before this was copied               | It goes out once the scheduler looks again. Past `grace`, it is skipped as late instead.                                                             |
-| It has nothing left to send                         | Its `count` was reached, its `until` passed, or a one-off was sent. Edit it to give it more times.                                                   |
-| Its configuration is disabled                       | Change the configuration's access. Its reminders carry on from there.                                                                                |
-| It sends through a configuration, but none is saved | Save a configuration under the Config ID, or send the reminder to its own URLs.                                                                      |
-| The server no longer allows URLs in reminders       | The administrator turned them off. Send through the configuration instead.                                                                           |
-| Attachments are turned off on the server            | The administrator turned them off. Remove the attachments.                                                                                           |
-| Its configuration went unused                       | Use the Config ID, then resume its reminders, or raise `APPRISE_REMINDER_IDLE_DAYS`.                                                                 |
-| Times or versions differ                            | The two machines work out times differently. Compare the versions, and update the older one.                                                         |
+| Finding                                                                           | What to do                                                                                                                                                                                                                                                                                                 |
+| :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No scheduler was running                                                          | Start the scheduler. The container runs one; elsewhere, run `python manage.py scheduler` beside the web server (see [Deployment](/api/deployment/)).                                                                                                                                                       |
+| The server's clock ... does not match its timezone                                | The process reads a different timezone than `TZ` names. Check how `TZ` is set for every process, including the scheduler.                                                                                                                                                                                  |
+| It is paused                                                                      | Resume it from its card.                                                                                                                                                                                                                                                                                   |
+| It was due ... before this was copied                                             | It goes out once the scheduler looks again. Past `grace`, it is skipped as late instead.                                                                                                                                                                                                                   |
+| The scheduler running now started ..., before it was due, yet handled it ... late | Look in the server's log at that time. "Woke ... later than planned" means the machine was asleep or the process paused: keep the server awake. Otherwise every send thread was busy: raise `APPRISE_REMINDER_WORKERS`. Either way, raising `APPRISE_REMINDER_GRACE` sends it late instead of skipping it. |
+| The scheduler running now only started ..., after it was due                      | Look in the server's log for when each scheduler started and stopped. If none was running then, keep the server and its scheduler running, or raise `APPRISE_REMINDER_GRACE` so it is sent late instead of skipped.                                                                                        |
+| It has nothing left to send                                                       | Its `count` was reached, its `until` passed, or a one-off was sent. Edit it to give it more times.                                                                                                                                                                                                         |
+| Its configuration is disabled                                                     | Change the configuration's access. Its reminders carry on from there.                                                                                                                                                                                                                                      |
+| It sends through a configuration, but none is saved                               | Save a configuration under the Config ID, or send the reminder to its own URLs.                                                                                                                                                                                                                            |
+| The server no longer allows URLs in reminders                                     | The administrator turned them off. Send through the configuration instead.                                                                                                                                                                                                                                 |
+| Attachments are turned off on the server                                          | The administrator turned them off. Remove the attachments.                                                                                                                                                                                                                                                 |
+| Its configuration went unused                                                     | Use the Config ID, then resume its reminders, or raise `APPRISE_REMINDER_IDLE_DAYS`.                                                                                                                                                                                                                       |
+| Times or versions differ                                                          | The two machines work out times differently. Compare the versions, and update the older one.                                                                                                                                                                                                               |
 
 ## Server Log
 
