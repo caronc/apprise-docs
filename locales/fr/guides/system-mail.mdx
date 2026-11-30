@@ -1,0 +1,248 @@
+---
+title: Courrier Système
+description: Transformer le courrier que votre serveur Linux envoie à root (cron, mises à jour, alertes disque et RAID) en notifications Apprise
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Les serveurs Linux signalent leurs problèmes en envoyant un e-mail à l'utilisateur `root`. La sortie des tâches cron, les rapports de mises à jour automatiques, les alertes de santé des disques (smartd) et les pannes RAID (mdadm) arrivent tous de cette façon. Sur la plupart des serveurs, personne ne lit jamais cette boîte aux lettres.
+
+Ce guide transmet chacun de ces e-mails à Apprise, pour qu'ils vous parviennent plutôt sur l'un des <!-- SERVICES:COUNT --> services pris en charge.
+
+## Fonctionnement
+
+- Un petit serveur de messagerie (Postfix) tourne sur votre serveur et accepte le courrier destiné à `root`.
+- Le courrier de `root` est redirigé vers un utilisateur dédié, `apprise`.
+- Le fichier `.forward` de cet utilisateur transmet chaque message à `apprise --email-input`.
+- L'objet de l'e-mail devient le titre de la notification. Son expéditeur, sa date et son texte en deviennent le corps.
+- Les fichiers de l'e-mail (pièces jointes, images et e-mails transférés) sont envoyés en pièces jointes, aux services qui les acceptent. Jusqu'à 50 sont envoyés par e-mail. `--email-attach-max` permet de changer cela, et `--email-attach-max=0` n'en envoie aucun.
+- Si la notification ne peut pas être envoyée, le serveur de messagerie garde l'e-mail et réessaie plus tard, pour que rien ne se perde pendant qu'un service est indisponible.
+
+Ce guide suppose :
+
+- Un seul serveur Linux sur lequel vous pouvez utiliser `sudo`
+- systemd est disponible
+
+## Installer un Serveur de Messagerie
+
+<Tabs syncKey="distro">
+<TabItem label="Debian / Ubuntu">
+
+```bash
+sudo apt install postfix python3-venv
+```
+
+Lorsque le type de configuration de messagerie vous est demandé, choisissez **Local uniquement** (« Local only »). Postfix n'accepte alors que le courrier envoyé depuis ce serveur.
+
+:::note[Vous Utilisez Déjà Exim ?]
+Debian a peut-être déjà installé le serveur de messagerie Exim. Vérifiez avec `sudo exim4 -bV`. Tout ce guide fonctionne de la même façon avec Exim : vous pouvez le garder et installer seulement `python3-venv`.
+:::
+
+</TabItem>
+<TabItem label="Rocky / Alma / Fedora">
+
+```bash
+sudo dnf install postfix python3
+sudo systemctl enable --now postfix
+```
+
+Par défaut, Postfix n'accepte que le courrier envoyé depuis ce serveur.
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install postfix python3
+sudo postconf -e inet_interfaces=loopback-only
+sudo systemctl enable --now postfix
+```
+
+La ligne `postconf` fait en sorte que Postfix n'accepte que le courrier envoyé depuis ce serveur. Par défaut, il écoute sur toutes les interfaces réseau.
+
+</TabItem>
+<TabItem label="Arch Linux">
+
+```bash
+sudo pacman -S postfix python
+sudo postconf -e inet_interfaces=loopback-only
+sudo newaliases
+sudo systemctl enable --now postfix
+```
+
+La ligne `postconf` fait en sorte que Postfix n'accepte que le courrier envoyé depuis ce serveur. Par défaut, il écoute sur toutes les interfaces réseau.
+
+</TabItem>
+</Tabs>
+
+## Installer Apprise
+
+Installez Apprise dans son propre dossier, à l'écart des paquets Python gérés par votre distribution :
+
+```bash
+sudo python3 -m venv /opt/apprise
+sudo /opt/apprise/bin/pip install apprise
+```
+
+Le serveur de messagerie l'exécutera depuis `/opt/apprise/bin/apprise`. Pour le mettre à jour plus tard, lancez `sudo /opt/apprise/bin/pip install --upgrade apprise`.
+
+Vérifiez que votre version prend en charge la lecture d'e-mails :
+
+```bash
+/opt/apprise/bin/apprise --help | grep email-input
+```
+
+## Créer l'Utilisateur Apprise
+
+```bash
+sudo useradd --system --create-home --home-dir /home/apprise \
+    --shell /usr/sbin/nologin apprise
+```
+
+Le serveur de messagerie exécute la commande du fichier `.forward` sous cet utilisateur. Vos URL de notification (et les jetons qu'elles contiennent) ne sont lisibles que par lui, et personne ne peut s'y connecter.
+
+:::note[Pourquoi /home]
+Sur Rocky Linux, AlmaLinux, Fedora et les autres systèmes qui utilisent SELinux, le serveur de messagerie ne peut lire que les fichiers `.forward` placés dans un dossier personnel sous `/home`. Gardez ce dossier à cet endroit sur toutes les distributions pour que les étapes restent les mêmes.
+:::
+
+## Ajouter Vos Services de Notification
+
+Écrivez vos [URL Apprise](/services/), une par ligne, dans le fichier de configuration de l'utilisateur `apprise`. Remplacez l'URL d'exemple par la vôtre :
+
+```bash
+sudo -u apprise mkdir -p -m 0700 /home/apprise/.config/apprise
+sudo -u apprise tee /home/apprise/.config/apprise/apprise.conf >/dev/null <<'EOF'
+# Une URL Apprise par ligne
+discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js
+EOF
+sudo -u apprise chmod 0600 /home/apprise/.config/apprise/apprise.conf
+```
+
+Envoyez une notification de test en tant qu'utilisateur `apprise` :
+
+```bash
+sudo -H -u apprise /opt/apprise/bin/apprise -vv -t "Test" -b "Apprise est prêt"
+```
+
+:::tip
+Un fichier qui se termine par `.conf` contient une URL par ligne. Si vous préférez le [YAML](/getting-started/configuration/), nommez-le plutôt `apprise.yml` et écrivez-le en YAML, car un fichier `.yml` qui ne contient que des URL est refusé.
+:::
+
+## Envoyer le Courrier de Root à Apprise
+
+Créez d'abord le fichier `.forward` qui transmet chaque message à Apprise :
+
+```bash
+echo '"|/opt/apprise/bin/apprise --email-input --exit-codes=sysexits"' \
+    | sudo -u apprise tee /home/apprise/.forward
+sudo -u apprise chmod 0644 /home/apprise/.forward
+```
+
+- `--email-input` lit l'e-mail que le serveur de messagerie lui transmet.
+- `--exit-codes=sysexits` indique au serveur de messagerie s'il doit réessayer plus tard. Voir [Codes de Sortie](/cli/usage/#codes-de-sortie).
+- Le `chmod` est important : des serveurs de messagerie comme Exim ignorent un fichier `.forward` que d'autres utilisateurs pourraient modifier.
+
+Redirigez ensuite `root` vers l'utilisateur `apprise`. Ouvrez le fichier des alias avec `sudo` et ajoutez cette ligne. Si une ligne `root:` existe déjà, modifiez-la au lieu d'en ajouter une seconde.
+
+<Tabs syncKey="distro">
+<TabItem label="Debian / Ubuntu">
+
+Fichier : `/etc/aliases`
+
+</TabItem>
+<TabItem label="Rocky / Alma / Fedora">
+
+Fichier : `/etc/aliases`
+
+</TabItem>
+<TabItem label="openSUSE">
+
+Fichier : `/etc/aliases`
+
+</TabItem>
+<TabItem label="Arch Linux">
+
+Fichier : `/etc/postfix/aliases`
+
+</TabItem>
+</Tabs>
+
+```text
+root: apprise
+```
+
+Pour garder aussi une copie dans une boîte aux lettres locale, ajoutez cet utilisateur, par exemple `root: chris, apprise`.
+
+Appliquez la modification :
+
+```bash
+sudo newaliases
+```
+
+## Tester
+
+```bash
+printf 'Subject: Hello from %s\n\nSystem mail now reaches Apprise.\n' \
+    "$(hostname)" | /usr/sbin/sendmail root
+```
+
+La notification devrait arriver en quelques secondes. Désormais, tout ce que votre serveur envoie à `root` vous parvient de la même façon.
+
+## Quand un Service Est Indisponible
+
+Apprise indique au serveur de messagerie ce qui s'est passé, et celui-ci agit en conséquence :
+
+| Ce qu'Apprise a fait                                          | Ce que fait le serveur de messagerie                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Il a envoyé la notification (à au moins un service)           | Rien de plus. L'e-mail est traité.                                     |
+| Il n'a pu l'envoyer nulle part                                | Il garde l'e-mail et réessaie plus tard, pendant plusieurs jours.      |
+| Il n'a trouvé aucun service correspondant à `--tag`           | Il renvoie l'e-mail à son expéditeur, car réessayer ne peut pas aider. |
+| Il n'a pas pu lire l'e-mail (par exemple, s'il est endommagé) | Il renvoie l'e-mail à son expéditeur.                                  |
+
+Si un service refuse les fichiers de l'e-mail (par exemple, un fichier trop gros pour lui) et que rien n'a pu être envoyé, Apprise renvoie le texte une seconde fois sans eux, et l'indique à la fin de la notification. Il ne le fait pas quand un service a manqué de temps, car ce service peut encore livrer le premier envoi.
+
+Pour voir les e-mails en attente d'un nouvel essai, et les réessayer tout de suite :
+
+```bash
+# Lister les e-mails en attente
+sudo mailq
+
+# Les réessayer maintenant (Postfix)
+sudo postqueue -f
+
+# Les réessayer maintenant (Exim)
+sudo exim4 -qff
+```
+
+## Dépannage
+
+Vérifiez ce que le serveur de messagerie a fait des derniers messages :
+
+```bash
+# Postfix
+sudo journalctl -t postfix/local -n 20
+
+# Exim (Debian)
+sudo tail -n 20 /var/log/exim4/mainlog
+```
+
+Chaque ligne de Postfix se termine par `status=sent`, `status=deferred` ou `status=bounced`, suivi de ce qu'Apprise a affiché.
+
+- **« You must specify at least one service URL »** : Apprise n'a pas pu trouver ou lire sa configuration. Vérifiez que le fichier se trouve dans `/home/apprise/.config/apprise/` et appartient à `apprise`, puis refaites le test de la section [Ajouter Vos Services de Notification](#ajouter-vos-services-de-notification).
+- **Rien ne mentionne `apprise`** : l'alias n'est pas actif. Vérifiez la ligne `root:` et relancez `sudo newaliases`.
+- **« Permission denied » sur Rocky Linux, AlmaLinux ou Fedora** : rétablissez les étiquettes SELinux avec `sudo restorecon -R /home/apprise`.
+- **Pour voir chaque étape d'Apprise**, envoyez-lui un e-mail de test à la main. `-vvv` montre comment l'e-mail a été lu (son corps, chaque pièce jointe et ce qui a été laissé de côté) et ce qui a été envoyé :
+
+  ```bash
+  printf 'Subject: Test\n\nHello\n' \
+      | sudo -H -u apprise /opt/apprise/bin/apprise --email-input -vvv
+  ```
+
+## Notes de Sécurité
+
+:::caution
+
+- Toute personne capable d'envoyer un e-mail à `root` sur ce serveur peut vous envoyer une notification. Configuré comme ci-dessus, Postfix n'accepte que le courrier envoyé depuis le serveur lui-même. Si ce serveur reçoit aussi du courrier depuis Internet, n'oubliez pas que `postmaster` et `abuse` mènent généralement aussi à `root`.
+- Ne faites jamais pointer une URL e-mail d'Apprise (`mailto://`) vers une adresse de ce même serveur. Chaque notification arriverait comme un nouveau courrier pour `root` et lancerait une boucle sans fin.
+- Le courrier système peut contenir des journaux, des noms d'hôtes et d'autres détails sur votre serveur. Il est partagé avec chaque service que vous configurez.
+
+  :::
