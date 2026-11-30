@@ -10,6 +10,7 @@ schemas:
   - sparetext
 
 has_sms: true
+has_attachments: true
 
 body_formats:
   - text
@@ -54,9 +55,9 @@ Chaque SMS passe par le forfait de votre propre opérateur, donc les règles de 
 Une personne qui répond STOP est ajoutée à votre liste de désinscription, et Sparetext ne lui écrit plus tant qu'elle n'a pas répondu START. Apprise affiche un avertissement pour chaque numéro laissé de côté, et les autres reçoivent quand même le SMS.
 :::
 
-:::note
-Seul du texte est envoyé. Les pièces jointes ne sont pas prises en charge.
-:::
+## Images
+
+Les pièces jointes JPEG, PNG et GIF sont envoyées comme images (MMS), jusqu'à 5 Mo chacune. Toutes les images sont envoyées, quel que soit leur nombre. Sparetext place 3 images dans un SMS, donc Apprise les envoie par groupes de 3. Par exemple, 7 images partent en 3 SMS contenant 3, 3 et 1 images. Seul le premier SMS contient le message. Les autres types de fichiers sont laissés de côté, et Apprise affiche un avertissement pour chacun.
 
 ## Longueur du Message
 
@@ -64,8 +65,7 @@ Un SMS peut compter jusqu'à 1 600 caractères. Sparetext refuse une notificatio
 
 Votre téléphone envoie un long SMS en plusieurs parties, qui arrivent réunies. Un texte écrit avec l'alphabet SMS de base (GSM-7) tient 160 caractères dans une partie. Un seul caractère hors de cet alphabet, comme un emoji (🔴 ou ✅) ou un guillemet typographique, envoie tout le texte en UCS-2, qui ne tient que 70 caractères dans une partie. Votre opérateur peut compter chaque partie comme un SMS.
 
-- Dans les réglages du tableau de bord Sparetext, **Swap look-alike characters** remplace les guillemets typographiques, les tirets longs et les points de suspension par leurs équivalents simples lorsque cela garde le texte en GSM-7. Les emojis restent tels quels.
-- Avec `-vvv`, Apprise indique l'encodage de chaque SMS et le nombre de parties qu'il occupe.
+Dans les réglages du tableau de bord Sparetext, **Swap look-alike characters** remplace les guillemets typographiques, les tirets longs et les points de suspension par leurs équivalents simples lorsque cela garde le texte en GSM-7. Les emojis restent tels quels.
 
 ## Syntaxe
 
@@ -84,7 +84,6 @@ La syntaxe valide est la suivante :
 | phone_no | Oui    | Le numéro de téléphone à notifier, avec l'indicatif du pays (par exemple `+12025550123`). Ajoutez-en autant que vous le souhaitez, séparés par une barre oblique. Vous pouvez aussi utiliser `?to=` avec des virgules entre les numéros. Un numéro qui ne commence ni par `+` ni par `00` est lu dans le pays défini sur votre compte Sparetext. |
 | device   | Non    | Le Device ID du téléphone qui envoie le SMS. S'il n'est pas indiqué, Sparetext utilise le téléphone qui a écrit en dernier à cette personne, ou sinon votre téléphone par défaut.                                                                                                                                                                |
 | batch    | Non    | `yes` (par défaut) transmet jusqu'à 100 numéros de téléphone à Sparetext en une seule requête. `no` envoie une requête par numéro de téléphone, ainsi un numéro refusé par Sparetext ne bloque pas les autres.                                                                                                                                   |
-| server   | Non    | Le serveur Sparetext par lequel envoyer. Il vaut `https://sparetext.dev` sauf si vous le changez, par exemple pour tester avec un autre serveur.                                                                                                                                                                                                 |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -118,4 +117,12 @@ Faire tenir une longue notification, comme les changements d'une page web survei
 ```bash
 apprise -vv -b "$(cat changes.txt)" \
     "sparetext://spt_live_abc123/+12025550123?overflow=truncate"
+```
+
+Envoyer une image avec la notification :
+
+```bash
+apprise -vv -b "Quelqu'un est à la porte d'entrée." \
+    --attach=/chemin/vers/capture.jpg \
+    sparetext://spt_live_abc123/+12025550123
 ```
