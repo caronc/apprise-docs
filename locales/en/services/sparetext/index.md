@@ -7,7 +7,8 @@ sidebar:
 source: https://sparetext.dev
 
 schemas:
-  - sparetext
+  - sparetext: insecure
+  - sparetexts
 
 has_sms: true
 has_attachments: true
@@ -19,6 +20,8 @@ sample_urls:
   - sparetext://{apikey}/{phone_no}
   - sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}
   - sparetext://{apikey}/{phone_no}?device={device_id}
+  - sparetexts://{host}/{apikey}/{phone_no}
+  - sparetexts://{user}:{password}@{host}:{port}/{apikey}/{phone_no}
 
 limits:
   max_chars: 1600
@@ -67,14 +70,45 @@ Your phone sends a long text as several SMS parts, which arrive joined together.
 
 In the Sparetext dashboard settings, **Swap look-alike characters** turns curly quotes, long dashes and ellipses into plain ones when that keeps a text in GSM-7. Emoji stay as written.
 
+## Private Server
+
+By default, Apprise sends through Sparetext at sparetext.dev over a secure (https) connection, whether you write `sparetext://` or `sparetexts://`.
+
+To send through another Sparetext server instead, such as a local test server, put the server's host name (and port, when needed) first, followed by your API Key:
+
+- `sparetext://` connects to that server without encryption (http). Your API Key, the phone numbers and the message all travel in plain text, so only use it on a network you trust.
+- `sparetexts://` connects to it securely (https).
+- If the server sits behind a proxy that asks for a user name and password, put them in front of the host (`user:password@host`).
+
+Apprise works out which server you mean from the URL:
+
+- Your API Key, or `sparetext.dev`, as the host means sparetext.dev.
+- A host name with a dot in it (such as `sms.example.com`), an IP address, a port, or a user name and password means your own server.
+- A host name such as `localhost` means your own server when the API Key after it starts with `spt_`.
+
+If Apprise guesses wrong, add `?mode=cloud` or `?mode=private` to say which one you mean.
+
+:::note
+`?mode=private` only picks the server Apprise talks to. It is not the same as Sparetext's own **Private mode**, which encrypts your texts and is turned on in the Sparetext dashboard settings.
+:::
+
 ## Syntax
 
 Valid syntax is as follows:
+
+### Cloud Mode
 
 - `sparetext://{apikey}/{phone_no}`
 - `sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}`
 - `sparetext://{apikey}/{phone_no}?device={device_id}`
 - `sparetext://?key={apikey}&to={phone_no1},{phone_no2}`
+
+### Private Mode
+
+- `sparetext://{host}/{apikey}/{phone_no}`
+- `sparetext://{host}:{port}/{apikey}/{phone_no}`
+- `sparetexts://{host}/{apikey}/{phone_no1}/{phone_no2}/{phone_noN}`
+- `sparetexts://{user}:{password}@{host}:{port}/{apikey}/{phone_no}`
 
 ## Parameter Breakdown
 
@@ -84,6 +118,11 @@ Valid syntax is as follows:
 | phone_no | Yes      | The phone number to text, including its country code (for example `+12025550123`). Add as many as you like, separated by a slash. You can also use `?to=` with commas between the numbers. A number written without `+` or `00` in front is read in the country set on your Sparetext account. |
 | device   | No       | The Device ID of the phone that sends the text. When it is not set, Sparetext uses the phone that last texted that person, or else your default phone.                                                                                                                                         |
 | batch    | No       | `yes` (the default) hands up to 100 phone numbers to Sparetext in one request. `no` sends one request per phone number, so a number Sparetext refuses does not hold back the others.                                                                                                           |
+| mode     | No       | `cloud` sends through sparetext.dev. `private` sends through the server named by `host`. Apprise works this out from the URL, so you only need it when that guess is wrong.                                                                                                                    |
+| host     | No       | The host name or IP address of your own Sparetext server. Leave it out to send through sparetext.dev.                                                                                                                                                                                          |
+| port     | No       | The port your Sparetext server listens on. The default is 80 for `sparetext://` and 443 for `sparetexts://`.                                                                                                                                                                                   |
+| user     | No       | The user name your server's proxy asks for, if any. Only used with your own server.                                                                                                                                                                                                            |
+| password | No       | The password your server's proxy asks for, if any. Only used with your own server.                                                                                                                                                                                                             |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -125,4 +164,11 @@ Send a picture with the notification:
 apprise -vv -b "Someone is at the front door." \
     --attach=/path/to/snapshot.jpg \
     sparetext://spt_live_abc123/+12025550123
+```
+
+Send through a Sparetext server behind your own proxy, which asks for a user name and password:
+
+```bash
+apprise -vv -b "Testing my alerts." \
+    "sparetexts://user:password@sms.example.com/spt_live_abc123/+12025550123"
 ```

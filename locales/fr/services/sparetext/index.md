@@ -7,7 +7,8 @@ sidebar:
 source: https://sparetext.dev
 
 schemas:
-  - sparetext
+  - sparetext: insecure
+  - sparetexts
 
 has_sms: true
 has_attachments: true
@@ -19,6 +20,8 @@ sample_urls:
   - sparetext://{apikey}/{phone_no}
   - sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}
   - sparetext://{apikey}/{phone_no}?device={device_id}
+  - sparetexts://{host}/{apikey}/{phone_no}
+  - sparetexts://{user}:{password}@{host}:{port}/{apikey}/{phone_no}
 
 limits:
   max_chars: 1600
@@ -67,14 +70,45 @@ Votre téléphone envoie un long SMS en plusieurs parties, qui arrivent réunies
 
 Dans les réglages du tableau de bord Sparetext, **Swap look-alike characters** remplace les guillemets typographiques, les tirets longs et les points de suspension par leurs équivalents simples lorsque cela garde le texte en GSM-7. Les emojis restent tels quels.
 
+## Serveur Privé
+
+Par défaut, Apprise envoie par Sparetext sur sparetext.dev avec une connexion sécurisée (https), que vous écriviez `sparetext://` ou `sparetexts://`.
+
+Pour envoyer plutôt par un autre serveur Sparetext, comme un serveur de test local, placez d'abord le nom d'hôte du serveur (et son port, si besoin), suivi de votre clé d'API :
+
+- `sparetext://` se connecte à ce serveur sans chiffrement (http). Votre clé d'API, les numéros de téléphone et le message circulent en clair, donc ne l'utilisez que sur un réseau de confiance.
+- `sparetexts://` s'y connecte de façon sécurisée (https).
+- Si le serveur se trouve derrière un proxy qui demande un nom d'utilisateur et un mot de passe, placez-les devant l'hôte (`user:password@host`).
+
+Apprise déduit de l'URL le serveur que vous voulez utiliser :
+
+- Votre clé d'API, ou `sparetext.dev`, comme hôte désigne sparetext.dev.
+- Un nom d'hôte contenant un point (comme `sms.example.com`), une adresse IP, un port, ou un nom d'utilisateur et un mot de passe désignent votre propre serveur.
+- Un nom d'hôte comme `localhost` désigne votre propre serveur lorsque la clé d'API qui le suit commence par `spt_`.
+
+Si Apprise se trompe, ajoutez `?mode=cloud` ou `?mode=private` pour indiquer celui que vous voulez.
+
+:::note
+`?mode=private` choisit seulement le serveur auquel Apprise s'adresse. Ce n'est pas le **Private mode** de Sparetext, qui chiffre vos SMS et s'active dans les réglages du tableau de bord Sparetext.
+:::
+
 ## Syntaxe
 
 La syntaxe valide est la suivante :
+
+### Mode Cloud
 
 - `sparetext://{apikey}/{phone_no}`
 - `sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}`
 - `sparetext://{apikey}/{phone_no}?device={device_id}`
 - `sparetext://?key={apikey}&to={phone_no1},{phone_no2}`
+
+### Mode Privé
+
+- `sparetext://{host}/{apikey}/{phone_no}`
+- `sparetext://{host}:{port}/{apikey}/{phone_no}`
+- `sparetexts://{host}/{apikey}/{phone_no1}/{phone_no2}/{phone_noN}`
+- `sparetexts://{user}:{password}@{host}:{port}/{apikey}/{phone_no}`
 
 ## Détail des Paramètres
 
@@ -84,6 +118,11 @@ La syntaxe valide est la suivante :
 | phone_no | Oui    | Le numéro de téléphone à notifier, avec l'indicatif du pays (par exemple `+12025550123`). Ajoutez-en autant que vous le souhaitez, séparés par une barre oblique. Vous pouvez aussi utiliser `?to=` avec des virgules entre les numéros. Un numéro qui ne commence ni par `+` ni par `00` est lu dans le pays défini sur votre compte Sparetext. |
 | device   | Non    | Le Device ID du téléphone qui envoie le SMS. S'il n'est pas indiqué, Sparetext utilise le téléphone qui a écrit en dernier à cette personne, ou sinon votre téléphone par défaut.                                                                                                                                                                |
 | batch    | Non    | `yes` (par défaut) transmet jusqu'à 100 numéros de téléphone à Sparetext en une seule requête. `no` envoie une requête par numéro de téléphone, ainsi un numéro refusé par Sparetext ne bloque pas les autres.                                                                                                                                   |
+| mode     | Non    | `cloud` envoie par sparetext.dev. `private` envoie par le serveur indiqué dans `host`. Apprise le déduit de l'URL, donc vous n'en avez besoin que lorsqu'il se trompe.                                                                                                                                                                           |
+| host     | Non    | Le nom d'hôte ou l'adresse IP de votre propre serveur Sparetext. Omettez-le pour envoyer par sparetext.dev.                                                                                                                                                                                                                                      |
+| port     | Non    | Le port sur lequel écoute votre serveur Sparetext. Par défaut, 80 pour `sparetext://` et 443 pour `sparetexts://`.                                                                                                                                                                                                                               |
+| user     | Non    | Le nom d'utilisateur demandé par le proxy de votre serveur, le cas échéant. Utilisé uniquement avec votre propre serveur.                                                                                                                                                                                                                        |
+| password | Non    | Le mot de passe demandé par le proxy de votre serveur, le cas échéant. Utilisé uniquement avec votre propre serveur.                                                                                                                                                                                                                             |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -125,4 +164,11 @@ Envoyer une image avec la notification :
 apprise -vv -b "Quelqu'un est à la porte d'entrée." \
     --attach=/chemin/vers/capture.jpg \
     sparetext://spt_live_abc123/+12025550123
+```
+
+Envoyer par un serveur Sparetext placé derrière votre propre proxy, qui demande un nom d'utilisateur et un mot de passe :
+
+```bash
+apprise -vv -b "Test de mes alertes." \
+    "sparetexts://user:password@sms.example.com/spt_live_abc123/+12025550123"
 ```
