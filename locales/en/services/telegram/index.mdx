@@ -8,6 +8,7 @@ source: https://telegram.org/
 
 schemas:
   - tgram
+  - telegram
 
 has_chat: true
 has_attachments: true
@@ -96,6 +97,8 @@ Valid syntax is as follows:
 - `tgram://{bot_token}/{chat_id1}/{chat_id2}/{chat_id3}/`
 - `tgram://{bot_token}/{chat_id}:{topic}/`
 - `tgram://{bot_token}/{chat_id1}:{topic1}/{chat_id2}:{topic2}/{chat_id3}:{topic3}/`
+
+You can also write `telegram://` in place of `tgram://`.
 
 If you want to see the icon/image associated with the notification, you can have it come through by adding a **?image=yes** to your URL string like so:
 
