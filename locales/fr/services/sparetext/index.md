@@ -1,0 +1,121 @@
+---
+title: "Notifications Sparetext"
+description: "Envoyez des SMS depuis votre propre téléphone Android ou iPhone, et votre propre numéro, avec Sparetext."
+sidebar:
+  label: "Sparetext"
+
+source: https://sparetext.dev
+
+schemas:
+  - sparetext
+
+has_sms: true
+
+body_formats:
+  - text
+
+sample_urls:
+  - sparetext://{apikey}/{phone_no}
+  - sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}
+  - sparetext://{apikey}/{phone_no}?device={device_id}
+
+limits:
+  max_chars: 1600
+---
+
+<!-- SPONSORS:BANNER -->
+<!-- SERVICE:DETAILS -->
+
+Sparetext envoie vos notifications sous forme de SMS depuis votre propre téléphone, avec votre propre numéro. Les personnes que vous notifiez voient un numéro qu'elles connaissent déjà et peuvent y répondre.
+
+Apprise transmet le texte à votre compte Sparetext, puis l'application Sparetext de votre téléphone l'envoie avec la carte SIM du téléphone. Le titre de la notification est placé au début du texte, car un SMS n'a pas de titre. Jusqu'à 100 numéros de téléphone sont transmis à Sparetext en une seule requête.
+
+## Configuration du Compte
+
+1. Inscrivez-vous sur [sparetext.dev](https://sparetext.dev).
+2. Installez l'application Sparetext sur votre téléphone depuis la [page de téléchargement](https://sparetext.dev/download) et liez-la à votre compte. Le tableau de bord vous guide pas à pas.
+3. Ouvrez **API keys** dans le tableau de bord et choisissez **New API key**. La clé commence par `spt_live_`. C'est votre `{apikey}`.
+
+Sur Android, l'application envoie chaque SMS d'elle-même. Sur un iPhone, l'envoi est semi-automatique (avec un Raccourci, ou une touche par SMS), et entièrement automatique lorsqu'un Mac équipé de Sparetext for Mac envoie les SMS à sa place.
+
+Si plusieurs téléphones sont liés à votre compte, vous pouvez choisir celui qui envoie avec `?device=`. Le Device ID est l'`id` de chaque téléphone dans la liste que renvoie Sparetext :
+
+```bash
+curl -H "x-api-key: {apikey}" https://sparetext.dev/api/v1/devices
+```
+
+Si votre téléphone est hors ligne, le SMS attend et part dès que le téléphone est de nouveau en ligne. Par défaut, un SMS attend jusqu'à un jour. Vous pouvez changer ce délai pour chaque téléphone dans le tableau de bord.
+
+:::note
+Chaque SMS passe par le forfait de votre propre opérateur, donc les règles de votre opérateur s'appliquent. Les opérateurs filtrent les envois en masse depuis des numéros personnels. N'envoyez que des SMS que les destinataires attendent, comme des alertes pour vous-même ou votre équipe.
+:::
+
+:::note
+Une personne qui répond STOP est ajoutée à votre liste de désinscription, et Sparetext ne lui écrit plus tant qu'elle n'a pas répondu START. Apprise affiche un avertissement pour chaque numéro laissé de côté, et les autres reçoivent quand même le SMS.
+:::
+
+:::note
+Seul du texte est envoyé. Les pièces jointes ne sont pas prises en charge.
+:::
+
+## Longueur du Message
+
+Un SMS peut compter jusqu'à 1 600 caractères. Sparetext refuse une notification plus longue, sauf si vous ajoutez `?overflow=truncate` (pour garder les 1 600 premiers caractères) ou `?overflow=split` (pour l'envoyer en plusieurs SMS).
+
+Votre téléphone envoie un long SMS en plusieurs parties, qui arrivent réunies. Un texte écrit avec l'alphabet SMS de base (GSM-7) tient 160 caractères dans une partie. Un seul caractère hors de cet alphabet, comme un emoji (🔴 ou ✅) ou un guillemet typographique, envoie tout le texte en UCS-2, qui ne tient que 70 caractères dans une partie. Votre opérateur peut compter chaque partie comme un SMS.
+
+- Dans les réglages du tableau de bord Sparetext, **Swap look-alike characters** remplace les guillemets typographiques, les tirets longs et les points de suspension par leurs équivalents simples lorsque cela garde le texte en GSM-7. Les emojis restent tels quels.
+- Avec `-vvv`, Apprise indique l'encodage de chaque SMS et le nombre de parties qu'il occupe.
+
+## Syntaxe
+
+La syntaxe valide est la suivante :
+
+- `sparetext://{apikey}/{phone_no}`
+- `sparetext://{apikey}/{phone_no1}/{phone_no2}/{phone_noN}`
+- `sparetext://{apikey}/{phone_no}?device={device_id}`
+- `sparetext://?key={apikey}&to={phone_no1},{phone_no2}`
+
+## Détail des Paramètres
+
+| Variable | Requis | Description                                                                                                                                                                                                                                                                                                                                      |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| apikey   | Oui    | Votre clé d'API Sparetext. Elle peut aussi être indiquée avec `?key=`.                                                                                                                                                                                                                                                                           |
+| phone_no | Oui    | Le numéro de téléphone à notifier, avec l'indicatif du pays (par exemple `+12025550123`). Ajoutez-en autant que vous le souhaitez, séparés par une barre oblique. Vous pouvez aussi utiliser `?to=` avec des virgules entre les numéros. Un numéro qui ne commence ni par `+` ni par `00` est lu dans le pays défini sur votre compte Sparetext. |
+| device   | Non    | Le Device ID du téléphone qui envoie le SMS. S'il n'est pas indiqué, Sparetext utilise le téléphone qui a écrit en dernier à cette personne, ou sinon votre téléphone par défaut.                                                                                                                                                                |
+| batch    | Non    | `yes` (par défaut) transmet jusqu'à 100 numéros de téléphone à Sparetext en une seule requête. `no` envoie une requête par numéro de téléphone, ainsi un numéro refusé par Sparetext ne bloque pas les autres.                                                                                                                                   |
+| server   | Non    | Le serveur Sparetext par lequel envoyer. Il vaut `https://sparetext.dev` sauf si vous le changez, par exemple pour tester avec un autre serveur.                                                                                                                                                                                                 |
+
+<!-- TEMPLATE:SERVICE-PARAMS -->
+
+## Exemples
+
+Envoyer un SMS à un numéro de téléphone :
+
+```bash
+# Remplacez spt_live_abc123 par votre clé d'API
+# Remplacez +12025550123 par le numéro de téléphone à notifier
+apprise -vv -t "Sauvegarde" -b "La sauvegarde de la nuit est terminée." \
+    sparetext://spt_live_abc123/+12025550123
+```
+
+Envoyer la même notification à deux numéros de téléphone :
+
+```bash
+apprise -vv -b "Le site web est hors service." \
+    sparetext://spt_live_abc123/+12025550123/+12025550124
+```
+
+Choisir lequel de vos téléphones envoie le SMS :
+
+```bash
+apprise -vv -b "L'espace disque est faible." \
+    "sparetext://spt_live_abc123/+12025550123?device=dev_abcdefghjkmn"
+```
+
+Faire tenir une longue notification, comme les changements d'une page web surveillée, en un seul SMS :
+
+```bash
+apprise -vv -b "$(cat changes.txt)" \
+    "sparetext://spt_live_abc123/+12025550123?overflow=truncate"
+```
