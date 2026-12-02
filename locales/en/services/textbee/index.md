@@ -27,7 +27,7 @@ limits:
 <!-- SPONSORS:BANNER -->
 <!-- SERVICE:DETAILS -->
 
-textbee sends your notifications as SMS from your own Android device, using your own number. The people you notify see a number they already know, and they can reply to it.
+[textbee](https://textbee.dev) sends your notifications as SMS from your own Android device, using your own number. The people you notify see a number they already know, and they can reply to it.
 
 Apprise passes the message to your textbee account at `api.textbee.dev`, and the textbee app on your device sends it from the device's own SIM. A notification title is added to the start of the message, because an SMS has no title of its own. Up to 50 phone numbers are handed to textbee in one request.
 
@@ -36,6 +36,8 @@ Apprise passes the message to your textbee account at `api.textbee.dev`, and the
 1. Sign up at [textbee.dev](https://textbee.dev).
 2. Install the textbee app on your Android device from the [download page](https://textbee.dev/download) and connect it to your account. The dashboard walks you through it.
 3. Create an API key in the dashboard. This is your `{apikey}`.
+
+The [textbee documentation](https://textbee.dev/docs) covers device setup, dual-SIM devices and scheduled messages in more detail.
 
 You can write a phone number with `+` and its country code, for example `+15555550123`. A number written without one is sent as written, and your device reads it in the country of its SIM. Short codes (such as `900`) work too.
 
