@@ -9,7 +9,7 @@ sidebar:
 
 The Apprise API never keeps your password in a readable form. It only stores a one-way fingerprint (a hash) that can check a password but cannot turn back into one, so there is nothing it could put in the QR code.
 
-When you scan the QR code, Apprise Mobile fills in the server address, your Config ID, and your username. Type your password once; the app saves it securely on your phone.
+When you scan the QR code, Apprise Mobile fills in the server address, your Config ID, and your username. A note under the empty password field shows that one is still needed. Type your password once; the app saves it securely on your phone. Scanning the same QR code again later keeps that saved password, as long as the username has not changed.
 
 ## The QR Code That Includes the Password
 

@@ -9,7 +9,7 @@ sidebar:
 
 L'API Apprise ne conserve jamais votre mot de passe sous une forme lisible. Elle n'en garde qu'une empreinte à sens unique (un hash) qui permet de vérifier un mot de passe mais pas de le retrouver : il n'y a donc rien qu'elle puisse mettre dans le code QR.
 
-Lorsque vous scannez le code QR, Apprise Mobile remplit l'adresse du serveur, votre ID de configuration et votre nom d'utilisateur. Saisissez votre mot de passe une seule fois ; l'application l'enregistre de façon sécurisée sur votre téléphone.
+Lorsque vous scannez le code QR, Apprise Mobile remplit l'adresse du serveur, votre ID de configuration et votre nom d'utilisateur. Une note sous le champ du mot de passe, resté vide, indique qu'il faut encore le saisir. Saisissez votre mot de passe une seule fois ; l'application l'enregistre de façon sécurisée sur votre téléphone. Scanner de nouveau le même code QR plus tard conserve ce mot de passe enregistré, tant que le nom d'utilisateur n'a pas changé.
 
 ## Le Code QR Qui Contient le Mot de Passe
 
