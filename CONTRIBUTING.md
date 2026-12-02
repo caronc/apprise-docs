@@ -285,6 +285,7 @@ keywords: "alias, legacy-name"
 **Rules:**
 
 - Separate multiple terms with commas or spaces. Dots are allowed so that domain-style names survive as a single token rather than being split into fragments.
+- A comma-separated term of several words (such as `Internet Printing Protocol` for an acronym) can be searched as typed, as well as by any one of its words.
 - Keywords are case-insensitive and matched as substrings, so list the most specific recognizable form and let the search engine handle prefix/partial matching.
 - Only add terms a real user would type. Do not duplicate terms that already appear in the title or schema strings. They are already indexed.
 - Do not use `keywords:` as a general tag list or marketing label.
