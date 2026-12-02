@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="43 31 400 400" width="400" height="400" role="img" aria-label="textbee">
+  <title>textbee</title>
+  <defs>
+    <linearGradient id="tb-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A1F"/>
+      <stop offset="1" stop-color="#F25C05"/>
+    </linearGradient>
+    <linearGradient id="tb-tan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDBE97"/>
+      <stop offset="1" stop-color="#E2A77C"/>
+    </linearGradient>
+    <pattern id="tb-hex" width="30" height="52" patternUnits="userSpaceOnUse">
+      <path d="M15 0 L30 8.66 L30 25.98 L15 34.64 L0 25.98 L0 8.66 Z M15 34.64 L15 52" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.6"/>
+    </pattern>
+    <clipPath id="tb-bubble-clip">
+      <path d="M240 72 H418 A18 18 0 0 1 436 90 V178 A18 18 0 0 1 418 196 H272 L230 248 L236 196 H240 A18 18 0 0 1 222 178 V90 A18 18 0 0 1 240 72 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Body -->
+  <path d="M112 186 C150 184 180 196 186 222 C192 258 188 312 168 344 C152 368 130 378 108 376 C80 372 60 346 54 310 C48 270 52 226 70 204 C80 192 94 187 112 186 Z" fill="url(#tb-tan)"/>
+  <path d="M112 186 C150 184 180 196 186 222 C192 258 188 312 168 344 C152 368 130 378 108 376 C80 372 60 346 54 310 C48 270 52 226 70 204 C80 192 94 187 112 186 Z" fill="url(#tb-hex)" opacity="0.7"/>
+
+  <!-- Far arm -->
+  <path d="M166 204 L186 202 L230 284 L212 293 Z" fill="#231F1C"/>
+
+  <!-- Head -->
+  <circle cx="134" cy="130" r="57" fill="url(#tb-orange)"/>
+  <circle cx="134" cy="130" r="57" fill="url(#tb-hex)"/>
+  <ellipse cx="163" cy="99" rx="14" ry="10" transform="rotate(-22 163 99)" fill="#FFFFFF"/>
+  <ellipse cx="166" cy="101" rx="7" ry="5" transform="rotate(-22 166 101)" fill="#F7741A"/>
+
+  <!-- Message bubble -->
+  <path d="M240 72 H418 A18 18 0 0 1 436 90 V178 A18 18 0 0 1 418 196 H272 L230 248 L236 196 H240 A18 18 0 0 1 222 178 V90 A18 18 0 0 1 240 72 Z" fill="url(#tb-orange)"/>
+  <rect x="222" y="72" width="214" height="176" fill="url(#tb-hex)" clip-path="url(#tb-bubble-clip)"/>
+  <path d="M232 86 L329 137 L426 86" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Near arm, hand and phone -->
+  <circle cx="100" cy="231" r="25" fill="#231F1C"/>
+  <path d="M100 236 L120 380 L254 288" fill="none" stroke="#231F1C" stroke-width="28" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <path d="M232 296 L304 212 Q312 204 319 212 L321 218 L262 304 Z" fill="#231F1C"/>
+  <circle cx="257" cy="285" r="24" fill="#231F1C"/>
+</svg>
