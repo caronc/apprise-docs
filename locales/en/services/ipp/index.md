@@ -13,7 +13,7 @@ schemas:
 has_attachments: true
 has_selfhosted: true
 
-keywords: "AirPrint, Mopria"
+keywords: "Internet Printing Protocol, AirPrint, Mopria"
 
 body_formats:
   - text

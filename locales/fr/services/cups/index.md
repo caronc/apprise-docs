@@ -14,6 +14,8 @@ has_attachments: true
 has_local: true
 has_selfhosted: true
 
+keywords: "Common UNIX Printing System"
+
 body_formats:
   - text
 
