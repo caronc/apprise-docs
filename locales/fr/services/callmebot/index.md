@@ -80,18 +80,18 @@ Les adresses web que CallMeBot vous donne peuvent aussi être utilisées telles 
 
 ## Paramètres
 
-| Variable | Requis | Description |
-| -------- | ------ | ----------- |
-| apikey   | Oui\*  | La clé API que CallMeBot vous a envoyée. Elle n'est pas utilisée pour Telegram. Elle peut aussi être donnée avec `?apikey=`. |
-| phone_no | Non    | Votre numéro de téléphone, avec l'indicatif du pays. Utilisé par WhatsApp, Signal et les appels vocaux. |
-| uuid     | Non    | L'UUID de votre compte Signal, utilisé à la place d'un numéro de téléphone. |
-| user     | Non    | Votre nom d'utilisateur Telegram, avec ou sans le `@`. Plusieurs utilisateurs peuvent être indiqués pour les messages Telegram. |
-| mode     | Non    | L'application à utiliser : `whatsapp`, `signal`, `messenger`, `telegram` ou `call`. Apprise en choisit une à partir de l'URL si elle est omise. |
-| preview  | Non    | Telegram uniquement. Mettez `yes` pour afficher un aperçu du premier lien du message. La valeur par défaut est `no`. |
+| Variable | Requis | Description                                                                                                                                                                                                                                                |
+| -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| apikey   | Oui\*  | La clé API que CallMeBot vous a envoyée. Elle n'est pas utilisée pour Telegram. Elle peut aussi être donnée avec `?apikey=`.                                                                                                                               |
+| phone_no | Non    | Votre numéro de téléphone, avec l'indicatif du pays. Utilisé par WhatsApp, Signal et les appels vocaux.                                                                                                                                                    |
+| uuid     | Non    | L'UUID de votre compte Signal, utilisé à la place d'un numéro de téléphone.                                                                                                                                                                                |
+| user     | Non    | Votre nom d'utilisateur Telegram, avec ou sans le `@`. Plusieurs utilisateurs peuvent être indiqués pour les messages Telegram.                                                                                                                            |
+| mode     | Non    | L'application à utiliser : `whatsapp`, `signal`, `messenger`, `telegram` ou `call`. Apprise en choisit une à partir de l'URL si elle est omise.                                                                                                            |
+| preview  | Non    | Telegram uniquement. Mettez `yes` pour afficher un aperçu du premier lien du message. La valeur par défaut est `no`.                                                                                                                                       |
 | lang     | Non    | Appels vocaux uniquement. La voix utilisée pour lire le message, par exemple `en-GB-Standard-B`. Choisissez une voix **Standard** dans la [liste des noms de voix](https://cloud.google.com/text-to-speech/docs/voices). L'anglais est utilisé par défaut. |
-| repeat   | Non    | Appels vocaux uniquement. Le nombre de fois que le message est lu. CallMeBot le lit deux fois si rien n'est indiqué. |
-| cc       | Non    | Appels vocaux uniquement. Quand envoyer aussi le message par écrit : `yes` (toujours, par défaut), `no`, `missed` (seulement si l'appel est manqué ou refusé) ou `only` (envoyer le texte sans appeler, bots dédiés uniquement). |
-| timeout  | Non    | Appels vocaux uniquement. Le nombre de secondes pendant lesquelles l'appel sonne avant d'être terminé. Bots dédiés uniquement. |
+| repeat   | Non    | Appels vocaux uniquement. Le nombre de fois que le message est lu. CallMeBot le lit deux fois si rien n'est indiqué.                                                                                                                                       |
+| cc       | Non    | Appels vocaux uniquement. Quand envoyer aussi le message par écrit : `yes` (toujours, par défaut), `no`, `missed` (seulement si l'appel est manqué ou refusé) ou `only` (envoyer le texte sans appeler, bots dédiés uniquement).                           |
+| timeout  | Non    | Appels vocaux uniquement. Le nombre de secondes pendant lesquelles l'appel sonne avant d'être terminé. Bots dédiés uniquement.                                                                                                                             |
 
 \*Une clé API est nécessaire pour WhatsApp, Signal et Facebook Messenger.
 
