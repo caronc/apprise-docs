@@ -49,7 +49,7 @@ Each message goes out through your device's own carrier plan, so your carrier's 
 
 textbee sends from your default device. If you connect more than one device, choose the one that sends with `?device=`. Copy its Device ID from the device list in the textbee dashboard.
 
-On a dual SIM device, `?sim=2` sends from the second SIM and `?sim=1` from the first one. Without it, the device uses its default SIM. The device needs textbee app 2.10.0 or later to choose a SIM.
+On a dual SIM device, `?sim=2` sends from the second SIM and `?sim=1` from the first one. Without it, the device uses its default SIM. See the [textbee documentation](https://textbee.dev/docs) if your device does not switch SIMs.
 
 ## Sending Later
 
@@ -94,7 +94,7 @@ Valid syntax is as follows:
 | apikey   | Yes      | Your textbee API key. It can also be given with `?key=`.                                                                                                                                                                                                       |
 | phone_no | Yes      | The phone number to send to, for example `+15555550123`. Add as many as you like, separated by a slash. You can also use `?to=` with commas between the numbers. A number written without `+` and its country code is read in the country of the device's SIM. |
 | device   | No       | The Device ID of the device that sends the message. When it is not set, textbee uses your default device.                                                                                                                                                      |
-| sim      | No       | The SIM that sends the message: `1` for the first SIM, `2` for the second one (up to `8`). When it is not set, the device uses its default SIM. Needs textbee app 2.10.0 or later on the device.                                                               |
+| sim      | No       | The SIM that sends the message: `1` for the first SIM, `2` for the second one (up to `8`). When it is not set, the device uses its default SIM.                                                                                                                |
 | delay    | No       | Send the message later: a duration such as `30m`, `2h`, `1d` or `1h30m`, or a fixed time in ISO 8601 such as `2026-12-24T09:00:00Z`. `?schedule=` is another name for it.                                                                                      |
 | batch    | No       | `yes` (the default) hands up to 50 phone numbers to textbee in one request. `no` sends one request per phone number.                                                                                                                                           |
 
