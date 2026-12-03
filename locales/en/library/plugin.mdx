@@ -718,7 +718,22 @@ class NotifyMyService(NotifyBase):
         r = requests.post(...)
 ```
 
-`NotifyBase` sets this to `5.5` seconds, which is safe for almost any service but slow. Lower it when the vendor documents a higher limit, and set it to `0` for local plugins or for plugins that track the limit themselves (see below).
+`NotifyBase` sets this to `1.0` second, which suits most online services. Always set it on your plugin to match the vendor's documented limit, and set it to `0` for local plugins or for plugins that track the limit themselves (see below).
+
+### Delay That Depends on the Mode
+
+When the right delay depends on where the plugin sends, make `request_rate_per_sec` a property, the same way `body_maxlen` can be one. ntfy does this: the public `ntfy.sh` service is shared by everyone and must not be flooded, while a private ntfy server belongs to the user.
+
+```python
+class NotifyMyService(NotifyBase):
+    @property
+    def request_rate_per_sec(self) -> float:
+        """Seconds to wait between requests for the active mode."""
+        # Pace ourselves on the shared public service only
+        return 1.0 if self.mode == MyServiceMode.CLOUD else 0.0
+```
+
+`self.throttle()` reads the value before every request, so the property can use anything `__init__()` has set, such as `self.mode` or `self.host`.
 
 `self.throttle(wait=10)` sleeps for exactly 10 seconds instead of the usual interval. That is how a plugin waits out a limit the server told it about.
 
@@ -1175,7 +1190,7 @@ Your plugin should be configured to inherit from `NotifyBase` granting you these
 | `requirements.packages_recommended` | `[]`       | Optional packages that improve function.                          | If you can run without them, but benefit from them.                                      |
 | `service_url`                       | `None`     | Vendor or upstream product URL.                                   | For public services, set this.                                                           |
 | `setup_url`                         | `None`     | Apprise setup page for your service.                              | Set this to your `appriseit.com/services/<service>/` page.                               |
-| `request_rate_per_sec`              | `5.5`      | Default throttle interval (seconds).                              | Tune for vendor rate limits, or set to `0` for local-only.                               |
+| `request_rate_per_sec`              | `1.0`      | Default throttle interval (seconds).                              | Tune for vendor rate limits, or set to `0` for local-only.                               |
 | `image_size`                        | `None`     | Size of the notification-type icon to send. `None` sends no icon. | Set when your service can show an icon. See [Notification Images](#notification-images). |
 | `body_maxlen`                       | `32768`    | Max body characters before truncation.                            | Set based on upstream constraints.                                                       |
 | `title_maxlen`                      | `250`      | Max title characters. Set `0` if titles are not supported.        | Set to `0` for title-less endpoints, or tune to vendor constraints.                      |
