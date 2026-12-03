@@ -66,6 +66,7 @@ Valid syntax is as follows:
 - `callmebot://{apikey}` (Facebook Messenger)
 - `callmebot://@{user}` (Telegram)
 - `callmebot://@{user1}/@{user2}/@{userN}` (Telegram)
+- `callmebot://{user}?mode=telegram` (Telegram)
 - `callmebot://@{user}?mode=call` (Telegram voice call)
 - `callmebot://{phone_no}?mode=call` (Telegram voice call)
 
@@ -89,7 +90,7 @@ The web addresses CallMeBot gives you can also be used as they are, for example 
 | mode     | No       | The app to send through: `whatsapp`, `signal`, `messenger`, `telegram` or `call`. Apprise picks one from the URL when it is left out.                                                                                          |
 | preview  | No       | Telegram only. Set to `yes` to show a preview of the first link in the message. The default is `no`.                                                                                                                           |
 | lang     | No       | Voice calls only. The voice the message is read out in, for example `en-GB-Standard-B`. Pick a **Standard** voice from the [list of voice names](https://cloud.google.com/text-to-speech/docs/voices). The default is English. |
-| repeat   | No       | Voice calls only. How many times the message is read out. CallMeBot reads it twice unless told otherwise.                                                                                                                      |
+| repeat   | No       | Voice calls only. How many times the message is read out, from `1` to `3`. CallMeBot reads it twice unless told otherwise.                                                                                                     |
 | cc       | No       | Voice calls only. When to also send the message as a text: `yes` (always, the default), `no`, `missed` (only when the call is missed or rejected) or `only` (send the text without calling, dedicated bots only).              |
 | timeout  | No       | Voice calls only. How many seconds the call rings before it is ended. Dedicated bots only.                                                                                                                                     |
 

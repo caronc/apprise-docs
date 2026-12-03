@@ -66,6 +66,7 @@ La syntaxe valide est la suivante :
 - `callmebot://{apikey}` (Facebook Messenger)
 - `callmebot://@{user}` (Telegram)
 - `callmebot://@{user1}/@{user2}/@{userN}` (Telegram)
+- `callmebot://{user}?mode=telegram` (Telegram)
 - `callmebot://@{user}?mode=call` (appel vocal Telegram)
 - `callmebot://{phone_no}?mode=call` (appel vocal Telegram)
 
@@ -89,7 +90,7 @@ Les adresses web que CallMeBot vous donne peuvent aussi être utilisées telles 
 | mode     | Non    | L'application à utiliser : `whatsapp`, `signal`, `messenger`, `telegram` ou `call`. Apprise en choisit une à partir de l'URL si elle est omise.                                                                                                            |
 | preview  | Non    | Telegram uniquement. Mettez `yes` pour afficher un aperçu du premier lien du message. La valeur par défaut est `no`.                                                                                                                                       |
 | lang     | Non    | Appels vocaux uniquement. La voix utilisée pour lire le message, par exemple `en-GB-Standard-B`. Choisissez une voix **Standard** dans la [liste des noms de voix](https://cloud.google.com/text-to-speech/docs/voices). L'anglais est utilisé par défaut. |
-| repeat   | Non    | Appels vocaux uniquement. Le nombre de fois que le message est lu. CallMeBot le lit deux fois si rien n'est indiqué.                                                                                                                                       |
+| repeat   | Non    | Appels vocaux uniquement. Le nombre de fois que le message est lu, de `1` à `3`. CallMeBot le lit deux fois si rien n'est indiqué.                                                                                                                         |
 | cc       | Non    | Appels vocaux uniquement. Quand envoyer aussi le message par écrit : `yes` (toujours, par défaut), `no`, `missed` (seulement si l'appel est manqué ou refusé) ou `only` (envoyer le texte sans appeler, bots dédiés uniquement).                           |
 | timeout  | Non    | Appels vocaux uniquement. Le nombre de secondes pendant lesquelles l'appel sonne avant d'être terminé. Bots dédiés uniquement.                                                                                                                             |
 
