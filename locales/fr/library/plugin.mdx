@@ -718,7 +718,22 @@ class NotifyMyService(NotifyBase):
         r = requests.post(...)
 ```
 
-`NotifyBase` fixe cette valeur à `5.5` secondes, ce qui convient à presque tous les services mais reste lent. Baissez-la si le fournisseur documente une limite plus haute, et mettez `0` pour un plugin local ou pour un plugin qui suit lui-même la limite (voir ci-dessous).
+`NotifyBase` fixe cette valeur à `1.0` seconde, ce qui convient à la plupart des services en ligne. Définissez-la toujours dans votre plugin selon la limite documentée par le fournisseur, et mettez `0` pour un plugin local ou pour un plugin qui suit lui-même la limite (voir ci-dessous).
+
+### Délai Selon le Mode
+
+Lorsque le bon délai dépend de la destination du plugin, faites de `request_rate_per_sec` une propriété, de la même façon que `body_maxlen` peut en être une. ntfy le fait : le service public `ntfy.sh` est partagé par tout le monde et ne doit pas être inondé, tandis qu'un serveur ntfy privé appartient à l'utilisateur.
+
+```python
+class NotifyMyService(NotifyBase):
+    @property
+    def request_rate_per_sec(self) -> float:
+        """Seconds to wait between requests for the active mode."""
+        # Pace ourselves on the shared public service only
+        return 1.0 if self.mode == MyServiceMode.CLOUD else 0.0
+```
+
+`self.throttle()` lit la valeur avant chaque requête, donc la propriété peut utiliser tout ce que `__init__()` a défini, comme `self.mode` ou `self.host`.
 
 `self.throttle(wait=10)` attend exactement 10 secondes au lieu de l'intervalle habituel. C'est ainsi qu'un plugin respecte une limite que le serveur lui a communiquée.
 
@@ -1175,7 +1190,7 @@ Votre plugin devrait hériter de `NotifyBase`, ce qui lui donne les valeurs par 
 | `requirements.packages_recommended` | `[]`       | Paquets optionnels qui améliorent le fonctionnement.                                        | Si le plugin peut tourner sans eux, mais en tire bénéfice.                                                  |
 | `service_url`                       | `None`     | URL du fournisseur ou du produit amont.                                                     | Pour les services publics, définissez-la.                                                                   |
 | `setup_url`                         | `None`     | Page de configuration Apprise pour votre service.                                           | Définissez-la vers votre page `appriseit.com/services/<service>/`.                                          |
-| `request_rate_per_sec`              | `5.5`      | Intervalle de limitation de débit par défaut (secondes).                                    | Ajustez-le selon les limites du fournisseur, ou mettez `0` en local.                                        |
+| `request_rate_per_sec`              | `1.0`      | Intervalle de limitation de débit par défaut (secondes).                                    | Ajustez-le selon les limites du fournisseur, ou mettez `0` en local.                                        |
 | `image_size`                        | `None`     | Taille de l'icône de type de notification à envoyer. `None` n'envoie aucune icône.          | À définir si votre service peut afficher une icône. Voir [Images de Notification](#images-de-notification). |
 | `body_maxlen`                       | `32768`    | Nombre maximal de caractères du corps avant troncature.                                     | À régler selon les contraintes amont.                                                                       |
 | `title_maxlen`                      | `250`      | Nombre maximal de caractères du titre. Mettez `0` si les titres ne sont pas pris en charge. | Mettez `0` pour les endpoints sans titre, ou ajustez selon le fournisseur.                                  |
