@@ -22,7 +22,7 @@ sample_urls:
   - vk://{token}/{peer_id1}/{peer_id2}
 
 limits:
-  max_chars: 4096
+  max_chars: 9000
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer {token}" \
     "https://api.vk.ru/method/messages.getConversations?v=5.199"
 ```
 
-Cherchez `id` sous `peer`. L'identifiant d'une personne est son identifiant d'utilisateur. Celui d'un groupe est 2000000000 plus le numéro du groupe, donc le premier groupe rejoint par la communauté est `2000000001`.
+Cherchez `id` sous `peer`. L'identifiant d'une personne est son identifiant d'utilisateur. Celui d'un groupe est 2000000000 plus le numéro du groupe, donc le premier groupe rejoint par la communauté est `2000000001`. Celui d'une communauté est son identifiant précédé d'un signe moins, par exemple `-123456`.
 
 ## Syntaxe
 
@@ -65,7 +65,7 @@ La syntaxe valide est la suivante :
 | peer_id  | Oui    | Une personne ou un groupe à notifier. Ajoutez-en autant que vous le souhaitez, séparés par une barre oblique. |
 | preview  | Non    | Mettez `no` pour que VK n'affiche pas l'aperçu du premier lien du message. La valeur par défaut est `yes`.    |
 
-Les pièces jointes sont envoyées avec le message, jusqu'à 10 par message. Les fichiers supplémentaires suivent dans d'autres messages. Les images JPEG, PNG, WebP et HEIC s'affichent dans la conversation, et tout autre fichier est envoyé comme document.
+Les pièces jointes sont envoyées avec le message, jusqu'à 10 par message. Les fichiers supplémentaires suivent dans d'autres messages. Les images JPEG, PNG, WebP et HEIC s'affichent dans la conversation, et tout autre fichier est envoyé comme document. Les GIF sont aussi envoyés comme documents, pour que VK les garde animés.
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 

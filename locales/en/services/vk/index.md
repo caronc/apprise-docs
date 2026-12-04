@@ -22,7 +22,7 @@ sample_urls:
   - vk://{token}/{peer_id1}/{peer_id2}
 
 limits:
-  max_chars: 4096
+  max_chars: 9000
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer {token}" \
     "https://api.vk.ru/method/messages.getConversations?v=5.199"
 ```
 
-Look for `id` under `peer`. A person's peer ID is their user ID. A group chat's peer ID is 2000000000 plus the chat number, so the first chat the community joined is `2000000001`.
+Look for `id` under `peer`. A person's peer ID is their user ID. A group chat's peer ID is 2000000000 plus the chat number, so the first chat the community joined is `2000000001`. A community's peer ID is its ID with a minus sign in front, such as `-123456`.
 
 ## Syntax
 
@@ -65,7 +65,7 @@ Valid syntax is as follows:
 | peer_id  | Yes      | A person or group chat to notify. Add as many as you like, separated by a slash.                      |
 | preview  | No       | Set to `no` to stop VK from showing a preview of the first link in the message. The default is `yes`. |
 
-Attachments are sent with the message, up to 10 per message. More files follow in further messages. JPEG, PNG, WebP and HEIC pictures are shown in the chat, and every other file is sent as a document.
+Attachments are sent with the message, up to 10 per message. More files follow in further messages. JPEG, PNG, WebP and HEIC pictures are shown in the chat, and every other file is sent as a document. GIFs are sent as documents too, so VK keeps them animated.
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
