@@ -27,7 +27,10 @@ sample_urls:
   - slack://{seg1}/{seg2}/{seg3}/?mode=trigger
 
 limits:
-  max_chars: 35000
+  - name: "Par défaut"
+    max_chars: 35000
+  - name: "Block Kit (blocks=yes)"
+    max_chars: 3000
 ---
 
 <!-- SPONSORS:BANNER -->
