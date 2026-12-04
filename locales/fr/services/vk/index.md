@@ -1,5 +1,5 @@
 ---
-title: "Notifications VK"
+title: "Notifications VK (Vkontakte)"
 description: "Envoyer des messages et des fichiers depuis une communauté VK à des personnes et à des groupes."
 sidebar:
   label: "VK"
