@@ -383,11 +383,14 @@ et produire des messages d'erreur clairs.
 - `is_hostname(hostname, ipv4=True, ipv6=True, underscore=True)`
   Valide les noms d'hôte et éventuellement les adresses IP. Il prend en charge
   les underscores lorsque `underscore=True` afin de couvrir des conventions
-  pragmatiques de Docker et d'environnements locaux.
+  pragmatiques de Docker et d'environnements locaux. Les espaces autour de la
+  valeur (comme un saut de ligne final) sont retirés, et le nom d'hôte nettoyé
+  est renvoyé ; utilisez cette valeur plutôt que celle transmise.
 
 - `is_ipaddr(addr, ipv4=True, ipv6=True)`
   Valide IPv4 et IPv6. Pour IPv6, la fonction renvoie l'adresse entourée de
-  crochets (`[addr]`) afin de respecter les attentes de format d'URL.
+  crochets (`[addr]`) afin de respecter les attentes de format d'URL. Les
+  espaces autour de l'adresse sont retirés de la même façon.
 
 - `is_secure_http_url(url)`
   Vérifie une URL reçue d'un serveur distant, par exemple lors de la découverte

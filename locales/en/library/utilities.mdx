@@ -362,11 +362,14 @@ produce clear error messages.
 - `is_hostname(hostname, ipv4=True, ipv6=True, underscore=True)`
   Validates hostnames and optionally IP addresses. It supports underscores when
   `underscore=True` to accommodate practical Docker and local naming
-  conventions.
+  conventions. Whitespace around the value (such as a trailing line break) is
+  dropped, and the cleaned hostname is returned; use that value rather than
+  the one you passed in.
 
 - `is_ipaddr(addr, ipv4=True, ipv6=True)`
   Validates IPv4 and IPv6. For IPv6, it returns the address enclosed in
-  brackets (`[addr]`) to align with URL formatting expectations.
+  brackets (`[addr]`) to align with URL formatting expectations. Whitespace
+  around the address is dropped the same way.
 
 - `is_secure_http_url(url)`
   Checks a URL received from a remote server, such as through service discovery
