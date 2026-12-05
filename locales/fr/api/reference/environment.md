@@ -56,7 +56,7 @@ Les bibliothèques concernées par l'éviction et leurs gains estimés sont les 
 APPRISE_ALLOW_SERVICES=tgram,ntfy
 ```
 
-Cela désactive tous les autres plugins, ce qui provoque l'éviction de `slixmpp`, `paho`, `gntp`, `smpplib`, ainsi que des wrappers `cryptography`. Combiné avec `APPRISE_WORKER_COUNT=1`, cela permet de ramener un conteneur mono-worker depuis une base typique d'environ 180 MB à environ **145 MB**.
+Cela désactive tous les autres plugins, ce qui provoque l'éviction de `slixmpp`, `paho`, `gntp`, `smpplib`, ainsi que des wrappers `cryptography`. Combiné avec `APPRISE_WORKER_COUNT=1`, cela permet de ramener un conteneur mono-worker depuis une base typique d'environ 180 MB à environ **145 MB**, hors [planificateur de rappels](../../../qa/resource-usage/#rappels).
 
 :::note
 Ce comportement d'éviction est spécifique à **l'API Apprise**. La bibliothèque Python Apprise, lorsqu'elle est utilisée directement ou intégrée dans des projets tiers, n'évince pas les bibliothèques ; les plugins désactivés deviennent simplement inactifs, et les modules déjà chargés restent en mémoire.

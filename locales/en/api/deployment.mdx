@@ -1522,6 +1522,10 @@ docker exec -it apprise python manage.py authprune --seconds 2592000
 
 Without the container, run `python manage.py prune` from the `apprise_api` directory once a day, such as from cron, with the same environment as the service.
 
+## Reminder Scheduler
+
+The packaged container sends reminders from a scheduler process of its own. After a minute with no reminder waiting to be sent, it rests in a small process that loads none of the sending code, and starts in full again when reminders change. See [Resource Usage](../../qa/resource-usage/#reminders) for the memory it uses either way.
+
 ## Stopping the Container
 
 When the container stops, the reminder scheduler finishes the notifications it is already sending, waiting up to 60 seconds for them. Docker stops a container by force after 10 seconds by default, so give it longer:

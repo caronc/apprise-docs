@@ -21,8 +21,10 @@ The table below maps your usage level to the right settings. For most personal a
 | **Heavy**       |   5,001 – 20,000    |         `3–4`          |      `1000` _(default)_       | ~500–700 MB  |
 | **High-volume** |       20,000+       |        _(auto)_        |      `1000` _(default)_       |    varies    |
 
+These figures leave out the reminder scheduler. Add its own total from [Reminders](#reminders): about 12 MB while no reminder is waiting to be sent, or 65–95 MB while one is.
+
 :::tip[Hobbyist / Home server]
-`APPRISE_WORKER_COUNT=1` with `APPRISE_WORKER_MAX_REQUESTS=50` keeps memory use low. **~150–180 MB is the realistic minimum** for this stack. It is the fixed cost of running Python, Django, and Apprise's full plugin suite, and cannot be reduced further through tuning alone.
+`APPRISE_WORKER_COUNT=1` with `APPRISE_WORKER_MAX_REQUESTS=50` keeps memory use low. **~150–180 MB is the realistic minimum** for this stack, before the reminder scheduler. It is the fixed cost of running Python, Django, and Apprise's full plugin suite, and cannot be reduced further through tuning alone.
 :::
 
 ## Applying the Settings
@@ -54,28 +56,30 @@ services:
       - ./config:/config
 ```
 
-To cap the container's RAM and prevent unbounded growth, add a memory limit:
+To cap the container's RAM and prevent unbounded growth, add a memory limit to the service:
 
 ```yaml
-mem_limit: 256m # safe floor for 1-worker deployments
+services:
+  apprise:
+    # ...
+    mem_limit: 384m
 ```
 
-:::caution
-If the container hits its memory limit, Docker will terminate it with an out-of-memory (OOM) error. **256 MB** is a safe floor for single-worker deployments; **384 MB** provides a comfortable margin.
-:::
+If the container hits its memory limit, Docker terminates it with an out-of-memory (OOM) error. **384 MB** is a good starting point for a single worker with reminders. With reminders turned off (`APPRISE_REMINDER_ENABLED=no`), start at **256 MB**.
 
   </TabItem>
 </Tabs>
 
 ## Why Is ~150 MB the Minimum?
 
-The container always runs three processes regardless of settings:
+The container runs these processes:
 
-| Process         |     RAM     | Notes                                 |
-| :-------------- | :---------: | :------------------------------------ |
-| Nginx           |   ~25 MB    | Reverse proxy                         |
-| Supervisord     |   ~10 MB    | Process manager                       |
-| Gunicorn worker | ~115–145 MB | Python + Django + all Apprise plugins |
+| Process            |     RAM     | Notes                                                                        |
+| :----------------- | :---------: | :--------------------------------------------------------------------------- |
+| Nginx              |   ~25 MB    | Reverse proxy                                                                |
+| Supervisord        |   ~10 MB    | Process manager                                                              |
+| Gunicorn worker    | ~115–145 MB | Python + Django + all Apprise plugins                                        |
+| Reminder scheduler |  ~12–95 MB  | ~12 MB while no reminder is waiting to be sent (see [Reminders](#reminders)) |
 
 The worker is the main driver. Apprise loads **all {/_ SERVICES:COUNT _/} notification services at startup**, even ones you will never use. This is what creates the fixed baseline. The core Python, Django, and service scaffolding always loads; however, optional third-party libraries used only by specific services can be evicted at startup if those services are disabled (see [Reducing Memory Further with Service Filtering](#advanced-reducing-memory-further-with-service-filtering)).
 
@@ -86,6 +90,20 @@ The default worker count is `(2 × CPU cores) + 1`. On a 2-core host that is **5
 Python's internal allocator retains freed memory rather than returning it to the OS immediately. This is normal, not a leak. Memory is only fully released when a worker **restarts**.
 
 `APPRISE_WORKER_MAX_REQUESTS` controls how many requests a worker handles before restarting. With the default of `1000` and only a handful of notifications per day, workers may run for months without ever recycling. Setting this to a lower value (e.g., `50`) ensures periodic restarts that keep memory closer to the startup baseline.
+
+## Reminders
+
+[Reminders](../../api/endpoints/#reminders) are sent by a scheduler process of its own. Its memory depends on whether any reminder is waiting to be sent. Each figure is the scheduler's whole total, not an amount on top of another:
+
+| Reminders                                  | Scheduler RAM | Notes                                                            |
+| :----------------------------------------- | :-----------: | :--------------------------------------------------------------- |
+| None waiting to be sent                    |    ~12 MB     | It waits in a small process that loads none of the sending code. |
+| One or more waiting to be sent             |   ~65–95 MB   | Python + Django + the Apprise plugins it sends through.          |
+| Turned off (`APPRISE_REMINDER_ENABLED=no`) |     None      | The scheduler exits at startup.                                  |
+
+- After a minute with no reminder waiting to be sent, the scheduler rests. Paused and finished reminders are not waiting to be sent.
+- A reminder saved through the same Apprise API instance wakes it right away.
+- A reminder saved by another instance sharing the configuration directory (another container or host) is found at its next check, within a minute.
 
 ## Advanced: Jitter
 
@@ -104,6 +122,7 @@ Jitter does not affect memory usage. Only `APPRISE_WORKER_COUNT` and `APPRISE_WO
 | `APPRISE_WORKER_MAX_REQUESTS`        |     `1000`     | Requests before a worker restarts and releases accumulated memory.                 |
 | `APPRISE_WORKER_MAX_REQUESTS_JITTER` |      `50`      | Random offset per worker to stagger restarts. Irrelevant for single-worker setups. |
 | `APPRISE_WORKER_TIMEOUT`             |     `300`      | Worker timeout in seconds.                                                         |
+| `APPRISE_REMINDER_ENABLED`           |     `yes`      | Set to `no` to turn off reminders and their scheduler process.                     |
 
 See the [Environment Variables reference](../../api/reference/environment/) for a full list.
 
