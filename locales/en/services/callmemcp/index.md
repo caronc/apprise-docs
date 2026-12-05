@@ -1,6 +1,6 @@
 ---
 title: "CallMeMCP Notifications"
-description: "Text or ring your own phone through the /call-me app for iPhone and Android."
+description: "Send a text to your own phone through the /call-me app for iPhone and Android."
 sidebar:
   label: "CallMeMCP"
 
@@ -12,11 +12,10 @@ schemas:
 body_formats:
   - text
 
-keywords: "call-me, phone call"
+keywords: "call-me"
 
 sample_urls:
   - callmemcp://{number}
-  - callmemcp://{number}?mode=call
 
 limits:
   max_chars: 2000
@@ -25,7 +24,7 @@ limits:
 <!-- SPONSORS:BANNER -->
 <!-- SERVICE:DETAILS -->
 
-[CallMeMCP](https://callmemcp.com) (the /call-me app for iPhone and Android) sends your notifications to your own phone. A notification arrives as a text message in the app, or the phone rings with a call and the message is read out loud.
+[CallMeMCP](https://callmemcp.com) (the /call-me app for iPhone and Android) sends your notifications to your own phone. A notification arrives as a text message in the app.
 
 :::note
 The /call-me app needs a paid subscription, which you start in the app. A /call-me number only reaches the phone it was issued to. CallMeMCP is not related to [CallMeBot](../callmebot/).
@@ -45,22 +44,13 @@ Anyone who has your number can text and ring your phone. Keep it private, the sa
 
 The `{number}` is a /call-me number, not a telephone number. A value starting with `+` or `0` is rejected. Dashes, spaces, dots and brackets are ignored.
 
-## Text or Call
+## Delivery
 
-By default the notification is sent as a text. Add `?mode=call` to ring the phone instead.
-
-- A **text** succeeds when the phone was notified.
-- A **call** succeeds when somebody picks up. A call that is declined or not answered counts as a failed notification.
-
-A call keeps the sending program waiting until the phone is answered or the ringing ends, which can take a few minutes. Apprise hangs up once the message has been delivered, and does not read or log what is said back.
-
-Apprise gives up on a single service after 60 seconds by default and reports a timeout, even if the call is answered later. To leave room for a call, raise that limit, for example with `--service-limit 330` on the command line or `AppriseAsset(service_timeout=330)` in Python.
-
-Use calls for the notifications that cannot wait, and texts for everything else.
+A text succeeds when the phone was notified. If notifications are turned off for /call-me on the phone, the text is still saved in the app, but Apprise reports the notification as failed.
 
 ## Message Length
 
-A message can be up to 2,000 characters. A longer message is refused. Add `?overflow=truncate` to keep the first 2,000 characters. With `?overflow=split` a long text is sent as several messages; in call mode each part would ring the phone again, so prefer `truncate` for calls.
+A message can be up to 2,000 characters. A longer message is refused. Add `?overflow=truncate` to keep the first 2,000 characters. With `?overflow=split` a long text is sent as several messages.
 
 CallMeMCP limits how often messages can be sent. When the limit is reached, Apprise reports error `429`.
 
@@ -69,7 +59,6 @@ CallMeMCP limits how often messages can be sent. When the limit is reached, Appr
 Valid syntax is as follows:
 
 - `callmemcp://{number}`
-- `callmemcp://{number}?mode=call`
 - `callmemcp://?to={number}`
 
 ## Parameter Breakdown
@@ -77,7 +66,6 @@ Valid syntax is as follows:
 | Variable | Required | Description                                                                                 |
 | -------- | -------- | ------------------------------------------------------------------------------------------- |
 | number   | Yes      | The 10 digit number shown under **My Number** in the app. It can also be given with `?to=`. |
-| mode     | No       | `text` (the default) sends a text message. `call` rings the phone and reads the message.    |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -91,30 +79,21 @@ apprise -vv -t "Backup" -b "The nightly backup finished." \
     callmemcp://5550001234
 ```
 
-Ring your phone and have the message read out loud:
-
-```bash
-apprise -vv -b "The production site is down." \
-    "callmemcp://5550001234?mode=call"
-```
-
-Keep a long notification to one call:
+Keep a long notification to one text:
 
 ```bash
 apprise -vv -b "$(cat report.txt)" \
-    "callmemcp://5550001234?mode=call&overflow=truncate"
+    "callmemcp://5550001234?overflow=truncate"
 ```
 
-Use a YAML configuration file, with a text for routine messages and a call for urgent ones:
+Use a YAML configuration file:
 
 ```yaml
 urls:
   - callmemcp://5550001234:
-      tag: routine
-  - callmemcp://5550001234?mode=call:
-      tag: urgent
+      tag: alerts
 ```
 
 :::tip
-The number `5550001234` is the CallMeMCP demo line. It answers by itself and does not reach a real phone, so you can use it to try the syntax.
+The number `5550001234` is the CallMeMCP demo line. It does not reach a real phone, so you can use it to try the syntax.
 :::
