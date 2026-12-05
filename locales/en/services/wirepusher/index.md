@@ -19,14 +19,11 @@ sample_urls:
 
 ## Account Setup
 
-Install the [WirePusher](https://play.google.com/store/apps/details?id=com.mrivan.wirepusher) app on your
-Android phone and open it. Your WirePusher ID is shown on its Home screen. No account or token is needed.
+Install the [WirePusher](https://play.google.com/store/apps/details?id=com.mrivan.wirepusher) app on your Android phone and open it. Your WirePusher ID is shown on its Home screen. No account or token is needed.
 
-In the app you can create notification **types**, each with its own sound, vibration and LED settings, and
-optionally an encryption password. Send to a type with `type=`.
+In the app you can create notification **types**, each with its own sound, vibration and LED settings, and optionally an encryption password. Send to a type with `type=`.
 
-A WirePusher subscription adds a higher daily limit and **emergency** notifications: the alarm keeps
-sounding, even with the phone on silent, until you tap Acknowledge.
+A WirePusher subscription adds a higher daily limit and **emergency** notifications: the alarm keeps sounding, even with the phone on silent, until you tap Acknowledge.
 
 ## Syntax
 
@@ -39,11 +36,11 @@ Valid syntax is as follows:
 
 | Variable  | Required | Description                                                                                                                                       |
 | --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id        | Yes      | The WirePusher ID shown in the app. Several IDs may be given; they are sent 5 per request.                                                        |
+| id        | Yes      | The WirePusher ID shown in the app. Several IDs may be given, and they are sent 5 per request.                                                    |
 | type      | No       | A notification type set up in the app.                                                                                                            |
 | priority  | No       | `normal` (the default) or `emergency`. An emergency repeats until it is acknowledged. Without a subscription it arrives as a normal notification. |
 | callback  | No       | For emergencies: a URL WirePusher calls when the alert is acknowledged.                                                                           |
-| action    | No       | A URL opened when the notification is tapped.                                                                                                     |
+| action    | No       | A URL opened when the notification is tapped. `click` is accepted as another name for it.                                                         |
 | image_url | No       | The URL of an image to show in the notification.                                                                                                  |
 | password  | No       | Encrypts the title and message end to end. Set the same password on that type in the app. Requires the `cryptography` package.                    |
 
