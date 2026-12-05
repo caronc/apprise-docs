@@ -56,7 +56,7 @@ The libraries subject to eviction and their estimated savings:
 APPRISE_ALLOW_SERVICES=tgram,ntfy
 ```
 
-This disables every other plugin, causing `slixmpp`, `paho`, `gntp`, `smpplib`, and the `cryptography` wrappers to be evicted. Combined with `APPRISE_WORKER_COUNT=1`, this brings a single-worker container from the typical ~180 MB baseline down to approximately **~145 MB**.
+This disables every other plugin, causing `slixmpp`, `paho`, `gntp`, `smpplib`, and the `cryptography` wrappers to be evicted. Combined with `APPRISE_WORKER_COUNT=1`, this brings a single-worker container from the typical ~180 MB baseline down to approximately **~145 MB**, before the [reminder scheduler](../../../qa/resource-usage/#reminders).
 
 :::note
 This eviction behaviour is specific to the **Apprise API**. The Apprise Python library used directly or embedded in third-party projects does not evict libraries. Disabled plugins simply become inactive, leaving all loaded modules intact.

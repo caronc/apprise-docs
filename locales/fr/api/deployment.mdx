@@ -1522,6 +1522,10 @@ docker exec -it apprise python manage.py authprune --seconds 2592000
 
 Sans le conteneur, lancez `python manage.py prune` depuis le dossier `apprise_api` une fois par jour, par exemple avec cron, avec le même environnement que le service.
 
+## Planificateur de Rappels
+
+Le conteneur fourni envoie les rappels depuis son propre processus de planification. Après une minute sans rappel en attente d'envoi, il se met en veille dans un petit processus qui ne charge aucun code d'envoi, et redémarre complètement quand les rappels changent. Consultez [Utilisation des Ressources](../../qa/resource-usage/#rappels) pour la mémoire utilisée dans chaque cas.
+
 ## Arrêter le Conteneur
 
 À l'arrêt du conteneur, le planificateur de rappels termine les notifications qu'il est déjà en train d'envoyer et les attend jusqu'à 60 secondes. Par défaut, Docker arrête un conteneur de force au bout de 10 secondes ; accordez-lui donc plus de temps :

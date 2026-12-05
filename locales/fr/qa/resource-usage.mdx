@@ -21,8 +21,10 @@ Le tableau ci-dessous associe votre niveau d'utilisation aux réglages adaptés.
 | **Lourd**      |       5,001 – 20,000       |         `3–4`          |     `1000` _(par défaut)_     | ~500–700 MB  |
 | **Très élevé** |          20,000+           |        _(auto)_        |     `1000` _(par défaut)_     |   variable   |
 
+Ces chiffres n'incluent pas le planificateur de rappels. Ajoutez son propre total indiqué dans [Rappels](#rappels) : environ 12 MB tant qu'aucun rappel n'attend d'être envoyé, ou 65 à 95 MB lorsqu'un rappel attend.
+
 :::tip[Hobbyiste / serveur perso]
-`APPRISE_WORKER_COUNT=1` avec `APPRISE_WORKER_MAX_REQUESTS=50` permet de garder une consommation mémoire faible. **~150–180 MB est le minimum réaliste** pour cette pile : c'est le coût fixe d'exécution de Python, Django et de la suite complète de plugins Apprise, et ce plancher ne peut pas être réduit davantage par du simple tuning.
+`APPRISE_WORKER_COUNT=1` avec `APPRISE_WORKER_MAX_REQUESTS=50` permet de garder une consommation mémoire faible. **~150–180 MB est le minimum réaliste** pour cette pile, hors planificateur de rappels : c'est le coût fixe d'exécution de Python, Django et de la suite complète de plugins Apprise, et ce plancher ne peut pas être réduit davantage par du simple tuning.
 :::
 
 ## Appliquer ces réglages
@@ -54,28 +56,30 @@ services:
       - ./config:/config
 ```
 
-Pour plafonner la RAM du conteneur et éviter une croissance sans borne, ajoutez une limite mémoire :
+Pour plafonner la RAM du conteneur et éviter une croissance sans borne, ajoutez une limite mémoire au service :
 
 ```yaml
-mem_limit: 256m # plancher sûr pour un déploiement à 1 worker
+services:
+  apprise:
+    # ...
+    mem_limit: 384m
 ```
 
-:::caution
-Si le conteneur atteint sa limite mémoire, Docker le terminera avec une erreur d'out-of-memory (OOM). **256 MB** constitue un plancher sûr pour les déploiements à un seul worker ; **384 MB** offre une marge plus confortable.
-:::
+Si le conteneur atteint sa limite mémoire, Docker le termine avec une erreur d'out-of-memory (OOM). **384 MB** est un bon point de départ pour un seul worker avec rappels. Avec les rappels désactivés (`APPRISE_REMINDER_ENABLED=no`), commencez à **256 MB**.
 
   </TabItem>
 </Tabs>
 
 ## Pourquoi ~150 MB est le minimum ?
 
-Le conteneur exécute toujours trois processus, quels que soient les réglages :
+Le conteneur exécute ces processus :
 
-| Processus       |     RAM     | Notes                                      |
-| :-------------- | :---------: | :----------------------------------------- |
-| Nginx           |   ~25 MB    | Reverse proxy                              |
-| Supervisord     |   ~10 MB    | Gestionnaire de processus                  |
-| Gunicorn worker | ~115–145 MB | Python + Django + tous les plugins Apprise |
+| Processus                |     RAM     | Notes                                                                         |
+| :----------------------- | :---------: | :---------------------------------------------------------------------------- |
+| Nginx                    |   ~25 MB    | Reverse proxy                                                                 |
+| Supervisord              |   ~10 MB    | Gestionnaire de processus                                                     |
+| Gunicorn worker          | ~115–145 MB | Python + Django + tous les plugins Apprise                                    |
+| Planificateur de rappels |  ~12–95 MB  | ~12 MB tant qu'aucun rappel n'attend d'être envoyé (voir [Rappels](#rappels)) |
 
 Le worker est le principal poste de dépense. Apprise charge **les {/_ SERVICES:COUNT _/} services de notification au démarrage** même ceux que vous n'utiliserez jamais. C'est ce qui crée ce socle fixe. Le cœur Python, Django et l'infrastructure de services sont toujours chargés ; en revanche, certaines bibliothèques tierces optionnelles utilisées uniquement par des services spécifiques peuvent être évincées au démarrage si ces services sont désactivés (voir [Réduire davantage la mémoire avec le filtrage de services](#avancé--réduire-davantage-la-mémoire-avec-le-filtrage-de-services)).
 
@@ -86,6 +90,20 @@ Le nombre de workers par défaut vaut `(2 × nombre de cœurs CPU) + 1`. Sur une
 L'allocateur interne de Python conserve une partie de la mémoire libérée au lieu de la rendre immédiatement au système d'exploitation. C'est normal, pas forcément une fuite. La mémoire n'est complètement relâchée que lorsqu'un worker **redémarre**.
 
 `APPRISE_WORKER_MAX_REQUESTS` contrôle combien de requêtes un worker traite avant de redémarrer. Avec la valeur par défaut `1000` et seulement quelques notifications par jour, les workers peuvent rester actifs pendant des mois sans recyclage. Définir une valeur plus basse (par exemple `50`) garantit des redémarrages périodiques qui maintiennent la mémoire plus proche du niveau initial.
+
+## Rappels
+
+Les [rappels](../../api/endpoints/#rappels) sont envoyés par un processus de planification qui leur est propre. Sa mémoire dépend de la présence de rappels en attente d'envoi. Chaque chiffre est le total du planificateur, et non un montant qui s'ajoute à un autre :
+
+| Rappels                                    | RAM du planificateur | Notes                                                               |
+| :----------------------------------------- | :------------------: | :------------------------------------------------------------------ |
+| Aucun rappel en attente d'envoi            |        ~12 MB        | Il attend dans un petit processus qui ne charge aucun code d'envoi. |
+| Un ou plusieurs rappels en attente d'envoi |      ~65–95 MB       | Python + Django + les plugins Apprise par lesquels il envoie.       |
+| Désactivés (`APPRISE_REMINDER_ENABLED=no`) |        Aucune        | Le planificateur s'arrête au démarrage.                             |
+
+- Après une minute sans rappel en attente d'envoi, le planificateur se met en veille. Les rappels en pause et terminés ne sont pas en attente d'envoi.
+- Un rappel enregistré par la même instance d'Apprise API le réveille aussitôt.
+- Un rappel enregistré par une autre instance partageant le répertoire de configuration (un autre conteneur ou hôte) est détecté à sa prochaine vérification, en moins d'une minute.
 
 ## Avancé : Jitter
 
@@ -104,6 +122,7 @@ Le jitter n'affecte pas l'usage mémoire ; seuls `APPRISE_WORKER_COUNT` et `APPR
 | `APPRISE_WORKER_MAX_REQUESTS`        |     `1000`     | Nombre de requêtes avant redémarrage d'un worker et libération de la mémoire accumulée.          |
 | `APPRISE_WORKER_MAX_REQUESTS_JITTER` |      `50`      | Décalage aléatoire par worker pour étaler les redémarrages. Sans importance avec un seul worker. |
 | `APPRISE_WORKER_TIMEOUT`             |     `300`      | Timeout du worker en secondes.                                                                   |
+| `APPRISE_REMINDER_ENABLED`           |     `yes`      | Définissez `no` pour désactiver les rappels et leur processus de planification.                  |
 
 Consultez la [référence des variables d'environnement](../../api/reference/environment/) pour la liste complète.
 
