@@ -422,8 +422,10 @@ with attachment as f:
     r = requests.post(url, files=files, ...)
 ```
 
+Si le contenu ne peut plus être lu (un fichier local a été supprimé, ou un téléchargement a échoué), `attachment.open()` lève `AppriseFileNotFound`. C'est un `OSError` : le `except OSError` que vous avez déjà autour du téléversement le gère.
+
 :::caution
-N'appelez **pas** directement `open(attachment.path, "rb")`. `attachment.path` renvoie `None` pour les pièces jointes distantes non encore téléchargées, et renvoie uniquement un nom de fichier nu (pas un chemin complet) pour les objets `AttachMemory` : dans les deux cas, cela lèvera un `OSError`. Utilisez toujours `attachment.open()` ou `with attachment as f:` à la place.
+N'appelez **pas** directement `open(attachment.path, "rb")`. `attachment.path` renvoie `None` pour les pièces jointes distantes non encore téléchargées, et renvoie uniquement un nom de fichier nu (pas un chemin complet) pour les objets `AttachMemory` : dans les deux cas, cela échoue avec une erreur (`TypeError` ou `OSError`). Utilisez toujours `attachment.open()` ou `with attachment as f:` à la place.
 :::
 
 ### Base64 Lorsque le Service l'Exige

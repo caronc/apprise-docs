@@ -422,8 +422,10 @@ with attachment as f:
     r = requests.post(url, files=files, ...)
 ```
 
+If the content can no longer be read (a local file was removed, or a download failed), `attachment.open()` raises `AppriseFileNotFound`. It is an `OSError`, so the `except OSError` you already have around the upload handles it.
+
 :::caution
-Do **not** call `open(attachment.path, "rb")` directly. `attachment.path` returns `None` for remote attachments that have not yet been downloaded, and returns only a bare filename (not a full path) for `AttachMemory` objects. Both will raise an `OSError`. Always use `attachment.open()` or `with attachment as f:` instead.
+Do **not** call `open(attachment.path, "rb")` directly. `attachment.path` returns `None` for remote attachments that have not yet been downloaded, and returns only a bare filename (not a full path) for `AttachMemory` objects. Both fail with an error (`TypeError` or `OSError`). Always use `attachment.open()` or `with attachment as f:` instead.
 :::
 
 ### Base64 When the Service Requires It
