@@ -14,23 +14,20 @@ sidebar:
 - [SABnzbd](https://sabnzbd.org/): Free and easy binary newsreader.
 - [Apprise-GA](https://github.com/cstuder/apprise-ga): Apprise [GitHub Action](https://github.com/features/actions) integration. Also available in the [GitHub Marketplace](https://github.com/marketplace/actions/apprise-notification).
 - [Bazarr](https://www.bazarr.media/): A companion application to [Sonarr](https://sonarr.tv) and [Radarr](https://radarr.video). It manages and downloads subtitles based on your requirements. You define your preferences by TV show or movie and Bazarr takes care of everything for you.
-- [Mealie](https://github.com/hay-kot/mealie): Mealie is a self hosted recipe manager and meal planner.
+- [Mealie](https://github.com/mealie-recipes/mealie): Mealie is a self hosted recipe manager and meal planner.
 - [Ouroboros](https://github.com/pyouroboros/ouroboros): Automatically update running docker containers with newest available image.
 - [Mailrise](https://github.com/YoRyan/mailrise): Listens for emails and relays them through Apprise.
 - [Apprise-Go](https://github.com/unraid/apprise-go): A Go port of Apprise maintained by the [Unraid team](https://unraid.net/). It is a separate implementation, so behavior may differ from Python Apprise.
-- [Apprise-Skill](https://github.com/domcross/apprise-skill): A component of [Mycroft](https://mycroft.ai/) voice assistant platform allowing it to work with the Apprise library.
 - [Traktarr](https://github.com/l3uddz/traktarr): Script to add new series & movies to [Sonarr](https://sonarr.tv)/[Radarr](https://radarr.video) based on [Trakt](https://trakt.tv) lists.
 - [Healthchecks](https://healthchecks.io): A Cron Monitoring Tool written in Python & Django.
 - [ChangeDetection](https://github.com/dgtlmoon/changedetection.io): A tool that monitors websites you provide it so that it can alert you when the page changes (and/or is updated).
-- [binance-trade-bot](https://github.com/edeng23/binance-trade-bot): A platform that monitors bitcoin currency value and can automatically move your coins around (while notifying you when this is done) to maximize your profit.
-- [BirdNET-Pi](https://github.com/mcguirepr89/BirdNET-Pi): Allows your sytem to recognize bird sounds from a USB microphone or sound card in realtime and share its data with the rest of the world.
+- [binance-trade-bot](https://github.com/ccxt/binance-trade-bot): A platform that monitors bitcoin currency value and can automatically move your coins around (while notifying you when this is done) to maximize your profit.
+- [BirdNET-Pi](https://github.com/Nachtzuster/BirdNET-Pi): Allows your system to recognize bird sounds from a USB microphone or sound card in realtime and share its data with the rest of the world.
 - [Prefect 2](https://github.com/PrefectHQ/prefect): The easiest way to coordinate your dataflow! It is a second-generation dataflow coordination and orchestration platform from [Prefect](https://www.prefect.io/).
 - [BorgWarehouse](https://borgwarehouse.com/): A fast and modern WebUI for a [BorgBackup](https://www.borgbackup.org/) central repository server.
 - [Robusta](https://home.robusta.dev/): Keep your Kubernetes microservices up and running. Robusta is both an automations engine for Kubernetes, and a [multi-cluster observability platform](https://home.robusta.dev/).
-- [Borgmatic](https://torsion.org/borgmatic/): A is simple, configuration-driven backup software for servers and workstations. Protect your files with client-side encryption. Backup your databases too. Monitor it all with integrated third-party services.
-- [Superagent](https://github.com/homanp/superagent): An open-source agent framework that enables any developer to integrate production-ready AI Assistants into any application in a matter of minutes.
+- [Borgmatic](https://torsion.org/borgmatic/): A simple, configuration-driven backup software for servers and workstations. Protect your files with client-side encryption. Backup your databases too. Monitor it all with integrated third-party services.
 - [Tube Archivist](https://tubearchivist.com/): A self hosted YouTube media server.
-- [Fairgame](https://github.com/Hari-Nagarajan/fairgame): Tool to help buy hard to find items.
 - [mqttwarn](https://github.com/mqtt-tools/mqttwarn): A configurable MQTT message router with notification plugins.
 - [DumbAssets](https://github.com/DumbWareio/DumbAssets): A simple self-hosted asset tracker.
 - [free-games-claimer](https://github.com/vogler/free-games-claimer): Automatically claims free games and DLCs.
@@ -49,6 +46,30 @@ sidebar:
 - [Ryot](https://github.com/IgnisDa/ryot): A self-hosted tracker for media, fitness, and other personal data.
 - [Endurain](https://github.com/endurain-project/endurain): A self-hosted fitness tracking service.
 - [UptimeFlare](https://github.com/lyc8503/UptimeFlare): A serverless uptime monitoring and status page on Cloudflare Workers.
+- [FastMCP](https://gofastmcp.com): A Python framework for building MCP servers and clients.
+- [RomM](https://romm.app): A self-hosted ROM manager and player.
+- [Pydantic AI](https://pydantic.dev/pydantic-ai): A Python framework for building AI agents.
+- [Dagster](https://dagster.io): An orchestration platform for building, running, and monitoring data pipelines.
+- [PLANKA](https://planka.app): A self-hosted Kanban board for project tracking.
+- [Local Deep Research](https://github.com/LearningCircuit/local-deep-research): An AI research assistant that works with local or cloud models and searches many sources.
+- [Marvin](https://github.com/PrefectHQ/marvin): A Python library from Prefect for building AI features.
+- [Automatic Ripping Machine](https://github.com/automatic-ripping-machine/automatic-ripping-machine): Rips and transcodes DVDs, Blu-rays, and CDs as soon as you insert them.
+- [CISO Assistant](https://github.com/intuitem/ciso-assistant-community): A platform for risk management, compliance, and audits.
+- [Yamtrack](https://github.com/FuzzyGrim/Yamtrack): A self-hosted media tracker.
+- [Kometa](https://kometa.wiki): Builds collections and updates metadata in Plex.
+- [Inspect](https://inspect.aisi.org.uk/): A framework for evaluating large language models, from the UK AI Security Institute.
+- [Wizarr](https://github.com/wizarrrr/wizarr): Invites and manages users for Jellyfin, Plex, and Emby.
+- [SynoCommunity](https://synocommunity.com): Builds community packages for Synology NAS devices.
+- [DockFlare](https://dockflare.app): Sets up Cloudflare Tunnels from Docker labels.
+- [Obico](https://www.obico.io/): AI failure detection and remote monitoring for 3D printers.
+- [Borg UI](https://github.com/karanhudia/borg-ui): A web interface for creating, scheduling, and restoring Borg backups.
+- [Tugtainer](https://github.com/Quenary/tugtainer): Updates Docker containers automatically, with a web interface.
+- [Moonraker](https://github.com/Arksine/moonraker): The web API server for the Klipper 3D printer firmware.
+- [Obsei](https://obsei.com/): Self-hosted customer feedback analytics.
+- [YTPTube](https://github.com/arabcoders/ytptube): A web interface for downloading and managing media with yt-dlp.
+- [Bitcart](https://bitcart.ai): A self-hosted payment processor for cryptocurrencies.
+- [Nemesis](https://github.com/SpecterOps/Nemesis): A data enrichment pipeline for offensive security (red team) work, from SpecterOps.
+- [Saltbox](https://docs.saltbox.dev): An Ansible-based setup for a Docker media server.
 
 ## Coverage
 
