@@ -17,10 +17,10 @@ body_formats:
 sample_urls:
   - nextmsg://{key}
   - nextmsg://{key}/{channel}
+  - nextmsg://{key}/{channel1}/{channel2}/{channelN}
 
 limits:
-  - name: "Body"
-    max_chars: 640
+  max_chars: 640
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -41,6 +41,7 @@ Valid syntax is as follows:
 
 - `nextmsg://{key}`
 - `nextmsg://{key}/{channel}`
+- `nextmsg://{key}/{channel1}/{channel2}/{channelN}`
 
 You can also paste the URL from the `curl` example in the app straight into Apprise:
 
@@ -48,10 +49,10 @@ You can also paste the URL from the `curl` example in the app straight into Appr
 
 ## Parameter Breakdown
 
-| Variable | Required | Description                                                                                                                                |
-| -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| key      | Yes      | Your send key (`nextmsg_live_...`).                                                                                                        |
-| channel  | No       | The channel the message is filed under; each channel gets its own tab in the app. Use 1 to 32 characters: `a-z`, `0-9`, `-` and `_`. The default is `general`. |
+| Variable | Required | Description                                                                                                                                                                                                            |
+| -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| key      | Yes      | Your send key (`nextmsg_live_...`).                                                                                                                                                                                    |
+| channel  | No       | The channel the message is filed under; each channel gets its own tab in the app. List more than one to send the message to each of them. Use 1 to 32 characters: `a-z`, `0-9`, `-` and `_`. The default is `general`. |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -72,4 +73,11 @@ Send to the `backups` channel:
 ```bash
 apprise -vv -t "Backup Failed" -b "The nightly backup did not finish" \
    nextmsg://nextmsg_live_0123456789abcdef0123456789abcdef0123456789abcdef/backups
+```
+
+Send to both the `backups` and `servers` channels:
+
+```bash
+apprise -vv -t "Backup Failed" -b "The nightly backup did not finish" \
+   nextmsg://nextmsg_live_0123456789abcdef0123456789abcdef0123456789abcdef/backups/servers
 ```
