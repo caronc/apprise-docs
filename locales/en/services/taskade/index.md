@@ -10,7 +10,8 @@ schemas:
   - taskade
 
 body_formats:
-  - text
+  - text: default
+  - markdown
 
 sample_urls:
   - taskade://{token}/{project_id}
@@ -24,10 +25,6 @@ limits:
 
 <!-- SPONSORS:BANNER -->
 <!-- SERVICE:DETAILS -->
-
-:::note
-Taskade is an AI-native workspace where Taskade Genesis turns one prompt into a live, hosted app with AI agents and automations. Each notification becomes a new task in one or more Taskade projects.
-:::
 
 ## Account Setup
 
@@ -47,6 +44,7 @@ The [Taskade API documentation](https://www.taskade.com/api/documentation/v1) de
 - The title becomes the task, and the body becomes the task's note.
 - A message without a title uses the first line of its body as the task, and the other lines as the note. A message of one line creates a task with no note.
 - A Taskade note is one line of text, so the lines of the note are joined with a space. Empty lines are left out.
+- Markdown shows its inline styles, such as bold, italics, links and code. A heading is shown as bold text, since it shares its line with the rest of the note.
 - A task can hold up to 2000 characters. Any text past that point goes to the start of the note, so nothing is lost.
 - Each project gets one task. A project that is given twice still gets only one.
 - The message type (info, success, warning or failure) does not change the task.
