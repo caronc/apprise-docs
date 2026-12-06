@@ -89,7 +89,10 @@
   "configLearnMore": "En savoir plus sur les fichiers de configuration",
   "configYamlAnchor": "tags-et-groupement-en-yaml",
   "configTextAnchor": "tags-et-groupement-en-text",
-  "configIncomplete": "Certains champs requis sont encore vides, ce fichier ne fonctionnera donc pas encore.",
+  "configIncomplete": "Il manque des champs requis \u00e0 cette URL, elle ne fonctionnera donc pas en l'\u00e9tat. Fermez cette fen\u00eatre pour les remplir, ou passez \u00e0 l'onglet YAML, qui peut les laisser sous forme de variables de substitution.",
+  "configVariablesComment": "Champs encore \u00e0 remplir. Ajoutez chaque valeur apr\u00e8s ses deux-points,\nou fournissez-la lors de l'envoi de la notification.",
+  "configVariablesNote": "Les champs requis laiss\u00e9s vides sont maintenant des variables de substitution, list\u00e9es sous template: en haut du fichier. Le fichier fonctionne d\u00e8s que chacune a une valeur : saisissez-la apr\u00e8s ses deux-points, ou fournissez-la lors de l'envoi de la notification.",
+  "configVariablesLearnMore": "En savoir plus sur les variables de substitution",
   "configClose": "Fermer",
 
   "privacyTrigger": "Confidentialit\u00e9 et S\u00e9curit\u00e9",

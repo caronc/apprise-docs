@@ -89,7 +89,10 @@
   "configLearnMore": "Learn more about configuration files",
   "configYamlAnchor": "yaml-tagging-and-grouping",
   "configTextAnchor": "text-tagging-and-grouping",
-  "configIncomplete": "Some required fields are still empty, so this file will not work yet.",
+  "configIncomplete": "This URL is missing required fields, so it will not work as it is. Close this window and fill them in, or switch to the YAML tab, which can leave them as template variables.",
+  "configVariablesComment": "Fields still to fill in. Add each value after its colon,\nor supply it when you send the notification.",
+  "configVariablesNote": "Required fields you left empty are now template variables, listed under template: at the top of the file. The file works once each one has a value: type it after its colon, or supply it when you send the notification.",
+  "configVariablesLearnMore": "Learn more about template variables",
   "configClose": "Close",
 
   "privacyTrigger": "Privacy & Security",
