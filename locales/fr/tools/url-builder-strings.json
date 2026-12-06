@@ -73,6 +73,7 @@
   "showUrl": "Afficher l\u2019URL",
   "hideUrl": "Masquer l\u2019URL",
   "selectServiceToBegin": "S\u00e9lectionnez un service ci-dessus pour commencer",
+  "metadataLoading": "Chargement de la liste des services...",
   "metadataLoadError": "Impossible de charger la liste des services. Rechargez la page pour r\u00e9essayer.",
 
   "configButton": "Afficher comme fichier de configuration",

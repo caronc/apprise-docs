@@ -73,6 +73,7 @@
   "showUrl": "Show URL",
   "hideUrl": "Hide URL",
   "selectServiceToBegin": "Select a service above to begin",
+  "metadataLoading": "Loading the list of services...",
   "metadataLoadError": "Could not load the list of services. Reload the page to try again.",
 
   "configButton": "Show as a configuration file",
