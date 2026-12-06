@@ -9,6 +9,7 @@ sidebar:
 
 - [Apache Airflow](https://airflow.apache.org/): Airflow is a platform created by the community to programmatically author, schedule and monitor workflows.
 - [Home Assistant](https://www.home-assistant.io/): Open source home automation that puts local control and privacy first.
+- [Immich](https://immich.app/): A popular self-hosted photo and video manager that backs up and organizes the pictures and videos on your phone.
 - [Fail2Ban](https://www.fail2ban.org/): scans log files and bans IPs that show the malicious signs -- too many password failures, seeking for exploits, etc. Generally Fail2Ban is then used to update firewall rules to reject the IP addresses for a specified amount of time, although any arbitrary other action (e.g. sending a notification via Apprise) could also be configured.
 - [Uptime Kuma](https://github.com/louislam/uptime-kuma): A popular self-hosted monitoring tool like _[Uptime Robot](https://uptimerobot.com/)_.
 - [SABnzbd](https://sabnzbd.org/): Free and easy binary newsreader.
