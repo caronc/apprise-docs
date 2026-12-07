@@ -1,48 +1,78 @@
 ---
 title: System Mail
-description: Turn the mail your Linux server sends to root (cron, updates, disk and RAID warnings) into Apprise notifications
+description: Turn the mail your Linux server sends (cron, updates, disk and RAID warnings) into Apprise notifications
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Linux servers report problems by sending an email to the `root` user. Cron job output, automatic update reports, disk health warnings (smartd) and RAID failures (mdadm) all arrive this way. On most servers, nobody ever reads that mailbox.
+<style>{`
+  :root[data-theme="dark"] .mail-flow img {
+    content: url("/assets/system-mail-flow-en-dark.svg");
+  }
 
-This guide hands each of those emails to Apprise, so they reach you on any of the <!-- SERVICES:COUNT --> supported services instead.
+  :root[data-theme="light"] .mail-flow img {
+    content: url("/assets/system-mail-flow-en-light.svg");
+  }
+`}</style>
+
+Linux servers report problems by email. Cron job output, automatic update reports, disk health warnings (smartd) and RAID failures (mdadm) all arrive this way, and usually nobody reads them.
+
+This guide hands those emails to Apprise, so they reach you on any of the <!-- SERVICES:COUNT --> supported services instead.
 
 ## How It Works
 
-- A small mail server (Postfix) runs on your server and accepts mail for `root`.
-- Mail for `root` is passed on to a dedicated `apprise` user.
-- That user's `.forward` file hands each message to `apprise --email-input`.
+<div class="mail-flow not-content">
+  <picture>
+    <source
+      srcset="/assets/system-mail-flow-en-dark.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+    <img
+      src="/assets/system-mail-flow-en-light.svg"
+      alt="How system mail reaches Apprise: tools email an address, the aliases pass it to your user, that user's .forward hands it to Apprise with a tag, and Apprise notifies the services with that tag."
+      loading="lazy"
+    />
+  </picture>
+</div>
+
+- A small mail server (Postfix) on your server receives the email.
+- A `.forward` file in the receiving user's home folder hands it to `apprise --email-input`.
+- Apprise runs as that user and reads that user's own configuration file. Every user can have their own services.
+- Mail for `root` is passed on to your own user, so it reaches your services too.
 - The email's subject becomes the notification title. Its sender, date and text become the body.
-- Files in the email (attachments, images and forwarded emails) are sent along as attachments, to the services that accept them. Up to 50 are sent from each email. `--email-attach-max` changes that, and `--email-attach-max=0` sends none.
-- If the notification can not be sent, the mail server keeps the email and tries again later, so nothing is lost while a service is down.
+- Files in the email are sent along as attachments, up to 50 per email. `--email-attach-max` changes that, and `--email-attach-max=0` sends none.
 
-This guide assumes:
+:::note[Nothing Sent?]
+If Apprise could not send a notification, the mail server keeps the email and tries again later. See [When a Service Is Down](#when-a-service-is-down).
+:::
 
-- A single Linux server where you can use `sudo`
-- systemd is available
+This guide assumes a single Linux server where you can use `sudo`. The examples use the user name `user`; use your own.
 
-## Install a Mail Server
+## Install a Mail Server and pipx
+
+pipx installs Apprise apart from the Python packages your distribution manages.
 
 <Tabs syncKey="distro">
 <TabItem label="Debian / Ubuntu">
 
 ```bash
-sudo apt install postfix python3-venv
+sudo apt install postfix pipx
 ```
 
 When asked for the type of mail configuration, choose **Local only**. Postfix then only accepts mail sent from this server.
 
 :::note[Already Using Exim?]
-Debian may already have the Exim mail server installed. Check with `sudo exim4 -bV`. Everything in this guide works the same with Exim, so you can keep it and only install `python3-venv`.
+Debian may already have the Exim mail server installed. Check with `sudo exim4 -bV`. This guide works with Exim too (see the Exim tab under [Route by Address](#route-by-address)), so you can keep it and only install `pipx`.
 :::
 
 </TabItem>
 <TabItem label="Rocky / Alma / Fedora">
 
 ```bash
-sudo dnf install postfix python3
+# Rocky Linux and AlmaLinux only: pipx comes from EPEL
+sudo dnf install epel-release
+
+sudo dnf install postfix pipx
 sudo systemctl enable --now postfix
 ```
 
@@ -52,96 +82,118 @@ Postfix only accepts mail sent from this server by default.
 <TabItem label="openSUSE">
 
 ```bash
-sudo zypper install postfix python3
+sudo zypper install postfix python313-pipx
 sudo postconf -e inet_interfaces=loopback-only
 sudo systemctl enable --now postfix
 ```
 
-The `postconf` line makes Postfix accept mail sent from this server only. By default it listens on every network interface.
+The `postconf` line makes Postfix accept mail sent from this server only.
 
 </TabItem>
 <TabItem label="Arch Linux">
 
 ```bash
-sudo pacman -S postfix python
+sudo pacman -S postfix python-pipx
 sudo postconf -e inet_interfaces=loopback-only
 sudo newaliases
 sudo systemctl enable --now postfix
 ```
 
-The `postconf` line makes Postfix accept mail sent from this server only. By default it listens on every network interface.
+The `postconf` line makes Postfix accept mail sent from this server only.
 
 </TabItem>
 </Tabs>
 
 ## Install Apprise
 
-Install Apprise in its own folder, apart from the Python packages your distribution manages:
-
 ```bash
-sudo python3 -m venv /opt/apprise
-sudo /opt/apprise/bin/pip install apprise
+sudo pipx install --global apprise
 ```
 
-The mail server will run it from `/opt/apprise/bin/apprise`. To update it later, run `sudo /opt/apprise/bin/pip install --upgrade apprise`.
+- Apprise is installed as `/usr/local/bin/apprise`, for every user.
+- Email input needs Apprise 2.4 or newer. Your distribution's own `apprise` package may be older. Check with `/usr/local/bin/apprise --version`.
+- To update later: `sudo pipx upgrade --global apprise`.
 
-Confirm your version supports email input:
+## Send Your Mail to Apprise
 
-```bash
-/opt/apprise/bin/apprise --help | grep email-input
-```
+Do these steps as your own user, not as root.
 
-## Create the Apprise User
+### 1. Write Your Configuration
 
-```bash
-sudo useradd --system --create-home --home-dir /home/apprise \
-    --shell /usr/sbin/nologin apprise
-```
+Create `~/apprise.yaml` in one of these two ways:
 
-The mail server runs the `.forward` command as this user. Your notification URLs (and the tokens inside them) stay readable by this user only, and nobody can log in as it.
+<Tabs>
+<TabItem label="Your URLs">
 
-:::note[Why /home]
-On Rocky Linux, AlmaLinux, Fedora and other systems using SELinux, the mail server may only read `.forward` files that live in a home folder under `/home`. Keep the folder there on every distribution so the steps stay the same.
-:::
-
-## Add Your Notification Services
-
-Write your [Apprise URLs](/services/), one per line, into the `apprise` user's configuration file. Replace the example URL with your own:
+List your [Apprise URLs](/services/). Replace the example URL with your own:
 
 ```bash
-sudo -u apprise mkdir -p -m 0700 /home/apprise/.config/apprise
-sudo -u apprise tee /home/apprise/.config/apprise/apprise.conf >/dev/null <<'EOF'
-# One Apprise URL per line
-discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js
+cat > ~/apprise.yaml <<'EOF'
+urls:
+  - discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js:
+      tag: mail
 EOF
-sudo -u apprise chmod 0600 /home/apprise/.config/apprise/apprise.conf
+chmod 0600 ~/apprise.yaml
 ```
 
-Send a test notification as the `apprise` user:
+</TabItem>
+<TabItem label="Apprise API">
+
+Keep your URLs in [Apprise API](/api/) and load them with `include`:
 
 ```bash
-sudo -H -u apprise /opt/apprise/bin/apprise -vv -t "Test" -b "Apprise is ready"
+cat > ~/apprise.yaml <<'EOF'
+include:
+  - http://apprise.example.lan:8000/get/user
+EOF
+chmod 0600 ~/apprise.yaml
 ```
 
-:::tip
-A file ending in `.conf` holds one URL per line. If you prefer [YAML](/getting-started/configuration/), name it `apprise.yml` instead and write it in YAML, since a `.yml` file holding plain URLs is rejected.
+- `user` is the key your configuration is saved under in Apprise API.
+- Anyone with this link can read your URLs. Keep it in this `0600` file, never in `.forward`.
+- Tag the URLs you keep in Apprise API (`mail`) the same way.
+- If Apprise API can't be reached, the email waits and is tried again later.
+
+</TabItem>
+</Tabs>
+
+- The `chmod 0600` matters: the file holds your tokens (or your Apprise API link), so only you should read it. Do the same for every configuration file Apprise uses.
+
+Send a test notification:
+
+```bash
+/usr/local/bin/apprise -vv --config ~/apprise.yaml --tag=mail -t "Test" -b "Apprise is ready"
+```
+
+### 2. Create Your .forward File
+
+Write this line into `~/.forward`:
+
+```text
+\user, "|/usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --exit-codes=sysexits --tag=mail"
+```
+
+Then:
+
+```bash
+chmod 0644 ~/.forward
+```
+
+- `\user` keeps a copy of each email in your mailbox. Leave out `\user,` if you don't want one.
+- `--config` points at the file from step 1. Change `user` to your own user name.
+- `--tag=mail` picks which URLs are notified. Without `--tag`, only URLs with no tag are used. See [Tagging and Filtering](/cli/usage/#tagging-and-filtering).
+- `--exit-codes=sysexits` tells the mail server whether to try again later. See [Exit Codes](/cli/usage/#exit-codes).
+- The mail server ignores a `.forward` that others can change, so it must be `0644`. That also means **every user on the server can read it**, so never put a password, token or link with a key in it.
+
+Every user can do the same. Each one's email goes to their own services.
+
+:::tip[Use a Default Location]
+Save the file as `~/.apprise.yaml` instead and Apprise finds it on its own, so you can leave `--config` out everywhere on this page. It is one of the [default locations](/cli/usage/#default-configuration-locations) Apprise looks in. Apprise loads only the first one it finds, so make sure no other file in that list is in your home folder.
 :::
 
-## Send Root's Mail to Apprise
+## Send Root's Mail to You
 
-First, create the `.forward` file that hands each message to Apprise:
-
-```bash
-echo '"|/opt/apprise/bin/apprise --email-input --exit-codes=sysexits"' \
-    | sudo -u apprise tee /home/apprise/.forward
-sudo -u apprise chmod 0644 /home/apprise/.forward
-```
-
-- `--email-input` reads the email the mail server passes in.
-- `--exit-codes=sysexits` tells the mail server whether to try again later. See [Exit Codes](/cli/usage/#exit-codes).
-- The `chmod` matters: mail servers such as Exim ignore a `.forward` file that other users could change.
-
-Then redirect `root` to the `apprise` user. Open the aliases file with `sudo` and add this line. If a `root:` line already exists, change it rather than adding a second one.
+Send root's mail to the user you log in as, so it goes through that user's `.forward`. Add this line to the aliases file. If a `root:` line already exists, change it instead of adding a second one.
 
 <Tabs syncKey="distro">
 <TabItem label="Debian / Ubuntu">
@@ -167,16 +219,65 @@ File: `/etc/postfix/aliases`
 </Tabs>
 
 ```text
-root: apprise
+root: user
 ```
 
-To also keep a copy in a local mailbox, list that user as well, for example `root: chris, apprise`.
+- Replace `user` with the user name you log in as.
+- Apply the change with `sudo newaliases`. Root's mail now reaches that user's services.
+- **Why not root itself?** Mail servers never run a `.forward` command as `root`. Exim refuses, and Postfix runs it as `nobody`, which can't read root's configuration.
 
-Apply the change:
+## Route by Address
 
-```bash
-sudo newaliases
+Give each kind of system mail its own address, so it can go to different services. Add the addresses to the aliases file:
+
+```text
+root: user
+disk: user
+raid: user
 ```
+
+Run `sudo newaliases`, then tell each tool to use its address, such as `MAILTO=disk` in a crontab, `-m disk` in `smartd.conf` or `MAILADDR raid` in `mdadm.conf`.
+
+Then change your `.forward`:
+
+<Tabs syncKey="mta">
+<TabItem label="Postfix">
+
+```text
+\user, "|/usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --exit-codes=sysexits --tag=${ORIGINAL_RECIPIENT%%@*}"
+```
+
+- The address becomes the tag: mail for `disk` goes to URLs tagged `disk`, mail for `root` to `root`, and your own mail to `user`.
+- Use lowercase letters, numbers, `-` and `_` in the addresses, since tags allow nothing else.
+
+</TabItem>
+<TabItem label="Exim">
+
+Exim does not allow the address in a command, so list each one:
+
+```text
+# Exim filter
+if $original_local_part is "disk" then
+  unseen pipe "/usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --exit-codes=sysexits --tag=disk"
+elif $original_local_part is "raid" then
+  unseen pipe "/usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --exit-codes=sysexits --tag=raid"
+else
+  unseen pipe "/usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --exit-codes=sysexits --tag=mail"
+endif
+```
+
+- The first line must be `# Exim filter` exactly.
+- `unseen` keeps a copy in your mailbox. Remove it if you don't want one.
+- Add an `elif` for each new address.
+
+</TabItem>
+</Tabs>
+
+Tag your URLs to match in `~/apprise.yaml`. Mail for an address with no matching URL is returned to its sender (see [When a Service Is Down](#when-a-service-is-down)).
+
+:::tip[Long Emails]
+Cron output can be longer than a service accepts. Add `?overflow=split` to a URL to send it as several messages, or `?overflow=truncate` to cut it short. Otherwise the service may refuse it, and the mail server keeps retrying for days. See [Data Overflow](/qa/data-overflow/).
+:::
 
 ## Test It
 
@@ -185,64 +286,61 @@ printf 'Subject: Hello from %s\n\nSystem mail now reaches Apprise.\n' \
     "$(hostname)" | /usr/sbin/sendmail root
 ```
 
-The notification should arrive within a few seconds. From now on, anything your server mails to `root` reaches you the same way.
+Replace `root` with your user name, or with `disk`, to test those routes. The notification should arrive within a few seconds.
 
 ## When a Service Is Down
 
-Apprise tells the mail server what happened, and the mail server acts on it:
+Apprise tells the mail server what happened:
 
-| What Apprise did                                     | What the mail server does                                         |
-| ---------------------------------------------------- | ----------------------------------------------------------------- |
-| Sent the notification (to at least one service)      | Nothing more. The email is done.                                  |
-| Could not send it anywhere                           | Keeps the email and tries again later, for several days.          |
-| Found no service matching `--tag`                    | Returns the email to its sender, since trying again can not help. |
-| Could not read the email (for example, it is broken) | Returns the email to its sender.                                  |
+| What Apprise did                                                | Exit code | What the mail server does                  |
+| --------------------------------------------------------------- | --------- | ------------------------------------------ |
+| Sent the notification (to at least one service)                 | `0`       | Nothing more. The email is done.           |
+| Could not send it, or could not load its configuration          | `75`      | Keeps the email and tries again, for days. |
+| Could not read the email this time (for example, out of memory) | `75`      | Keeps the email and tries again.           |
+| Found no URL matching `--tag`                                   | `67`      | Returns the email to its sender.           |
+| Found the email broken, or holding too many parts               | `65`      | Returns the email to its sender.           |
 
-If a service refuses the email's files (for example, one too big for it) and nothing could be sent, Apprise sends the text once more without them, and says so at the end of the notification. It does not when a service ran out of time, since that service may still deliver the first try.
+- Postfix logs these as `temporary failure` (`75`), `user unknown` (`67`) and `data format error` (`65`).
+- An email still waiting after five days (the Postfix default) is also returned.
+- System mail is usually sent by `root`, so a returned email comes back to you. If that fails too, Postfix drops it and only logs it. The mailbox copy (`\user` or `unseen`) means nothing is lost.
+- If a service refuses the email's files and nothing was sent, Apprise sends the text once more without them, and says so in the notification.
 
-To see emails waiting to be retried, and to retry them right away:
+To see waiting emails and retry them now:
 
 ```bash
-# List waiting emails
-sudo mailq
-
-# Retry them now (Postfix)
-sudo postqueue -f
-
-# Retry them now (Exim)
-sudo exim4 -qff
+sudo mailq           # list waiting emails
+sudo postqueue -f    # retry now (Postfix)
+sudo exim4 -qff      # retry now (Exim)
 ```
 
 ## Troubleshooting
 
-Check what the mail server did with the last messages:
+Check what the mail server did with the last emails:
 
 ```bash
-# Postfix
-sudo journalctl -t postfix/local -n 20
-
-# Exim (Debian)
-sudo tail -n 20 /var/log/exim4/mainlog
+sudo journalctl -t postfix/local -n 20       # Postfix
+sudo tail -n 20 /var/log/exim4/mainlog       # Exim (Debian)
 ```
 
-Each Postfix line ends with `status=sent`, `status=deferred` or `status=bounced`, followed by anything Apprise printed.
-
-- **"You must specify at least one service URL"**: Apprise could not find or read its configuration. Make sure the file is in `/home/apprise/.config/apprise/` and owned by `apprise`, then repeat the test from [Add Your Notification Services](#add-your-notification-services).
-- **Nothing mentions `apprise` at all**: the alias is not active. Check the `root:` line and run `sudo newaliases` again.
-- **"Permission denied" on Rocky Linux, AlmaLinux or Fedora**: restore the SELinux labels with `sudo restorecon -R /home/apprise`.
-- **To see each step Apprise takes**, pipe a test email into it by hand. `-vvv` shows how the email was read (its body, each attachment and anything left out) and what was sent:
+- **"You must specify at least one service URL"**: Apprise found no configuration. Check the file is in your home folder and owned by you, and that Apprise API (if used) is reachable.
+- **`status=bounced (user unknown)`**: no URL matched the tag.
+- **The email lands in your mailbox only**: check that `.forward` is `0644` and owned by you.
+- **"Permission denied" on Rocky Linux, AlmaLinux or Fedora**: restore the SELinux labels with `sudo restorecon -R /home`.
+- **To see each step**, pipe a test email in by hand. `-vvv` shows how the email was read and what was sent:
 
   ```bash
   printf 'Subject: Test\n\nHello\n' \
-      | sudo -H -u apprise /opt/apprise/bin/apprise --email-input -vvv
+      | /usr/local/bin/apprise --email-input --config=/home/user/apprise.yaml --tag=mail -vvv
   ```
 
 ## Security Notes
 
 :::caution
 
-- Anyone who can send an email to `root` on this server can send you a notification. Set up as above, Postfix only accepts mail sent from the server itself. If this server also receives mail from the internet, remember that `postmaster` and `abuse` usually lead to `root` too.
-- Never point an Apprise email URL (`mailto://`) back at an address on this same server. Each notification would arrive as new mail for `root` and start an endless loop.
+- Keep every Apprise configuration file `0600`. They hold your tokens.
+- `.forward` files are readable by every user. Keep secrets out of them, and use `include` in your configuration file for Apprise API.
+- Anyone who can send email to an address here can send you a notification. Set up as above, Postfix only accepts mail sent from this server.
+- Never point an Apprise email URL (`mailto://`) at an address on this same server. Each notification would arrive as new mail and start an endless loop.
 - System mail can hold log output, hostnames and other details about your server. It is shared with every service you configure.
 
   :::
