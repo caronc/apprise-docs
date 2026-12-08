@@ -9,6 +9,8 @@ source: https://www.selfping.com
 schemas:
   - selfping
 
+has_sms: true
+
 body_formats:
   - text
 
