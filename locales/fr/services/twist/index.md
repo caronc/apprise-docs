@@ -24,6 +24,10 @@ limits:
 <!-- SPONSORS:BANNER -->
 <!-- SERVICE:DETAILS -->
 
+:::caution
+Twist ferme le 1er mars 2027. Todoist Comms le remplace, et Apprise peut y publier avec le plugin [Todoist Comms](/services/tdcomms/). Une URL `twist://` ne peut pas y être réutilisée, car Todoist Comms demande un jeton d'API Todoist et ses propres identifiants de canal.
+:::
+
 ## Configuration du Compte
 
 [Connectez-vous](https://twist.com/login) ou [créez un compte](https://twist.com/signup) auprès du [service Twist](https://twist.com) si vous n'en avez pas encore un.
