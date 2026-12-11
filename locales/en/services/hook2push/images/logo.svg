@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <metadata>hook2push logo, (c) Lemon Juice GmbH (https://hook2push.com). Used for identification purposes.</metadata>
+  <style>
+    .bell { fill: #0a0908; stroke: #0a0908; }
+    @media (prefers-color-scheme: dark) {
+      .bell { fill: #f5f5f4; stroke: #f5f5f4; }
+    }
+  </style>
+  <g class="bell" transform="rotate(-10 50 52)" stroke-width="4" stroke-linejoin="round">
+    <path d="M50 19c-13 0-22 10-22 24v13l-7 12h58l-7-12V43c0-14-9-24-22-24z"/>
+    <path d="M41 76a9.5 9.5 0 0 0 18 0z"/>
+  </g>
+  <circle cx="75" cy="25" r="9" fill="#FF9F0A"/>
+</svg>
