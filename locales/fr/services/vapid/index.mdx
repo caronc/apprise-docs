@@ -15,6 +15,8 @@ sample_urls:
   - vapid://vous@example.com/
   - vapid://vous@example.com/telephone/
   - vapid://vous@example.com/portable/telephone/
+  - vapid://vous@example.com/{p256dh}/{auth}/{endpoint}/{key}
+  - vapid://vous@example.com/{label}/{p256dh}/{auth}/{endpoint}/{key}
 
 limits:
   max_chars: 4000
@@ -22,8 +24,8 @@ limits:
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-{/_SPONSORS:BANNER _/}
-{/_ SERVICE:DETAILS_/}
+<!-- SPONSORS:BANNER -->
+<!-- SERVICE:DETAILS -->
 
 ## Comment Fonctionne Web Push
 
@@ -33,10 +35,10 @@ Le déroulement est le suivant :
 
 1. Quelqu'un visite votre site et clique sur le bouton que vous utilisez pour demander l'autorisation d'envoyer des notifications.
 2. Son navigateur renvoie à votre site un petit bloc de JSON appelé **abonnement**. Il contient un `endpoint` (une longue adresse web appartenant à Google, Mozilla, Apple ou à l'éditeur de ce navigateur) ainsi que deux clés servant à chiffrer les messages pour que seul ce navigateur puisse les lire.
-3. Vous enregistrez ce JSON dans un fichier `subscriptions.json`.
-4. Apprise lit le fichier, chiffre votre message pour ce navigateur, le signe avec votre clé privée et l'envoie à l'`endpoint` fourni par le navigateur.
+3. Vous enregistrez ce JSON dans un fichier `subscriptions.json`, ou vous placez ses valeurs directement dans votre URL Apprise.
+4. Apprise lit l'abonnement, chiffre votre message pour ce navigateur, le signe avec votre clé privée et l'envoie à l'`endpoint` fourni par le navigateur.
 
-L'endpoint est propre à un navigateur sur un appareil donné. Rien dans votre URL Apprise ne décide de la destination d'un message : celle-ci provient entièrement de l'abonnement. C'est pourquoi le fichier `subscriptions.json` est nécessaire avant qu'Apprise puisse notifier qui que ce soit.
+L'endpoint est propre à un navigateur sur un appareil donné. Apprise ne choisit pas la destination d'un message : celle-ci provient entièrement de l'abonnement. C'est pourquoi un abonnement, dans `subscriptions.json` ou dans l'URL, est nécessaire avant qu'Apprise puisse notifier qui que ce soit.
 
 :::note
 Apprise ne peut pas créer d'abonnements à votre place. Seul un navigateur peut en produire un, depuis un vrai site web visité par une vraie personne. Si vous n'avez pas encore de site qui le fait, Apprise n'a aucune destination à qui envoyer.
@@ -46,24 +48,19 @@ Apprise ne peut pas créer d'abonnements à votre place. Seul un navigateur peut
 
 Trois éléments sont nécessaires :
 
-| Élément                | De quoi il s'agit                                                                                                                                                       |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Une adresse de contact | Apprise l'utilise comme identité d'expéditeur VAPID. Il s'agit de la première partie après `vapid://`, par exemple `vous@example.com`.                                  |
-| Une clé privée         | Un fichier `private_key.pem` utilisé pour signer chaque message afin que le service de push puisse confirmer qu'il vient bien de vous. Apprise peut le créer pour vous. |
-| `subscriptions.json`   | Les abonnements de navigateurs que vous avez collectés, comme décrit ci-dessus. Vous devez fournir ce fichier vous-même.                                                |
+| Élément                | De quoi il s'agit                                                                                                                                                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Une adresse de contact | Apprise l'utilise comme identité d'expéditeur VAPID. Il s'agit de la première partie après `vapid://`, par exemple `vous@example.com`.                                                                                                   |
+| Une clé privée         | Un fichier `private_key.pem` utilisé pour signer chaque message afin que le service de push puisse confirmer qu'il vient bien de vous. Apprise peut le créer pour vous. Vous pouvez aussi fournir la clé sous forme de texte dans l'URL. |
+| `subscriptions.json`   | Les abonnements de navigateurs que vous avez collectés, comme décrit ci-dessus. Vous devez fournir ce fichier vous-même, ou écrire un abonnement dans l'URL (voir [Placer un Abonnement dans l'URL](#placer-un-abonnement-dans-lurl)).   |
 
 ### Utiliser la Même Clé VAPID Partout
 
-Choisissez la paire de clés VAPID **avant** que les navigateurs s'abonnent.
-Votre site fournit la clé publique au navigateur sous le nom
-[`applicationServerKey`](https://www.w3.org/TR/push-api/#dom-pushsubscriptionoptions-applicationserverkey) ; Apprise a besoin du fichier `private_key.pem`
-correspondant. Le service de push rejette un message signé avec une autre clé.
+Choisissez la paire de clés VAPID **avant** que les navigateurs s'abonnent. Votre site fournit la clé publique au navigateur sous le nom [`applicationServerKey`](https://www.w3.org/TR/push-api/#dom-pushsubscriptionoptions-applicationserverkey) ; Apprise a besoin du fichier `private_key.pem` correspondant. Le service de push rejette un message signé avec une autre clé.
 
-Les valeurs `p256dh` et `auth` de `subscriptions.json` sont des clés de
-chiffrement propres au navigateur. Elles ne sont pas votre clé publique VAPID.
+Les valeurs `p256dh` et `auth` de `subscriptions.json` sont des clés de chiffrement propres au navigateur. Elles ne sont pas votre clé publique VAPID.
 
-Si votre site crée déjà des abonnements Web Push, réutilisez sa clé privée
-VAPID. Un changement de clé oblige tous les navigateurs à se réabonner.
+Si votre site crée déjà des abonnements Web Push, réutilisez sa clé privée VAPID. Un changement de clé oblige tous les navigateurs à se réabonner.
 
 ### Commencer Sans Clé VAPID
 
@@ -74,9 +71,7 @@ openssl ecparam -name prime256v1 -genkey -noout -out private_key.pem
 chmod 600 private_key.pem
 ```
 
-De nombreux frameworks web peuvent calculer la valeur publique. Si le vôtre
-ne le fait pas, exécutez ceci à côté de `private_key.pem`, puis copiez la
-valeur affichée dans le paramètre `applicationServerKey` de votre site :
+De nombreux frameworks web peuvent calculer la valeur publique. Si le vôtre ne le fait pas, exécutez ceci à côté de `private_key.pem`, puis copiez la valeur affichée dans le paramètre `applicationServerKey` de votre site :
 
 ```bash
 python - <<'PY'
@@ -94,14 +89,10 @@ print(urlsafe_b64encode(raw).rstrip(b"=").decode())
 PY
 ```
 
-Votre site demande ensuite au navigateur de s'abonner avec cette valeur
-publique et enregistre `subscription.toJSON()`. Le résultat contient les
-valeurs `endpoint`, `p256dh` et `auth` nécessaires à Apprise.
+Votre site demande ensuite au navigateur de s'abonner avec cette valeur publique et enregistre `subscription.toJSON()`. Le résultat contient les valeurs `endpoint`, `p256dh` et `auth` nécessaires à Apprise.
 
 :::caution
-Ne placez jamais `private_key.pem` dans le code du navigateur, un téléchargement
-public ou le contrôle de source. Le navigateur reçoit uniquement la valeur
-publique `applicationServerKey`.
+Ne placez jamais `private_key.pem` dans le code du navigateur, un téléchargement public ou le contrôle de source. Le navigateur reçoit uniquement la valeur publique `applicationServerKey`.
 :::
 
 ### Liste de Vérification
@@ -109,13 +100,13 @@ publique `applicationServerKey`.
 1. Créez ou choisissez une paire de clés VAPID.
 2. Configurez sa valeur publique comme `applicationServerKey` du site.
 3. Demandez l'autorisation à chaque navigateur et enregistrez son abonnement JSON.
-4. Placez les abonnements dans le format nommé présenté ci-dessous.
+4. Placez les abonnements dans le format nommé présenté ci-dessous, ou écrivez-en un dans l'URL.
 5. Donnez à Apprise la clé privée correspondante et le fichier d'abonnements.
 6. Envoyez un test avec `-vv` afin d'afficher tout problème de configuration.
 
 ## Où Placer Vos Fichiers
 
-Apprise doit trouver votre `subscriptions.json` (et un `private_key.pem`). Il y a trois façons de s'organiser ; choisissez celle qui correspond à votre manière d'exécuter Apprise.
+Apprise doit trouver vos abonnements et votre clé privée. Il y a quatre façons de s'organiser ; choisissez celle qui correspond à votre manière d'exécuter Apprise.
 
 <Tabs>
 <TabItem label="Déposer le fichier (stockage persistant)">
@@ -189,12 +180,216 @@ Vous conservez le fichier là où cela vous arrange et vous le modifiez sur plac
 :::caution
 Un fichier hébergé n'est jamais modifié : les abonnements morts n'en sont donc pas retirés. Apprise les mémorise séparément et cesse de leur envoyer des messages, mais le fichier lui-même reste tel que vous l'avez laissé. Protégez tout particulièrement le `keyfile` : il s'agit de votre clé de signature, et quiconque peut la lire peut envoyer des notifications en votre nom.
 
-Utilisez uniquement un `subfile` distant que vous contrôlez. Son contenu
-détermine les destinations HTTPS contactées par le serveur Apprise.
+Utilisez uniquement un `subfile` distant que vous contrôlez. Son contenu détermine les destinations HTTPS contactées par le serveur Apprise.
 :::
 
 </TabItem>
+<TabItem label="Le placer dans l'URL">
+
+Idéal lorsque votre propre projet conserve déjà l'abonnement et la clé (dans une base de données ou ses propres réglages, par exemple) et que vous préférez ne gérer aucun fichier.
+
+Écrivez l'abonnement du navigateur, et éventuellement votre clé privée, directement dans l'URL. Aucun fichier d'abonnements n'est nécessaire. Apprise peut toutefois utiliser le stockage persistant pour une clé privée absente de l'URL et pour mémoriser les endpoints expirés. Voir [Placer un Abonnement dans l'URL](#placer-un-abonnement-dans-lurl).
+
+</TabItem>
 </Tabs>
+
+## Placer un Abonnement dans l'URL
+
+Vous pouvez vous passer des deux fichiers et écrire un abonnement de navigateur directement dans l'URL Apprise :
+
+```text
+vapid://vous@example.com/{p256dh}/{auth}/{endpoint}/{key}
+```
+
+:::caution
+Traitez l'URL d'abonnement comme un secret, surtout si elle contient `key`. Préférez un fichier de configuration protégé. Une URL passée en ligne de commande peut apparaître dans l'historique du shell et dans la liste des processus. Les journaux TRACE peuvent contenir l'URL complète ou ses champs de configuration.
+:::
+
+| Partie     | Provenance                                                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `p256dh`   | `keys.p256dh` dans le JSON d'abonnement du navigateur.                                                                                   |
+| `auth`     | `keys.auth` dans le JSON d'abonnement du navigateur.                                                                                     |
+| `endpoint` | `endpoint` dans le JSON d'abonnement du navigateur. Le `https://` peut être omis.                                                        |
+| `key`      | Votre clé privée VAPID écrite sous forme de texte (43 caractères). Omettez-la pour utiliser `keyfile=` ou la clé du stockage persistant. |
+
+Par exemple, cet abonnement :
+
+```json
+{
+  "endpoint": "https://fcm.googleapis.com/fcm/send/dXY:APA91bF...",
+  "keys": {
+    "p256dh": "BNcW4oA7zq5H9TKIrA3XfKclN2fX9P_7NR...",
+    "auth": "MDEyMzQ1Njc4OWFiY2RlZg"
+  }
+}
+```
+
+devient cette URL :
+
+```text
+vapid://vous@example.com/BNcW4oA7zq5H9TKIrA3XfKclN2fX9P_7NR.../MDEyMzQ1Njc4OWFiY2RlZg/fcm.googleapis.com/fcm/send/dXY:APA91bF.../HJNObkqMh-n5bGg8...
+```
+
+:::tip[Avec un Fichier de Configuration YAML]
+Vous pouvez vous passer de construire une URL. L'entrée YAML ressemble beaucoup au JSON d'abonnement : recopiez chaque valeur telle quelle, sans encodage, même un endpoint qui contient un `?`.
+
+```yaml
+urls:
+  - vapid://vous@example.com:
+      endpoint: https://fcm.googleapis.com/fcm/send/dXY:APA91bF...
+      p256dh: BNcW4oA7zq5H9TKIrA3XfKclN2fX9P_7NR...
+      auth: MDEyMzQ1Njc4OWFiY2RlZg
+      key: HJNObkqMh-n5bGg8...
+      label: telephone
+```
+
+La ligne `label` est facultative. Voir [Nommer l'Abonnement](#nommer-labonnement).
+:::
+
+### Construire l'URL avec un Script
+
+Enregistrez l'abonnement que votre page web a reçu du navigateur sous le nom `subscription.json`. C'est le texte que donne `JSON.stringify(subscription)`, de la même forme que l'exemple ci-dessus. Exécutez ensuite l'un de ces scripts dans le même dossier.
+
+Mettez votre adresse de contact dans `EMAIL` et votre clé privée en texte dans `KEY` (voir [Obtenir Votre Clé Privée en Texte](#obtenir-votre-clé-privée-en-texte)). Laissez `KEY` vide pour utiliser `keyfile=` ou la clé du stockage persistant. Chacun affiche une URL prête à l'emploi, avec l'endpoint déjà encodé : elle fonctionne donc pour tous les navigateurs.
+
+<Tabs>
+<TabItem label="Python">
+
+Enregistrez ceci sous `build-url.py` et lancez `python build-url.py` :
+
+```python
+import json
+from urllib.parse import quote
+
+EMAIL = "vous@example.com"
+KEY = "HJNObkqMh-n5bGg8..."  # laissez "" pour utiliser keyfile=
+
+with open("subscription.json") as stream:
+    sub = json.load(stream)
+
+parts = [
+    sub["keys"]["p256dh"],
+    sub["keys"]["auth"],
+    quote(sub["endpoint"], safe=""),
+]
+if KEY:
+    parts.append(KEY)
+
+print(f"vapid://{EMAIL}/" + "/".join(parts))
+```
+
+</TabItem>
+<TabItem label="Node.js">
+
+Enregistrez ceci sous `build-url.js` et lancez `node build-url.js` :
+
+```javascript
+const fs = require("node:fs");
+
+const EMAIL = "vous@example.com";
+const KEY = "HJNObkqMh-n5bGg8..."; // laissez "" pour utiliser keyfile=
+
+const sub = JSON.parse(fs.readFileSync("subscription.json", "utf8"));
+const parts = [
+  sub.keys.p256dh,
+  sub.keys.auth,
+  encodeURIComponent(sub.endpoint),
+];
+if (KEY) parts.push(KEY);
+
+console.log(`vapid://${EMAIL}/${parts.join("/")}`);
+```
+
+</TabItem>
+<TabItem label="Bash (jq)">
+
+Collez ceci dans un terminal. Il faut [jq](https://github.com/jqlang/jq) :
+
+```bash
+EMAIL="vous@example.com"
+KEY="HJNObkqMh-n5bGg8..."  # laissez "" pour utiliser keyfile=
+
+jq -r --arg email "$EMAIL" --arg key "$KEY" \
+  '"vapid://\($email)/\(.keys.p256dh)/\(.keys.auth)/\(.endpoint | @uri)"
+   + (if $key != "" then "/\($key)" else "" end)' \
+  subscription.json
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+Collez ceci dans une fenêtre PowerShell :
+
+```powershell
+$Email = "vous@example.com"
+$Key = "HJNObkqMh-n5bGg8..."  # laissez "" pour utiliser keyfile=
+
+$sub = Get-Content subscription.json -Raw | ConvertFrom-Json
+$parts = @($sub.keys.p256dh, $sub.keys.auth, [uri]::EscapeDataString($sub.endpoint))
+if ($Key) { $parts += $Key }
+
+"vapid://$Email/" + ($parts -join "/")
+```
+
+</TabItem>
+</Tabs>
+
+Envoyez-vous un test avec le résultat. Entourez l'URL de guillemets simples pour que votre shell n'y touche pas :
+
+```bash
+apprise -vv -b "Bonjour depuis Apprise" 'vapid://vous@example.com/BNcW4oA7zq5H9TKIrA3XfKclN2fX9P_7NR.../...'
+```
+
+### Endpoints Contenant un Point d'Interrogation
+
+Certains navigateurs, comme Microsoft Edge, fournissent un endpoint qui contient un `?`. Apprise lirait tout ce qui suit comme des options d'URL : encodez donc l'endpoint d'abord. Par exemple, `https://wns2-par02p.notify.windows.com/w/?token=BQYAAAB...` devient `https%3A%2F%2Fwns2-par02p.notify.windows.com%2Fw%2F%3Ftoken%3DBQYAAAB...`.
+
+Les scripts de [Construire l'URL avec un Script](#construire-lurl-avec-un-script) le font pour vous, et un fichier de configuration YAML ne demande aucun encodage.
+
+### Obtenir Votre Clé Privée en Texte
+
+La fonction `generateVAPIDKeys()` de la bibliothèque `web-push` fournit déjà la clé privée sous cette forme de 43 caractères. Si vous n'avez qu'un `private_key.pem`, exécutez l'une de ces commandes à côté de celui-ci pour afficher sa forme texte :
+
+<Tabs>
+<TabItem label="Python">
+
+```bash
+python - <<'PY'
+from base64 import urlsafe_b64encode
+from cryptography.hazmat.primitives import serialization
+
+with open("private_key.pem", "rb") as stream:
+    key = serialization.load_pem_private_key(stream.read(), password=None)
+
+raw = key.private_numbers().private_value.to_bytes(32, "big")
+print(urlsafe_b64encode(raw).rstrip(b"=").decode())
+PY
+```
+
+</TabItem>
+<TabItem label="OpenSSL">
+
+```bash
+openssl ec -in private_key.pem -outform DER 2>/dev/null \
+  | tail -c +8 | head -c 32 | base64 | tr '+/' '-_' | tr -d '='
+```
+
+</TabItem>
+</Tabs>
+
+### Nommer l'Abonnement
+
+Placez une étiquette devant l'abonnement pour le nommer, par exemple `vapid://vous@example.com/telephone/{p256dh}/{auth}/{endpoint}/{key}`. Apprise utilise cette étiquette pour identifier l'abonnement dans les journaux d'envoi. Sans étiquette, il utilise votre adresse de contact.
+
+### À Savoir
+
+- Les parties fonctionnent aussi comme options d'URL (`?p256dh=`, `?auth=`, `?endpoint=`, `?key=` et `?label=`). Une option d'URL l'emporte sur la même valeur dans le chemin.
+- Si vous construisez une URL Apprise à la main ou avec un script, encodez l'endpoint entier pour qu'il tienne dans un seul segment du chemin. Cela préserve les paramètres de requête et laisse dans l'endpoint les jetons qui ressemblent à une clé privée. En YAML, collez l'endpoint tel quel.
+- Une URL contient un seul abonnement. Pour plusieurs navigateurs, ajoutez une URL pour chacun, ou utilisez `subscriptions.json`.
+- Lorsqu'un abonnement figure dans l'URL, les cibles et `subfile=` sont ignorés. Une `key` l'emporte sur `keyfile=`.
+- Le navigateur doit s'être abonné avec la partie publique de cette clé. Voir [Utiliser la Même Clé VAPID Partout](#utiliser-la-même-clé-vapid-partout).
+- Apprise ne peut pas modifier votre URL. Lorsque l'abonnement expire, il mémorise l'endpoint dans le stockage persistant pendant 30 jours et cesse de lui envoyer des messages, comme pour un fichier en lecture seule. Demandez au navigateur de se réabonner et mettez l'URL à jour.
+- Lorsque `key` est présent, l'URL contient votre clé de signature. Gardez-la aussi privée que `private_key.pem`.
 
 ## Syntaxe
 
@@ -203,14 +398,23 @@ La syntaxe valide est la suivante :
 - `vapid://vous@example.com/`
 - `vapid://vous@example.com/telephone`
 - `vapid://vous@example.com/portable/telephone/`
+- `vapid://vous@example.com/{p256dh}/{auth}/{endpoint}/{key}`
+- `vapid://vous@example.com/{label}/{p256dh}/{auth}/{endpoint}/{key}`
 
 Une `target` est le nom donné à un abonnement dans `subscriptions.json`. Sans cible dans l'URL, Apprise recherche celle qui porte votre adresse de contact.
+
+Les deux dernières formes contiennent l'abonnement lui-même au lieu de le nommer. Voir [Placer un Abonnement dans l'URL](#placer-un-abonnement-dans-lurl).
 
 ## Détail des Paramètres
 
 | Variable | Requis | Description                                                                                                                                                                                                                                                                                   |
 | -------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| keyfile  | Non    | La clé privée VAPID P-256 au format `PEM`. En son absence, Apprise utilise celle du stockage persistant de cette URL et peut en créer une. Sa partie publique doit correspondre à la clé utilisée par le navigateur.                                                                          |
+| keyfile  | Non    | La clé privée VAPID P-256 au format `PEM`. En son absence, Apprise utilise celle du stockage persistant de cette URL et peut en créer une. Sa partie publique doit correspondre à la clé utilisée par le navigateur. Ignoré lorsque `key` est fourni.                                         |
+| key      | Non    | Votre clé privée VAPID écrite sous forme de texte (43 caractères), utilisée à la place de `keyfile`.                                                                                                                                                                                          |
+| p256dh   | Non    | La valeur `keys.p256dh` d'un abonnement écrit dans l'URL. Elle nécessite aussi `auth` et `endpoint`.                                                                                                                                                                                          |
+| auth     | Non    | La valeur `keys.auth` d'un abonnement écrit dans l'URL.                                                                                                                                                                                                                                       |
+| endpoint | Non    | L'`endpoint` d'un abonnement écrit dans l'URL. Encodez-le s'il contient un `?`.                                                                                                                                                                                                               |
+| label    | Non    | Un nom pour un abonnement écrit dans l'URL, affiché dans les journaux d'Apprise.                                                                                                                                                                                                              |
 | subfile  | Non    | Un fichier `subscriptions.json` identifiant la configuration à référencer. Il peut s'agir d'un chemin local ou d'un emplacement distant tel que `https://user:pass@example.com/subscriptions.json`. En son absence, le fichier du répertoire de stockage persistant de cette URL est utilisé. |
 | mode     | Non    | Une étiquette de compatibilité conservée dans l'URL (par défaut `chrome`). Elle ne choisit pas la destination. Laissez-la généralement inchangée. Valeurs possibles : `chrome`, `firefox`, `edge`, `opera` et `apple`.                                                                        |
 | ttl      | Non    | Durée, en secondes, pendant laquelle le service de push peut conserver un message pour un appareil hors ligne (par défaut `0`, maximum `60`). `0` signifie livrer immédiatement ou abandonner le message.                                                                                     |
@@ -231,7 +435,7 @@ Un `subfile` distant est récupéré pour la durée de la notification et trait�
 | opera   | Opera                              |
 | apple   | Safari et autres navigateurs Apple |
 
-{/_TEMPLATE:SERVICE-PARAMS_/}
+<!-- TEMPLATE:SERVICE-PARAMS -->
 
 ## Configuration de subscriptions.json
 
@@ -295,7 +499,7 @@ Un appareil qui se réabonne reçoit un endpoint tout neuf de son navigateur : r
 
 ## Configuration de la Clé Privée (PEM)
 
-Apprise signe les messages avec `private_key.pem`. Ce fichier doit correspondre à l'`applicationServerKey` publique utilisée lors de l'abonnement du navigateur. Placez-le dans le stockage persistant, ou choisissez un fichier local ou distant avec `keyfile`. Consultez [Utiliser la Même Clé VAPID Partout](#utiliser-la-même-clé-vapid-partout) avant de créer des abonnements.
+Apprise signe les messages avec `private_key.pem`. Ce fichier doit correspondre à l'`applicationServerKey` publique utilisée lors de l'abonnement du navigateur. Placez-le dans le stockage persistant, choisissez un fichier local ou distant avec `keyfile`, ou fournissez la clé sous forme de texte avec `key` (voir [Obtenir Votre Clé Privée en Texte](#obtenir-votre-clé-privée-en-texte)). Consultez [Utiliser la Même Clé VAPID Partout](#utiliser-la-même-clé-vapid-partout) avant de créer des abonnements.
 
 :::caution
 Un `keyfile` peut être une adresse web tout comme `subfile`, mais soyez prudent avec celui-ci : il s'agit de votre clé de signature, et quiconque peut la lire peut envoyer des notifications en votre nom. Gardez-la dans un endroit privé et privilégiez, dans la mesure du possible, un fichier local ou le stockage persistant.
@@ -324,7 +528,7 @@ Repérez simplement l'ID associé au compte Vapid que vous souhaitez mettre à j
 Pour plus de détails à ce sujet, voir [ici](https://github.com/caronc/apprise/wiki/persistent_storage).
 
 :::caution
-Vapid nécessite que le stockage persistant soit activé **ou** qu'un `?subfile=` figure sur l'URL. Sans l'un ou l'autre, Apprise n'a aucun endroit d'où lire les abonnements et la notification échoue avec `Vapid could not load subscriptions`.
+Vapid nécessite que le stockage persistant soit activé, qu'un `?subfile=` figure sur l'URL, **ou** qu'un abonnement soit écrit dans l'URL. Sans aucun des trois, Apprise n'a aucun endroit d'où lire les abonnements et la notification échoue avec `Vapid could not load subscriptions`.
 :::
 
 ## Déplacer Votre Configuration vers un Autre Serveur
@@ -391,6 +595,13 @@ apprise -vv -t "Titre" -b "Contenu du message" \
     "vapid://vous@example.com/phone?keyfile=/etc/apprise/private_key.pem&subfile=/etc/apprise/subscriptions.json"
 ```
 
+Notifier un abonnement écrit dans l'URL, sans aucun fichier :
+
+```bash
+apprise -vv -t "Titre" -b "Contenu du message" \
+    "vapid://vous@example.com/BNcW4oA7.../MDEyMzQ1Njc4OWFiY2RlZg/fcm.googleapis.com/fcm/send/dXY:APA91bF.../HJNObkqMh-n5bGg8..."
+```
+
 Demander au service de push de conserver un message jusqu'à 30 secondes si l'appareil est hors ligne :
 
 ```bash
@@ -403,17 +614,17 @@ apprise -vv -t "Titre" -b "Contenu du message" \
 Exécutez les tests avec `-vv` ; les échecs VAPID proviennent généralement de la configuration.
 
 :::caution
-Les journaux détaillés peuvent contenir des endpoints d'abonnement et des
-emplacements de fichiers distants. Considérez-les comme secrets et masquez les
-endpoints, noms d'utilisateur, mots de passe et jetons avant de partager un
-journal.
+Les journaux détaillés peuvent contenir des endpoints d'abonnement et des emplacements de fichiers distants. Considérez-les comme secrets et masquez les endpoints, noms d'utilisateur, mots de passe et jetons avant de partager un journal.
 :::
 
-| Symptôme                                          | Points à Vérifier                                                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `Vapid could not load subscriptions`              | Vérifiez `subfile`, le stockage persistant, la syntaxe JSON et les permissions du fichier.                         |
-| Cible introuvable                                 | Faites correspondre la cible de l'URL à un nom de premier niveau dans `subscriptions.json`.                        |
-| Réponse `401` ou `403`                            | La clé privée ne correspond probablement pas à l'`applicationServerKey` publique utilisée pour créer l'abonnement. |
-| Réponse `404` ou `410`                            | L'abonnement a expiré. Demandez à ce navigateur de se réabonner et enregistrez son nouveau JSON.                   |
-| Endpoint refusé                                   | Copiez exactement l'endpoint HTTPS du navigateur ; n'ajoutez pas d'identifiants et ne modifiez pas son hôte.       |
-| Fonctionne localement, mais pas dans un conteneur | Montez les deux fichiers, utilisez le stockage persistant ou indiquez des chemins présents dans le conteneur.      |
+| Symptôme                                          | Points à Vérifier                                                                                                                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Vapid could not load subscriptions`              | Vérifiez `subfile`, le stockage persistant, la syntaxe JSON et les permissions du fichier.                                                                                |
+| Cible introuvable                                 | Faites correspondre la cible de l'URL à un nom de premier niveau dans `subscriptions.json`.                                                                               |
+| Réponse `401` ou `403`                            | La clé privée ne correspond probablement pas à l'`applicationServerKey` publique utilisée pour créer l'abonnement.                                                        |
+| Réponse `404` ou `410`                            | L'abonnement a expiré. Demandez à ce navigateur de se réabonner et enregistrez son nouveau JSON.                                                                          |
+| Endpoint refusé                                   | Copiez exactement l'endpoint HTTPS du navigateur ; n'ajoutez pas d'identifiants et ne modifiez pas son hôte.                                                              |
+| Fonctionne localement, mais pas dans un conteneur | Montez les deux fichiers, utilisez le stockage persistant ou indiquez des chemins présents dans le conteneur.                                                             |
+| `The Vapid private key specified is invalid`      | `key` doit être la forme texte de 43 caractères de la clé, et non le contenu d'un fichier PEM.                                                                            |
+| `The Vapid subscription is missing its ...`       | Un abonnement dans l'URL nécessite les trois valeurs `p256dh`, `auth` et `endpoint`.                                                                                      |
+| Un abonnement Edge n'arrive nulle part            | L'endpoint contient un `?`. Encodez-le avant de le placer dans l'URL (voir [Endpoints Contenant un Point d'Interrogation](#endpoints-contenant-un-point-dinterrogation)). |
