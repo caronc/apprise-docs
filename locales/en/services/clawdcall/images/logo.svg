@@ -1,0 +1,14 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <metadata>ClawdCall logo, (c) ClawdCall. Sourced from https://clawdcall.com/ for identification purposes.</metadata>
+  <defs>
+    <linearGradient id="clawdcall-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6b35"/>
+      <stop offset="1" stop-color="#ffc857"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#clawdcall-bg)"/>
+  <g transform="translate(12.45 12.45) scale(0.674)">
+    <path d="M28.25 20.4C26.48 18.44 23.95 17.2 21.11 17.2C15.66 17.2 11.25 22.48 11.25 29C11.25 35.52 15.66 40.8 21.11 40.8C23.95 40.8 26.48 39.56 28.25 37.6" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46.75 20.4C44.98 18.44 42.45 17.2 39.61 17.2C34.16 17.2 29.75 22.48 29.75 29C29.75 35.52 34.16 40.8 39.61 40.8C42.45 40.8 44.98 39.56 46.75 37.6" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
