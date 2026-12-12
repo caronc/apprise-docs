@@ -8,6 +8,7 @@ sidebar:
 
 import { Icon, TabItem, Tabs } from "@astrojs/starlight/components";
 import AppriseOverview from "~/components/AppriseOverview.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
 
 <style>{`
     :root[data-theme="dark"] .apprise-flow img {
@@ -79,7 +80,7 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
     text-transform: uppercase;
   }
 
-  .api-mobile-callout__copy strong {
+  .api-mobile-callout__title strong {
     display: block;
     margin-bottom: 0.3rem;
     color: var(--sl-color-text);
@@ -128,6 +129,67 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
     transform: translateY(-1px);
   }
 
+  /* Why the app is worth adding, beside a picture of it. */
+  .api-mobile-callout__reasons {
+    margin: 0.9rem 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .api-mobile-callout__reasons li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .api-mobile-callout__reasons li + li {
+    margin-top: 0.45rem;
+  }
+
+  .api-mobile-callout__reasons li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.55em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--sl-color-text-accent);
+  }
+
+  .api-mobile-callout__reasons b {
+    color: var(--sl-color-text);
+  }
+
+  .api-mobile-callout__shot {
+    flex: 0 1 11rem;
+    margin: 0 auto;
+    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.2));
+  }
+
+  .api-mobile-callout__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .api-mobile-callout__shot .api-mobile-callout__dark,
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__dark {
+    display: block;
+  }
+
+  @media (max-width: 36rem) {
+    .api-mobile-callout__shot {
+      display: none;
+    }
+  }
+
   @media (max-width: 30rem) {
     .api-mobile-callout__action {
       flex-basis: 100%;
@@ -174,21 +236,44 @@ Tout ce qui précède fonctionne avec de simples requêtes HTTP, et c'est l'usag
 
 Choisissez un ID de configuration, saisissez vos URL au format TEXT ou YAML, puis enregistrez. Le bouton Générateur d'URL vous aide si vous ne savez pas comment en écrire une.
 
-![L'onglet Configuration, avec un ID de configuration saisi et une configuration TEXT prête à être enregistrée](../getting-started/images/api-configuration.png)
+<WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1365} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
+
+1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
+2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
+3. **Ajoutez vos URL, une par ligne** : les tags se placent avant le `=`. Une ligne comme `famille=moi,conjoint,enfants` permet à un nom d'en regrouper plusieurs autres.
+4. **Besoin d'aide ? Construisez une URL ici** : le Générateur d'URL Apprise demande chaque partie et écrit l'URL pour vous.
+5. **Enregistrez** : la configuration est conservée sur le serveur.
+
+</WebGuideShot>
 
 </TabItem>
 <TabItem label="Vérifier">
 
 Consultez chaque URL chargée par le serveur, avec ses tags. Choisissez les tags à notifier, ou envoyez un test rapide à une seule URL.
 
-![L'onglet Vérification, avec le tag alertes sélectionné sur deux services](../getting-started/images/api-review.png)
+<WebGuideShot name="review" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1022} alt="L'onglet Vérification avec quatre repères numérotés, avec le tag alertes sélectionné sur deux services.">
+
+1. **Ouvrez l'onglet Vérification** : chaque URL chargée par le serveur, avec ses tags. Les mots de passe restent masqués.
+2. **Cliquez sur un tag pour inclure ce service** : chaque service qui porte ce tag est sélectionné. Ici, `alertes` sélectionne les deux premiers.
+3. **Testez rapidement cette URL** : notifiez ce seul service et consultez la sortie de débogage complète.
+4. **Services qui seront notifiés** : le nombre de services que votre prochaine notification atteindra.
+
+</WebGuideShot>
 
 </TabItem>
 <TabItem label="Envoyer">
 
 Rédigez un message et envoyez-le aux tags choisis, ou transformez-le en rappel qui partira plus tard.
 
-![L'onglet Notifications, avec un tag sélectionné et un message prêt à partir](../getting-started/images/api-notifications.png)
+<WebGuideShot name="notify" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1833} alt="L'onglet Notifications avec cinq repères numérotés, avec le tag alertes sélectionné et un message prêt à partir.">
+
+1. **Ouvrez l'onglet Notifications** : le nombre indique combien de services sont sélectionnés.
+2. **Les tags choisissent qui reçoit le message** : les tags choisis dans Vérification sont déjà là. Tapez-en d'autres pour les ajouter.
+3. **Le corps est le seul champ obligatoire** : le titre au-dessus est facultatif.
+4. **Envoyez maintenant** : le serveur le livre à chaque service sélectionné.
+5. **Ou envoyez-le plus tard** : enregistrez-le comme rappel, envoyé une fois ou selon un calendrier.
+
+</WebGuideShot>
 
 </TabItem>
 </Tabs>
@@ -209,16 +294,51 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
       </div>
     </div>
     <p>
-      Apprise Mobile est le compagnon Android et iOS officiel du serveur que
-      vous hébergez déjà. Scannez un code QR depuis l'interface web pour vous
-      connecter, puis envoyez des notifications, partagez une photo et consultez
-      ce qui a été remis, depuis votre téléphone.
+      Apprise Mobile est l'application compagnon officielle du serveur que vous
+      hébergez déjà. Scannez le code QR de l'interface web pour vous connecter,
+      puis :
     </p>
-  </div>
-  <div class="api-mobile-callout__action">
+    <ul class="api-mobile-callout__reasons">
+      <li>
+        <b>Tous vos serveurs au même endroit.</b> Retrouvez tous vos serveurs et
+        identifiants de configuration sur un seul tableau de bord, chacun avec
+        son voyant d'état.
+      </li>
+      <li>
+        <b>Envoyez en quelques secondes.</b> Touchez une étiquette, faites
+        glisser un service ou partagez une photo depuis votre appareil photo.
+      </li>
+      <li>
+        <b>Pas de réseau ? Envoyez quand même.</b> Les messages attendent sur
+        votre téléphone et partent d'eux-mêmes dès que vous êtes de nouveau en
+        ligne.
+      </li>
+      <li>
+        <b>Des rappels partout.</b> Planifiez des messages que votre serveur
+        envoie plus tard, même téléphone éteint.
+      </li>
+    </ul>
     <a class="api-mobile-cta" href="/fr/mobile/">
       Obtenir Apprise Mobile
     </a>
+  </div>
+  <div class="api-mobile-callout__shot">
+    <img
+      class="api-mobile-callout__light"
+      src="/assets/mobile-guide/view-all-fr-light.webp"
+      alt="Le tableau de bord d'Apprise Mobile listant les services de deux serveurs."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
+    <img
+      class="api-mobile-callout__dark"
+      src="/assets/mobile-guide/view-all-fr-dark.webp"
+      alt="Le tableau de bord d'Apprise Mobile listant les services de deux serveurs."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
   </div>
 </div>
 

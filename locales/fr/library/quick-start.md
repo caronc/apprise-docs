@@ -5,14 +5,14 @@ sidebar:
   order: 2
 ---
 
-## L'objet Apprise
+## L'Objet Apprise
 
 ```python
 import apprise
 apobj = apprise.Apprise()
 ```
 
-### Ajouter des services (`add`)
+### Ajouter des Services (`add`)
 
 La méthode `add()` enregistre des services de notification dans votre instance.
 
@@ -33,7 +33,7 @@ Vous pouvez aussi fournir les services lors de la création de l'instance :
 apobj = apprise.Apprise(services='json://localhost')
 ```
 
-### Envoyer des notifications (`notify`)
+### Envoyer des Notifications (`notify`)
 
 La méthode `notify()` envoie des messages à tous les services enregistrés.
 
@@ -52,7 +52,7 @@ c'est tout ce dont vous avez besoin. Consultez
 réussi ou échoué, et pourquoi.
 :::
 
-#### Types de message
+#### Types de Message
 
 Vous pouvez catégoriser vos notifications avec `NotifyType`. Cela modifie souvent l'icône ou la couleur de la notification selon le service destinataire.
 
@@ -159,7 +159,7 @@ apobj.notify(body="...", tag="2:alerts:3")
 
 Le nombre de tentatives ne modifie pas la configuration permanente du service.
 
-### Pièces jointes
+### Pièces Jointes
 
 Passez des fichiers à `notify()` via l'argument `attach`. Les chemins locaux, les URL distantes et les données en mémoire sont tous acceptés.
 
@@ -199,7 +199,7 @@ Lorsqu'une URL `http://` ou `https://` est utilisée comme pièce jointe, Appris
 2. Composant nom de fichier du chemin de l'URL (`photo.jpg` depuis `/images/photo.jpg`).
 3. Repli : `attachment.001`, `attachment.002`, ...
 
-### Charger des fichiers de configuration
+### Charger des Fichiers de Configuration
 
 Vous pouvez utiliser l'objet `AppriseConfig` pour charger des URL depuis des fichiers YAML ou texte externes au lieu de les coder en dur.
 

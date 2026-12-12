@@ -1,0 +1,72 @@
+---
+title: "Sending Messages"
+description: "Write and send a notification with Apprise Mobile: who it goes to, attachments, and sending it later."
+sidebar:
+  order: 3
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Tap **Send** in the middle of the bottom bar to write a message. If you picked tags or a service on the Dashboard first, the message is already addressed to them.
+
+## Writing a Message
+
+<MobileGuideShot name="compose" lang="en" alt="The Compose Notification screen with ten numbered marks, from the paperclip at the top to the Send button at the bottom.">
+
+1. **Attachments** (the paperclip): the small number shows how many files go with this message.
+2. **Who it goes to**: how many services the message will reach. Tap it to change them.
+3. **Notification Type**: Info, Success, Warning, or Failure. Many services show a different icon or colour for each.
+4. **Notification Format**: tells the services how to read the body: plain text, Markdown, HTML, or as it is.
+5. **Title**: optional. Some services show it in bold above the body.
+6. **Body**: the message itself, and the only field you must fill in.
+7. **Template Variables**: values for `${name}` variables in your message or in your servers' URLs. See [Templates](/mobile/usage/templates/#template-variables).
+8. **Reminder**: switch it on to send the message later, once or on a schedule. The **Send** button becomes **Schedule**. See [Reminders](/mobile/usage/reminders/).
+9. **Clear Form**: empty every field and start again.
+10. **Send**: send it now. The message goes to your server, which delivers it to every service you picked.
+
+</MobileGuideShot>
+
+Further down, **Template Creation** saves this message as a template at the same time as it is sent.
+
+## Choosing the Targets
+
+Tap the bar that shows how many services are picked to open **Notification Targets**.
+
+<MobileGuideShot name="targets" lang="en" alt="The Notification Targets screen with six numbered marks.">
+
+1. **Filter**: type to find a service quickly.
+2. **Show**: the same grouping choices as the Dashboard.
+3. **Show Selected**: hide everything that is not picked, to check your choice.
+4. **Tags**: tap a tag to pick or drop every service that has it.
+5. **A service**: tap it to pick it on its own. Picked services are highlighted.
+6. **Use Targets**: go back to your message with these services.
+
+</MobileGuideShot>
+
+## Attachments
+
+Tap the paperclip, on the Dashboard or on the message screen, to add photos and files.
+
+<MobileGuideShot name="attachments" lang="en" alt="The Attachments window with five numbered marks.">
+
+1. **Add Attachment**: pick a photo or a file from your phone.
+2. **Use Camera**: take a photo now and attach it.
+3. **Web address**: attach a file that lives online, or on your home network. Type its address and tap **Add URL**.
+4. **Clear on send**: empty this list on its own once the next message is sent.
+5. **Clear all**: remove every attachment from the list now.
+
+</MobileGuideShot>
+
+You can also share a photo or file from another app straight to Apprise.
+
+## Sending Later
+
+Switch on **Reminder** on the message screen to have your server send it later, once or on a repeating schedule. The **Send** button becomes **Schedule**. See [Reminders](/mobile/usage/reminders/).
+
+## Templates
+
+A template is a saved message, ready to send again with one swipe. See [Templates](/mobile/usage/templates/) for how to make them and how variables are filled in.
+
+## After You Send
+
+Every message you send is listed on the **Tasks** screen, with a delivery report showing how it went. A message sent with no network waits there and goes out by itself once you are back online. See [Tasks](/mobile/usage/tasks/).

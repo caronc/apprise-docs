@@ -1,0 +1,155 @@
+---
+title: "Paramètres"
+description: "Les paramètres d'Apprise Mobile : vos serveurs et chaque champ du formulaire serveur, les variables de modèle, les sauvegardes, les journaux et le comportement de l'application."
+sidebar:
+  order: 8
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Touchez l'engrenage en haut à gauche du tableau de bord pour ouvrir les **Paramètres**. Ils glissent depuis la gauche ; touchez à côté ou faites-les glisser pour les fermer.
+
+## Le Menu des Paramètres
+
+<MobileGuideShot name="settings" lang="fr" alt="Le menu des paramètres avec huit repères numérotés.">
+
+1. **Serveurs Apprise** : ajouter, modifier et ordonner vos serveurs. Voir plus bas.
+2. **Variables de modèle** : des valeurs pour les repères `${nom}`, proposées chaque fois qu'un message ou une URL utilise le même nom.
+3. **Actualiser les listes de services** : à quelle fréquence la liste de services de chaque serveur est téléchargée de nouveau, discrètement, pendant que l'application est ouverte.
+4. **Apparence et Langue** : clair, sombre ou le réglage du téléphone, et la langue de l'application.
+5. **Sauvegarde et restauration** : tout enregistrer dans un fichier, ou le recharger. Voir plus bas.
+6. **Journaux et diagnostics** : ce que l'application a fait et quand, pour aider quand quelque chose ne va pas. Voir plus bas.
+7. **Notifications de tâches** : quand l'application affiche une notification du téléphone pour un message en cours d'envoi.
+8. **Tâches** :
+   - **Purger l'historique des tâches** : combien de jours de messages envoyés garder.
+   - **Envoi intelligent** : retenir les messages plus lourds, comme les photos, jusqu'à ce que le Wi-Fi soit disponible.
+   - **Délai d'expiration de la tâche** : combien de temps un message peut réessayer avant d'être marqué comme expiré.
+
+</MobileGuideShot>
+
+Plus bas, **Casse d'affichage des étiquettes** affiche les étiquettes en minuscules ou en MAJUSCULES, et **Niveau de journalisation Apprise** règle le niveau de détail que votre serveur renvoie dans un rapport de livraison. Le bas du menu affiche votre version de l'application, avec des liens vers l'aide et les pages légales.
+
+## Serveurs Apprise
+
+Chaque serveur ajouté peut contenir un ou plusieurs identifiants de configuration. Ajoutez autant de serveurs que vous voulez.
+
+<MobileGuideShot name="servers" lang="fr" alt="L'écran Serveurs Apprise avec treize repères numérotés.">
+
+1. **Réordonner** : maintenez la poignée et faites glisser le serveur vers le haut ou le bas. Le tableau de bord suit le même ordre.
+2. **Modifier** (le crayon) : ouvrir le formulaire du serveur. Voir plus bas.
+3. **Retirer** (la corbeille) : supprimer ce serveur de l'application. Voir [Retirer un Serveur](#retirer-un-serveur).
+4. **Replier** : masquer ou afficher les identifiants de configuration de ce serveur.
+5. **Un identifiant de configuration** : touchez l'œil pour afficher ou masquer son nom.
+6. **État** : s'il a répondu à sa dernière vérification, et quand.
+7. **Modifier la configuration** : ouvrir sa configuration. Voir [L'Éditeur de Configuration](/mobile/usage/dashboard/#léditeur-de-configuration).
+8. **URL locales** : les URL gardées sur ce téléphone pour lui.
+9. **Identification** (la silhouette) : un autre nom d'utilisateur ou mot de passe pour cet identifiant de configuration seulement.
+10. **Déplacer** (le dossier) : déplacer la configuration vers un nouvel identifiant de configuration, ou lui donner un nouveau mot de passe.
+11. **Scanner** : ajouter un serveur en scannant le code QR affiché dans la page web de votre Apprise API.
+12. **Afficher tous les identifiants de configuration** : afficher ou masquer tous leurs noms d'un coup.
+13. **Ajouter un serveur** : saisir un nouveau serveur à la main.
+
+</MobileGuideShot>
+
+Tirez la liste des serveurs Apprise vers le bas pour actualiser chaque serveur activé. L'application vérifie de nouveau leur état et leurs capacités, puis recharge leurs identifiants de configuration et leurs services.
+
+### Retirer un Serveur
+
+<MobileGuideShot
+  name="remove-server"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1247}
+  alt="L'écran Serveurs Apprise derrière la question Retirer le serveur ?"
+>
+
+Touchez la corbeille à côté d'un serveur.
+
+- Cela retire le serveur de l'application, avec son identification enregistrée, ses identifiants de configuration, ses URL locales et son historique de tâches.
+- La question indique combien de chacun partiront.
+- Votre serveur Apprise API et ses configurations ne sont pas touchés : vous pourrez l'ajouter de nouveau plus tard.
+
+</MobileGuideShot>
+
+## Le Formulaire Serveur
+
+Touchez **Ajouter un serveur**, ou le crayon à côté d'un serveur, pour ouvrir son formulaire. Chaque champ a un bouton **i** qui l'explique.
+
+<MobileGuideShot name="server-form" lang="fr" alt="Le formulaire Modifier le serveur avec quatorze repères numérotés.">
+
+1. **HTTPS ou HTTP** : HTTPS garde votre identification et vos messages chiffrés en chemin. N'utilisez HTTP que sur un réseau de confiance, comme le Wi-Fi de la maison.
+2. **Nom d'affichage** : un nom convivial affiché dans toute l'application. Vide, l'adresse est utilisée.
+3. **Hôte** : le nom ou l'adresse IP de votre serveur, comme `apprise.example.com`, `192.168.1.10` ou `nas.local`.
+4. **Port** : seulement si votre serveur n'utilise pas le port habituel, comme `8000`.
+5. **Mode d'authentification** (la clé) : **Aucune**, **Nom d'utilisateur/mot de passe** ou **Mot de passe uniquement**, selon ce que demande votre serveur ou votre proxy.
+6. **Mot de passe** : gardé chiffré dans le stockage sécurisé du téléphone. En modification, laissez-le vide pour garder celui déjà enregistré.
+7. **Chemin de base** : pour un serveur derrière un proxy inverse, sur un sous-chemin. Par exemple, `/apprise` fait appeler `/apprise/notify`. Sinon, laissez-le vide.
+8. **Suivre les redirections** : laisser l'application suivre une redirection vers une autre adresse du même serveur, comme `http://` vers `https://`. Désactivé par défaut.
+9. **Lister et Ajouter** : **Lister** demande à votre serveur quels identifiants de configuration il possède, pour choisir parmi eux. **Ajouter** ajoute une ligne vide pour en saisir un.
+10. **Identifiant de configuration** : le `{KEY}` de `/notify/{KEY}` sur votre serveur. Lettres, chiffres, tirets et traits de soulignement.
+11. **Retirer** (la corbeille) : retirer cet identifiant de configuration de l'application. Voir [Retirer un Identifiant de Configuration](#retirer-un-identifiant-de-configuration).
+12. **Vérifier** : essayer le serveur avec le contenu actuel du formulaire, sans enregistrer. Le résultat s'affiche sous le bouton.
+13. **Enregistrer** : garder vos modifications.
+14. **À propos** (le **i**) : une courte explication du champ à côté.
+
+</MobileGuideShot>
+
+### Retirer un Identifiant de Configuration
+
+<MobileGuideShot
+  name="remove-config"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1381}
+  alt="Le formulaire Modifier le serveur derrière la question Retirer l'identifiant de configuration ?, avec sa case Retirer également du serveur Apprise API."
+>
+
+Touchez la corbeille à côté d'un identifiant de configuration dans le formulaire du serveur.
+
+- Case non cochée, l'identifiant de configuration est seulement retiré de la liste de l'application.
+- Cochez **Retirer également du serveur Apprise API** pour supprimer la configuration elle-même de votre serveur, avec chaque URL qu'elle contient. C'est définitif : gardez-en une copie d'abord si vous pourriez la vouloir plus tard.
+
+</MobileGuideShot>
+
+## Sauvegarde et Restauration
+
+<MobileGuideShot name="backup" lang="fr" alt="L'écran Sauvegarde et restauration avec deux repères numérotés.">
+
+1. **Sauvegarder la configuration** : enregistrer vos serveurs, paramètres, modèles et URL locales dans un fichier. Ajoutez un mot de passe pour chiffrer les mots de passe et les URL enregistrés ; sans mot de passe, ils sont laissés de côté.
+2. **Restaurer la configuration** : charger un fichier de sauvegarde. Rien ne change avant que le fichier soit vérifié et que vous confirmiez.
+
+</MobileGuideShot>
+
+Les sauvegardes fonctionnent entre Android et iOS, elles servent donc aussi à passer votre installation sur un nouveau téléphone.
+
+## Journaux et Diagnostics
+
+<MobileGuideShot name="logs" lang="fr" alt="L'écran Journaux et diagnostics avec huit repères numérotés.">
+
+1. **Filtre** : tapez pour trouver les entrées correspondantes.
+2. **Début et Fin** : seulement les entrées entre deux moments.
+3. **Afficher** : seulement certains niveaux, comme les erreurs et les avertissements.
+4. **Flèches des jours** : reculer ou avancer d'un jour.
+5. **Tri** : le plus récent ou le plus ancien d'abord.
+6. **Effacer les journaux** (la corbeille) : supprimer chaque entrée. Voir plus bas.
+7. **Enregistrer en CSV** : enregistrer les entrées dans un fichier de tableur.
+8. **Partager** : envoyer un fichier de diagnostic, par exemple pour demander de l'aide.
+
+</MobileGuideShot>
+
+Le journal ne contient jamais de mots de passe ni d'URL privées complètes.
+
+<MobileGuideShot
+  name="clear-logs"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1439}
+  alt="L'écran Journaux et diagnostics derrière la question Effacer tous les journaux ?"
+>
+
+Touchez la corbeille en haut pour effacer le journal. L'application demande d'abord.
+
+</MobileGuideShot>

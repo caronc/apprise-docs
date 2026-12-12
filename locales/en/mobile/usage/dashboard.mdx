@@ -1,0 +1,312 @@
+---
+title: "The Dashboard"
+description: "What every button on the Apprise Mobile Dashboard does: health, tags, the Show layouts, swipe gestures, server shortcuts, the configuration editor, and local URLs."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+The Dashboard lists every service your servers can send to, grouped under each Configuration ID. The colored bar on the left of each group tells the Configuration IDs apart. See [Finding Your Way Around](/mobile/usage/) for a map of the whole screen.
+
+## The Tag Bar
+
+The row of tags at the top of the Dashboard is your quick-send panel. Every tag from every server sits here, so choosing who gets a message takes a tap or two.
+
+<MobileGuideShot name="tagbar" lang="en" kind="crop" width={1000} height={1042} alt="The tag bar at the top of the Dashboard with two tags picked, and the Inclusive and Specific choice below it.">
+
+1. **ALL**: pick every service on every server.
+2. **A picked tag**: tap a tag to pick every service that has it, on every server. Tap it again to let it go.
+3. **Another tag**: pick as many as you like.
+4. **Inclusive or Specific**: shows once two or more tags are picked. **Inclusive** sends to services with any of them; **Specific** only to services that have them all.
+5. **Show**: change how the list below is laid out. See [Grouping the List](#grouping-the-list).
+6. **Matching services**: every service your choice reaches lights up, with its picked tags ticked.
+
+</MobileGuideShot>
+
+- Hold a tag to give it a display name and color. See [Tag Names and Colors](#tag-names-and-colors).
+- To pick just one service instead, tap its card in the list.
+- The **Send** button then opens the message screen with your choice already filled in. See [Sending Messages](/mobile/usage/sending/).
+- In the **By Tag** layout the bar is hidden, since every tag is already a card of its own.
+
+## Buttons on Each Configuration ID
+
+Each Configuration ID has a header, with its services listed below it. This example is an unlocked configuration on a server that allows both stored configurations and one-off URLs.
+
+<MobileGuideShot name="header-buttons" lang="en" kind="crop" width={1000} height={461} alt="A Configuration ID header and its first service, with the name, edit button, local URLs button, health line, service name, and tags marked.">
+
+1. **Name and address**: the name you gave this Configuration ID and the server it lives on. Hold it to copy the address of its page on your Apprise API server.
+2. **Edit** (the pencil): open the [configuration editor](#the-configuration-editor) to read or change the configuration stored on the server.
+3. **Local URLs** (the list): open the [Local URLs](#local-urls) kept on your phone for this Configuration ID.
+4. **Health**: whether the server answered the last check, and when that was. Tap it to check again now.
+5. **A service**: tap it to pick it for your next message. Hold it to copy its full URL. Swipe it to the right to send to it alone.
+6. **Its tags**: tap a tag to pick every service that has it. Hold a tag to give it a display name.
+
+</MobileGuideShot>
+
+The capability buttons in the header depend on what the server allows. **Edit** and **Local Tags** use the same position and never appear together. **Local URLs** is independent, so it can appear beside either one.
+
+### Edit Configuration
+
+The pencil appears when the server allows stored configurations and the selected configuration is not locked. It disappears when stored configurations are disabled or a configuration lock is detected.
+
+### Local Tags
+
+When the app detects a configuration lock, the Local Tags button replaces the pencil. The app cannot read the URLs or tags inside a locked configuration, so Local Tags lets you list the tag names that this Configuration ID accepts.
+
+<MobileGuideShot name="header-locked" lang="en" kind="crop" width={1000} height={411} alt="A locked Configuration ID header with the Local Tags button in place of Edit and the separate Local URLs button beside it.">
+
+1. **Name and address**: the locked Configuration ID and the server it belongs to.
+2. **Local Tags** (the tag): manage the tag names kept on your phone for this locked Configuration ID. This button replaces **Edit**; the two are never shown together.
+3. **Local URLs** (the list): manage one-off URLs kept on your phone. It is shown here because this server still allows stateless, one-off URLs.
+
+</MobileGuideShot>
+
+### Local URLs
+
+The list button appears only when the server allows stateless, one-off URLs. It is absent when stateless mode is disabled, regardless of whether the other button is **Edit** or **Local Tags**.
+
+If neither stored configurations nor one-off URLs is usable, a warning triangle replaces these actions. Tap it for the reason; the server administrator needs to correct the server configuration.
+
+Pull down on the Dashboard to refresh every enabled server that is not currently sending a message. The app checks each server's health and capabilities again, then reloads its Configuration IDs and services.
+
+## Grouping the List
+
+<MobileGuideShot
+  name="show-menu"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={878}
+  alt="The Show menu open, with All, By Tag, Targets, and By Configuration."
+>
+
+Tap **Show** under the tags to change how the list is laid out.
+
+- Pick a tab below to see each layout.
+
+</MobileGuideShot>
+
+<Tabs>
+
+<TabItem label="All">
+
+<MobileGuideShot name="view-all" lang="en" alt="The Dashboard showing All: Configuration ID headers with their services below.">
+
+**All** lists every service under its Configuration ID header. This is where the Dashboard starts.
+
+- Tap a service to pick it for your next message.
+- Swipe a service right to [send to it alone](#sending-to-a-single-service).
+- Swipe a header left to [switch that Configuration ID off](#switching-a-configuration-id-off-and-on), or right for its [shortcuts](#server-shortcuts).
+- Hold a service to copy its full URL.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="By Tag">
+
+<MobileGuideShot name="view-by-tag" lang="en" alt="The Dashboard showing By Tag: one group for each tag.">
+
+**By Tag** gives each tag its own card, with every server's services that carry it, so you can see who each tag reaches.
+
+- Tap a card to open or close it. The button at the top opens or closes them all.
+- Swipe a tag right to start a message to everyone with that tag.
+- Hold a tag to give it a [display name and color](#tag-names-and-colors).
+- On a tablet, closed tag cards sit two to a row.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Targets">
+
+<MobileGuideShot name="view-targets" lang="en" alt="The Dashboard showing Targets: one list of services without headers.">
+
+**Targets** is one plain list of services, without the headers.
+
+- Handy when you have only a few services.
+- Type in the filter box at the top to find a service by name.
+- Tap, hold, and swipe work the same as in **All**.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="By Configuration">
+
+<MobileGuideShot name="view-by-config" lang="en" alt="The Dashboard showing By Configuration: only the Configuration ID headers.">
+
+**By Configuration** shows only the Configuration ID headers.
+
+- Hold a header and drag it to change the order your Configuration IDs show in everywhere else.
+- A quick way to see every server's health at a glance.
+- Swipe a header the same ways as in **All**.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+## Sending to a Single Service
+
+<MobileGuideShot
+  name="swipe-send"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={606}
+  alt="A service held mid-swipe to the right, showing the send arrow."
+>
+
+Swipe a service to the right and let go to send to it alone, without writing a full message first.
+
+- Only that one service gets it, whatever tags it shares with others.
+- If your server keeps its configuration but does not accept one-off URLs, the app says so and suggests sending by tag instead.
+
+</MobileGuideShot>
+
+## Switching a Configuration ID Off and On
+
+<MobileGuideShot
+  name="server-off"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={522}
+  alt="A Configuration ID header held mid-swipe to the left, showing the power button."
+>
+
+Swipe a Configuration ID's header to the left and let go to switch it off.
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="server-disabled"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={422}
+  alt="A switched-off Configuration ID header, greyed out and marked Disabled."
+>
+
+It turns grey and says **Disabled**.
+
+- Its services are left out of sends, health checks, and refreshes.
+- Swipe it to the left again to switch it back on.
+- Handy for a server you only use some of the time, such as one at a cottage.
+
+</MobileGuideShot>
+
+## Server Shortcuts
+
+<MobileGuideShot
+  name="server-panel"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={522}
+  alt="The shortcuts behind a Configuration ID header."
+>
+
+Swipe a Configuration ID's header to the right to uncover its shortcuts.
+
+- They stay open until you slide the header back.
+- Each one is explained below.
+
+</MobileGuideShot>
+
+<MobileGuideShot name="panel-buttons" lang="en" kind="crop" width={1000} height={260} alt="The four shortcut buttons, numbered: settings, migrate, password, and refresh.">
+
+1. **Settings** (the gear): change the server's address, login, or color. See [Apprise Servers](/mobile/usage/settings/#apprise-servers).
+2. **Migrate**: rename this Configuration ID on the server. Its services move to the new ID.
+3. **Change Password**: change the password that protects this Configuration ID on the server.
+4. **Refresh**: check the server and download its list of services again now.
+
+</MobileGuideShot>
+
+**Migrate** and **Change Password** only show when the server supports them.
+
+## Tag Names and Colors
+
+Hold any tag on a service card to change how the app shows it.
+
+<MobileGuideShot name="tag-name" lang="en" kind="crop" width={1000} height={856} alt="The Tag Display Name dialog, with its name field and color choices numbered.">
+
+1. **Display Name**: a friendlier name shown in place of the tag. Messages still go out with the real tag. Leave it empty to show the tag as it is.
+2. **Tag Color**: the color of this tag's chips on the Dashboard and when picking who gets a message. **Default** keeps the usual look.
+
+</MobileGuideShot>
+
+## The Configuration Editor
+
+A configuration is the list of service URLs, and their tags, that your Apprise API server keeps under a Configuration ID. Apprise Mobile can read and change it, so you can add a service from your phone without opening the server's web page.
+
+Tap the pencil on a Configuration ID's header on the Dashboard to open its configuration.
+
+<MobileGuideShot name="config-editor" lang="en" alt="The configuration editor with ten numbered marks.">
+
+1. **Synced**: when the configuration was last read from your server.
+2. **Text or YAML**: the two ways Apprise can write a configuration. The highlighted one is in use.
+3. **Convert Format**: rewrite the configuration from one to the other.
+4. **Format** (the wand): tidy up the spacing and indents.
+5. **URL Builder** (the wrench): build a new URL and drop it in at the cursor. See [URL Builder](/mobile/usage/url-builder/).
+6. **Line tools**: add a line below, move a line out or in, undo, and redo.
+7. **Line numbers**: in YAML, tap a number to put the cursor at the end of that line, which helps with long URLs.
+8. **Help**: a short guide to how configurations are written.
+9. **Local URLs**: switch to the URLs kept on this phone for the same Configuration ID.
+10. **Save**: store your changes on the server. Nothing changes on the server until you tap it.
+
+</MobileGuideShot>
+
+Pull down in the editor to read this Configuration ID from the server again. This refreshes only the configuration you are editing. If you have unsaved changes, the app asks before replacing them with the server's copy.
+
+Saving replaces the whole configuration on your server with what is in the editor. To remove one service, delete its line and tap **Save**. If your server is set to lock its configurations, the app says so and cannot open them.
+
+## Local URLs
+
+A local URL is a service URL kept only on your phone. Messages to it still go through your server, but the server does not store it. This is useful for a service only you use, such as a notification to your own phone.
+
+Tap the list icon on a Configuration ID's header on the Dashboard to open its local URLs.
+
+<MobileGuideShot name="local-urls" lang="en" alt="The Local URLs screen with five numbered marks.">
+
+1. **A local URL**: its title, its URL, and its tags.
+2. **Edit** (the pencil): change it.
+3. **Remove** (the bin): delete it from this phone.
+4. **Configuration** (the page icon): switch to the server's configuration for the same Configuration ID.
+5. **Add** (the plus): add a new local URL.
+
+</MobileGuideShot>
+
+### Adding a Local URL
+
+<MobileGuideShot name="local-url-add" lang="en" alt="The Add Apprise URL window with five numbered marks.">
+
+1. **Title**: optional. A name to recognise it by on the Dashboard.
+2. **Apprise URL**: the service URL, such as `ntfys://my-topic`.
+3. **URL Builder**: fill in the URL from a form instead of typing it.
+4. **Tags**: optional, separated by commas. Tags let you send to it by tag, along with your server's services.
+5. **Create**: save it on this phone.
+
+</MobileGuideShot>
+
+Local URLs are included in backups. See [Settings](/mobile/usage/settings/#backup-and-restore).
+
+<MobileGuideShot
+  name="remove-local-url"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1234}
+  alt="The Local URLs screen behind a Remove this local URL? question."
+>
+
+Tap the bin beside a local URL to remove it.
+
+- This deletes it from your phone only.
+- Your server's own configuration is not touched.
+
+</MobileGuideShot>

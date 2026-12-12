@@ -11,7 +11,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 **Le conteneur Docker Apprise API utilise-t-il plus de RAM ou de mémoire que prévu ?**
 Le tableau ci-dessous associe votre niveau d'utilisation aux réglages adaptés. Pour la plupart des déploiements personnels et hobbyistes, quelques variables d'environnement suffisent.
 
-## Référence rapide
+## Référence Rapide
 
 | Profil         | Notifications quotidiennes | `APPRISE_WORKER_COUNT` | `APPRISE_WORKER_MAX_REQUESTS` | RAM attendue |
 | :------------- | :------------------------: | :--------------------: | :---------------------------: | :----------: |
@@ -27,7 +27,7 @@ Ces chiffres n'incluent pas le planificateur de rappels. Ajoutez son propre tota
 `APPRISE_WORKER_COUNT=1` avec `APPRISE_WORKER_MAX_REQUESTS=50` permet de garder une consommation mémoire faible. **~150–180 MB est le minimum réaliste** pour cette pile, hors planificateur de rappels : c'est le coût fixe d'exécution de Python, Django et de la suite complète de plugins Apprise, et ce plancher ne peut pas être réduit davantage par du simple tuning.
 :::
 
-## Appliquer ces réglages
+## Appliquer Ces Réglages
 
 Voici un exemple de la manière dont vous pouvez appliquer ces paramètres à votre déploiement. Choisissez l'onglet correspondant à votre configuration.
 
@@ -70,7 +70,7 @@ Si le conteneur atteint sa limite mémoire, Docker le termine avec une erreur d'
   </TabItem>
 </Tabs>
 
-## Pourquoi ~150 MB est le minimum ?
+## Pourquoi ~150 MB est le Minimum ?
 
 Le conteneur exécute ces processus :
 
@@ -85,7 +85,7 @@ Le worker est le principal poste de dépense. Apprise charge **les {/_ SERVICES:
 
 Le nombre de workers par défaut vaut `(2 × nombre de cœurs CPU) + 1`. Sur une machine à 2 cœurs, cela fait **5 workers**, ce qui peut pousser l'utilisation mémoire à 700 MB ou plus avant même l'envoi d'une seule notification. Réduire à `APPRISE_WORKER_COUNT=1` est le levier le plus efficace.
 
-## Pourquoi la mémoire augmente-t-elle avec le temps ?
+## Pourquoi la Mémoire Augmente-t-elle avec le Temps ?
 
 L'allocateur interne de Python conserve une partie de la mémoire libérée au lieu de la rendre immédiatement au système d'exploitation. C'est normal, pas forcément une fuite. La mémoire n'est complètement relâchée que lorsqu'un worker **redémarre**.
 
@@ -114,7 +114,7 @@ Les [rappels](../../api/endpoints/#rappels) sont envoyés par un processus de pl
 
 Le jitter n'affecte pas l'usage mémoire ; seuls `APPRISE_WORKER_COUNT` et `APPRISE_WORKER_MAX_REQUESTS` ont un impact direct.
 
-## Variables d'environnement liées
+## Variables d'Environnement Liées
 
 | Variable                             |     Défaut     | Description                                                                                      |
 | :----------------------------------- | :------------: | :----------------------------------------------------------------------------------------------- |
@@ -126,7 +126,7 @@ Le jitter n'affecte pas l'usage mémoire ; seuls `APPRISE_WORKER_COUNT` et `APPR
 
 Consultez la [référence des variables d'environnement](../../api/reference/environment/) pour la liste complète.
 
-## Avancé : réduire davantage la mémoire avec le filtrage de services
+## Avancé : Réduire Davantage la Mémoire avec le Filtrage de Services
 
 Si vous n'utilisez qu'un petit ensemble de services de notification, vous pouvez récupérer encore un peu de mémoire en indiquant à l'API quels services vous utilisez réellement. L'API Apprise évincera alors au démarrage les bibliothèques optionnelles utilisées exclusivement par les plugins désactivés.
 

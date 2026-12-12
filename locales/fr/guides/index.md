@@ -18,7 +18,7 @@ Si vous cherchez des references, des API ou la syntaxe de configuration, consult
 
 - **[Transformer le Courrier Système en Notifications](./system-mail/)** : envoyez le courrier que votre serveur Linux écrit à `root` (sortie de cron, rapports de mises à jour, alertes disque et RAID) vers l'un des <!-- SERVICES:COUNT --> services pris en charge.
 
-## Développer cette Section
+## Développer Cette Section
 
 La section Guides s'etoffera avec le temps pour couvrir davantage de plateformes et de cas d'usage, comme :
 

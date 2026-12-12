@@ -1,0 +1,268 @@
+---
+title: "Reminders"
+description: "Write a message now and let your Apprise API server send it later with Apprise Mobile: once, on a repeating schedule, or on a public holiday."
+sidebar:
+  label: "Reminders"
+  order: 5
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+A reminder is a message you write now and your Apprise API server sends later. It can go out once, on a repeating schedule (every day, every second Tuesday, the first of each month), or on a public holiday every year.
+
+Reminders live on your server, not on your phone. Once one is saved, the server sends it on time even when your phone is switched off. See [What Your Server Needs](#what-your-server-needs) if the Reminders screen says they are not available.
+
+## The Reminders Screen
+
+Tap **Reminders** in the bottom bar. Both views list the reminders from every server together. Pick a tab to see each one.
+
+<Tabs>
+
+<TabItem label="Agenda">
+
+<MobileGuideShot name="reminders" lang="en" alt="The Reminders screen in the Agenda view, with eight numbered marks.">
+
+1. **Agenda or All**: a calendar of the month, or one card per reminder.
+2. **The month**: the arrows move between months, and **Today** comes back to this one.
+3. **A day**: a dot marks each day with something due. Tap a day to list only that day, and tap it again to see the whole month. **Schedule** then starts the new reminder on that day.
+4. **One time it is sent**: the loop icon marks a reminder that repeats. Tap it to change it.
+5. **How it went**: Sent, Failed, or Not sent, once that time has passed.
+6. **Where it lives**: the Configuration ID the reminder is saved on.
+7. **Menu**: change, pause, copy, or delete it. See [The Reminder Menu](#the-reminder-menu).
+8. **Schedule**: write a new reminder.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="All">
+
+<MobileGuideShot name="reminders-all" lang="en" alt="The Reminders screen in the All view, with eight numbered marks.">
+
+1. **A reminder**: its name and the Configuration ID it is saved on. Tap it to change it.
+2. **Status**: Active, Paused, or Finished. Finished reminders stay here until you delete them.
+3. **How it repeats**: once, or how often, with the time zone it follows.
+4. **Next**: when your server sends it next.
+5. **Last time**: when it was last sent, or why that time was skipped.
+6. **Its tags**: who it goes to.
+7. **Menu**: change, pause, copy, or delete it.
+8. **Schedule**: write a new reminder.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+Paused reminders show faded in both views. Reminders are kept on your phone once downloaded, so the screen opens straight away and still shows them when you are offline. They are downloaded again on the same schedule as the Dashboard (**Refresh Service Lists** in Settings), and after you change one in the app. Pull down on either view to download every available Configuration ID's reminders again for the month currently shown.
+
+### Swipe Shortcuts
+
+<Tabs>
+
+<TabItem label="Swipe Right">
+
+<MobileGuideShot
+  name="reminder-swipe-send"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={545}
+  alt="A reminder card held mid-swipe to the right, showing the send arrow."
+>
+
+Swipe a reminder to the right to send it now.
+
+- When it is next due does not change.
+- A notice says it is sending, then how it went.
+- Swiping again before it finishes does not send it twice.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Swipe Left">
+
+<MobileGuideShot
+  name="reminder-swipe-pause"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={545}
+  alt="A reminder card held mid-swipe to the left, showing the pause button."
+>
+
+Swipe a reminder to the left to pause it.
+
+- Your server stops sending it, without deleting it.
+- Paused reminders show faded in both views.
+- Swipe it to the left again to resume it.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+## Writing a Reminder
+
+Tap **Schedule** on the Reminders screen. The message screen opens with its **Reminder** section already switched on. You can also switch it on yourself whenever you write a message: the **Send** button becomes **Schedule**, and nothing is sent now.
+
+<MobileGuideShot name="reminder-new" lang="en" alt="The Compose Reminder screen with nine numbered marks, from the Reminder switch to the Schedule button.">
+
+1. **Reminder**: switch it on to save the message for later instead of sending it.
+2. **Where it is saved**: a reminder belongs to one Configuration ID. When your message goes to more than one, a reminder is saved on each, and they are listed here.
+3. **Name**: what it is called in your lists. Left empty, the title or the first line of the message is used.
+4. **Send on**: a date you pick, or a [public holiday](#holidays).
+5. **Time zone**: the zone the date and time are read in. It starts as the one you last picked, or else your phone's.
+6. **Date and time**: when it is sent. A new reminder starts at the next full hour that is more than 15 minutes away.
+7. **Make recurring**: switch on to [repeat it](#repeating-reminders).
+8. **Upcoming**: the next times your server will send it. It updates as you change the fields.
+9. **Schedule**: save the reminder on your server.
+
+</MobileGuideShot>
+
+When the clocks go forward, a time that is skipped (02:30, say) is sent once they have (03:30). When they go back, a time that happens twice is sent the first time.
+
+## Repeating Reminders
+
+Switch on **Make recurring**, and the date becomes the day it **Starts**. It can be left as **Today**.
+
+<MobileGuideShot name="reminder-recurring" lang="en" alt="The repeat fields of a reminder with seven numbered marks.">
+
+1. **Make recurring**: repeat this reminder.
+2. **Ends**: an optional last day.
+3. **Every**: how often it repeats, for example every 2 weeks. Choose **Custom (crontab)** to type your own five-part crontab rule.
+4. **Drift**: moves every time a little later, or earlier with a minus sign. For example, `-1` week sends a holiday reminder a week before the day.
+5. **Days**: keep it to the weekdays you pick. **All**, **None**, and **Invert** change them all at once.
+6. **Months**: keep it to the months you pick.
+7. **Upcoming**: the next times it will be sent, so you can check the schedule does what you meant.
+
+</MobileGuideShot>
+
+## Holidays
+
+Set **Send on** to **A holiday** to send it on a public holiday, every year or just once.
+
+<MobileGuideShot name="reminder-holiday" lang="en" alt="A reminder set to send on a holiday, with six numbered marks.">
+
+1. **Send on**: **A holiday**.
+2. **Time zone**: the zone its time is read in.
+3. **Country**: whose holidays to list. No location is used.
+4. **Region**: optional, for holidays kept only in part of a country.
+5. **Holiday**: each one is listed with its next date.
+6. **Year and time**: the holiday sets the day. Use the arrows to choose the year it starts, and pick the time it is sent. It starts at 09:00.
+
+</MobileGuideShot>
+
+With **Make recurring** switched on, it is sent on that holiday every year. Add a **Drift** to send it a little before or after.
+
+## Changing a Reminder
+
+Tap a reminder to change it. In the Agenda, tapping one time of a repeating reminder asks which you mean.
+
+<MobileGuideShot name="reminder-choice" lang="en" kind="crop" width={1000} height={591} alt="The Change which? question with This Time and Whole Series numbered.">
+
+1. **This Time**: change only this one time. The rest of the series stays as it is.
+2. **Whole Series**: change every time it repeats.
+
+</MobileGuideShot>
+
+The reminder opens on the same screen you write messages on. Anything you were writing before is put aside and comes back once you save or cancel.
+
+<MobileGuideShot name="reminder-edit" lang="en" alt="The Edit Reminder screen with nine numbered marks.">
+
+1. **Edit Reminder**: changes are saved to this reminder on its server.
+2. **What you are changing**: the whole series, or one time.
+3. **Targets**: who it goes to. Only its own Configuration ID's tags, URLs, and Local URLs are listed. A URL only the reminder holds (one added on the Apprise API web page, say) is marked **Only in this reminder**. Changing these changes only the reminder.
+4. **Attachments**: files and web addresses saved with the reminder are listed by name and marked **Saved with the reminder**. Nothing is downloaded to show them. Remove any, or add new ones, which upload when you tap **Save**.
+5. **Duplicate**: start a new reminder copied from this one.
+6. **Delete**: remove it from your server. See [Deleting a Reminder](#deleting-a-reminder).
+7. **Reminder**: locked on while you change a saved reminder.
+8. **Cancel**: leave without saving.
+9. **Save**: store your changes on the server.
+
+</MobileGuideShot>
+
+- **Untagged services**: a reminder with URLs of its own and no tags shows **Also send to untagged services**, which sends it to the Configuration ID's untagged services as well.
+- **Dates**: the start date can be any date, even one in the past, so an older reminder can be opened and saved as it is. A one-off whose time has passed is not sent, and a repeating one carries on from its next time. The end date can't be earlier than the start.
+
+### The Reminder Menu
+
+Every reminder has a menu beside it.
+
+<MobileGuideShot name="reminder-menu" lang="en" kind="crop" width={1000} height={817} alt="A reminder's menu open, with its button and five choices numbered.">
+
+1. **Menu**: open the choices for this reminder.
+2. **Edit**: change the message, its targets, or its schedule.
+3. **Pause** or **Resume**: stop it from being sent for now, without deleting it.
+4. **Duplicate**: start a new reminder copied from this one.
+5. **Delete Entry**: in the Agenda, skip just this one time of a repeating reminder. The rest keeps repeating.
+6. **Delete Series**: delete a repeating reminder and every time it would be sent.
+
+</MobileGuideShot>
+
+## Deleting a Reminder
+
+<MobileGuideShot
+  name="remove-reminder"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1294}
+  alt="An open reminder behind a Delete this series? question."
+>
+
+Open the reminder and tap the bin at the top, or use **Delete Series** in its menu.
+
+- Reminders live on your server, so deleting one removes it there.
+- It will not be sent again.
+- To skip one time of a repeating reminder instead, use **Delete Entry** in the Agenda.
+
+</MobileGuideShot>
+
+## Sending to Several Servers
+
+A reminder belongs to one Configuration ID on one server. When your message is addressed to more than one, Apprise Mobile saves a reminder on each of them, and the Reminder section lists them before you schedule.
+
+- Reminders with the same message on several Configuration IDs show as one, marked **Saved on 2 configurations**. Changing it changes every copy.
+- Taking away the targets of one Configuration ID removes its copy when you save.
+- URLs you picked one at a time are saved with the reminder on their own server only. They are never copied to another server.
+- A server that does not keep URLs with reminders leaves its picked URLs out, and the Reminder section tells you which ones.
+
+## Scheduling Without a Connection
+
+Scheduling works the same way as sending. Each scheduled message is listed in [Tasks](/mobile/usage/tasks/), marked with an alarm, and reports whether each server saved its reminder.
+
+When a server can't be reached (no network, or the server is down), the reminder waits and is saved as soon as the server answers again, just like a message waiting to be delivered. You can carry on working while it waits, and follow it under **Queued** in Tasks. The Reminders screen says how many reminders are still waiting.
+
+Opening a scheduled task offers **Schedule Again**, which reopens the message with the same schedule.
+
+## Reminding Yourself of a Sent Message
+
+Open a message you already sent from **Tasks** and tap the alarm button at the top. The message opens again, addressed the same way, with its Reminder section switched on. Pick when it should be sent and tap **Schedule**.
+
+## When a Server Can't Be Reached
+
+A reminder whose server can't be reached right now can't be changed. Its card shows faded, and tapping its menu explains why. Reminders on servers that answer stay as they are.
+
+- A server that answers with an error (for example, it refuses the login) is named in a notice at the top.
+- With no network at all (in airplane mode, say), no server is asked and no notice shows. Every reminder shows faded, as loaded previously.
+- Once your phone is back online, they load again by themselves while the Reminders screen is open.
+
+## What Your Server Needs
+
+Reminders appear in Apprise Mobile only for a server that offers them:
+
+- An Apprise API version with reminders, with reminders turned on (`APPRISE_REMINDER_ENABLED`, on by default) and stateful mode available.
+- The reminder scheduler running on the server. When it is stopped, reminders can still be saved, and the app warns you that they won't be sent until it runs again.
+- If authentication is enabled, an administrator login or a configuration login with **user** access.
+
+Apprise Mobile checks this for each of your Configuration IDs. One that cannot take reminders is simply left out. See [Reminders](/api/endpoints/#reminders) in the Apprise API documentation for the server side.
+
+## Troubleshooting
+
+- **The Reminders screen says reminders aren't available.** Make sure your server supports reminders and has them turned on. If authentication is enabled, check that your login has access. Then pull down to refresh.
+- **A server shows a warning that its scheduler isn't running.** Reminders are saved but not sent. Start the scheduler on that server.
+- **The Upcoming list shows an error.** The server could not work out times for the schedule as entered, for example an end date before the start. Adjust the fields named in the message.

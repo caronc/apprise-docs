@@ -1,0 +1,124 @@
+---
+title: "Générateur d'URL"
+description: "Trouver le générateur d'URL dans Apprise Mobile et l'utiliser pour composer une URL Apprise valide pour tout service pris en charge par votre serveur."
+sidebar:
+  order: 7
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Chaque service vers lequel Apprise envoie est décrit par une URL, comme `ntfys://mon-sujet` ou `discord://webhook_id/webhook_token`. Le générateur d'URL demande chaque partie dans des champs simples et assemble l'URL pour vous, sans avoir à retenir comment chaque service l'écrit.
+
+La liste des services et de leurs champs vient de votre propre serveur Apprise API, elle correspond donc toujours à ce que votre serveur sait faire.
+
+## Où le Trouver
+
+Le générateur d'URL s'ouvre depuis trois endroits. Ce que vous faites de l'URL terminée dépend de l'endroit d'où vous partez.
+
+<MobileGuideShot
+  name="where-dashboard"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={354}
+  alt="Le haut du tableau de bord, avec la clé entourée."
+>
+
+Depuis la clé du tableau de bord, composez une URL et copiez-la, pour l'utiliser n'importe où.
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="where-editor"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={436}
+  alt="La barre d'outils de l'éditeur de configuration, avec le bouton Générateur d'URL entouré."
+>
+
+Depuis l'éditeur de configuration, **Enregistrer l'URL** écrit la nouvelle URL dans votre configuration, sur la ligne où se trouvait le curseur.
+
+- Si cette ligne contient déjà une URL, le générateur l'ouvre pour que vous la modifiiez.
+- Voir [L'Éditeur de Configuration](/mobile/usage/dashboard/#léditeur-de-configuration).
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="where-local"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1295}
+  alt="La fenêtre Ajouter une URL Apprise, avec le bouton Générateur d'URL entouré."
+>
+
+En ajoutant ou en modifiant une URL locale, **Enregistrer l'URL** remplit le champ URL de cette fenêtre. Si le champ contient déjà une URL, le générateur l'ouvre pour la modifier.
+
+</MobileGuideShot>
+
+## Choisir un Service
+
+<MobileGuideShot name="builder-services" lang="fr" alt="Générateur d'URL : Services, avec cinq repères numérotés.">
+
+1. **Serveur** : quelle liste de services utiliser, quand vous avez plusieurs serveurs.
+2. **Dernière mise à jour** : quand la liste a été téléchargée. Tirez la liste vers le bas pour la télécharger de nouveau.
+3. **Rechercher des services** : tapez un nom, comme « ntfy » ou « telegram ».
+4. **Un service** : son nom et les préfixes d'URL qu'il utilise. Un cadenas fermé indique une connexion sécurisée (chiffrée), un cadenas ouvert non.
+5. **Son origine** : un service intégré à Apprise, ou un module ajouté à votre serveur.
+
+</MobileGuideShot>
+
+Tirez n'importe où dans la liste des services vers le bas pour télécharger de nouveau le catalogue complet des services et des modules d'extension du serveur sélectionné. Cette actualisation n'efface pas votre recherche et ne change aucun champ d'URL déjà rempli.
+
+## Le Remplir
+
+Touchez un service pour ouvrir son formulaire. Un champ marqué `*` est obligatoire ; les autres sont facultatifs.
+
+<MobileGuideShot name="builder-setup" lang="fr" alt="Générateur d'URL : Configuration pour ntfy, avec dix repères numérotés.">
+
+1. **Changer de service** : revenir à la liste pour en choisir un autre.
+2. **Guide de configuration Apprise** et **Site du service** : la page de ce service sur appriseit.com, et le site du service lui-même, pour obtenir jetons et clés.
+3. **Sécurisé** : utiliser la version chiffrée du service quand il propose les deux.
+4. **Modèle** : la forme de l'URL. Certains services s'écrivent de plusieurs façons ; choisissez celle qui correspond à ce que vous avez.
+5. **Obligatoire** : combien de champs obligatoires sont déjà remplis.
+6. **Un champ** : tapez la valeur ici. Touchez l'œil à côté d'un mot de passe pour voir ce que vous avez tapé.
+7. **Aperçu** : l'URL telle qu'elle est. Les mots de passe et les clés sont masqués.
+8. **Afficher ou masquer** (l'œil) : montrer tout l'aperçu, ou le replier.
+9. **Copier** : copier l'URL terminée, avec ses vraies valeurs, pour la coller ailleurs.
+10. **Enregistrer l'URL** : placer l'URL dans votre configuration ou votre URL locale. Ne s'affiche que si vous avez ouvert le générateur depuis l'un d'eux.
+
+</MobileGuideShot>
+
+**Options** et **Options avancées**, plus bas, contiennent les réglages dont un service n'a besoin que de temps en temps, comme une priorité ou un mode de livraison. Laissez-les vides pour garder les valeurs par défaut du service.
+
+## Ouvrir une URL Existante
+
+Le générateur d'URL fonctionne aussi dans l'autre sens : donnez-lui une URL Apprise existante, et il ouvre le formulaire du service correspondant avec les champs déjà remplis.
+
+- Dans l'éditeur de configuration, placez le curseur sur une ligne contenant une URL. La clé est mise en évidence pour montrer qu'elle modifiera cette URL ; touchez-la pour charger la ligne dans le générateur. Maintenez plutôt la clé pour commencer une nouvelle URL.
+- Pour une URL locale, ouvrez-la avec son crayon, puis touchez **Générateur d'URL**. L'URL actuelle est chargée depuis le champ.
+- Le générateur reconnaît le service, le modèle, les champs, les options et les options avancées de l'URL lorsque le serveur les prend en charge. Avec un serveur plus ancien, il lit l'URL au mieux.
+- Les mots de passe, jetons et autres valeurs secrètes sont chargés dans leurs champs, mais restent masqués dans l'aperçu jusqu'à ce que vous choisissiez de les afficher.
+- **Enregistrer l'URL** remet l'URL modifiée dans la même ligne de configuration ou le même champ d'URL locale. La configuration ou l'URL locale elle-même n'est enregistrée qu'après avoir utilisé l'action **Enregistrer** de son écran.
+
+Si le serveur ne reconnaît pas le service de l'URL, le générateur vous laisse dans la liste des services et explique ce qu'il n'a pas pu ouvrir. L'URL d'origine n'est pas remplacée silencieusement.
+
+## Après l'Enregistrement
+
+<MobileGuideShot
+  name="builder-inserted"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={2061}
+  alt="L'éditeur de configuration avec la nouvelle URL à la ligne 16, Modifications non enregistrées en bas, et le bouton Enregistrer."
+>
+
+Depuis l'éditeur de configuration, la nouvelle URL arrive sur sa propre ligne.
+
+- Elle n'est enregistrée sur votre serveur qu'après avoir touché **Enregistrer**.
+- Ajoutez d'abord ses étiquettes dans l'éditeur, si elle en a besoin.
+- Si vous partez sans enregistrer, l'application demande s'il faut garder ou abandonner vos modifications.
+
+</MobileGuideShot>

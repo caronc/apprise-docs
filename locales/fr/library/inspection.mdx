@@ -9,7 +9,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Apprise inclut un petit ensemble d'utilitaires d'inspection qui permettent à votre application de découvrir ce qui est pris en charge à l'exécution et de capturer une sortie de diagnostic sans reprendre la configuration globale de journalisation. Les points d'entrée les plus importants sont `Apprise.details()` et `Apprise.json()`, conçus pour des outils dynamiques comme les générateurs d'URL, les assistants de configuration, les interfaces d'administration et les pipelines de validation.
 
-## Inspecter les capacités
+## Inspecter les Capacités
 
 Les deux méthodes renvoient les mêmes données : la version d'Apprise, la configuration `AppriseAsset` active (icônes, thèmes, masques) et tous les schémas (plugins) connus d'Apprise, y compris les modèles de construction d'URL et les métadonnées de jetons permettant de construire dynamiquement une URL Apprise correcte. La différence se situe au niveau du type de retour : `details()` renvoie un dictionnaire Python brut, tandis que `json()` renvoie une chaîne JSON sérialisée (ou écrit dans un fichier).
 
@@ -28,7 +28,7 @@ apobj.details(
 )
 ```
 
-### Utilisation de base de details()
+### Utilisation de Base de details()
 
 ```python
 import apprise
@@ -40,7 +40,7 @@ apobj = apprise.Apprise()
 info: dict = apobj.details()
 ```
 
-### details() avec plugins désactivés
+### details() avec Plugins Désactivés
 
 Certains schémas peuvent être présents mais inutilisables parce que des dépendances optionnelles manquent. Si vous construisez une interface, vous voudrez généralement les afficher comme « disponibles, mais actuellement désactivés », avec la raison correspondante. Cette raison peut venir de paquets non installés, de l'environnement ou d'une désactivation manuelle par un administrateur. Par défaut `show_disabled=False`, donc pour voir cette liste il faut l'activer explicitement.
 
@@ -74,7 +74,7 @@ apobj.json(
 )
 ```
 
-### Utilisation de base de json()
+### Utilisation de Base de json()
 
 Sans argument `path`, `json()` renvoie le JSON sérialisé sous forme de `str` :
 
@@ -91,7 +91,7 @@ payload: str = apobj.json()
 payload: str = apobj.json(indent=2)
 ```
 
-### json() avec plugins désactivés
+### json() avec Plugins Désactivés
 
 Comme pour `details()`, passez `show_disabled=True` pour inclure les services existants mais actuellement indisponibles :
 
@@ -104,7 +104,7 @@ apobj = apprise.Apprise()
 payload: str = apobj.json(show_disabled=True)
 ```
 
-### Écrire le JSON dans un fichier
+### Écrire le JSON dans un Fichier
 
 Passez `path` pour écrire directement le résultat sur disque. En cas de succès, la méthode renvoie `True`; sinon (problème de permission, disque plein, etc.), elle journalise l'erreur et renvoie `False`.
 
@@ -118,7 +118,7 @@ if not ok:
     print("Échec de l'écriture des détails, consultez les logs pour connaître la raison")
 ```
 
-### Inclure dépendances et plugins désactivés
+### Inclure Dépendances et Plugins Désactivés
 
 ```python
 import apprise
@@ -136,13 +136,13 @@ payload: str = apobj.json(
 </TabItem>
 </Tabs>
 
-## Comprendre la structure renvoyée
+## Comprendre la Structure Renvoyée
 
 :::note
 `details()` peut contenir des types Python tels que `datetime`, `bytes`, `set` et `tuple` que le `json.dumps()` standard ne sait pas sérialiser. Utilisez `Apprise.json()` (décrit ci-dessus) lorsque vous avez besoin d'une sortie JSON : il utilise `AppriseJSONEncoder` en interne pour gérer correctement ces types. Si vous appelez directement `json.dumps(apobj.details())`, vous pouvez rencontrer un `TypeError` avec certains plugins.
 :::
 
-### Clés de premier niveau
+### Clés de Premier Niveau
 
 Vous pouvez vous attendre à trouver ces clés de premier niveau :
 
@@ -191,7 +191,7 @@ La partie « construction d'URL » est générée par l'assistant d'inspection `
 
 Les modèles proviennent directement de l'attribut `templates` de chaque plugin.
 
-### Métadonnées de jetons
+### Métadonnées de Jetons
 
 La partie la plus utile des détails de schéma réside dans les métadonnées des jetons. Apprise génère une structure cohérente et prévisible, même lorsque des plugins omettent des champs optionnels. Cette normalisation est gérée en interne pour que les outils clients puissent compter sur des clés stables.
 
@@ -201,11 +201,11 @@ Les jetons sont répartis en trois groupes :
 - `args` : arguments de chaîne de requête (options normales du plugin) ;
 - `kwargs` : arguments dynamiques clé/valeur, où l'utilisateur fournit à la fois le nom de l'argument et sa valeur.
 
-#### Le jeton implicite `schema`
+#### Le Jeton Implicite `schema`
 
 Apprise injecte automatiquement un jeton `schema`, toujours requis. Ses valeurs proviennent des paramètres `secure_protocol` et `protocol` du plugin. C'est ainsi qu'un outil peut afficher par exemple les variantes `http` et `https` lorsqu'elles existent.
 
-#### Champs standards des jetons (normalisés)
+#### Champs Standards des Jetons (normalisés)
 
 Après normalisation, vous pouvez généralement compter sur la présence des champs suivants :
 
@@ -259,7 +259,7 @@ Certains services sachant nativement rendre plus d'un format, `args.format` port
 
 Utilisez `supported` si vous voulez afficher toutes les options de format tout en atténuant (sans les retirer) celles qu'un service ne prend pas spécifiquement en charge -- `values` reste l'ensemble complet, toujours sûr, sur lequel se rabattre si cette distinction ne vous est pas nécessaire.
 
-### Dépendances et indices d'installation (`requirements`)
+### Dépendances et Indices d'Installation (`requirements`)
 
 Apprise peut aussi renvoyer les détails de dépendance par plugin via `apprise.plugins.requirements(plugin)`.
 
@@ -271,7 +271,7 @@ La structure inclut :
 
 C'est la partie à afficher lorsqu'un plugin apparaît dans `details(show_disabled=True)` mais ne peut pas être activé tant que ses dépendances ne sont pas installées.
 
-## Utiliser `details()` pour construire un assistant d'URL
+## Utiliser `details()` pour Construire un Assistant d'URL
 
 Une approche pratique qui fonctionne bien :
 
@@ -292,7 +292,7 @@ Une approche pratique qui fonctionne bien :
 
 Pour le débogage programmatique, Apprise fournit `LogCapture`, un gestionnaire de contexte qui intercepte la sortie de journal pendant la durée d'un bloc. C'est souvent préférable à une modification globale des handlers de journalisation Python.
 
-### Capturer les logs en mémoire
+### Capturer les Logs en Mémoire
 
 ```python
 import apprise
@@ -309,7 +309,7 @@ with apprise.LogCapture(level=apprise.logging.INFO) as output:
     print(output.getvalue())
 ```
 
-### Capturer les logs dans un fichier
+### Capturer les Logs dans un Fichier
 
 Vous pouvez aussi diriger les logs vers un fichier temporaire ou persistant.
 
@@ -322,7 +322,7 @@ with apprise.LogCapture(path="/var/log/apprise.log", delete=False) as fp:
     apobj.notify(title="Système", body="Crash détecté")
 ```
 
-### Formatage HTML personnalisé des logs
+### Formatage HTML Personnalisé des Logs
 
 Vous pouvez injecter un format personnalisé dans le flux de log afin d'afficher directement les logs dans une page web.
 
@@ -345,7 +345,7 @@ with apprise.LogCapture(fmt=fmt) as logs:
     html: str = f"<ul>{logs.getvalue()}</ul>"
 ```
 
-## Notes pour les auteurs de bibliothèques
+## Notes pour les Auteurs de Bibliothèques
 
 Si vous intégrez Apprise dans une autre bibliothèque ou un autre service :
 

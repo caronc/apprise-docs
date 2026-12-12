@@ -1,5 +1,5 @@
 ---
-title: Variables de substitution
+title: Variables de Substitution
 description: Déclarer des valeurs YAML réutilisables et les fournir par la CLI, l'API ou l'environnement.
 sidebar:
   order: 4.5
@@ -12,7 +12,7 @@ certaines valeurs YAML ouvertes jusqu'à l'envoi. Elles sont utiles pour les
 configurations partagées et les secrets fournis par une plateforme
 d'automatisation.
 
-## Définir une variable
+## Définir une Variable
 
 Déclarez chaque nom sous `template:`, puis utilisez `${NOM}` dans une URL ou
 l'un de ses paramètres :
@@ -32,7 +32,7 @@ urls:
 `recipient` doit être fourni plus tard. `smtp_host` possède une valeur par
 défaut.
 
-## Règles simples
+## Règles Simples
 
 - Les variables fonctionnent uniquement dans une configuration YAML.
 - Un marqueur est remplacé seulement si son nom est déclaré sous `template:`.
@@ -47,7 +47,7 @@ défaut.
 S'il manque encore une valeur, Apprise ignore l'entrée concernée et poursuit
 avec les autres.
 
-## Fournir les valeurs
+## Fournir les Valeurs
 
 Apprise utilise la première valeur disponible dans cet ordre :
 
@@ -116,7 +116,7 @@ Les formulaires utilisent `template[nom]`, par exemple
 </TabItem>
 </Tabs>
 
-## URL ou paramètre nommé
+## URL ou Paramètre Nommé
 
 Un marqueur peut se trouver directement dans une URL ou dans un paramètre YAML
 nommé :
@@ -145,7 +145,7 @@ forme compatible `utilisateur@hôte` ou `utilisateur:mot-de-passe`. Certains
 services valident les champs au chargement ; si un marqueur est refusé, utilisez
 un autre emplacement compatible ou un paramètre nommé.
 
-## Comportements supplémentaires
+## Comportements Supplémentaires
 
 - Un nom peut être utilisé plusieurs fois et reçoit partout la même valeur.
 - Une valeur fournie contenant `${AUTRE}` n'est pas développée de nouveau.

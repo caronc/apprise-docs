@@ -360,24 +360,6 @@ apobj.notify(body="Dinner is ready", tag="media")
 apprise --config=config.yml --tag="media" --body="Dinner is ready"
 ```
 
-### Interaction of `optional` with Required Services
-
-The flag is per-service. You can freely mix optional and required endpoints within the same tag group. The aggregate result follows these rules:
-
-| Services in batch                                    | Result            |
-| :--------------------------------------------------- | :---------------- |
-| All required, all succeed                            | True (`SUCCESS`)  |
-| All required, one or more fail                       | False (`FAILURE`) |
-| All required, one or more time out, and none fail    | False (`TIMEOUT`) |
-| All optional, all fail                               | True (`SUCCESS`)  |
-| All optional, all time out                           | True (`SUCCESS`)  |
-| All optional, all succeed                            | True (`SUCCESS`)  |
-| Mix of required and optional; required all succeed   | True (`SUCCESS`)  |
-| Mix of required and optional; any required fail      | False (`FAILURE`) |
-| Mix of required and optional; required time out only | False (`TIMEOUT`) |
-
-In short: optional failures and optional timeouts do not fail the overall result. Only a required service failure or timeout can make the result evaluate as false.
-
 ### Interaction of `optional` with Retries
 
 Setting `optional=yes` does **not** skip the service or bypass its retry logic. Delivery is still attempted, and if `retry` is greater than zero, Apprise will retry the configured number of times before giving up. Only after all retry attempts have been exhausted does Apprise check the `optional` flag and decide whether to absorb the failure.

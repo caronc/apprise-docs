@@ -1,0 +1,312 @@
+---
+title: "Le Tableau de Bord"
+description: "Le rôle de chaque bouton du tableau de bord d'Apprise Mobile : l'état, les étiquettes, les présentations Afficher, les gestes de balayage, les raccourcis du serveur, l'éditeur de configuration et les URL locales."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Le tableau de bord liste chaque service vers lequel vos serveurs peuvent envoyer, regroupés sous chaque identifiant de configuration. La barre de couleur à gauche de chaque groupe distingue les identifiants de configuration. Voir [Se Repérer](/mobile/usage/) pour un plan de tout l'écran.
+
+## La Barre des Étiquettes
+
+La rangée d'étiquettes en haut du tableau de bord est votre panneau d'envoi rapide. Chaque étiquette de chaque serveur s'y trouve : choisir qui reçoit un message ne prend qu'un ou deux gestes.
+
+<MobileGuideShot name="tagbar" lang="fr" kind="crop" width={1000} height={1042} alt="La barre des étiquettes en haut du tableau de bord avec deux étiquettes choisies, et le choix Inclusif ou Spécifique en dessous.">
+
+1. **ALL** : choisir chaque service de chaque serveur.
+2. **Une étiquette choisie** : touchez une étiquette pour choisir chaque service qui la porte, sur tous vos serveurs. Touchez-la de nouveau pour la retirer.
+3. **Une autre étiquette** : choisissez-en autant que vous voulez.
+4. **Inclusif ou Spécifique** : apparaît dès que deux étiquettes ou plus sont choisies. **Inclusif** envoie aux services qui portent l'une d'elles ; **Spécifique** seulement à ceux qui les portent toutes.
+5. **Afficher** : changer la présentation de la liste en dessous. Voir [Grouper la Liste](#grouper-la-liste).
+6. **Services concernés** : chaque service atteint par votre choix s'allume, avec ses étiquettes choisies cochées.
+
+</MobileGuideShot>
+
+- Maintenez une étiquette pour lui donner un nom d'affichage et une couleur. Voir [Noms et Couleurs des Étiquettes](#noms-et-couleurs-des-étiquettes).
+- Pour ne choisir qu'un seul service, touchez plutôt sa carte dans la liste.
+- Le bouton **Envoyer** ouvre ensuite l'écran du message avec votre choix déjà rempli. Voir [Envoyer des Messages](/mobile/usage/sending/).
+- Dans la présentation **Par étiquette**, la barre est cachée, puisque chaque étiquette y est déjà une carte.
+
+## Les Boutons de Chaque Identifiant de Configuration
+
+Chaque identifiant de configuration a un en-tête, avec ses services listés en dessous. Cet exemple montre une configuration non verrouillée sur un serveur qui permet les configurations enregistrées et les URL ponctuelles.
+
+<MobileGuideShot name="header-buttons" lang="fr" kind="crop" width={1000} height={461} alt="L'en-tête d'un identifiant de configuration et son premier service, avec le nom, le bouton de modification, le bouton des URL locales, la ligne d'état, le nom du service et ses étiquettes repérés.">
+
+1. **Nom et adresse** : le nom que vous avez donné à cet identifiant de configuration et le serveur qui l'héberge. Maintenez-le pour copier l'adresse de sa page sur votre serveur Apprise API.
+2. **Modifier** (le crayon) : ouvrir l'[éditeur de configuration](#léditeur-de-configuration) pour lire ou changer la configuration enregistrée sur le serveur.
+3. **URL locales** (la liste) : ouvrir les [URL locales](#url-locales) gardées sur votre téléphone pour cet identifiant de configuration.
+4. **État** : si le serveur a répondu à la dernière vérification, et quand. Touchez-le pour vérifier de nouveau tout de suite.
+5. **Un service** : touchez-le pour le choisir pour votre prochain message. Maintenez-le pour copier son URL complète. Faites-le glisser vers la droite pour n'envoyer qu'à lui.
+6. **Ses étiquettes** : touchez une étiquette pour choisir chaque service qui la porte. Maintenez une étiquette pour lui donner un nom d'affichage.
+
+</MobileGuideShot>
+
+Les boutons de capacité de l'en-tête dépendent de ce que le serveur permet. **Modifier** et **Étiquettes locales** occupent le même emplacement et ne sont jamais affichés ensemble. **URL locales** est indépendant et peut donc apparaître à côté de l'un ou de l'autre.
+
+### Modifier la configuration
+
+Le crayon apparaît lorsque le serveur permet les configurations enregistrées et que la configuration choisie n'est pas verrouillée. Il disparaît lorsque les configurations enregistrées sont désactivées ou qu'un verrouillage est détecté.
+
+### Étiquettes locales
+
+Lorsque l'application détecte un verrouillage, le bouton Étiquettes locales remplace le crayon. L'application ne peut pas lire les URL ni les étiquettes d'une configuration verrouillée. Les étiquettes locales vous permettent donc de déclarer les noms d'étiquette acceptés par cet identifiant de configuration.
+
+<MobileGuideShot name="header-locked" lang="fr" kind="crop" width={1000} height={411} alt="L'en-tête d'un identifiant de configuration verrouillé, avec le bouton Étiquettes locales à la place de Modifier et le bouton URL locales distinct à côté.">
+
+1. **Nom et adresse** : l'identifiant de configuration verrouillé et le serveur auquel il appartient.
+2. **Étiquettes locales** (l'étiquette) : gérer les noms d'étiquette gardés sur votre téléphone pour cet identifiant verrouillé. Ce bouton remplace **Modifier** ; les deux ne sont jamais affichés ensemble.
+3. **URL locales** (la liste) : gérer les URL ponctuelles gardées sur votre téléphone. Ce bouton apparaît ici parce que ce serveur permet toujours les URL ponctuelles sans état.
+
+</MobileGuideShot>
+
+### URL locales
+
+Le bouton en forme de liste apparaît uniquement lorsque le serveur permet les URL ponctuelles sans état. Il est absent lorsque le mode sans état est désactivé, que l'autre bouton soit **Modifier** ou **Étiquettes locales**.
+
+Si ni les configurations enregistrées ni les URL ponctuelles ne sont utilisables, un triangle d'avertissement remplace ces actions. Touchez-le pour connaître la raison ; l'administrateur doit corriger la configuration du serveur.
+
+Tirez le tableau de bord vers le bas pour actualiser chaque serveur activé qui n'envoie pas de message à cet instant. L'application vérifie de nouveau son état et ses capacités, puis recharge ses identifiants de configuration et ses services.
+
+## Grouper la Liste
+
+<MobileGuideShot
+  name="show-menu"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={878}
+  alt="Le menu Afficher ouvert, avec Tout, Par étiquette, Destinations et Par configuration."
+>
+
+Touchez **Afficher** sous les étiquettes pour changer la présentation de la liste.
+
+- Choisissez un onglet ci-dessous pour voir chaque présentation.
+
+</MobileGuideShot>
+
+<Tabs>
+
+<TabItem label="Tout">
+
+<MobileGuideShot name="view-all" lang="fr" alt="Le tableau de bord en mode Tout : les en-têtes des identifiants de configuration avec leurs services en dessous.">
+
+**Tout** liste chaque service sous l'en-tête de son identifiant de configuration. C'est la présentation de départ du tableau de bord.
+
+- Touchez un service pour le choisir pour votre prochain message.
+- Faites glisser un service vers la droite pour [envoyer à lui seul](#envoyer-à-un-seul-service).
+- Faites glisser un en-tête vers la gauche pour [désactiver cet identifiant de configuration](#désactiver-et-réactiver-un-identifiant-de-configuration), ou vers la droite pour ses [raccourcis](#raccourcis-du-serveur).
+- Maintenez un service pour copier son URL complète.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Par étiquette">
+
+<MobileGuideShot name="view-by-tag" lang="fr" alt="Le tableau de bord en mode Par étiquette : un groupe pour chaque étiquette.">
+
+**Par étiquette** donne à chaque étiquette sa propre carte, avec les services de tous les serveurs qui la portent, pour voir qui chacune atteint.
+
+- Touchez une carte pour l'ouvrir ou la fermer. Le bouton du haut les ouvre ou les ferme toutes.
+- Faites glisser une étiquette vers la droite pour commencer un message à tous ceux qui la portent.
+- Maintenez une étiquette pour lui donner un [nom et une couleur](#noms-et-couleurs-des-étiquettes).
+- Sur une tablette, les cartes fermées s'affichent deux par ligne.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Destinations">
+
+<MobileGuideShot name="view-targets" lang="fr" alt="Le tableau de bord en mode Destinations : une liste de services sans en-têtes.">
+
+**Destinations** est une simple liste de services, sans les en-têtes.
+
+- Pratique quand vous n'avez que quelques services.
+- Tapez dans le champ de filtre en haut pour trouver un service par son nom.
+- Toucher, maintenir et faire glisser fonctionnent comme dans **Tout**.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Par configuration">
+
+<MobileGuideShot name="view-by-config" lang="fr" alt="Le tableau de bord en mode Par configuration : seulement les en-têtes des identifiants de configuration.">
+
+**Par configuration** n'affiche que les en-têtes des identifiants de configuration.
+
+- Maintenez un en-tête et faites-le glisser pour changer l'ordre dans lequel vos identifiants de configuration apparaissent partout ailleurs.
+- Un moyen rapide de voir l'état de chaque serveur d'un coup d'œil.
+- Faites glisser un en-tête de la même façon que dans **Tout**.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+## Envoyer à un Seul Service
+
+<MobileGuideShot
+  name="swipe-send"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={606}
+  alt="Un service en cours de glissement vers la droite, avec la flèche d'envoi."
+>
+
+Faites glisser un service vers la droite puis relâchez pour n'envoyer qu'à lui, sans écrire de message complet.
+
+- Seul ce service le reçoit, quelles que soient les étiquettes qu'il partage avec d'autres.
+- Si votre serveur garde sa configuration mais n'accepte pas les URL ponctuelles, l'application le signale et propose d'envoyer par étiquette.
+
+</MobileGuideShot>
+
+## Désactiver et Réactiver un Identifiant de Configuration
+
+<MobileGuideShot
+  name="server-off"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={522}
+  alt="L'en-tête d'un identifiant de configuration en cours de glissement vers la gauche, avec le bouton d'alimentation."
+>
+
+Faites glisser l'en-tête d'un identifiant de configuration vers la gauche puis relâchez pour le désactiver.
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="server-disabled"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={422}
+  alt="L'en-tête d'un identifiant de configuration désactivé, grisé et marqué Désactivé."
+>
+
+Il devient gris et affiche **Désactivé**.
+
+- Ses services sont laissés de côté lors des envois, des vérifications et des actualisations.
+- Faites-le de nouveau glisser vers la gauche pour le réactiver.
+- Pratique pour un serveur que vous n'utilisez qu'une partie du temps, comme celui d'un chalet.
+
+</MobileGuideShot>
+
+## Raccourcis du Serveur
+
+<MobileGuideShot
+  name="server-panel"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={522}
+  alt="Les raccourcis derrière l'en-tête d'un identifiant de configuration."
+>
+
+Faites glisser l'en-tête d'un identifiant de configuration vers la droite pour faire apparaître ses raccourcis.
+
+- Ils restent ouverts jusqu'à ce que vous rameniez l'en-tête.
+- Chacun est expliqué ci-dessous.
+
+</MobileGuideShot>
+
+<MobileGuideShot name="panel-buttons" lang="fr" kind="crop" width={1000} height={260} alt="Les quatre boutons de raccourci, numérotés : réglages, migrer, mot de passe et actualiser.">
+
+1. **Réglages** (l'engrenage) : modifier l'adresse, l'identification ou la couleur du serveur. Voir [Serveurs Apprise](/mobile/usage/settings/#serveurs-apprise).
+2. **Migrer** : renommer cet identifiant de configuration sur le serveur. Ses services passent au nouvel identifiant.
+3. **Changer le mot de passe** : changer le mot de passe qui protège cet identifiant de configuration sur le serveur.
+4. **Actualiser** : vérifier le serveur et télécharger de nouveau sa liste de services tout de suite.
+
+</MobileGuideShot>
+
+**Migrer** et **Changer le mot de passe** n'apparaissent que si le serveur les prend en charge.
+
+## Noms et Couleurs des Étiquettes
+
+Maintenez n'importe quelle étiquette sur la carte d'un service pour changer la façon dont l'application l'affiche.
+
+<MobileGuideShot name="tag-name" lang="fr" kind="crop" width={1000} height={856} alt="La boîte de dialogue Nom d'affichage du tag, avec son champ de nom et ses choix de couleur numérotés.">
+
+1. **Nom d'affichage** : un nom plus parlant affiché à la place de l'étiquette. Les messages partent toujours avec la vraie étiquette. Laissez-le vide pour afficher l'étiquette telle quelle.
+2. **Couleur de l'étiquette** : la couleur des pastilles de cette étiquette sur le tableau de bord et quand vous choisissez qui reçoit un message. **Par défaut** garde l'aspect habituel.
+
+</MobileGuideShot>
+
+## L'Éditeur de Configuration
+
+Une configuration est la liste des URL de services, avec leurs étiquettes, que votre serveur Apprise API garde sous un identifiant de configuration. Apprise Mobile peut la lire et la modifier, pour ajouter un service depuis votre téléphone sans ouvrir la page web du serveur.
+
+Touchez le crayon de l'en-tête d'un identifiant de configuration sur le tableau de bord pour ouvrir sa configuration.
+
+<MobileGuideShot name="config-editor" lang="fr" alt="L'éditeur de configuration avec dix repères numérotés.">
+
+1. **Synchronisé** : quand la configuration a été lue sur votre serveur pour la dernière fois.
+2. **Texte ou YAML** : les deux façons dont Apprise peut écrire une configuration. Celle en surbrillance est utilisée.
+3. **Convertir le format** : réécrire la configuration de l'une à l'autre.
+4. **Formater** (la baguette) : remettre en ordre les espaces et les retraits.
+5. **Générateur d'URL** (la clé) : composer une nouvelle URL et la placer au curseur. Voir [Générateur d'URL](/mobile/usage/url-builder/).
+6. **Outils de ligne** : ajouter une ligne en dessous, désindenter ou indenter une ligne, annuler et rétablir.
+7. **Numéros de ligne** : en YAML, touchez un numéro pour placer le curseur à la fin de cette ligne, pratique avec les longues URL.
+8. **Aide** : un court guide sur l'écriture des configurations.
+9. **URL locales** : passer aux URL gardées sur ce téléphone pour le même identifiant de configuration.
+10. **Enregistrer** : enregistrer vos modifications sur le serveur. Rien ne change sur le serveur avant de le toucher.
+
+</MobileGuideShot>
+
+Tirez l'éditeur vers le bas pour relire cet identifiant de configuration depuis le serveur. Seule la configuration en cours de modification est actualisée. Si vous avez des modifications non enregistrées, l'application demande votre accord avant de les remplacer par la copie du serveur.
+
+L'enregistrement remplace toute la configuration de votre serveur par le contenu de l'éditeur. Pour retirer un service, supprimez sa ligne et touchez **Enregistrer**. Si votre serveur est réglé pour verrouiller ses configurations, l'application l'indique et ne peut pas les ouvrir.
+
+## URL Locales
+
+Une URL locale est une URL de service gardée uniquement sur votre téléphone. Les messages qui lui sont destinés passent quand même par votre serveur, mais le serveur ne la conserve pas. C'est utile pour un service que vous seul utilisez, comme une notification vers votre propre téléphone.
+
+Touchez l'icône de liste de l'en-tête d'un identifiant de configuration sur le tableau de bord pour ouvrir ses URL locales.
+
+<MobileGuideShot name="local-urls" lang="fr" alt="L'écran URL locales avec cinq repères numérotés.">
+
+1. **Une URL locale** : son titre, son URL et ses étiquettes.
+2. **Modifier** (le crayon) : la changer.
+3. **Retirer** (la corbeille) : la supprimer de ce téléphone.
+4. **Configuration** (l'icône de page) : passer à la configuration du serveur pour le même identifiant de configuration.
+5. **Ajouter** (le plus) : ajouter une URL locale.
+
+</MobileGuideShot>
+
+### Ajouter une URL Locale
+
+<MobileGuideShot name="local-url-add" lang="fr" alt="La fenêtre Ajouter une URL Apprise avec cinq repères numérotés.">
+
+1. **Titre** : facultatif. Un nom pour la reconnaître sur le tableau de bord.
+2. **URL Apprise** : l'URL du service, comme `ntfys://mon-sujet`.
+3. **Générateur d'URL** : remplir l'URL à partir d'un formulaire plutôt que de la taper.
+4. **Étiquettes** : facultatives, séparées par des virgules. Elles permettent de lui envoyer par étiquette, avec les services de votre serveur.
+5. **Créer** : l'enregistrer sur ce téléphone.
+
+</MobileGuideShot>
+
+Les URL locales font partie des sauvegardes. Voir [Paramètres](/mobile/usage/settings/#sauvegarde-et-restauration).
+
+<MobileGuideShot
+  name="remove-local-url"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1234}
+  alt="L'écran URL locales derrière la question Retirer cette URL locale ?"
+>
+
+Touchez la corbeille à côté d'une URL locale pour la retirer.
+
+- Elle n'est retirée que de votre téléphone.
+- La configuration de votre serveur n'est pas touchée.
+
+</MobileGuideShot>

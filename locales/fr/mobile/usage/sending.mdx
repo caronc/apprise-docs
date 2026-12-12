@@ -1,0 +1,72 @@
+---
+title: "Envoyer des Messages"
+description: "Écrire et envoyer une notification avec Apprise Mobile : à qui elle va, les pièces jointes et l'envoi différé."
+sidebar:
+  order: 3
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Touchez **Envoyer** au milieu de la barre du bas pour écrire un message. Si vous avez d'abord choisi des étiquettes ou un service sur le tableau de bord, le message leur est déjà adressé.
+
+## Écrire un Message
+
+<MobileGuideShot name="compose" lang="fr" alt="L'écran Composer une notification avec dix repères numérotés, du trombone en haut au bouton Envoyer en bas.">
+
+1. **Pièces jointes** (le trombone) : le petit nombre indique combien de fichiers partent avec ce message.
+2. **Destinataires** : combien de services le message atteindra. Touchez pour les changer.
+3. **Type de notification** : Info, Succès, Avertissement ou Échec. Beaucoup de services affichent une icône ou une couleur différente pour chacun.
+4. **Format de notification** : indique aux services comment lire le corps : texte brut, Markdown, HTML, ou tel quel.
+5. **Titre** : facultatif. Certains services l'affichent en gras au-dessus du corps.
+6. **Corps** : le message lui-même, et le seul champ obligatoire.
+7. **Variables de modèle** : des valeurs pour les variables `${nom}` de votre message ou des URL de vos serveurs. Voir [Modèles](/mobile/usage/templates/#variables-de-modèle).
+8. **Rappel** : activez-le pour envoyer le message plus tard, une fois ou selon un calendrier. Le bouton **Envoyer** devient **Planifier**. Voir [Rappels](/mobile/usage/reminders/).
+9. **Effacer le formulaire** : vider chaque champ pour recommencer.
+10. **Envoyer** : l'envoyer maintenant. Le message part vers votre serveur, qui le livre à chaque service choisi.
+
+</MobileGuideShot>
+
+Plus bas, **Création de modèle** enregistre ce message comme modèle en même temps qu'il est envoyé.
+
+## Choisir les Destinations
+
+Touchez la barre qui indique combien de services sont choisis pour ouvrir **Destinations de notification**.
+
+<MobileGuideShot name="targets" lang="fr" alt="L'écran des destinations de notification avec six repères numérotés.">
+
+1. **Filtre** : tapez pour trouver vite un service.
+2. **Afficher** : les mêmes regroupements que sur le tableau de bord.
+3. **Afficher la sélection** : masquer tout ce qui n'est pas choisi, pour vérifier votre choix.
+4. **Étiquettes** : touchez une étiquette pour choisir ou retirer chaque service qui la porte.
+5. **Un service** : touchez-le pour le choisir seul. Les services choisis sont mis en évidence.
+6. **Utiliser les destinations** : revenir à votre message avec ces services.
+
+</MobileGuideShot>
+
+## Pièces Jointes
+
+Touchez le trombone, sur le tableau de bord ou sur l'écran du message, pour ajouter des photos et des fichiers.
+
+<MobileGuideShot name="attachments" lang="fr" alt="La fenêtre Pièces jointes avec cinq repères numérotés.">
+
+1. **Ajouter une pièce jointe** : choisir une photo ou un fichier sur votre téléphone.
+2. **Utiliser l'appareil photo** : prendre une photo maintenant et la joindre.
+3. **Adresse web** : joindre un fichier en ligne, ou sur votre réseau local. Tapez son adresse puis touchez **Ajouter une URL**.
+4. **Effacer à l'envoi** : vider cette liste d'elle-même une fois le prochain message envoyé.
+5. **Tout effacer** : retirer tout de suite chaque pièce jointe de la liste.
+
+</MobileGuideShot>
+
+Vous pouvez aussi partager une photo ou un fichier depuis une autre application directement vers Apprise.
+
+## Envoyer Plus Tard
+
+Activez **Rappel** sur l'écran du message pour que votre serveur l'envoie plus tard, une fois ou de façon répétée. Le bouton **Envoyer** devient **Planifier**. Voir [Rappels](/mobile/usage/reminders/).
+
+## Modèles
+
+Un modèle est un message enregistré, prêt à être renvoyé d'un seul geste. Voir [Modèles](/mobile/usage/templates/) pour les créer et pour savoir comment les variables sont remplies.
+
+## Après l'Envoi
+
+Chaque message envoyé est listé sur l'écran **Tâches**, avec un rapport de livraison qui montre comment il s'est passé. Un message envoyé sans réseau y attend et part de lui-même dès que vous êtes de nouveau en ligne. Voir [Tâches](/mobile/usage/tasks/).

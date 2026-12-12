@@ -6,55 +6,188 @@ sidebar:
   order: 2
 ---
 
+import "~/styles/mobile.css";
 import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 
-Apprise Mobile uses the same workflow on Android, iPhone, and iPad. It connects to your own Apprise API server, which delivers your notifications to the services you configure.
+<div class="mobile-page">
+
+<section class="mobile-hero mobile-setup-hero">
+  <div class="mobile-hero-copy">
+    <span class="mobile-app-label">Getting Started</span>
+    <h2>From Install to First Message</h2>
+    <p>
+      Apprise Mobile works the same way on Android, iPhone, and iPad. It
+      connects to your own Apprise API server, which delivers your notifications
+      to the services you set up there.
+    </p>
+    <nav class="mobile-setup-path" aria-label="Setup steps">
+      <a href="#install-the-app">
+        <b>1</b> Install
+      </a>
+      <a href="#prepare-your-server">
+        <b>2</b> Prepare
+      </a>
+      <a href="#connect-apprise-mobile">
+        <b>3</b> Connect
+      </a>
+      <a href="#send-your-first-notification">
+        <b>4</b> Send
+      </a>
+    </nav>
+  </div>
+</section>
+
+<div class="mobile-steps">
+
+<div class="mobile-step" data-icon="install">
 
 ## Install the App
 
-Install Apprise Mobile from your device's store. Android requires Android 8.0 or later; iPhone and iPad require iOS 17.2 or later. Updates come through the same store.
+Get Apprise Mobile from your device's store. Updates come through the same store.
+
+- **Android**: Android 8.0 or later.
+- **iPhone and iPad**: iOS 17.2 or later.
 
 <MobileStoreLinks lang="en" />
 
+</div>
+
+<div class="mobile-step" data-icon="server">
+
 ## Prepare Your Server
 
-1. [Deploy Apprise API](/api/deployment/) if you do not already run it.
-2. Open its web interface and add a configuration with at least one notification destination.
-3. Make sure your phone can reach the server address. A server on your home network may require Wi-Fi or a VPN when you are away. Use HTTPS when connecting across an untrusted network.
+Apprise Mobile is a client for a server you run. It does not deliver anything on its own.
 
-Apprise Mobile is a client, not a hosted notification service. It does not replace your API server or receive push notifications from other applications.
+- [Deploy Apprise API](/api/deployment/) if you do not run it already.
+- Open its web page and add a configuration with at least one notification service.
+- Make sure your phone can reach the server. One on your home network may need Wi-Fi or a VPN while you are away.
+- Use HTTPS when connecting across a network you do not trust.
+
+</div>
+
+<div class="mobile-step mobile-step--shot">
+
+<figure class="mobile-step-shot">
+  <img
+    class="mobile-shot-dark"
+    src="/assets/apprise-mobile-dashboard.png"
+    alt="The Apprise Mobile Dashboard after connecting, with tags at the top and services listed below."
+    width="450"
+    height="968"
+    loading="lazy"
+  />
+  <img
+    class="mobile-shot-light"
+    src="/assets/apprise-mobile-dashboard-light.png"
+    alt="The Apprise Mobile Dashboard after connecting, with tags at the top and services listed below."
+    width="450"
+    height="968"
+    loading="lazy"
+  />
+</figure>
 
 ## Connect Apprise Mobile
 
-Add a server in the app. Scan the configuration's QR code from the Apprise API web interface, or enter the server address and configuration ID manually. Enter authentication credentials if your server requires them.
+Add a server in the app. Scan the QR code from your Apprise API web page, or type the server address and Configuration ID yourself.
 
-Allow camera access when scanning a QR code. If your server uses a password, you may need to enter it after scanning: the web interface cannot recover a stored password from its hash. See [why a QR code may omit the password](/qa/mobile-qr-password/).
+- Allow camera access when scanning.
+- If your server has a password, you may need to type it after scanning. See [why a QR code may leave out the password](/qa/mobile-qr-password/).
+- Use an address your phone can reach. `localhost` on your phone means the phone itself, not the computer running Apprise API.
+- Keep your login details and QR codes private.
 
-Use a server address reachable from your device. `localhost` on your phone refers to the phone, not the computer running Apprise API. Keep credentials and QR codes private.
+Once connected, your services fill the [Dashboard](/mobile/usage/dashboard/).
+
+</div>
+
+<div class="mobile-step mobile-step--shot">
+
+<figure class="mobile-step-shot">
+  <img
+    class="mobile-shot-dark"
+    src="/assets/apprise-mobile-delivery-report.png"
+    alt="An Apprise Mobile delivery report showing how each service did."
+    width="450"
+    height="968"
+    loading="lazy"
+  />
+  <img
+    class="mobile-shot-light"
+    src="/assets/apprise-mobile-delivery-report-light.png"
+    alt="An Apprise Mobile delivery report showing how each service did."
+    width="450"
+    height="968"
+    loading="lazy"
+  />
+</figure>
 
 ## Send Your First Notification
 
-Open the connected server, choose the configuration or destinations, and compose a message. Add a title, tags, or an attachment as needed, then send. Review the delivery report to check which destinations succeeded and retry failed deliveries when appropriate.
+Tap a tag in the [tag bar](/mobile/usage/dashboard/#the-tag-bar), or a single service, then tap **Send**.
 
-You can manage service URLs and save templates from the same app. The free version supports the core workflow with one active server. The optional one-time Full Version purchase expands the app's limits.
+- Write a title and a message, and add a photo or file if you like.
+- Send it. The [delivery report](/mobile/usage/tasks/#delivery-reports) shows which services got it.
+- Retry any that failed from the same report.
 
-For a guided tour with pictures of the dashboard, swipe gestures, reminders, and templates, see [Using the App](/mobile/usage/).
+</div>
 
-## Share from Another App
+</div>
 
-- **Android:** choose Apprise from the Android share sheet to open shared text or files in the app.
-- **iPhone and iPad:** choose Apprise from the share sheet, then open Apprise to finish composing and sending. The share extension prepares the content; it does not send it automatically.
+## Good to Know
 
-Grant photo or file access only when you need to attach content. Check the recipients before sending shared content.
+<div class="mobile-tips">
 
-## Background Delivery
+<div class="mobile-tip" data-icon="share">
 
-Android and iOS manage background work differently. iOS decides when background refresh runs and grants limited execution time; queued work may wait until you reopen the app. Keep Apprise open for time-sensitive deliveries or large attachments. Background activity also depends on your device settings and network connection.
+### Share from Another App
 
-## Backups and Purchases
+Pick Apprise in your phone's share sheet to send text, photos, or files.
 
-Use Settings to export a backup before changing devices. Secret-free backups omit credentials; encrypted backups protect them with your passphrase. Keep the passphrase somewhere safe, then import the backup on the other device. Backups are compatible between Android and iOS.
+- **Android**: opens the shared content in the app.
+- **iPhone and iPad**: prepares it, then open Apprise to finish and send. It never sends by itself.
+- Grant photo or file access only when you attach something.
 
-Full Version purchases belong to the store account used to buy them. Use Restore Purchases on iOS when reinstalling with the same Apple Account. A Google Play purchase does not unlock the App Store version, and an App Store purchase does not unlock the Android version.
+</div>
 
-Read the [Privacy Policy](../privacy/) and [Terms of Service](../tos/) for details.
+<div class="mobile-tip" data-icon="background">
+
+### Background Delivery
+
+Android and iOS handle background work differently.
+
+- iOS decides when background work runs and limits how long it gets, so a queued message may wait until you open the app.
+- Keep Apprise open for urgent sends or large attachments.
+- Your device settings and network matter too.
+
+</div>
+
+<div class="mobile-tip" data-icon="server">
+
+### Manage Multiple Configurations
+
+Bring all your Apprise API servers and Configuration IDs into one app.
+
+- Add multiple servers, each with one or more Configuration IDs.
+- See services and tags from every configuration together on the Dashboard.
+- Send across configurations without switching between server web pages.
+
+</div>
+
+</div>
+
+<section class="mobile-get">
+  <h2>Take the Tour</h2>
+  <p>
+    See every screen of the app with its buttons numbered and explained, from
+    the Dashboard to reminders and settings.
+  </p>
+  <a class="mobile-get-link mobile-get-link-primary" href="/mobile/usage/">
+    Using the App
+  </a>
+</section>
+
+<nav class="mobile-legal" aria-label="Apprise Mobile legal documents">
+  <a href="../privacy/">Privacy Policy</a>
+  <a href="../tos/">Terms of Service</a>
+</nav>
+
+</div>

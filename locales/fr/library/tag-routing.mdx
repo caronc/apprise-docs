@@ -360,24 +360,6 @@ apobj.notify(body="Le dîner est prêt", tag="media")
 apprise --config=config.yml --tag="media" --body="Le dîner est prêt"
 ```
 
-### Interaction entre `optional` et les Services Requis
-
-Le paramètre est par service. Vous pouvez librement mélanger des services optionnels et requis au sein du même groupe de tags. Le résultat global suit ces règles :
-
-| Services dans le lot                                               | Résultat         |
-| :----------------------------------------------------------------- | :--------------- |
-| Tous requis, tous réussissent                                      | Vrai (`SUCCESS`) |
-| Tous requis, un ou plusieurs échouent                              | Faux (`FAILURE`) |
-| Tous requis, délai dépassé sans échec confirmé                     | Faux (`TIMEOUT`) |
-| Tous optionnels, tous échouent                                     | Vrai (`SUCCESS`) |
-| Tous optionnels, tous dépassent le délai                           | Vrai (`SUCCESS`) |
-| Tous optionnels, tous réussissent                                  | Vrai (`SUCCESS`) |
-| Mélange requis/optionnels ; tous les requis réussissent            | Vrai (`SUCCESS`) |
-| Mélange requis/optionnels ; au moins un requis échoue              | Faux (`FAILURE`) |
-| Mélange requis/optionnels ; délai dépassé sur les requis seulement | Faux (`TIMEOUT`) |
-
-En résumé : les échecs et dépassements de délai des services optionnels ne font pas échouer le résultat global. Seul l'échec ou le dépassement de délai d'un service requis peut rendre le résultat faux.
-
 ### Interaction entre `optional` et les Tentatives
 
 Activer `optional=yes` **ne saute pas** le service et ne contourne pas la logique de tentatives. La livraison est toujours tentée, et si `retry` est supérieur à zéro, Apprise retentera le nombre de fois configuré avant d'abandonner. Ce n'est qu'après l'épuisement de toutes les tentatives qu'Apprise vérifie le paramètre `optional` pour décider d'absorber ou non l'échec.

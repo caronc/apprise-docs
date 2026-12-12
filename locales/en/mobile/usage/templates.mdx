@@ -1,0 +1,183 @@
+---
+title: "Templates"
+description: "Save messages as templates in Apprise Mobile, and fill in template variables on your phone or on your Apprise API server."
+sidebar:
+  order: 6
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+A **template** is a message you send often, saved so it is one swipe away. A **template variable** is a blank in a message or a URL, written as `${name}`, that gets filled in when you send. Together they let one saved message fit many situations.
+
+## Templates
+
+<MobileGuideShot
+  name="templates"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={908}
+  alt="The Templates screen, with the first template held mid-swipe to send it."
+>
+
+A template keeps a title, a body, who it goes to, and any variables it uses.
+
+- Tap **Create** on the Templates screen to write a new one. You can also turn on **Template Creation** at the bottom of the message screen to save a message as a template while you send it, or save a sent message from its delivery report.
+- Swipe a template to the right to send it.
+- Tap a template to see or change it. Hold the handle on the right to move it up or down.
+- Good candidates are messages you send often: "Dinner Is Ready", "On My Way Home", or "Running Late".
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="remove-template"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1220}
+  alt="The Templates screen behind a question asking to remove the template."
+>
+
+To remove a template, tap the bin beside it. It asks first.
+
+</MobileGuideShot>
+
+## Template Variables
+
+Write `${name}` wherever a word should change from one message to the next. Names use letters, numbers, and underscores, and `${Location}` and `${location}` are the same variable. Where you write the variable decides who fills it in.
+
+<Tabs>
+
+<TabItem label="In Your Message">
+
+Write a variable in the title or body of your message:
+
+```text
+Arrived safely at ${location}.
+```
+
+The app fills it in on your phone just before sending, so your server only ever sees the finished text: "Arrived safely at Lake Cottage."
+
+- A variable with no value stays in the message exactly as you typed it.
+- To send the text `${location}` itself, write `$${location}`. The app takes one `$` off and leaves the rest alone.
+
+</TabItem>
+
+<TabItem label="On Your Server">
+
+A YAML configuration on your Apprise API server can leave part of a URL open with a `template:` section:
+
+```yaml
+template:
+  topic: lake-sensors
+
+urls:
+  - ntfy://ntfy.sh/${topic}:
+      tag: alerts
+```
+
+Send to the `alerts` tag and the message screen shows a **topic** row, already filled in with `lake-sensors` from the server. Change it to post to another ntfy topic for this one message. The app passes your values along with the message, and the server fills in its own URLs.
+
+A variable can also fill a setting underneath the URL instead of the URL itself. Each value then stays inside that one setting, which is the safer choice when other people supply the values:
+
+```yaml
+template:
+  topic: lake-sensors
+  priority: default
+
+urls:
+  - ntfy://ntfy.sh/:
+      to: ${topic}
+      priority: ${priority}
+      tag: alerts
+```
+
+Here the message screen shows two rows, **topic** and **priority**, each filled in with the server's default. Set **priority** to `high` for an urgent message, and only that setting changes. See [URL or Named Setting](/getting-started/template/#url-or-named-setting) for more.
+
+- Each server is only sent the values its own URLs use. A value you added by hand goes to every server, because a locked configuration never says which names it needs.
+- Leave a value blank and it is not sent at all. The server then uses the default from its `template:` section, or its `APPRISE_TEMPLATE_<NAME>` setting. If it has neither, it skips that service and sends to the rest.
+
+See [Template Variables](/getting-started/template/) for everything a configuration can do with them.
+
+</TabItem>
+
+<TabItem label="On Your Phone">
+
+Two kinds of send never go through the server's saved configuration:
+
+- A [Local URL](/mobile/usage/dashboard/#local-urls) kept on your phone.
+- A single service you picked or swiped on the Dashboard.
+
+For these, the app fills each `${name}` into the URL on your phone before sending. For a service from your server, a blank value uses that server's default. Values are encoded, so spaces and characters such as `/` or `&` stay part of the value instead of changing the URL around them.
+
+</TabItem>
+
+</Tabs>
+
+## Where Values Come From
+
+When you open the message screen, the app looks at everyone the message goes to and adds a row for each variable they use. It fills each row in this order:
+
+1. A value you saved in **Settings**, under **Template Variables**.
+2. The default from the server's `template:` section, when every server agrees on it.
+3. Nothing. If two servers suggest different values, the row is left empty and marked **Servers disagree. Choose a value**, so the app never picks one for you.
+
+A value saved in Settings never adds a row by itself. It only fills in a row once a message or a service asks for that name.
+
+## Variables on the Message Screen
+
+<MobileGuideShot name="vars-compose" lang="en" alt="The message screen with a body that uses the location variable, and a Template Variables card listing location and the topic the server asks for.">
+
+1. **Your message**: write `${name}` anywhere in the title or body.
+2. **Pick a saved variable** (the magnifier): add one of the values saved in Settings.
+3. **Show every value** (the eye): values are hidden at first, since some are passwords or tokens. Tap again to hide them.
+4. **Fill in missing variables** (the wand): add back a row the message needs but has not got, such as one you removed by mistake. It greys out when nothing is missing.
+5. **Add** (the plus): add a variable by hand, for example one a locked configuration needs.
+6. **Drag into the message** (the dots): hold and drag a row onto the title or body to write its `${name}` where the cursor was.
+7. **A variable**: tap it to open it and change its name or value.
+8. **Save to Settings**: keep this value for next time. Greyed out when Settings already has the same value.
+9. **Remove**: take this variable off this message. Anything saved in Settings stays saved.
+
+</MobileGuideShot>
+
+Open a row to see where its value came from. The magnifier beside the name lists every suggestion:
+
+<MobileGuideShot name="vars-choice" lang="en" kind="crop" width={1000} height={766} alt="An open variable row with its server suggestion listed, and a second row filled from Settings.">
+
+1. **Use a server value**: list every value suggested for this name, by your servers or by Settings. It is greyed out when nothing has one.
+2. **A suggestion**: the value, and the server it came from. Tap the hand to use it.
+3. **A value from Settings**: the row's heading shows the value it will send.
+
+</MobileGuideShot>
+
+## Saved Values in Settings
+
+Open **Settings**, then **Template Variables**, to keep values you use often. Whenever a message or a service asks for one of these names, the app fills it in for you. This is how you give a locked configuration its values without typing them every time.
+
+<MobileGuideShot name="vars-settings" lang="en" alt="Settings, Template Variables, with one saved value named location.">
+
+1. **A saved value**: its name and value, with a tick once it is stored.
+2. **Name**: the variable's name, without the `${` and `}`.
+3. **Value**: what to fill in. Leave it blank to send nothing for this name.
+4. **Show value** (the eye): values stay hidden until you tap it.
+5. **Remove**: delete this saved value. The app asks first.
+6. **Add**: save another value.
+
+</MobileGuideShot>
+
+Saved values are included in your [backups](/mobile/usage/settings/#backup-and-restore).
+
+## Variables in a Template
+
+A template is sent again later, so a variable in a template can either keep the value it was saved with or follow whatever Settings holds on the day it is sent.
+
+<MobileGuideShot name="vars-template" lang="en" kind="crop" width={1000} height={804} alt="A template's variable row set to follow the value saved in Settings.">
+
+1. **Inherit value** (the link): follow the value saved in Settings instead of keeping a copy. Only shows for a name that Settings has a value for.
+2. **The value**: read-only while it follows Settings.
+3. **The reminder**: says the row is following the value saved in Settings.
+
+</MobileGuideShot>
+
+Change the value in Settings once, and every template that follows it sends the new value from then on.

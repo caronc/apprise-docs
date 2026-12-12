@@ -1,0 +1,183 @@
+---
+title: "Modèles"
+description: "Enregistrer des messages comme modèles dans Apprise Mobile, et remplir les variables de modèle sur votre téléphone ou sur votre serveur Apprise API."
+sidebar:
+  order: 6
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Un **modèle** est un message que vous envoyez souvent, enregistré pour être à un seul geste. Une **variable de modèle** est un blanc dans un message ou une URL, écrit `${nom}`, qui est rempli au moment de l'envoi. Ensemble, ils permettent à un seul message enregistré de servir dans bien des situations.
+
+## Modèles
+
+<MobileGuideShot
+  name="templates"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={908}
+  alt="L'écran Modèles, avec le premier modèle en cours de glissement pour l'envoyer."
+>
+
+Un modèle garde un titre, un corps, ses destinataires et les variables qu'il utilise.
+
+- Touchez **Créer** sur l'écran Modèles pour en écrire un nouveau. Vous pouvez aussi activer **Création de modèle** en bas de l'écran du message pour l'enregistrer comme modèle au moment de l'envoyer, ou enregistrer un message envoyé depuis son rapport de livraison.
+- Faites glisser un modèle vers la droite pour l'envoyer.
+- Touchez un modèle pour le voir ou le modifier. Maintenez la poignée à droite pour le monter ou le descendre.
+- Les bons candidats sont les messages que vous envoyez souvent : « Le repas est servi », « Je rentre » ou « En retard ».
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="remove-template"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1220}
+  alt="L'écran Modèles derrière une question de suppression."
+>
+
+Pour retirer un modèle, touchez la corbeille à côté de lui. L'application demande d'abord.
+
+</MobileGuideShot>
+
+## Variables de Modèle
+
+Écrivez `${nom}` partout où un mot doit changer d'un message à l'autre. Les noms utilisent des lettres, des chiffres et des tirets bas, et `${Lieu}` et `${lieu}` sont la même variable. L'endroit où vous écrivez la variable décide de qui la remplit.
+
+<Tabs>
+
+<TabItem label="Dans Votre Message">
+
+Écrivez une variable dans le titre ou le corps de votre message :
+
+```text
+Bien arrivés au ${lieu}.
+```
+
+L'application la remplit sur votre téléphone juste avant l'envoi : votre serveur ne voit donc que le texte final, « Bien arrivés au chalet du lac. »
+
+- Une variable sans valeur reste dans le message exactement comme vous l'avez tapée.
+- Pour envoyer le texte `${lieu}` lui-même, écrivez `$${lieu}`. L'application retire un `$` et laisse le reste tel quel.
+
+</TabItem>
+
+<TabItem label="Sur Votre Serveur">
+
+Une configuration YAML sur votre serveur Apprise API peut laisser une partie d'une URL ouverte grâce à une section `template:` :
+
+```yaml
+template:
+  sujet: capteurs-du-lac
+
+urls:
+  - ntfy://ntfy.sh/${sujet}:
+      tag: alertes
+```
+
+Envoyez à l'étiquette `alertes` et l'écran du message affiche une ligne **sujet**, déjà remplie avec `capteurs-du-lac` par le serveur. Changez-la pour publier sur un autre sujet ntfy, pour ce message seulement. L'application transmet vos valeurs avec le message, et le serveur remplit ses propres URL.
+
+Une variable peut aussi remplir un réglage sous l'URL plutôt que l'URL elle-même. Chaque valeur reste alors dans ce seul réglage, ce qui est le choix le plus sûr quand d'autres personnes fournissent les valeurs :
+
+```yaml
+template:
+  sujet: capteurs-du-lac
+  priorite: default
+
+urls:
+  - ntfy://ntfy.sh/:
+      to: ${sujet}
+      priority: ${priorite}
+      tag: alertes
+```
+
+L'écran du message affiche alors deux lignes, **sujet** et **priorite**, chacune remplie avec la valeur par défaut du serveur. Mettez **priorite** à `high` pour un message urgent : seul ce réglage change. Voir [URL ou Paramètre Nommé](/getting-started/template/#url-ou-paramètre-nommé) pour en savoir plus.
+
+- Chaque serveur ne reçoit que les valeurs utilisées par ses propres URL. Une valeur ajoutée à la main part vers tous les serveurs, car une configuration verrouillée n'indique jamais les noms dont elle a besoin.
+- Laissez une valeur vide et elle n'est pas envoyée du tout. Le serveur utilise alors la valeur par défaut de sa section `template:`, ou son réglage `APPRISE_TEMPLATE_<NOM>`. S'il n'a ni l'un ni l'autre, il saute ce service et envoie aux autres.
+
+Voir [Variables de Modèle](/getting-started/template/) pour tout ce qu'une configuration peut en faire.
+
+</TabItem>
+
+<TabItem label="Sur Votre Téléphone">
+
+Deux sortes d'envoi ne passent jamais par la configuration enregistrée du serveur :
+
+- Une [URL locale](/mobile/usage/dashboard/#url-locales) gardée sur votre téléphone.
+- Un seul service choisi ou glissé sur le tableau de bord.
+
+Pour ceux-ci, l'application remplit chaque `${nom}` dans l'URL sur votre téléphone avant l'envoi. Pour un service de votre serveur, une valeur vide utilise la valeur par défaut de ce serveur. Les valeurs sont encodées : les espaces et les caractères comme `/` ou `&` restent dans la valeur au lieu de changer l'URL autour d'eux.
+
+</TabItem>
+
+</Tabs>
+
+## D'Où Viennent les Valeurs
+
+Quand vous ouvrez l'écran du message, l'application regarde tous les destinataires du message et ajoute une ligne pour chaque variable qu'ils utilisent. Elle remplit chaque ligne dans cet ordre :
+
+1. Une valeur enregistrée dans les **Paramètres**, sous **Variables de modèle**.
+2. La valeur par défaut de la section `template:` du serveur, quand tous les serveurs sont d'accord.
+3. Rien. Si deux serveurs proposent des valeurs différentes, la ligne reste vide et affiche **Les serveurs divergent. Choisissez une valeur** : l'application ne choisit jamais à votre place.
+
+Une valeur enregistrée dans les Paramètres n'ajoute jamais de ligne d'elle-même. Elle remplit seulement une ligne quand un message ou un service demande ce nom.
+
+## Les Variables sur l'Écran du Message
+
+<MobileGuideShot name="vars-compose" lang="fr" alt="L'écran du message avec un corps qui utilise la variable lieu, et une carte Variables de modèle qui liste lieu et le sujet demandé par le serveur.">
+
+1. **Votre message** : écrivez `${nom}` n'importe où dans le titre ou le corps.
+2. **Choisir une variable enregistrée** (la loupe) : ajouter une des valeurs enregistrées dans les Paramètres.
+3. **Afficher toutes les valeurs** (l'œil) : les valeurs sont d'abord masquées, car certaines sont des mots de passe ou des jetons. Touchez de nouveau pour les masquer.
+4. **Ajouter les variables manquantes** (la baguette) : remettre une ligne dont le message a besoin, comme une ligne supprimée par erreur. Elle se grise quand rien ne manque.
+5. **Ajouter** (le plus) : ajouter une variable à la main, par exemple une dont une configuration verrouillée a besoin.
+6. **Glisser dans le message** (les points) : maintenez une ligne et faites-la glisser sur le titre ou le corps pour y écrire son `${nom}` là où était le curseur.
+7. **Une variable** : touchez-la pour l'ouvrir et changer son nom ou sa valeur.
+8. **Enregistrer dans les Paramètres** : garder cette valeur pour la prochaine fois. Grisé quand les Paramètres ont déjà la même valeur.
+9. **Supprimer** : retirer cette variable de ce message. Ce qui est enregistré dans les Paramètres le reste.
+
+</MobileGuideShot>
+
+Ouvrez une ligne pour voir d'où vient sa valeur. La loupe à côté du nom liste chaque suggestion :
+
+<MobileGuideShot name="vars-choice" lang="fr" kind="crop" width={1000} height={766} alt="Une ligne de variable ouverte avec la suggestion du serveur, et une deuxième ligne remplie depuis les Paramètres.">
+
+1. **Utiliser une valeur du serveur** : lister chaque valeur proposée pour ce nom, par vos serveurs ou par les Paramètres. Grisé quand rien n'en propose.
+2. **Une suggestion** : la valeur, et le serveur d'où elle vient. Touchez la main pour l'utiliser.
+3. **Une valeur des Paramètres** : l'en-tête de la ligne montre la valeur qui sera envoyée.
+
+</MobileGuideShot>
+
+## Les Valeurs Enregistrées dans les Paramètres
+
+Ouvrez les **Paramètres**, puis **Variables de modèle**, pour garder les valeurs que vous utilisez souvent. Chaque fois qu'un message ou un service demande l'un de ces noms, l'application le remplit pour vous. C'est ainsi que vous donnez ses valeurs à une configuration verrouillée sans les retaper à chaque fois.
+
+<MobileGuideShot name="vars-settings" lang="fr" alt="Les Paramètres, Variables de modèle, avec une valeur enregistrée nommée lieu.">
+
+1. **Une valeur enregistrée** : son nom et sa valeur, avec une coche une fois enregistrée.
+2. **Nom** : le nom de la variable, sans `${` ni `}`.
+3. **Valeur** : ce qu'il faut remplir. Laissez-la vide pour ne rien envoyer pour ce nom.
+4. **Afficher la valeur** (l'œil) : les valeurs restent masquées jusqu'à ce que vous le touchiez.
+5. **Supprimer** : effacer cette valeur enregistrée. L'application demande d'abord.
+6. **Ajouter** : enregistrer une autre valeur.
+
+</MobileGuideShot>
+
+Les valeurs enregistrées sont incluses dans vos [sauvegardes](/mobile/usage/settings/#sauvegarde-et-restauration).
+
+## Les Variables dans un Modèle
+
+Un modèle est renvoyé plus tard : une variable d'un modèle peut donc garder la valeur avec laquelle il a été enregistré, ou suivre ce que contiennent les Paramètres le jour de l'envoi.
+
+<MobileGuideShot name="vars-template" lang="fr" kind="crop" width={1000} height={804} alt="La ligne de variable d'un modèle réglée pour suivre la valeur enregistrée dans les Paramètres.">
+
+1. **Hériter la valeur** (le lien) : suivre la valeur enregistrée dans les Paramètres au lieu d'en garder une copie. N'apparaît que pour un nom qui a une valeur dans les Paramètres.
+2. **La valeur** : en lecture seule tant qu'elle suit les Paramètres.
+3. **Le rappel** : indique que la ligne suit la valeur enregistrée dans les Paramètres.
+
+</MobileGuideShot>
+
+Changez la valeur une seule fois dans les Paramètres, et chaque modèle qui la suit envoie la nouvelle valeur à partir de là.

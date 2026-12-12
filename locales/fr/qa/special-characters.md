@@ -35,7 +35,7 @@ Voici ci-dessous un tableau des caractères spéciaux et de la valeur à utilise
 | **:**         | **%3A**      | Un deux-points n'a généralement jamais besoin d'être échappé, sauf s'il apparaît dans une combinaison utilisateur/mot de passe. Ainsi, dans l'URL `http://user:pass@host`, on voit qu'un deux-points sépare déjà le _nom d'utilisateur_ du _mot de passe_. Si votre _{user}_ contient lui-même un deux-points, le parseur peut interpréter ce qui suit comme un mot de passe et non comme la suite du nom d'utilisateur. C'est un cas très rare, car la plupart des systèmes n'autorisent pas `:` dans un nom d'utilisateur. |
 | **;**         | **%3B**      | Un point-virgule peut également poser problème s'il apparaît dans l'URL. Il vaut mieux le convertir lui aussi ([voir 1433](https://github.com/caronc/apprise/issues/1433)).                                                                                                                                                                                                                                                                                                                                                  |
 
-## URL Apprise en ligne de commande
+## URL Apprise en Ligne de Commande
 
 Si vous passez une URL sur l'interface en ligne de commande (CLI) de votre shell Linux/Windows/Mac, il est important de l'entourer de guillemets. Les URL exploitent le caractère `&` pour séparer un paramètre d'un autre (par ex. `schema://config?parm=value&parm2=value`).
 

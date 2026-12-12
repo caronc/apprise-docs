@@ -1,0 +1,155 @@
+---
+title: "Settings"
+description: "Apprise Mobile settings: your servers and every field of the server form, template variables, backups, logs, and how the app behaves."
+sidebar:
+  order: 8
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Tap the gear at the top left of the Dashboard to open **Settings**. It slides in from the left; tap outside it or swipe it back to close it.
+
+## The Settings Menu
+
+<MobileGuideShot name="settings" lang="en" alt="The Settings menu with eight numbered marks.">
+
+1. **Apprise Servers**: add, change, and order your servers. See below.
+2. **Template Variables**: values for `${name}` placeholders, offered whenever a message or URL uses the same name.
+3. **Refresh Service Lists**: how often each server's list of services is downloaded again, quietly, while the app is open.
+4. **Appearance and Language**: light, dark, or the phone's setting, and the app's language.
+5. **Backup & Restore**: save everything to a file, or load it back. See below.
+6. **Logs & Diagnostics**: what the app did and when, to help when something goes wrong. See below.
+7. **Task Notifications**: when the app shows a phone notification about a message it is sending.
+8. **Tasks**:
+   - **Prune Task History**: how many days of sent messages to keep.
+   - **Smart Send**: hold larger messages, such as photos, until Wi-Fi is available.
+   - **Task Timeout**: how long a message may keep retrying before it is marked as timed out.
+
+</MobileGuideShot>
+
+Further down, **Tag Display Case** shows tags in lowercase or UPPERCASE, and **Apprise Log Level** sets how much detail your server returns in a delivery report. The bottom of the menu shows your version of the app, and links to support and the legal pages.
+
+## Apprise Servers
+
+Each server you add can hold one or more Configuration IDs. Add as many servers as you like.
+
+<MobileGuideShot name="servers" lang="en" alt="The Apprise Servers screen with thirteen numbered marks.">
+
+1. **Reorder**: hold the handle and drag the server up or down. The Dashboard follows the same order.
+2. **Edit** (the pencil): open the server form. See below.
+3. **Remove** (the bin): delete this server from the app. See [Removing a Server](#removing-a-server).
+4. **Collapse**: hide or show this server's Configuration IDs.
+5. **A Configuration ID**: tap the eye to show or hide its name.
+6. **Health**: whether it answered its last check, and when.
+7. **Edit configuration**: open its configuration. See [The Configuration Editor](/mobile/usage/dashboard/#the-configuration-editor).
+8. **Local URLs**: the URLs kept on this phone for it.
+9. **Login** (the person): a different username or password for this Configuration ID alone.
+10. **Move** (the folder): move the configuration to a new Configuration ID, or give it a new password.
+11. **Scan**: add a server by scanning the QR code shown in your Apprise API's web page.
+12. **Show every Configuration ID**: show or hide the names of all of them at once.
+13. **Add Server**: type in a new server by hand.
+
+</MobileGuideShot>
+
+Pull down on the Apprise Servers list to refresh every enabled server. The app checks their health and capabilities again, then reloads their Configuration IDs and services.
+
+### Removing a Server
+
+<MobileGuideShot
+  name="remove-server"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1126}
+  alt="The Apprise Servers screen behind a Remove server? question."
+>
+
+Tap the bin beside a server.
+
+- This removes the server from the app, with its saved login, its Configuration IDs, its local URLs, and its task history.
+- The question lists how many of each will go.
+- Your Apprise API server and its configurations are not touched, so you can add it again later.
+
+</MobileGuideShot>
+
+## The Server Form
+
+Tap **Add Server**, or the pencil beside a server, to open its form. Every field has an **i** button that explains it.
+
+<MobileGuideShot name="server-form" lang="en" alt="The Edit Server form with fourteen numbered marks.">
+
+1. **HTTPS or HTTP**: HTTPS keeps your login and messages encrypted on the way. Use HTTP only on a network you trust, such as your home Wi-Fi.
+2. **Display Name**: a friendly name shown across the app. Left empty, the address is used.
+3. **Host**: your server's name or IP address, such as `apprise.example.com`, `192.168.1.10`, or `nas.local`.
+4. **Port**: only needed when your server does not use the usual port, such as `8000`.
+5. **Authentication mode** (the key): **None**, **Username/Password**, or **Password Only**, whichever your server or proxy asks for.
+6. **Password**: kept encrypted in your phone's secure storage. When editing, leave it blank to keep the one already saved.
+7. **Base Path**: for a server behind a reverse proxy at a sub-path. For example, `/apprise` makes the app call `/apprise/notify`. Leave it empty otherwise.
+8. **Follow Redirects**: let the app follow a redirect to another address on the same server, such as `http://` to `https://`. Off by default.
+9. **List and Add**: **List** asks your server which Configuration IDs it has, so you can pick from them. **Add** adds an empty row to type one in.
+10. **Configuration ID**: the `{KEY}` in `/notify/{KEY}` on your server. Letters, digits, dashes, and underscores.
+11. **Remove** (the bin): drop this Configuration ID from the app. See [Removing a Configuration ID](#removing-a-configuration-id).
+12. **Verify**: try the server with what is in the form now, without saving. The result shows under the button.
+13. **Save**: keep your changes.
+14. **About** (the **i**): a short explanation of the field beside it.
+
+</MobileGuideShot>
+
+### Removing a Configuration ID
+
+<MobileGuideShot
+  name="remove-config"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1301}
+  alt="The Edit Server form behind a Remove Configuration ID? question, with its Also remove from the Apprise API server box."
+>
+
+Tap the bin beside a Configuration ID in the server form.
+
+- Left unticked, the Configuration ID is only dropped from this app's list.
+- Tick **Also remove from the Apprise API server** to delete the configuration itself from your server, with every URL in it. This cannot be undone, so keep a copy first if you may want it back.
+
+</MobileGuideShot>
+
+## Backup and Restore
+
+<MobileGuideShot name="backup" lang="en" alt="The Backup and Restore screen with two numbered marks.">
+
+1. **Backup Configuration**: save your servers, settings, templates, and local URLs to a file. Add a password to encrypt the saved passwords and URLs; without one, they are left out.
+2. **Restore Configuration**: load a backup file. Nothing changes until the file is checked and you confirm.
+
+</MobileGuideShot>
+
+Backups work between Android and iOS, so they also move your setup to a new phone.
+
+## Logs and Diagnostics
+
+<MobileGuideShot name="logs" lang="en" alt="The Logs and Diagnostics screen with eight numbered marks.">
+
+1. **Filter**: type to find matching entries.
+2. **From and To**: only the entries between two times.
+3. **Show**: only some levels, such as errors and warnings.
+4. **Day arrows**: step back or forward one day.
+5. **Sort**: newest or oldest first.
+6. **Clear logs** (the bin): delete every entry. See below.
+7. **Save as CSV**: save the entries as a spreadsheet file.
+8. **Share**: send a diagnostics file, for example when asking for help.
+
+</MobileGuideShot>
+
+The log never holds passwords or full private URLs.
+
+<MobileGuideShot
+  name="clear-logs"
+  lang="en"
+  kind="crop"
+  width={1000}
+  height={1423}
+  alt="The Logs and Diagnostics screen behind a Clear all logs? question."
+>
+
+Tap the bin at the top to clear the log. It asks first.
+
+</MobileGuideShot>

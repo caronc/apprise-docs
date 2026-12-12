@@ -972,7 +972,7 @@ Combiné à un `url_identifier` bien formé (identité de configuration uniqueme
 - Si vous ne la redéfinissez pas, l'implémentation de base renvoie `1`.
 - Redéfinissez-la dans les plugins qui prennent en charge plusieurs cibles, généralement en renvoyant `len(self.targets)` avec un minimum de `1`.
 
-## Livraison vers plusieurs cibles
+## Livraison vers Plusieurs Cibles
 
 Si `send()` parcourt plusieurs cibles, enregistrez chaque réussite. Une nouvelle tentative ne contacte alors que les cibles qui ont échoué.
 
@@ -1021,7 +1021,7 @@ Seules les boucles d'envoi ont besoin de ce suivi. Les boucles qui préparent le
 
 Pour partager d'autres valeurs entre les tentatives, consultez **Conserver un état entre les tentatives** ci-dessous.
 
-## Conserver un état entre les tentatives
+## Conserver un État entre les Tentatives
 
 `remember()` et `recall()` partagent une valeur entre les tentatives d'une même notification. Elle disparaît à la fin de la notification, afin que la suivante reparte de zéro.
 
@@ -1494,7 +1494,7 @@ Deux fonctions doivent travailler ensemble :
 - `parse_url()` doit extraire chaque argument exposé via `template_args` et `template_kwargs`.
 - `url()` doit émettre une URL capable de recréer le même objet, et doit générer le même `url_identifier` lorsqu'il est réinstancié.
 
-#### Destinataires refusés
+#### Destinataires Refusés
 
 Certains services envoient à l'expéditeur, au numéro source ou au titulaire du compte lorsqu'aucun destinataire n'est indiqué. Si votre plugin le fait, distinguez trois cas afin qu'un aller-retour par `url()` ne change jamais qui reçoit le message :
 

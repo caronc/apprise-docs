@@ -1,0 +1,43 @@
+---
+title: "Utiliser l'Application"
+description: "Une visite guidée d'Apprise Mobile, écran par écran, avec chaque bouton et chaque champ expliqués."
+sidebar:
+  label: Aperçu
+  order: 1
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Ce guide parcourt Apprise Mobile un écran à la fois. Chaque image porte des repères numérotés, et la liste à côté explique à quoi sert chacun. Les images suivent le mode clair ou sombre choisi en haut de ce site, pour voir l'application telle que vous lisez la page.
+
+Si vous n'avez pas encore connecté l'application à votre serveur, commencez par [Configurer Apprise Mobile](/mobile/getting-started/).
+
+## Se Repérer
+
+Le tableau de bord est le premier écran que vous voyez. Tout le reste se trouve à un toucher d'ici.
+
+<MobileGuideShot name="map" lang="fr" alt="Le tableau de bord avec onze repères numérotés : l'engrenage des paramètres, la zone de filtre, le trombone, la clé, la barre d'étiquettes, le bouton Afficher, l'en-tête d'un identifiant de configuration, ses boutons crayon et liste, un service et la barre du bas.">
+
+1. **Paramètres** (l'engrenage) : vos serveurs, vos sauvegardes, l'apparence et plus encore. Voir [Paramètres](/mobile/usage/settings/).
+2. **Filtre** : tapez une partie d'un nom, d'une étiquette ou d'une URL pour raccourcir la liste.
+3. **Pièces jointes** (le trombone) : les photos et fichiers prêts à partir avec votre prochain message.
+4. **Générateur d'URL** (la clé) : composer l'URL d'un nouveau service. Voir [Générateur d'URL](/mobile/usage/url-builder/).
+5. **Étiquettes** : touchez-en une ou plusieurs pour choisir qui reçoit votre prochain message.
+6. **Afficher** : tout lister ensemble, ou grouper par étiquette, par destination ou par configuration.
+7. **Un identifiant de configuration** : son serveur, son adresse, et s'il a répondu à sa dernière vérification. Touchez la ligne d'état pour vérifier de nouveau.
+8. **Modifier la configuration** (le crayon) : ouvrir la configuration enregistrée sur votre serveur. Voir [L'Éditeur de Configuration](/mobile/usage/dashboard/#léditeur-de-configuration).
+9. **URL locales** : des services enregistrés uniquement sur ce téléphone, envoyés par ce serveur. Voir [URL Locales](/mobile/usage/dashboard/#url-locales).
+10. **Un service** : un endroit où votre serveur peut envoyer, avec ses étiquettes. Touchez-le pour n'envoyer qu'à lui.
+11. **La barre du bas** : Tableau de bord, Tâches, Envoyer, Rappels et Modèles. Le bouton rond du milieu suit l'écran affiché : **Envoyer** sur le tableau de bord, **Planifier** sur Rappels et **Créer** sur Modèles.
+
+</MobileGuideShot>
+
+## Contenu de Chaque Page
+
+- [Le Tableau de Bord](/mobile/usage/dashboard/) : les étiquettes, les regroupements, les gestes de balayage, l'éditeur de configuration et les URL gardées sur le téléphone.
+- [Envoyer des Messages](/mobile/usage/sending/) : écrire un message, choisir qui le reçoit et les pièces jointes.
+- [Tâches](/mobile/usage/tasks/) : ce que vous avez envoyé, les rapports de livraison et les messages qui attendent une connexion.
+- [Rappels](/mobile/usage/reminders/) : des messages que votre serveur envoie plus tard, une fois, de façon répétée ou lors d'un jour férié.
+- [Modèles](/mobile/usage/templates/) : les messages enregistrés, et comment les variables `${nom}` sont remplies.
+- [Générateur d'URL](/mobile/usage/url-builder/) : où le trouver et comment le remplir.
+- [Paramètres](/mobile/usage/settings/) : les serveurs, les sauvegardes, les journaux et le comportement de l'application.

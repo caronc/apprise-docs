@@ -159,6 +159,97 @@ function warn(message) {
   console.warn(message);
 }
 
+/**
+ * Check every mobile-guide component against the image files it will request.
+ * This runs in the normal documentation lint job so a missing light or dark
+ * image is caught before the site can publish a broken image URL.
+ */
+function validateMobileGuideShots(files) {
+  const assetDir = path.join(ROOT, "assets", "mobile-guide");
+  const openingTag = /<MobileGuideShot\b[^>]*>/g;
+  const attribute = (tag, name) => {
+    const match = tag.match(new RegExp(`\\b${name}="([^"]*)"`));
+    return match?.[1] ?? null;
+  };
+  const referencedAssets = new Set();
+
+  for (const file of files) {
+    if (!file.endsWith(".mdx")) continue;
+
+    const text = fs.readFileSync(file, "utf8");
+    let line = 1;
+    let previousIndex = 0;
+    for (const match of text.matchAll(openingTag)) {
+      const tag = match[0];
+      const name = attribute(tag, "name");
+      const language = attribute(tag, "lang");
+      const kind = attribute(tag, "kind") ?? "phone";
+      // Count each part of the file once, even when a page has many shots.
+      line += (text.slice(previousIndex, match.index).match(/\n/g) ?? [])
+        .length;
+      previousIndex = match.index;
+      const location = `${rel(file)}:${line}`;
+
+      if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
+        fail(
+          `[mobile-guide] ${location}: name must be a lowercase, hyphenated identifier`,
+        );
+        continue;
+      }
+      if (!language || !/^[a-z]{2}(?:-[A-Z]{2})?$/.test(language)) {
+        fail(
+          `[mobile-guide] ${location}: lang must be a supported locale identifier`,
+        );
+        continue;
+      }
+
+      const locale = path.relative(ROOT, file).split(path.sep)[1];
+      if (language !== locale) {
+        fail(
+          `[mobile-guide] ${location}: lang="${language}" does not match the page locale "${locale}"`,
+        );
+      }
+      if (kind !== "phone" && kind !== "crop") {
+        fail(`[mobile-guide] ${location}: kind must be "phone" or "crop"`);
+      }
+
+      if (kind === "crop") {
+        for (const dimension of ["width", "height"]) {
+          const value = tag.match(new RegExp(`\\b${dimension}=\\{(\\d+)\\}`));
+          if (!value || Number.parseInt(value[1], 10) < 1) {
+            fail(
+              `[mobile-guide] ${location}: crop ${dimension} must be a positive integer`,
+            );
+          }
+        }
+      }
+
+      for (const theme of ["light", "dark"]) {
+        const filename = `${name}-${language}-${theme}.webp`;
+        referencedAssets.add(filename);
+        if (!fs.existsSync(path.join(assetDir, filename))) {
+          fail(
+            `[mobile-guide] ${location}: assets/mobile-guide/${filename} is missing`,
+          );
+        }
+      }
+    }
+  }
+
+  if (!fs.existsSync(assetDir)) return;
+  for (const entry of fs.readdirSync(assetDir, { withFileTypes: true })) {
+    if (
+      entry.isFile() &&
+      entry.name.endsWith(".webp") &&
+      !referencedAssets.has(entry.name)
+    ) {
+      fail(
+        `[mobile-guide] assets/mobile-guide/${entry.name}: image is not referenced by any MobileGuideShot`,
+      );
+    }
+  }
+}
+
 function isPlainObject(value) {
   return value != null && typeof value === "object" && !Array.isArray(value);
 }
@@ -889,5 +980,6 @@ for (const file of files) {
 validateSponsorshipDirectory();
 validateSponsorControlLocaleAlignment();
 validatePopularServicesFiles();
+validateMobileGuideShots(files);
 
 if (failed) process.exit(2);

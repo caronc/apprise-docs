@@ -1,0 +1,100 @@
+---
+title: "Tâches"
+description: "Chaque message envoyé avec Apprise Mobile, le résultat de sa livraison et les messages qui attendent une connexion."
+sidebar:
+  order: 4
+---
+
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Chaque message que vous envoyez ou planifiez devient une tâche. L'écran **Tâches** les liste, de la plus récente à la plus ancienne, et garde un rapport complet du déroulement de chacune.
+
+## La Liste des Tâches
+
+<MobileGuideShot name="tasks" lang="fr" alt="L'écran Tâches avec sept repères numérotés.">
+
+1. **Tâches et En file d'attente** : toutes les tâches, ou seulement ce qui s'envoie, attend ou patiente en ce moment, avec celles qui viennent de finir.
+2. **Afficher** : choisir les résultats à lister, comme Livré, Livraison partielle, Échec de la livraison ou les rappels Enregistrés.
+3. **Tri** : le plus récent ou le plus ancien d'abord.
+4. **Pièces jointes** : toutes les tâches, seulement celles avec pièces jointes, ou seulement celles sans.
+5. **Une tâche** : quand elle a été envoyée, combien de serveurs, d'étiquettes et de services elle a atteints. Touchez-la pour son [rapport de livraison](#rapports-de-livraison).
+6. **Retirer** (la corbeille) : supprimer cette tâche de la liste.
+7. **Tout effacer** : supprimer toutes les tâches. Voir [Retirer des Tâches](#retirer-des-tâches).
+
+</MobileGuideShot>
+
+## Envoyer sans Connexion
+
+Pas de réseau ? Envoyez quand même. Un message envoyé sans réseau attend en sécurité sur votre téléphone et part de lui-même dès que la connexion revient : vous pouvez l'écrire dans un sous-sol, dans un avion ou dans un chalet sans aucune barre.
+
+<MobileGuideShot name="offline-dashboard" lang="fr" alt="Le tableau de bord sans réseau, avec trois repères numérotés.">
+
+1. **Aucun réseau** : le téléphone est hors ligne, donc l'application n'essaie pas de joindre vos serveurs.
+2. **Vos services** : affichés estompés, tels que chargés précédemment. Vous pouvez toujours les choisir et envoyer.
+3. **En attente** : le nombre sur **Tâches** indique combien de messages attendent de partir.
+
+</MobileGuideShot>
+
+Ouvrez **Tâches** et passez à **En file d'attente** pour voir ce qui attend.
+
+<MobileGuideShot name="tasks-queued" lang="fr" alt="La vue En file d'attente des Tâches avec un message en attente et six repères numérotés.">
+
+1. **En file d'attente** : les messages en cours d'envoi ou en attente, avec leur nombre.
+2. **Un message en attente** : le point bleu signifie qu'il est retenu jusqu'à ce qu'il puisse partir.
+3. **Réessayer** (le bouton lecture) : réessayer maintenant au lieu d'attendre.
+4. **Arrêter** : l'annuler, pour qu'il ne parte jamais.
+5. **Retirer** (la corbeille) : le supprimer de la liste.
+6. **Nombre en attente** : le même nombre s'affiche sur le bouton **Tâches**, où que vous soyez dans l'application.
+
+</MobileGuideShot>
+
+Il en va de même pour un serveur arrêté : le message attend et part dès que le serveur répond de nouveau. Avec **Envoi intelligent** activé dans les Paramètres, les messages plus lourds attendent aussi le Wi-Fi.
+
+## Rapports de Livraison
+
+Touchez une tâche pour ouvrir son rapport de livraison.
+
+<MobileGuideShot name="delivery" lang="fr" alt="Un rapport de livraison avec huit repères numérotés.">
+
+1. **Le résultat** : Livré, Livraison partielle ou Échec de la livraison, avec le nombre de serveurs, d'étiquettes, de services et de requêtes.
+2. **Renvoyer** : envoyer de nouveau le même message.
+3. **Me le rappeler plus tard** (l'horloge) : faire de ce message un [rappel](/mobile/usage/reminders/).
+4. **Enregistrer comme modèle** (le signet) : garder ce message pour la prochaine fois.
+5. **Retirer** (la corbeille) : supprimer cette tâche.
+6. **Message** : touchez pour voir le titre, le corps, le type, le format et les pièces jointes envoyés.
+7. **Itinéraires** : par quels serveurs et services le message est passé.
+8. **Le journal** : chaque étape au fil de l'envoi. Le bouton de niveau montre plus ou moins de détails. Utile quand quelque chose n'est pas arrivé.
+
+</MobileGuideShot>
+
+## Retirer des Tâches
+
+<MobileGuideShot
+  name="remove-task"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={994}
+  alt="L'écran Tâches derrière la question Retirer cette tâche ?"
+>
+
+Touchez la corbeille à côté d'une tâche pour retirer celle-ci.
+
+</MobileGuideShot>
+
+<MobileGuideShot
+  name="clear-tasks"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1135}
+  alt="L'écran Tâches derrière la question Effacer toutes les tâches ?"
+>
+
+Pour retirer toutes les tâches d'un coup, touchez la corbeille à droite de la ligne **Afficher**.
+
+- Les deux ne retirent que l'historique sur votre téléphone. Les messages déjà livrés le restent.
+- Une tâche encore en cours d'envoi demande d'abord s'il faut l'annuler.
+- L'application efface aussi d'elle-même les anciennes tâches, après 14 jours par défaut. Changez cela sous **Paramètres > Purger l'historique des tâches**.
+
+</MobileGuideShot>

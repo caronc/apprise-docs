@@ -9,7 +9,7 @@ sidebar:
 
 Si vous avez ajouté des tags à vos URL, elles ne seront pas notifiées tant que vous ne les référencez pas explicitement avec **--tag=** (ou **-g**). Vous pouvez toujours vérifier quelles URL ont été chargées en utilisant la directive de tag `all` combinée à **--dry-run** :
 
-### Débogage des associations de tags
+### Débogage des Associations de Tags
 
 Si vous avez accès à la CLI Apprise (installée via `pip install apprise`), vous pouvez facilement suivre ce qui correspond à différentes combinaisons de tags. L'option `--dry-run` indique à `apprise` de ne rien envoyer, mais seulement d'afficher en sortie terminale ce qui correspond.
 

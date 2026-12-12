@@ -943,7 +943,7 @@ def url_identifier(self):
 the `url_identifier` effectively gives the URL you defined a destinct reusable unique key to identify by. This same key is used in choosing a unique file location for the Persistent Storage engine to store cached information which avoids clobbering cache from another instance.
 :::
 
-## Persistent storage opt-in (`storage_mode`)
+## Persistent Storage Opt-In (`storage_mode`)
 
 If your plugin performs repeated upstream lookups (OAuth tokens, discovery calls, resolved identifiers, capability checks), you should consider enabling persistent storage. It will save you from doing the check down the road and make your plugin that much faster!
 
@@ -1234,7 +1234,7 @@ Additional rules that matter:
 - If `required` or `private` are not provided, they default to `False`.
 - If `values` is a dictionary, it is converted to a list of keys.
 
-## Template layout patterns
+## Template Layout Patterns
 
 These examples focus only on how template metadata, `__init__()`, and `parse_url()` connect.
 
@@ -1407,7 +1407,7 @@ class MyPlugin(NotifyBase):
 </TabItem>
 </Tabs>
 
-### Template directives Reference
+### Template Directives Reference
 
 The unit tests enforce allowed keys and type constraints.
 
@@ -1494,7 +1494,7 @@ Two functions should work together:
 - `parse_url()` should extract every argument you expose through `template_args` and `template_kwargs`.
 - `url()` should emit a URL that can recreate the same object, and should generate the same `url_identifier` when re-instantiated.
 
-#### Recipients that were refused
+#### Recipients That Were Refused
 
 Some services send to the sender, source number or account owner when no recipients are given. If your plugin does this, keep three cases apart so a round trip through `url()` never changes who receives the message:
 
@@ -1636,7 +1636,7 @@ Authors are strongly encouraged to review the attachment documentation before im
 
 The [Apprise URL Builder](../url-builder/) generates its form entirely from the metadata exported by your plugin. Well-formed metadata leads to a polished, user-friendly experience.
 
-### Checklist for URL Builder quality
+### Checklist for URL Builder Quality
 
 | What to set                           | Why it matters                                                                                                                |
 | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------- |
@@ -1650,7 +1650,7 @@ The [Apprise URL Builder](../url-builder/) generates its form entirely from the 
 | `default` on optional args            | Shown as the placeholder in dropdowns and number inputs.                                                                      |
 | `templates` ordered simple to complex | The URL Builder defaults to the most complex template so all fields are visible from the start.                               |
 
-### template ordering
+### Template Ordering
 
 The URL Builder picks the **most complex** template by default (the one with the most `{token}` slots). As the user fills fields it switches to the simplest template that covers every filled token.
 
@@ -1664,7 +1664,7 @@ templates = (
 )
 ```
 
-### private flag matters
+### Private Flag Matters
 
 Mark every API key, token, password, or secret with `"private": True` in both `template_tokens` and `template_args`. The URL Builder:
 

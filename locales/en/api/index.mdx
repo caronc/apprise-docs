@@ -8,6 +8,7 @@ sidebar:
 
 import { Icon, TabItem, Tabs } from "@astrojs/starlight/components";
 import AppriseOverview from "~/components/AppriseOverview.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
 
 <style>{`
     :root[data-theme="dark"] .apprise-flow img {
@@ -79,7 +80,7 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
     text-transform: uppercase;
   }
 
-  .api-mobile-callout__copy strong {
+  .api-mobile-callout__title strong {
     display: block;
     margin-bottom: 0.3rem;
     color: var(--sl-color-text);
@@ -128,6 +129,67 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
     transform: translateY(-1px);
   }
 
+  /* Why the app is worth adding, beside a picture of it. */
+  .api-mobile-callout__reasons {
+    margin: 0.9rem 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .api-mobile-callout__reasons li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .api-mobile-callout__reasons li + li {
+    margin-top: 0.45rem;
+  }
+
+  .api-mobile-callout__reasons li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.55em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--sl-color-text-accent);
+  }
+
+  .api-mobile-callout__reasons b {
+    color: var(--sl-color-text);
+  }
+
+  .api-mobile-callout__shot {
+    flex: 0 1 11rem;
+    margin: 0 auto;
+    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.2));
+  }
+
+  .api-mobile-callout__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .api-mobile-callout__shot .api-mobile-callout__dark,
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__dark {
+    display: block;
+  }
+
+  @media (max-width: 36rem) {
+    .api-mobile-callout__shot {
+      display: none;
+    }
+  }
+
   @media (max-width: 30rem) {
     .api-mobile-callout__action {
       flex-basis: 100%;
@@ -172,23 +234,46 @@ Everything above works through plain HTTP requests, and that is what most people
 <Tabs>
 <TabItem label="Configure">
 
-Pick a Config ID, enter your URLs in TEXT or YAML format, and save. The URL Builder button helps when you are not sure how to write one.
+Pick a Config ID, enter your URLs in TEXT or YAML format, and save.
 
-![The Configuration tab, with a Config ID entered and a TEXT configuration ready to save](../getting-started/images/api-configuration.png)
+<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1365} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
+
+1. **Pick a Config ID**: the name your settings are saved under, such as `my-alerts`.
+2. **Open the Configuration tab**: this is where you write and save your URLs.
+3. **Add your URLs, one per line**: tags go before the `=`. A line such as `family=me,partner,kids` lets one name stand for several others.
+4. **Not sure how? Build a URL here**: the Apprise URL Builder asks for each part and writes the URL for you.
+5. **Save**: store the configuration on the server.
+
+</WebGuideShot>
 
 </TabItem>
 <TabItem label="Review">
 
 See every URL the server loaded, with its tags. Pick the tags to notify, or send one URL a quick test.
 
-![The Review tab, with the alerts tag selected on two services](../getting-started/images/api-review.png)
+<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={990} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
+
+1. **Open the Review tab**: every URL the server loaded, with its tags. Passwords stay hidden.
+2. **Click a tag to include that service**: every service with that tag is picked. Here `alerts` picks the first two.
+3. **Send this URL a quick test**: notify just this one service and see the full debug output.
+4. **Services that will be notified**: how many services your next notification reaches.
+
+</WebGuideShot>
 
 </TabItem>
 <TabItem label="Send">
 
 Write a message and send it to the tags you picked, or turn it into a reminder that goes out later.
 
-![The Notifications tab, with a tag selected and a message ready to send](../getting-started/images/api-notifications.png)
+<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1806} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
+
+1. **Open the Notifications tab**: the number shows how many services are picked.
+2. **Tags pick who gets the message**: the tags you picked on Review are already here. Type to add more.
+3. **The body is the only required field**: the title above it is optional.
+4. **Send it now**: the server delivers it to every service picked.
+5. **Or send it later**: save it as a reminder that goes out once or on a schedule.
+
+</WebGuideShot>
 
 </TabItem>
 </Tabs>
@@ -207,16 +292,48 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
       </div>
     </div>
     <p>
-      Apprise Mobile is the official Android and iOS companion for a server you
-      already run. Scan a QR code from the web interface to connect, then send
-      notifications, share a photo, and check what was delivered, all from your
-      phone.
+      Apprise Mobile is the official companion app for the server you already
+      run. Scan the QR code in the web interface to connect, then:
     </p>
-  </div>
-  <div class="api-mobile-callout__action">
+    <ul class="api-mobile-callout__reasons">
+      <li>
+        <b>Every server in one place.</b> See all your servers and Config IDs on
+        one dashboard, each with a health light.
+      </li>
+      <li>
+        <b>Send in seconds.</b> Tap a tag, swipe a service, or share a photo
+        straight from your camera.
+      </li>
+      <li>
+        <b>No signal? Send anyway.</b> Messages wait on your phone and go out by
+        themselves once you are back online.
+      </li>
+      <li>
+        <b>Reminders on the go.</b> Plan messages your server sends later, even
+        with your phone switched off.
+      </li>
+    </ul>
     <a class="api-mobile-cta" href="/mobile/">
       Get Apprise Mobile
     </a>
+  </div>
+  <div class="api-mobile-callout__shot">
+    <img
+      class="api-mobile-callout__light"
+      src="/assets/mobile-guide/view-all-en-light.webp"
+      alt="The Apprise Mobile Dashboard listing services from two servers."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
+    <img
+      class="api-mobile-callout__dark"
+      src="/assets/mobile-guide/view-all-en-dark.webp"
+      alt="The Apprise Mobile Dashboard listing services from two servers."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
   </div>
 </div>
 

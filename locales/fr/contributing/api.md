@@ -91,7 +91,7 @@ Quelques tests pilotent l'interface Web dans un vrai navigateur. Ils utilisent G
 .tox/test/bin/python -m playwright install chromium
 ```
 
-## Traductions de l'interface
+## Traductions de l'Interface
 
 Les langues prises en charge par l'interface sont définies dans
 `apprise_api/core/settings/__init__.py`. La mise à jour et la compilation des

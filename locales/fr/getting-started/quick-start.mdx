@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
+import WebGuideShot from "~/components/WebGuideShot.astro";
 
 Maintenant qu'Apprise est installé, envoyons votre première notification. Choisissez la méthode qui vous convient le mieux ci-dessous.
 
@@ -67,19 +68,42 @@ L'API inclut un gestionnaire de configuration intégré à l'adresse `http://loc
 
 Choisissez un **ID de configuration**, un nom comme `mes-alertes` sous lequel vos réglages sont enregistrés. Ouvrez l'onglet **Configuration**, saisissez vos URL Apprise (au format TEXT ou YAML), puis cliquez sur **Enregistrer la configuration**. Vous ne savez pas comment écrire une URL ? Le bouton **Générateur d'URL Apprise** la construit pour vous.
 
-![L'onglet Configuration, avec un ID de configuration saisi et une configuration TEXT prête à être enregistrée](./images/api-configuration.png)
+<WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1365} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
+
+1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
+2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
+3. **Ajoutez vos URL, une par ligne** : les tags se placent avant le `=`. Une ligne comme `famille=moi,conjoint,enfants` permet à un nom d'en regrouper plusieurs autres.
+4. **Besoin d'aide ? Construisez une URL ici** : le Générateur d'URL Apprise demande chaque partie et écrit l'URL pour vous.
+5. **Enregistrez** : la configuration est conservée sur le serveur.
+
+</WebGuideShot>
 
 #### Étape 2 : Vérifier Vos URL
 
 L'onglet **Vérification** liste chaque URL chargée depuis votre configuration, avec ses **tags**. Cliquez sur un tag pour inclure ce service dans votre prochaine notification, ou appuyez sur la flèche à côté d'une URL pour lui envoyer un test rapide.
 
-![L'onglet Vérification, avec le tag alertes sélectionné sur deux services](./images/api-review.png)
+<WebGuideShot name="review" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1022} alt="L'onglet Vérification avec quatre repères numérotés, avec le tag alertes sélectionné sur deux services.">
+
+1. **Ouvrez l'onglet Vérification** : chaque URL chargée par le serveur, avec ses tags. Les mots de passe restent masqués.
+2. **Cliquez sur un tag pour inclure ce service** : chaque service qui porte ce tag est sélectionné. Ici, `alertes` sélectionne les deux premiers.
+3. **Testez rapidement cette URL** : notifiez ce seul service et consultez la sortie de débogage complète.
+4. **Services qui seront notifiés** : le nombre de services que votre prochaine notification atteindra.
+
+</WebGuideShot>
 
 #### Étape 3 : Envoyer une Notification
 
 Passez à l'onglet **Notifications**. Les tags choisis sont déjà renseignés, et vous pouvez en ajouter d'autres. Le corps du message est le seul champ obligatoire. Appuyez sur **Envoyer une notification**, ou sur **Ajouter un rappel** pour l'envoyer plus tard.
 
-![L'onglet Notifications, avec un tag sélectionné et un message prêt à partir](./images/api-notifications.png)
+<WebGuideShot name="notify" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1833} alt="L'onglet Notifications avec cinq repères numérotés, avec le tag alertes sélectionné et un message prêt à partir.">
+
+1. **Ouvrez l'onglet Notifications** : le nombre indique combien de services sont sélectionnés.
+2. **Les tags choisissent qui reçoit le message** : les tags choisis dans Vérification sont déjà là. Tapez-en d'autres pour les ajouter.
+3. **Le corps est le seul champ obligatoire** : le titre au-dessus est facultatif.
+4. **Envoyez maintenant** : le serveur le livre à chaque service sélectionné.
+5. **Ou envoyez-le plus tard** : enregistrez-le comme rappel, envoyé une fois ou selon un calendrier.
+
+</WebGuideShot>
 
 ### API Développeur (Swagger)
 

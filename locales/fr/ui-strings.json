@@ -22,6 +22,9 @@
       },
       "library": {
         "extending": "Extension"
+      },
+      "mobile": {
+        "usage": "Utiliser l'Application"
       }
     },
     "social": {

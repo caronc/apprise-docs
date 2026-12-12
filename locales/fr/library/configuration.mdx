@@ -41,7 +41,7 @@ apprise.notify(
 )
 ```
 
-## Modèles de configuration courants
+## Modèles de Configuration Courants
 
 <Tabs>
 <TabItem label="Source unique">
@@ -108,7 +108,7 @@ apprise.notify(
 </TabItem>
 </Tabs>
 
-## Sources de configuration
+## Sources de Configuration
 
 Une instance de `AppriseConfig` peut charger la configuration depuis plusieurs sources. Chaque source est traitée puis fusionnée dans une seule configuration effective.
 
@@ -121,7 +121,7 @@ Les sources prises en charge incluent :
 
 Chaque source est traitée uniformément par le moteur de configuration, quelle que soit son origine.
 
-## Formats de configuration
+## Formats de Configuration
 
 Apprise prend en charge les fichiers de configuration texte et YAML. Les formats sont équivalents sur le plan fonctionnel, mais structurés différemment.
 
@@ -155,7 +155,7 @@ urls:
 
 Cela charge deux services email avec des identifiants partagés et des destinations différentes.
 
-## Variables de substitution
+## Variables de Substitution
 
 Une configuration YAML peut contenir une section `template:` et référencer
 ces noms sous la forme `${NOM}` dans ses URL ou paramètres. Consultez
@@ -259,7 +259,7 @@ Les inclusions peuvent référencer :
 
 Les inclusions sont résolues dans l'ordre où elles sont rencontrées.
 
-## Empilement et précédence
+## Empilement et Précédence
 
 Les sources de configuration sont traitées séquentiellement.
 
@@ -271,7 +271,7 @@ Les sources ajoutées plus tard peuvent :
 
 Apprise n'impose pas de modèle fixe base/surcharge. Toutes les entrées sont additives, sauf si elles sont explicitement filtrées ou contraintes par des tags.
 
-## Règles de sécurité entre inclusions
+## Règles de Sécurité entre Inclusions
 
 Pour éviter des comportements de configuration dangereux ou non souhaités, Apprise applique des règles de sécurité lors de la résolution des inclusions.
 
@@ -285,7 +285,7 @@ Par exemple :
 
 Ces règles sont appliquées par le moteur de configuration et peuvent varier selon l'environnement hôte.
 
-## Sources de configuration distantes authentifiées
+## Sources de Configuration Distantes Authentifiées
 
 Les sources de configuration distantes peuvent nécessiter une authentification.
 
@@ -304,7 +304,7 @@ Intégrer des identifiants directement dans une URL peut les exposer dans les jo
 Lorsque c'est possible, préférez d'autres mécanismes d'authentification ou assurez-vous que l'accès aux URL de configuration est convenablement restreint.
 :::
 
-## Sécurité et frontières de confiance
+## Sécurité et Frontières de Confiance
 
 `AppriseConfig` n'applique **pas** lui-même la politique de sécurité.
 
@@ -318,7 +318,7 @@ Par exemple :
 
 Si une source de configuration est rejetée en raison de la politique de l'hôte, elle est exclue avant la fusion finale.
 
-## Verrouillage de configuration dans Apprise-API
+## Verrouillage de Configuration dans Apprise-API
 
 Lorsque la configuration est hébergée par une instance Apprise-API, des contrôles de sécurité supplémentaires peuvent s'appliquer.
 
@@ -346,7 +346,7 @@ Le verrouillage de configuration n'affecte **pas** :
 - la configuration en mémoire ;
 - les sources de configuration personnalisées hébergées en dehors d'Apprise-API.
 
-## Tags et filtrage
+## Tags et Filtrage
 
 Les entrées de configuration peuvent être associées à un ou plusieurs tags.
 

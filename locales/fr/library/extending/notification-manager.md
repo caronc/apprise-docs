@@ -34,9 +34,9 @@ Le gestionnaire est un singleton, généralement accessible via :
 from apprise.plugins import N_MGR
 ```
 
-## Concepts de base
+## Concepts de Base
 
-### Mappage de schéma
+### Mappage de Schéma
 
 Un **schéma** est associé à exactement une implémentation de notification à la fois.
 
@@ -44,7 +44,7 @@ Un **schéma** est associé à exactement une implémentation de notification à
 - Les schémas ne sont pas sensibles à la casse et sont normalisés en interne.
 - Par défaut, les collisions de schéma sont rejetées afin d'éviter les surcharges accidentelles.
 
-### Chargement paresseux
+### Chargement Paresseux
 
 Le gestionnaire utilise un chargement paresseux :
 
@@ -56,7 +56,7 @@ Le gestionnaire utilise un chargement paresseux :
 Vous n'avez pas besoin d'appeler `load_modules()` manuellement ; il est automatiquement appelé une première fois lors du premier `import apprise` ou d'une référence relative à celui-ci.
 :::
 
-### Chargement de plugins personnalisés
+### Chargement de Plugins Personnalisés
 
 Des plugins de notification personnalisés peuvent être introduits de deux façons :
 
@@ -187,7 +187,7 @@ load_modules()
 C'est rarement nécessaire car le gestionnaire charge les plugins de manière paresseuse.
 :::
 
-## Éviction de bibliothèques
+## Éviction de Bibliothèques
 
 Lorsqu'un service de notification est désactivé, une bibliothèque tierce optionnelle dont il dépend peut ne plus être nécessaire. Si tous les services qui utilisent une bibliothèque donnée sont désactivés, le gestionnaire peut évincer cette bibliothèque du cache de modules Python (`sys.modules`), libérant ainsi la mémoire qu'elle occupe.
 
@@ -203,7 +203,7 @@ N_MGR.evict_on_disable = True
 
 Une fois défini, l'éviction se produit automatiquement dès que `disable()` ou `enable_only()` fait tomber le compteur de références d'une bibliothèque à zéro.
 
-### Déclarer les dépendances avec `runtime_deps()`
+### Déclarer les Dépendances avec `runtime_deps()`
 
 Chaque classe de service de notification peut annoncer ses dépendances optionnelles à l'exécution en surchargeant la méthode statique `runtime_deps()` sur `NotifyBase` :
 
@@ -226,7 +226,7 @@ La valeur renvoyée est un tuple de **noms de paquets importables de premier niv
 Les extensions natives en C (par exemple le backend OpenSSL de `cryptography`) libèrent leurs objets wrappers Python lorsqu'elles sont évincées, mais la bibliothèque partagée sous-jacente (`.so`) reste mappée par le système d'exploitation pendant toute la durée de vie du processus. C'est une contrainte Python / OS, pas une limite d'Apprise.
 :::
 
-### Fonctionnement du compteur de références
+### Fonctionnement du Compteur de Références
 
 1. Après le chargement de tous les plugins intégrés, le gestionnaire compte combien de services **activés** déclarent chaque bibliothèque dans `runtime_deps()`.
 1. Lorsqu'un service est désactivé, ses bibliothèques sont décrémentées.
@@ -235,7 +235,7 @@ Les extensions natives en C (par exemple le backend OpenSSL de `cryptography`) l
 
 Les tentatives d'éviction portent toujours sur l'intégralité du tuple `runtime_deps()`, dans l'ordre. Une entrée absente (par exemple une bibliothèque jamais importée) est ignorée avec un log de niveau trace et n'interrompt pas l'éviction des autres bibliothèques.
 
-### Bibliothèques évictables connues
+### Bibliothèques Évictables Connues
 
 Les services intégrés suivants déclarent `runtime_deps()` et bénéficient d'une éviction :
 
@@ -249,9 +249,9 @@ Les services intégrés suivants déclarent `runtime_deps()` et bénéficient d'
 
 †`cryptography` utilise un backend natif OpenSSL. Les objets wrappers Python sont libérés ; la bibliothèque partagée reste mappée par l'OS.
 
-## Notes comportementales
+## Notes Comportementales
 
-### Désassocier vs décharger
+### Désassocier vs Décharger
 
 Supprimer un schéma peut signifier :
 
@@ -266,7 +266,7 @@ Décharger des modules peut affecter du code tiers qui importe ou sous-classe de
 Utilisez le comportement de désassociation seule lorsque la stabilité de l'identité de classe est importante.
 :::
 
-### Surcharges forcées
+### Surcharges Forcées
 
 Utiliser `force=True` lors d'un appel à `add()` :
 
@@ -276,20 +276,20 @@ Utiliser `force=True` lors d'un appel à `add()` :
 
 C'est la méthode recommandée pour remplacer un service intégré.
 
-### Ordre d'import et décorateurs
+### Ordre d'Import et Décorateurs
 
 Les notifications basées sur décorateur peuvent enregistrer des schémas au moment de l'import.
 Si l'ordre de chargement est incertain, `force=True` garantit un comportement prévisible quel que soit le moment où les modules sont chargés.
 
 ## Exemples
 
-### Remplacer un service intégré
+### Remplacer un Service Intégré
 
 ```python
 N_MGR.add(MyCustomNotify, schemas="discord", force=True)
 ```
 
-### Désactiver vs supprimer
+### Désactiver vs Supprimer
 
 ```python
 # Désactiver le schéma - peut être réactivé avec N_MGR.enable("schema")
@@ -299,7 +299,7 @@ N_MGR.disable("schema")
 N_MGR.remove("schema")
 ```
 
-### Opérations multi-schémas
+### Opérations Multi-schémas
 
 ```python
 N_MGR.disable("schema1", "schema2")
@@ -308,14 +308,14 @@ N_MGR.remove("schema3", "schema4", unload=False)
 
 ## Dépannage
 
-### Schéma déjà défini
+### Schéma Déjà Défini
 
 Si un schéma existe déjà, l'enregistrement échouera sauf en cas de surcharge explicite. Envisagez :
 
 1. de choisir un schéma unique ;
 1. d'utiliser `add(..., force=True)` pour les surcharges intentionnelles.
 
-### Problèmes d'ordre d'import
+### Problèmes d'Ordre d'Import
 
 Si des schémas sont enregistrés pendant l'import des modules, des conflits peuvent apparaître avant toute intervention manuelle.
 Utiliser `force=True` évite ces problèmes de timing.

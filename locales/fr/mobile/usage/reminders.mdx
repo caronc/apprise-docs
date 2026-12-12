@@ -1,0 +1,268 @@
+---
+title: "Rappels"
+description: "Écrivez un message maintenant et laissez votre serveur Apprise API l'envoyer plus tard avec Apprise Mobile : une fois, de façon répétée ou lors d'un jour férié."
+sidebar:
+  label: "Rappels"
+  order: 5
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import MobileGuideShot from "~/components/MobileGuideShot.astro";
+
+Un rappel est un message que vous écrivez maintenant et que votre serveur Apprise API envoie plus tard. Il peut partir une seule fois, de façon répétée (chaque jour, un mardi sur deux, le premier de chaque mois) ou lors d'un jour férié, chaque année.
+
+Les rappels sont conservés sur votre serveur, pas sur votre téléphone. Une fois enregistré, un rappel est envoyé à l'heure par le serveur, même si votre téléphone est éteint. Consultez [Ce Dont Votre Serveur a Besoin](#ce-dont-votre-serveur-a-besoin) si l'écran Rappels indique qu'ils ne sont pas disponibles.
+
+## L'Écran Rappels
+
+Touchez **Rappels** dans la barre du bas. Les deux vues regroupent les rappels de tous vos serveurs. Choisissez un onglet pour voir chacune.
+
+<Tabs>
+
+<TabItem label="Agenda">
+
+<MobileGuideShot name="reminders" lang="fr" alt="L'écran Rappels dans la vue Agenda, avec huit repères numérotés.">
+
+1. **Agenda ou Tous** : un calendrier du mois, ou une carte par rappel.
+2. **Le mois** : les flèches changent de mois, et **Aujourd'hui** revient à celui-ci.
+3. **Un jour** : un point marque chaque jour où quelque chose est prévu. Touchez un jour pour n'afficher que lui, et touchez-le de nouveau pour revoir tout le mois. **Planifier** commence alors le nouveau rappel ce jour-là.
+4. **Un envoi prévu** : l'icône en boucle marque un rappel qui se répète. Touchez-le pour le modifier.
+5. **Comment ça s'est passé** : Envoyé, Échec ou Non envoyé, une fois l'heure passée.
+6. **Où il se trouve** : l'identifiant de configuration sur lequel le rappel est enregistré.
+7. **Menu** : modifier, suspendre, copier ou supprimer le rappel. Voir [Le Menu du Rappel](#le-menu-du-rappel).
+8. **Planifier** : écrire un nouveau rappel.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Tous">
+
+<MobileGuideShot name="reminders-all" lang="fr" alt="L'écran Rappels dans la vue Tous, avec huit repères numérotés.">
+
+1. **Un rappel** : son nom et l'identifiant de configuration sur lequel il est enregistré. Touchez-le pour le modifier.
+2. **État** : Actif, Suspendu ou Terminé. Les rappels terminés restent ici jusqu'à ce que vous les supprimiez.
+3. **Sa répétition** : une fois, ou à quelle fréquence, avec le fuseau horaire qu'il suit.
+4. **Prochain** : quand votre serveur l'envoie la prochaine fois.
+5. **Dernière fois** : quand il a été envoyé pour la dernière fois, ou pourquoi cet envoi a été sauté.
+6. **Ses étiquettes** : à qui il est destiné.
+7. **Menu** : modifier, suspendre, copier ou supprimer le rappel.
+8. **Planifier** : écrire un nouveau rappel.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+Les rappels suspendus apparaissent estompés dans les deux vues. Une fois téléchargés, les rappels sont gardés sur votre téléphone : l'écran s'ouvre tout de suite et les affiche même hors connexion. Ils sont téléchargés de nouveau au même rythme que le tableau de bord (**Actualiser les listes de services** dans les Paramètres), et après une modification faite dans l'application. Tirez l'une ou l'autre vue vers le bas pour télécharger de nouveau les rappels de chaque identifiant de configuration disponible pour le mois actuellement affiché.
+
+### Raccourcis de Glissement
+
+<Tabs>
+
+<TabItem label="Vers la Droite">
+
+<MobileGuideShot
+  name="reminder-swipe-send"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={545}
+  alt="Une carte de rappel tenue en plein glissement vers la droite, avec la flèche d'envoi."
+>
+
+Faites glisser un rappel vers la droite pour l'envoyer maintenant.
+
+- Son prochain envoi ne change pas.
+- Un avis indique l'envoi, puis son résultat.
+- Le faire glisser de nouveau avant la fin ne l'envoie pas deux fois.
+
+</MobileGuideShot>
+
+</TabItem>
+
+<TabItem label="Vers la Gauche">
+
+<MobileGuideShot
+  name="reminder-swipe-pause"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={545}
+  alt="Une carte de rappel tenue en plein glissement vers la gauche, avec le bouton de pause."
+>
+
+Faites glisser un rappel vers la gauche pour le suspendre.
+
+- Votre serveur arrête de l'envoyer, sans le supprimer.
+- Les rappels suspendus apparaissent estompés dans les deux vues.
+- Faites-le de nouveau glisser vers la gauche pour le reprendre.
+
+</MobileGuideShot>
+
+</TabItem>
+
+</Tabs>
+
+## Écrire un Rappel
+
+Touchez **Planifier** sur l'écran Rappels. L'écran du message s'ouvre avec sa section **Rappel** déjà activée. Vous pouvez aussi l'activer vous-même chaque fois que vous rédigez un message : le bouton **Envoyer** devient **Planifier**, et rien n'est envoyé maintenant.
+
+<MobileGuideShot name="reminder-new" lang="fr" alt="L'écran de rédaction d'un rappel avec neuf repères numérotés, de l'interrupteur Rappel au bouton Planifier.">
+
+1. **Rappel** : activez-le pour garder le message pour plus tard au lieu de l'envoyer.
+2. **Où il est enregistré** : un rappel appartient à un identifiant de configuration. Quand votre message s'adresse à plusieurs, un rappel est enregistré sur chacun, et ils sont listés ici.
+3. **Nom** : le nom du rappel dans vos listes. Laissé vide, le titre ou la première ligne du message est utilisé.
+4. **Envoyer le** : une date que vous choisissez, ou un [jour férié](#jours-fériés).
+5. **Fuseau horaire** : le fuseau dans lequel la date et l'heure sont lues. Au départ, c'est le dernier que vous avez choisi, sinon celui de votre téléphone.
+6. **Date et heure** : le moment de l'envoi. Un nouveau rappel commence à la prochaine heure pile à plus de 15 minutes.
+7. **Rendre récurrent** : activez-le pour [le répéter](#rappels-répétés).
+8. **À venir** : les prochains envois prévus par votre serveur. La liste se met à jour à mesure que vous modifiez les champs.
+9. **Planifier** : enregistrer le rappel sur votre serveur.
+
+</MobileGuideShot>
+
+Lors du passage à l'heure d'été, une heure sautée (02:30, par exemple) est envoyée une fois l'heure changée (03:30). Lors du retour à l'heure d'hiver, une heure qui revient deux fois est envoyée la première fois.
+
+## Rappels Répétés
+
+Activez **Rendre récurrent**, et la date devient le jour du **Début**. Elle peut rester sur **Aujourd'hui**.
+
+<MobileGuideShot name="reminder-recurring" lang="fr" alt="Les champs de répétition d'un rappel avec sept repères numérotés.">
+
+1. **Rendre récurrent** : répéter ce rappel.
+2. **Fin** : un dernier jour facultatif.
+3. **Intervalle** : la fréquence de répétition, par exemple toutes les 2 semaines. Choisissez **Personnalisé (crontab)** pour saisir votre propre règle crontab en cinq parties.
+4. **Décalage** : décale chaque envoi un peu plus tard, ou plus tôt avec un signe moins. Par exemple, `-1` semaine envoie un rappel de jour férié une semaine avant le jour.
+5. **Jours** : limiter le rappel aux jours de la semaine choisis. **Tout**, **Aucun** et **Inverser** les changent tous d'un coup.
+6. **Mois** : limiter le rappel aux mois choisis.
+7. **À venir** : les prochains envois, pour vérifier que la planification fait bien ce que vous voulez.
+
+</MobileGuideShot>
+
+## Jours Fériés
+
+Réglez **Envoyer le** sur **Un jour férié** pour l'envoyer lors d'un jour férié, chaque année ou une seule fois.
+
+<MobileGuideShot name="reminder-holiday" lang="fr" alt="Un rappel réglé pour un jour férié, avec six repères numérotés.">
+
+1. **Envoyer le** : **Un jour férié**.
+2. **Fuseau horaire** : le fuseau dans lequel son heure est lue.
+3. **Pays** : le pays dont les jours fériés sont listés. Aucune localisation n'est utilisée.
+4. **Région** : facultative, pour les jours fériés observés dans une partie du pays seulement.
+5. **Jour férié** : chacun est listé avec sa prochaine date.
+6. **Année et heure** : le jour férié fixe le jour. Utilisez les flèches pour choisir l'année de départ, et choisissez l'heure de l'envoi. Au départ, c'est 09:00.
+
+</MobileGuideShot>
+
+Avec **Rendre récurrent** activé, il est envoyé ce jour férié chaque année. Ajoutez un **Décalage** pour l'envoyer un peu avant ou après.
+
+## Modifier un Rappel
+
+Touchez un rappel pour le modifier. Dans l'Agenda, toucher un envoi d'un rappel répété vous demande lequel vous voulez dire.
+
+<MobileGuideShot name="reminder-choice" lang="fr" kind="crop" width={1000} height={591} alt="La question Modifier lequel ? avec Cette fois et Toute la série numérotés.">
+
+1. **Cette fois** : modifier seulement cet envoi. Le reste de la série ne change pas.
+2. **Toute la série** : modifier chaque répétition.
+
+</MobileGuideShot>
+
+Le rappel s'ouvre sur le même écran que celui où vous rédigez vos messages. Ce que vous rédigiez auparavant est mis de côté et revient dès que vous enregistrez ou annulez.
+
+<MobileGuideShot name="reminder-edit" lang="fr" alt="L'écran Modifier le rappel avec neuf repères numérotés.">
+
+1. **Modifier le rappel** : les modifications sont enregistrées dans ce rappel sur son serveur.
+2. **Ce que vous modifiez** : toute la série, ou un seul envoi.
+3. **Cibles** : à qui il est destiné. Seules les étiquettes, URL et URL locales de son propre identifiant de configuration sont listées. Une URL que seul le rappel contient (ajoutée sur la page web d'Apprise API, par exemple) est marquée **Seulement dans ce rappel**. Ces changements ne touchent que le rappel.
+4. **Pièces jointes** : les fichiers et adresses web enregistrés avec le rappel sont listés par leur nom et marqués **Enregistré avec le rappel**. Rien n'est téléchargé pour les afficher. Retirez-en, ou ajoutez-en de nouveaux, envoyés quand vous touchez **Enregistrer**.
+5. **Dupliquer** : créer un nouveau rappel copié de celui-ci.
+6. **Supprimer** : le retirer de votre serveur. Voir [Supprimer un Rappel](#supprimer-un-rappel).
+7. **Rappel** : verrouillé pendant que vous modifiez un rappel enregistré.
+8. **Annuler** : quitter sans enregistrer.
+9. **Enregistrer** : garder vos modifications sur le serveur.
+
+</MobileGuideShot>
+
+- **Services sans étiquette** : un rappel avec ses propres URL et sans étiquette affiche **Envoyer aussi aux services sans étiquette**, qui l'envoie aussi aux services sans étiquette de l'identifiant de configuration.
+- **Dates** : la date de début peut être n'importe quelle date, même passée, pour qu'un ancien rappel puisse être ouvert et enregistré tel quel. Un rappel unique dont l'heure est passée n'est pas envoyé, et un rappel répété reprend à sa prochaine heure. La date de fin ne peut pas être antérieure au début.
+
+### Le Menu du Rappel
+
+Chaque rappel a un menu à côté de lui.
+
+<MobileGuideShot name="reminder-menu" lang="fr" kind="crop" width={1000} height={817} alt="Le menu d'un rappel ouvert, avec son bouton et cinq choix numérotés.">
+
+1. **Menu** : ouvrir les choix pour ce rappel.
+2. **Modifier** : changer le message, ses cibles ou sa planification.
+3. **Suspendre** ou **Reprendre** : arrêter les envois pour l'instant, sans supprimer le rappel.
+4. **Dupliquer** : créer un nouveau rappel copié de celui-ci.
+5. **Supprimer l'entrée** : dans l'Agenda, sauter seulement cet envoi d'un rappel répété. Le reste continue.
+6. **Supprimer la série** : supprimer un rappel répété et tous ses envois.
+
+</MobileGuideShot>
+
+## Supprimer un Rappel
+
+<MobileGuideShot
+  name="remove-reminder"
+  lang="fr"
+  kind="crop"
+  width={1000}
+  height={1294}
+  alt="Un rappel ouvert derrière la question Supprimer cette série ?"
+>
+
+Ouvrez le rappel et touchez la corbeille en haut, ou utilisez **Supprimer la série** dans son menu.
+
+- Les rappels sont conservés sur votre serveur : en supprimer un le retire de là.
+- Il ne sera plus envoyé.
+- Pour sauter une seule fois d'un rappel répété, utilisez plutôt **Supprimer l'entrée** dans l'Agenda.
+
+</MobileGuideShot>
+
+## Envoyer à Plusieurs Serveurs
+
+Un rappel appartient à un identifiant de configuration d'un serveur. Lorsque votre message s'adresse à plusieurs, Apprise Mobile enregistre un rappel sur chacun, et la section Rappel les énumère avant la planification.
+
+- Les rappels au même message sur plusieurs identifiants de configuration apparaissent comme un seul, marqué **Enregistré sur 2 configurations**. Le modifier modifie chaque copie.
+- Retirer les cibles d'un identifiant de configuration supprime sa copie à l'enregistrement.
+- Les URL choisies une par une sont enregistrées avec le rappel uniquement sur leur propre serveur. Elles ne sont jamais copiées sur un autre serveur.
+- Un serveur qui ne conserve pas d'URL avec les rappels laisse de côté ses URL choisies, et la section Rappel vous indique lesquelles.
+
+## Planifier sans Connexion
+
+Planifier fonctionne comme envoyer. Chaque message planifié apparaît dans [Tâches](/mobile/usage/tasks/), marqué d'un réveil, et indique si chaque serveur a enregistré son rappel.
+
+Quand un serveur est injoignable (pas de réseau, ou serveur arrêté), le rappel attend et est enregistré dès que le serveur répond à nouveau, comme un message en attente de livraison. Vous pouvez continuer à travailler pendant l'attente et le suivre dans **En file d'attente** dans Tâches. L'écran Rappels indique combien de rappels attendent encore.
+
+Ouvrir une tâche planifiée propose **Planifier à nouveau**, qui rouvre le message avec la même planification.
+
+## Rappel d'un Message Envoyé
+
+Ouvrez un message déjà envoyé depuis **Tâches** et touchez le bouton en forme de réveil en haut. Le message s'ouvre à nouveau, adressé de la même façon, avec sa section Rappel activée. Choisissez quand l'envoyer et touchez **Planifier**.
+
+## Quand un Serveur Est Injoignable
+
+Un rappel dont le serveur est injoignable pour le moment ne peut pas être modifié. Sa carte apparaît estompée, et toucher son menu explique pourquoi. Les rappels des serveurs qui répondent restent tels quels.
+
+- Un serveur qui répond par une erreur (par exemple, il refuse l'identifiant) est nommé dans un avis en haut de l'écran.
+- Sans aucun réseau (en mode avion, par exemple), aucun serveur n'est interrogé et aucun avis ne s'affiche. Chaque rappel apparaît estompé, tel que chargé précédemment.
+- Une fois votre téléphone de nouveau en ligne, ils se rechargent d'eux-mêmes tant que l'écran Rappels est ouvert.
+
+## Ce Dont Votre Serveur a Besoin
+
+Les rappels n'apparaissent dans Apprise Mobile que pour un serveur qui les propose :
+
+- Une version d'Apprise API qui prend en charge les rappels, avec les rappels activés (`APPRISE_REMINDER_ENABLED`, activé par défaut) et le mode avec état disponible.
+- Le planificateur de rappels en marche sur le serveur. S'il est arrêté, les rappels peuvent toujours être enregistrés, et l'application vous avertit qu'ils ne seront pas envoyés tant qu'il ne tourne pas.
+- Si l'authentification est activée, un identifiant administrateur ou l'identifiant d'une configuration avec l'accès **user**.
+
+Apprise Mobile vérifie cela pour chacun de vos identifiants de configuration. Un identifiant qui ne peut pas recevoir de rappels est simplement laissé de côté. Consultez [Rappels](/api/endpoints/#rappels) dans la documentation d'Apprise API pour le côté serveur.
+
+## Dépannage
+
+- **L'écran Rappels indique que les rappels ne sont pas disponibles.** Vérifiez que votre serveur prend en charge les rappels et qu'ils sont activés. Si l'authentification est activée, vérifiez que votre identifiant dispose de l'accès requis. Faites ensuite glisser vers le bas pour actualiser.
+- **Un serveur affiche un avertissement indiquant que son planificateur ne tourne pas.** Les rappels sont enregistrés mais pas envoyés. Démarrez le planificateur sur ce serveur.
+- **La liste À venir affiche une erreur.** Le serveur n'a pas pu calculer les envois pour la planification saisie, par exemple une date de fin avant le début. Ajustez les champs indiqués dans le message.

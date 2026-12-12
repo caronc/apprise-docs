@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
+import WebGuideShot from "~/components/WebGuideShot.astro";
 
 Now that you have Apprise installed, let's send your first notification. Choose your preferred method below.
 
@@ -67,19 +68,42 @@ The API includes a built-in Configuration Manager at `http://localhost:8000`.
 
 Pick a **Config ID**, a name such as `my-alerts` that your settings are saved under. Open the **Configuration** tab, enter your Apprise URLs (TEXT or YAML format), and press **Save Configuration**. Not sure how to write a URL? The **Apprise URL Builder** button builds one for you.
 
-![The Configuration tab, with a Config ID entered and a TEXT configuration ready to save](./images/api-configuration.png)
+<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1365} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
+
+1. **Pick a Config ID**: the name your settings are saved under, such as `my-alerts`.
+2. **Open the Configuration tab**: this is where you write and save your URLs.
+3. **Add your URLs, one per line**: tags go before the `=`. A line such as `family=me,partner,kids` lets one name stand for several others.
+4. **Not sure how? Build a URL here**: the Apprise URL Builder asks for each part and writes the URL for you.
+5. **Save**: store the configuration on the server.
+
+</WebGuideShot>
 
 #### Step 2: Review Your URLs
 
 The **Review** tab lists every URL Apprise loaded from your configuration, along with its **tags**. Click a tag to include that service in your next notification, or press the arrow beside a URL to send it a quick test.
 
-![The Review tab, with the alerts tag selected on two services](./images/api-review.png)
+<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={990} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
+
+1. **Open the Review tab**: every URL the server loaded, with its tags. Passwords stay hidden.
+2. **Click a tag to include that service**: every service with that tag is picked. Here `alerts` picks the first two.
+3. **Send this URL a quick test**: notify just this one service and see the full debug output.
+4. **Services that will be notified**: how many services your next notification reaches.
+
+</WebGuideShot>
 
 #### Step 3: Send a Notification
 
 Switch to the **Notifications** tab. The tags you picked are already filled in, and you can add more. The body is the only required field. Press **Send Notification**, or **Add Reminder** to have it sent later.
 
-![The Notifications tab, with a tag selected and a message ready to send](./images/api-notifications.png)
+<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1806} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
+
+1. **Open the Notifications tab**: the number shows how many services are picked.
+2. **Tags pick who gets the message**: the tags you picked on Review are already here. Type to add more.
+3. **The body is the only required field**: the title above it is optional.
+4. **Send it now**: the server delivers it to every service picked.
+5. **Or send it later**: save it as a reminder that goes out once or on a schedule.
+
+</WebGuideShot>
 
 ### Developer API (Swagger)
 

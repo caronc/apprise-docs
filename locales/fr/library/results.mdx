@@ -1,5 +1,5 @@
 ---
-title: "Résultats de notification"
+title: "Résultats de Notification"
 description: "Ce que notify() retourne réellement, et comment inspecter ce qui s'est passé par service."
 sidebar:
   order: 4.5
@@ -91,7 +91,7 @@ if result.status == AppriseResultStatus.NOMATCH:
     print("Aucun service ne correspond à cette combinaison tag/priorité")
 ```
 
-### Résultats mixtes par service
+### Résultats Mixtes par Service
 
 `result.status` est une seule valeur pour tout l'appel, mais un même appel peut
 notifier plusieurs services avec des résultats différents. Apprise résume ces
@@ -247,7 +247,7 @@ for entry in result.logs():
     print(entry)
 ```
 
-## Messages non rattachés à un service (`call_logs`)
+## Messages Non Rattachés à un Service (`call_logs`)
 
 Apprise journalise aussi les opérations qui ne concernent pas un service précis,
 comme les tentatives supplémentaires, l'escalade, une notification qu'il n'a pas
@@ -281,7 +281,7 @@ if result.status == AppriseResultStatus.NOMATCH:
         print(entry)  # ex. « There are no service(s) to notify »
 ```
 
-## Capturer plus que les avertissements (`log_level`)
+## Capturer Plus que les Avertissements (`log_level`)
 
 Sans callback en direct, Apprise capture par défaut le niveau `WARNING` et les
 niveaux supérieurs. Avec `log_callback`, le niveau par défaut devient `INFO`
@@ -512,7 +512,7 @@ méthode `json()` qui retourne une chaîne, car ces deux formes doivent charger
 tous les journaux imbriqués. Les objets `NotifyLogEntry`, qui restent petits,
 prennent toujours en charge ces deux méthodes.
 
-## À propos de `async_notify()`
+## À Propos de `async_notify()`
 
 `async_notify()` retourne exactement le même type d'`AppriseResult` que `notify()` --
 pensez à bien récupérer (et, si le résultat vous importe, vérifier) sa valeur de

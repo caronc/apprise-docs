@@ -19,7 +19,7 @@ Ce dépôt correspond à l'application cœur et à la couche CLI qui constituent
 
 Apprise prend en charge **Python 3.9 et plus récent**. Toutes les contributions doivent rester compatibles avec la version minimale prise en charge, sauf discussion explicite.
 
-### Attentes côté Outillage
+### Attentes Côté Outillage
 
 Le développement d'Apprise s'appuie sur une petite chaîne d'outils :
 
@@ -153,7 +153,7 @@ Si la commande ci-dessus échoue, vous pouvez utiliser le formatage automatique 
 tox -e format
 ```
 
-## Attentes concernant les Tests
+## Attentes Concernant les Tests
 
 Les changements touchant au comportement du cœur **doivent** inclure des tests, sauf justification solide.
 
