@@ -61,4 +61,15 @@ Choose one of these:
   APPRISE_ATTACH_REJECT_URL="127.0.* localhost* 169.254.*"
   ```
 
-These rules only cover attachment downloads. They do not change which notification services can be sent to.
+These rules also cover files that notification URLs name, such as a `template=` or `keyfile=`. They do not change which notification services can be sent to.
+
+## Files Named in Notification URLs
+
+Some notification URLs name a file to read, such as a `template=`, `keyfile=`, `subfile=` or `pgppub=`:
+
+| Setting                                                    | What it enforces                                                                                                                            |
+| :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `APPRISE_ATTACH_ALLOW_URL` and `APPRISE_ATTACH_REJECT_URL` | Which web addresses the file may be downloaded from, as for attachments.                                                                    |
+| `APPRISE_ALLOW_LOCAL_FILES`                                | Whether the file may be on this server. Off by default. This also lets a saved configuration `include` a configuration file on this server. |
+
+Leave `APPRISE_ALLOW_LOCAL_FILES` off unless everyone who can send or save URLs is trusted. With it on, they can read any file the server can, and send it out in a notification. URLs set in `APPRISE_STATELESS_URLS` come from the administrator, so they may always name local files.

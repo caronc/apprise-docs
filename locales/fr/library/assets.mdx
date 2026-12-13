@@ -61,6 +61,7 @@ Ce tableau documente les **vraies valeurs par défaut** issues de l'implémentat
 | `image_url_mask`     | `str`             |                      URL GitHub raw | `image_url()`                     | Produit une URL d'image thémée pour `NotifyType` + taille.                                                                                                                                                                                                                                             |
 | `image_url_logo`     | `str`             |                      URL GitHub raw | `image_url(logo=True)`            | Utilisé pour le logo de l'application.                                                                                                                                                                                                                                                                 |
 | `image_path_mask`    | `str`             |           local `assets/themes/...` | `image_path()` / `image_raw()`    | Utilisé pour la résolution locale d'icônes et le chargement des octets bruts.                                                                                                                                                                                                                          |
+| `attach_http_policy` | `HTTPPolicy`      |                              `None` | Téléchargements distants          | Une `HTTPPolicy` (de `apprise.utils.http`) que chaque téléchargement de pièce jointe distante doit respecter, y compris un `template=`, `keyfile=` ou `subfile=` nommé dans une URL de service. Un service hébergé l'utilise pour tenir ces téléchargements à l'écart de son réseau interne.           |
 
 ### Aides de Correspondance de Type
 
@@ -381,11 +382,12 @@ Le formatage et l'échappement peuvent ensuite ajouter quelques caractères. La 
 
 YAML prend volontairement en charge moins de réglages d'asset que le constructeur Python. Les contrôles numériques comme `service_timeout`, `payload_max_size`, `payload_buffer_threshold` et `payload_min_buffer` doivent être fournis par leurs arguments nommés dans `AppriseAsset(...)`. Les chemins de plugins et les réglages de stockage sont également contrôlés par l'application afin qu'un fichier de configuration ne puisse ni charger du code ni rediriger le stockage persistant.
 
-`image_path_mask` et `secure_logging` sont aussi contrôlés par l'application.
-Une configuration peut être récupérée depuis un autre serveur ou écrite par un
-autre utilisateur, elle ne peut donc ni diriger Apprise vers des fichiers
-locaux ni désactiver le masquage dans les journaux. Les entrées YAML pour ces
-deux clés sont ignorées avec un avertissement.
+`image_path_mask`, `secure_logging` et `attach_http_policy` sont aussi
+contrôlés par l'application. Une configuration peut être récupérée depuis un
+autre serveur ou écrite par un autre utilisateur, elle ne peut donc ni diriger
+Apprise vers des fichiers locaux, ni désactiver le masquage dans les journaux,
+ni assouplir les règles de téléchargement. Les entrées YAML pour ces clés sont
+ignorées avec un avertissement.
 
 Un réglage peut aussi vérifier sa valeur avec une méthode statique
 `clean_<clé>()` sur `AppriseAsset`. Elle renvoie la valeur à conserver, ou

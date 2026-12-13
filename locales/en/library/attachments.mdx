@@ -373,6 +373,18 @@ Attachment handling is governed by content location rules:
 | `HOSTED`       | Intended for hosted services. Local file and memory attachments are rejected.              |
 | `INACCESSIBLE` | Attachments are disabled entirely. All downloads fail and attachments evaluate to `False`. |
 
+### Files Named in URLs
+
+Some service URLs name a file to read: a `template=`, an FCM or Vapid `keyfile=`, a Vapid `subfile=`, or an email `pgppub=`/`pgpprv=`. These follow the same rules as attachments, set by the program:
+
+| Setting                                | What it enforces                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Apprise(location=...)`                | Which kind of file a URL may name: local, web, or none.                                                       |
+| `AppriseConfig(location=...)`          | The same, for URLs loaded from a configuration and anything it includes. Left unset, there is no restriction. |
+| `AppriseAsset(attach_http_policy=...)` | Which web addresses any download may reach.                                                                   |
+
+A URL or configuration can not change these. Keys and subscriptions Apprise creates and keeps in its own [persistent storage](/library/persistent-storage/) are not affected; only a path named explicitly in a URL is.
+
 ## URL Parameters Shared by Attachment Types
 
 | Value  | Description                                                                                                                                                                                           |
@@ -469,6 +481,8 @@ If you hold on to attachment objects beyond `send()`, you are responsible for un
 ## Guidance for Plugin Authors
 
 Plugins should validate attachment size and count early and handle inaccessible attachments gracefully.
+
+When a URL option names a file, load it with `AppriseAttachment(asset=self.asset, location=self._content_location)` so it follows the [rules above](#files-named-in-urls). A test fails if a plugin builds an `AppriseAttachment` without `location=`.
 
 ## Practical Examples in Core Plugins
 
