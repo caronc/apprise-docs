@@ -7,13 +7,11 @@ sidebar:
 
 import MobileGuideShot from "~/components/MobileGuideShot.astro";
 
-Every service Apprise sends to is described by a URL, such as `ntfys://my-topic` or `discord://webhook_id/webhook_token`. The URL Builder asks for each part in plain fields and puts the URL together for you, so you do not need to remember how each service writes it.
-
-The list of services and their fields comes from your own Apprise API server, so it always matches what your server can do.
+The URL Builder turns plain fields into an Apprise URL such as `ntfys://my-topic`, using the service list from your own Apprise API server.
 
 ## Where to Find It
 
-The URL Builder opens from three places. What you can do with the finished URL depends on where you started.
+Where you open it decides what happens to the finished URL.
 
 <MobileGuideShot
   name="where-dashboard"
@@ -24,7 +22,7 @@ The URL Builder opens from three places. What you can do with the finished URL d
   alt="The top of the Dashboard, with the wrench ringed."
 >
 
-From the wrench on the Dashboard, build a URL and copy it, for use anywhere.
+From the Dashboard wrench, build a URL and copy it.
 
 </MobileGuideShot>
 
@@ -37,9 +35,9 @@ From the wrench on the Dashboard, build a URL and copy it, for use anywhere.
   alt="The configuration editor toolbar, with the URL Builder button ringed."
 >
 
-From the configuration editor, **Save URL** writes the new URL into your configuration, on the line where your cursor was.
+From the configuration editor, **Save URL** writes the URL on the line where your cursor was.
 
-- If that line already holds a URL, the builder opens it so you can change it.
+- If that line holds a URL, the builder opens it for editing.
 - See [The Configuration Editor](/mobile/usage/dashboard/#the-configuration-editor).
 
 </MobileGuideShot>
@@ -53,7 +51,7 @@ From the configuration editor, **Save URL** writes the new URL into your configu
   alt="The Add Apprise URL window, with the URL Builder button ringed."
 >
 
-While adding or editing a local URL, **Save URL** fills in the URL field of that window. If the field already contains a URL, the builder opens it for editing.
+From a local URL's window, **Save URL** fills its URL field. A URL already in the field opens for editing.
 
 </MobileGuideShot>
 
@@ -61,48 +59,45 @@ While adding or editing a local URL, **Save URL** fills in the URL field of that
 
 <MobileGuideShot name="builder-services" lang="en" alt="URL Builder: Services, with five numbered marks.">
 
-1. **Server**: whose list of services to use, when you have more than one server.
-2. **Last updated**: when the list was last downloaded. Pull down on the list to download it again.
-3. **Search Services**: type a name, such as "ntfy" or "telegram".
-4. **A service**: its name and the URL prefixes it uses. A closed lock is a secure (encrypted) connection, an open lock is not.
-5. **Where it comes from**: a service built into Apprise, or one added to your server as a plugin.
+1. **Server**: whose service list to use, when you have more than one.
+2. **Last updated**: when the list was downloaded. Pull down to refresh it.
+3. **Search Services**: filter by name, such as "ntfy".
+4. **A service**: its name and URL prefixes. A closed lock is encrypted, an open lock is not.
+5. **Where it comes from**: built into Apprise, or a plugin on your server.
 
 </MobileGuideShot>
 
-Pull down anywhere on the Services list to download the selected server's complete service and plugin catalog again. This refresh does not clear your search or change any URL fields you have already filled in.
+Refreshing keeps your search and any fields you already filled in.
 
 ## Filling It In
 
-Tap a service to open its form. A field marked with `*` is required; the rest are optional.
+A field marked `*` is required.
 
 <MobileGuideShot name="builder-setup" lang="en" alt="URL Builder: Setup for ntfy, with ten numbered marks.">
 
-1. **Change service**: go back to the list and pick another one.
-2. **Apprise Setup Guide** and **Service Website**: this service's page on appriseit.com, and the service's own site, for help getting tokens and keys.
-3. **Secure**: use the encrypted version of the service when it has both.
-4. **Template**: the shape of the URL. Some services can be written more than one way; pick the one that matches what you have.
-5. **Required**: how many required fields are filled in so far.
-6. **A field**: type the value here. Tap the eye beside a password to see what you typed.
-7. **Preview**: the URL as it stands. Passwords and keys are hidden.
+1. **Change service**: back to the list.
+2. **Apprise Setup Guide** and **Service Website**: help getting tokens and keys.
+3. **Secure**: use the encrypted version, when the service has both.
+4. **Template**: the URL's shape. Pick the one that matches what you have.
+5. **Required**: how many required fields are filled in.
+6. **A field**: type the value. The eye beside a password shows it.
+7. **Preview**: the URL so far, with passwords and keys hidden.
 8. **Show or hide** (the eye): show the whole preview, or tuck it away.
-9. **Copy**: copy the finished URL, with its real values, to paste somewhere else.
-10. **Save URL**: put the URL into your configuration or local URL. Only shown when you opened the builder from one of those.
+9. **Copy**: copy the URL with its real values.
+10. **Save URL**: put the URL back where you opened the builder from.
 
 </MobileGuideShot>
 
-**Options** and **Advanced Options**, further down, hold the settings a service only needs now and then, such as a priority or a delivery mode. Leave them empty to use the service's defaults.
+**Options** and **Advanced Options**, further down, hold rarely needed settings such as a priority. Leave them empty for the service's defaults.
 
 ## Opening an Existing URL
 
-The URL Builder also works backwards: give it an existing Apprise URL and it opens the matching service form with the fields already filled in.
+The builder also reads an existing URL back into its service form.
 
-- In the configuration editor, put the cursor on a line containing a URL. The wrench is highlighted to show that it will edit that URL; tap it to load the line into the builder. Hold the wrench instead when you want to start a new URL.
-- For a Local URL, open it with its pencil and then tap **URL Builder**. The current URL is loaded from the field.
-- The builder recognizes the URL's service, template, fields, options, and advanced options where the server supports them. Older servers use a best-effort reading of the URL.
-- Passwords, tokens, and other secret values are loaded into their fields, but remain hidden in the preview until you choose to show them.
-- **Save URL** writes the edited URL back to the same configuration line or Local URL field. It does not save the configuration or Local URL itself until you use that screen's own **Save** action.
-
-If the server does not recognize the URL's service, the builder leaves you at the service list and explains what it could not open. The original URL is not silently replaced.
+- In the configuration editor, the wrench lights up when the cursor is on a URL. Hold it instead to start a new URL.
+- Service, template, fields, and options are read back where the server supports it. Older servers get a best-effort reading.
+- If the server does not know the service, the builder stays on the service list, says why, and leaves your URL untouched.
+- **Save URL** only fills the line or field. Use that screen's own **Save** to keep it.
 
 ## After Saving
 
@@ -115,10 +110,9 @@ If the server does not recognize the URL's service, the builder leaves you at th
   alt="The configuration editor with the new URL on line 16, Unsaved changes at the bottom, and the Save button."
 >
 
-From the configuration editor, the new URL lands on its own line.
+In the configuration editor, the new URL lands on its own line.
 
-- It is not stored on your server until you tap **Save**.
-- Add its tags in the editor first, if it needs any.
-- If you leave without saving, the app asks whether to keep or discard your changes.
+- Add its tags, if it needs any.
+- Tap **Save** to store it on your server.
 
 </MobileGuideShot>

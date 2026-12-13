@@ -15,6 +15,8 @@ body_formats:
   - html: default
   - text
 
+keywords: "smtp, gmail, google mail, hotmail, outlook, yahoo, gmx, yandex, fastmail, zoho, foxmail, comcast"
+
 sample_urls:
   - mailto://userid:pass@domain.com
   - mailtos://domain.com?user=userid&pass=password

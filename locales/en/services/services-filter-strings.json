@@ -1,6 +1,6 @@
 {
   "filterLabel": "Filter",
-  "filterPlaceholder": "Filter by name or schema://\u2026",
+  "filterPlaceholder": "Filter by name or schema://...",
   "noResults": "No services match your filter.",
   "noResultsHint": "Try a different schema, service name, or clear the active filters.",
   "clearFilterTooltip": "Clear filter",

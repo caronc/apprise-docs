@@ -7,52 +7,49 @@ sidebar:
 
 import MobileGuideShot from "~/components/MobileGuideShot.astro";
 
-Every message you send or schedule becomes a task. The **Tasks** screen lists them, newest first, and keeps a full report of how each one went.
+Every message you send or schedule becomes a task, with a full report of how it went.
 
 ## The Task List
 
 <MobileGuideShot name="tasks" lang="en" alt="The Tasks screen with seven numbered marks.">
 
-1. **Tasks and Queued**: every task, or only what is sending, waiting, or queued right now, with the ones that just finished.
-2. **Show**: pick which results to list, such as Delivered, Partially Delivered, Delivery Failed, or Saved reminders.
+1. **Tasks and Queued**: every task, or only those sending or waiting now, plus any that just finished.
+2. **Show**: filter by result, such as Delivered, Partially Delivered, Delivery Failed, or Saved reminders.
 3. **Sort**: newest or oldest first.
 4. **Attachments**: all tasks, only those with attachments, or only those without.
 5. **A task**: when it was sent, and how many servers, tags, and services it reached. Tap it for its [delivery report](#delivery-reports).
-6. **Remove** (the bin): delete this task from the list.
+6. **Remove** (the bin): delete this task.
 7. **Clear all**: delete every task. See [Removing Tasks](#removing-tasks).
 
 </MobileGuideShot>
 
 ## Sending Without a Connection
 
-No signal? Send anyway. A message you send with no network waits safely on your phone and goes out by itself once the connection is back, so you can write it in a basement, a plane, or a cottage with no bars.
+A message sent with no network waits on your phone and goes out by itself once the connection is back.
 
 <MobileGuideShot name="offline-dashboard" lang="en" alt="The Dashboard with no network, with three numbered marks.">
 
-1. **No Network**: the phone is offline, so the app does not try to reach your servers.
-2. **Your services**: shown faded, as loaded previously. You can still pick them and send.
-3. **Waiting**: the number on **Tasks** says how many messages are waiting to go out.
+1. **No Network**: the app does not try to reach your servers.
+2. **Your services**: faded, as loaded previously. You can still pick them and send.
+3. **Waiting**: the number on **Tasks** counts the messages waiting to go out.
 
 </MobileGuideShot>
-
-Open **Tasks** and switch to **Queued** to see what is waiting.
 
 <MobileGuideShot name="tasks-queued" lang="en" alt="The Queued view of Tasks with one waiting message and six numbered marks.">
 
-1. **Queued**: messages that are sending or waiting, with how many there are.
+1. **Queued**: messages sending or waiting, with their count.
 2. **A waiting message**: the blue dot means it is held back until it can be sent.
-3. **Retry** (the play button): try again now instead of waiting.
+3. **Retry** (the play button): try now instead of waiting.
 4. **Stop**: cancel it, so it is never sent.
 5. **Remove** (the bin): delete it from the list.
-6. **Waiting count**: the same number shows on the **Tasks** button wherever you are in the app.
+6. **Waiting count**: also shown on the **Tasks** button everywhere in the app.
 
 </MobileGuideShot>
 
-The same goes for a server that is down: the message waits and is sent once the server answers again. With **Smart Send** switched on in Settings, larger messages also wait for Wi-Fi.
+- A message for a server that is down also waits, and goes out once the server answers again.
+- With **Smart Send** on in Settings, larger messages also wait for Wi-Fi.
 
 ## Delivery Reports
-
-Tap a task to open its delivery report.
 
 <MobileGuideShot name="delivery" lang="en" alt="A delivery report with eight numbered marks.">
 
@@ -61,9 +58,9 @@ Tap a task to open its delivery report.
 3. **Remind me later** (the clock): turn this message into a [reminder](/mobile/usage/reminders/).
 4. **Save as a template** (the bookmark): keep this message for next time.
 5. **Remove** (the bin): delete this task.
-6. **Message**: tap to see the title, body, type, format, and attachments that were sent.
+6. **Message**: the title, body, type, format, and attachments that were sent.
 7. **Routes**: which servers and services the message went through.
-8. **The log**: every step as it happened. The level button shows more or less detail. This helps when something did not arrive.
+8. **The log**: every step as it happened. The level button shows more or less detail.
 
 </MobileGuideShot>
 
@@ -78,7 +75,7 @@ Tap a task to open its delivery report.
   alt="The Tasks screen behind a Remove this task? question."
 >
 
-Tap the bin beside a task to remove that one.
+Removing a task only deletes the record on your phone. A message already delivered stays delivered.
 
 </MobileGuideShot>
 
@@ -91,10 +88,9 @@ Tap the bin beside a task to remove that one.
   alt="The Tasks screen behind a Clear all tasks? question."
 >
 
-To remove every task at once, tap the bin at the right of the **Show** row.
+**Clear all** does the same for every task.
 
-- Both only remove the record on your phone. Messages already delivered stay delivered.
-- A task that is still sending asks whether to cancel it first.
-- The app also clears old tasks on its own, after 14 days by default. Change that under **Settings > Prune Task History**.
+- Tasks still sending or waiting to send are kept.
+- Old tasks are also cleared on their own, after 14 days by default. Change that under **Settings > Prune Task History**.
 
 </MobileGuideShot>

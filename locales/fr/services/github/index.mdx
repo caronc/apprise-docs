@@ -264,12 +264,12 @@ jobs:
           curl --fail-with-body \
             --user "${APPRISE_API_AUTH}" \
             --data-urlencode "title=Échec des tests" \
-            --data-urlencode "body=Consultez l’exécution du workflow : ${RUN_URL}" \
+            --data-urlencode "body=Consultez l'exécution du workflow : ${RUN_URL}" \
             --data-urlencode "format=markdown" \
             "${APPRISE_API_NOTIFY_URL}"
 ```
 
-Supprimez `--user` et `APPRISE_API_AUTH` si l'authentification est désactivée. Consultez [Utilisation de l’API](../../api/usage/) pour la configuration du serveur et les options d'authentification.
+Supprimez `--user` et `APPRISE_API_AUTH` si l'authentification est désactivée. Consultez [Utilisation de l'API](../../api/usage/) pour la configuration du serveur et les options d'authentification.
 
 Aucun réglage supplémentaire n'est nécessaire pour que `curl` joigne un point de terminaison HTTPS public. Pour une API accessible uniquement sur un réseau privé, utilisez un runner auto-hébergé sur ce réseau ou le [réseau privé GitHub](https://docs.github.com/fr/actions/concepts/runners/private-networking).
 
