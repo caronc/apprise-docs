@@ -373,6 +373,18 @@ La gestion des pièces jointes est gouvernée par des règles d'emplacement du c
 | `HOSTED`       | Destiné aux services hébergés. Les fichiers locaux et pièces jointes mémoire sont rejetés.                       |
 | `INACCESSIBLE` | Les pièces jointes sont entièrement désactivées. Tous les téléchargements échouent et les objets valent `False`. |
 
+### Fichiers Nommés dans les URL
+
+Certaines URL de service nomment un fichier à lire : un `template=`, un `keyfile=` FCM ou Vapid, un `subfile=` Vapid, ou un `pgppub=`/`pgpprv=` d'e-mail. Ils suivent les mêmes règles que les pièces jointes, fixées par le programme :
+
+| Paramètre                              | Ce qu'il impose                                                                                                               |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Apprise(location=...)`                | Le type de fichier qu'une URL peut nommer : local, web ou aucun.                                                              |
+| `AppriseConfig(location=...)`          | La même chose, pour les URL chargées depuis une configuration et ce qu'elle inclut. Sans valeur, il n'y a aucune restriction. |
+| `AppriseAsset(attach_http_policy=...)` | Les adresses web que tout téléchargement peut atteindre.                                                                      |
+
+Une URL ou une configuration ne peut pas les modifier. Les clés et abonnements qu'Apprise crée et conserve dans son propre [stockage persistant](/library/persistent-storage/) ne sont pas concernés ; seul un chemin nommé explicitement dans une URL l'est.
+
 ## Paramètres d'URL Partagés par les Types de Pièces Jointes
 
 | Valeur | Description                                                                                                                                                                              |
@@ -469,6 +481,8 @@ Si vous conservez des objets pièces jointes au-delà de `send()`, il vous revie
 ## Conseils pour les Auteurs de Plugins
 
 Les plugins devraient valider tôt la taille et le nombre des pièces jointes, et gérer proprement les pièces jointes inaccessibles.
+
+Quand une option d'URL nomme un fichier, chargez-le avec `AppriseAttachment(asset=self.asset, location=self._content_location)` pour qu'il suive les [règles ci-dessus](#fichiers-nommés-dans-les-url). Un test échoue si un plugin crée un `AppriseAttachment` sans `location=`.
 
 ## Exemples Pratiques dans les Plugins Principaux
 

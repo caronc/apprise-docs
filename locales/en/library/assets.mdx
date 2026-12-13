@@ -61,6 +61,7 @@ This table documents the **actual defaults** from the implementation, plus where
 | `image_url_mask`     | `str`             |                      GitHub raw URL | `image_url()`                        | Produces a themed image URL for `NotifyType` + size.                                                                                                                                                                                                                            |
 | `image_url_logo`     | `str`             |                      GitHub raw URL | `image_url(logo=True)`               | Used for the application logo.                                                                                                                                                                                                                                                  |
 | `image_path_mask`    | `str`             |           local `assets/themes/...` | `image_path()` / `image_raw()`       | Used for local icon resolution and raw bytes loading.                                                                                                                                                                                                                           |
+| `attach_http_policy` | `HTTPPolicy`      |                              `None` | Remote attachment downloads          | An `HTTPPolicy` (from `apprise.utils.http`) that every remote attachment download must pass, including a `template=`, `keyfile=` or `subfile=` named in a service URL. A hosted service uses it to keep these downloads away from its internal network.                         |
 
 ### Type Mapping Helpers
 
@@ -380,10 +381,11 @@ Formatting and escaping can add a few characters afterward. The limit applies to
 
 YAML deliberately supports a smaller set of asset settings than the Python constructor. Numeric controls such as `service_timeout`, `payload_max_size`, `payload_buffer_threshold`, and `payload_min_buffer` must be supplied through their named `AppriseAsset(...)` arguments. Plugin paths and storage settings are also application-controlled so configuration files cannot load code or redirect persistent storage.
 
-`image_path_mask` and `secure_logging` are application-controlled too. A
-configuration may be fetched from another server or written by another user,
-so it can not point Apprise at local files or turn off log redaction. YAML
-entries for either key are ignored with a warning.
+`image_path_mask`, `secure_logging` and `attach_http_policy` are
+application-controlled too. A configuration may be fetched from another server
+or written by another user, so it can not point Apprise at local files, turn
+off log redaction, or loosen download rules. YAML entries for these keys are
+ignored with a warning.
 
 A setting can also vet its value with a static `clean_<key>()` method on
 `AppriseAsset`. It returns the value to store, or raises `AppriseInvalidData`

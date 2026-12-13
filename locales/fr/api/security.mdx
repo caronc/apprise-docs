@@ -61,4 +61,15 @@ Choisissez l'une de ces options :
   APPRISE_ATTACH_REJECT_URL="127.0.* localhost* 169.254.*"
   ```
 
-Ces règles ne concernent que le téléchargement des pièces jointes. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
+Ces règles couvrent aussi les fichiers nommés dans les URL de notification, comme un `template=` ou un `keyfile=`. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
+
+## Fichiers Nommés dans les URL de Notification
+
+Certaines URL de notification nomment un fichier à lire, comme un `template=`, `keyfile=`, `subfile=` ou `pgppub=` :
+
+| Paramètre                                                 | Ce qu'il impose                                                                                                                                                                      |
+| :-------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APPRISE_ATTACH_ALLOW_URL` et `APPRISE_ATTACH_REJECT_URL` | Les adresses web depuis lesquelles le fichier peut être téléchargé, comme pour les pièces jointes.                                                                                   |
+| `APPRISE_ALLOW_LOCAL_FILES`                               | Si le fichier peut se trouver sur ce serveur. Désactivé par défaut. Permet aussi à une configuration enregistrée d'utiliser `include` sur un fichier de configuration de ce serveur. |
+
+Laissez `APPRISE_ALLOW_LOCAL_FILES` désactivé sauf si toutes les personnes qui peuvent envoyer ou enregistrer des URL sont de confiance. Une fois activé, elles peuvent lire tout fichier accessible au serveur et l'envoyer dans une notification. Les URL définies dans `APPRISE_STATELESS_URLS` viennent de l'administrateur : elles peuvent toujours nommer des fichiers locaux.
