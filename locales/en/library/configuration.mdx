@@ -276,6 +276,7 @@ For example:
 - A local file may include another local file
 - A remote configuration source may be restricted from including arbitrary local files
 - Recursive include depth is limited to prevent infinite loops
+- `AppriseAsset(location=HOSTED)` allows web includes only, and `INACCESSIBLE` allows none
 
 These rules are enforced by the configuration engine and may vary depending on the host environment.
 

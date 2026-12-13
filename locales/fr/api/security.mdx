@@ -37,9 +37,7 @@ Certains réglages protègent le serveur mais retirent quelque chose. Choisissez
 
 Une notification peut joindre un fichier depuis une adresse web. Le serveur le télécharge ; les règles d'adresse décident donc de ce que le serveur peut atteindre. Les mêmes règles s'appliquent à `/notify`, à l'aperçu `/attach/{KEY}` et aux adresses web enregistrées avec un rappel, téléchargées à chaque envoi.
 
-- `APPRISE_ATTACH_REJECT_URL` est vérifiée en premier. Tout ce qu'elle reconnaît est refusé.
-- `APPRISE_ATTACH_ALLOW_URL` est vérifiée ensuite. Tout ce qu'elle ne reconnaît pas est refusé. La valeur par défaut, `*`, autorise tout ce que la liste de refus n'a pas refusé.
-- `internal` dans la liste de refus refuse toute adresse qui est, ou se résout en, une adresse privée, de bouclage, de lien local ou autre adresse interne. Elle l'emporte toujours sur la liste d'autorisation.
+Une adresse est refusée si elle correspond à `APPRISE_ATTACH_REJECT_URL` ou ne correspond pas à `APPRISE_ATTACH_ALLOW_URL` (par défaut `*`). Ajouter `internal` à la liste de refus refuse toute adresse de réseau privé. Voir [Règles d'adresses web](/library/attachments/#règles-dadresses-web) pour la façon dont les entrées et les jokers correspondent.
 
 Choisissez l'une de ces options :
 
@@ -61,4 +59,14 @@ Choisissez l'une de ces options :
   APPRISE_ATTACH_REJECT_URL="127.0.* localhost* 169.254.*"
   ```
 
-Ces règles ne concernent que le téléchargement des pièces jointes. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
+Ces règles couvrent aussi les fichiers nommés dans les URL de notification, comme un `template=` ou un `keyfile=`. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
+
+## Fichiers Nommés dans les URL de Notification
+
+Certaines URL de notification nomment un fichier à lire, comme un `template=` ou un `keyfile=` :
+
+- Par défaut, ce doit être une adresse web.
+- `APPRISE_ALLOW_LOCAL_FILES=yes` autorise aussi les fichiers de ce serveur et permet aux configurations enregistrées d'utiliser `include` sur des fichiers locaux.
+- Les URL de `APPRISE_STATELESS_URLS` peuvent toujours nommer des fichiers locaux.
+
+N'activez `APPRISE_ALLOW_LOCAL_FILES` que si toutes les personnes qui peuvent envoyer ou enregistrer des URL sont de confiance. Elles pourraient lire tout fichier accessible au serveur.

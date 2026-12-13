@@ -110,7 +110,7 @@ include https://my-config-server.com/get/my-key/
 ```
 
 :::note
-The Apprise API Server will not `include` files identified as being stored local to the server for security reasons.
+By default, the Apprise API Server will not `include` local files. An administrator can allow it with [`APPRISE_ALLOW_LOCAL_FILES`](/api/security/#files-named-in-notification-urls).
 :::
 
 </TabItem>
@@ -505,7 +505,7 @@ include:
 ```
 
 :::note
-You cannot configure Apprise API to include local files.
+By default, Apprise API will not include local files. An administrator can allow it with [`APPRISE_ALLOW_LOCAL_FILES`](/api/security/#files-named-in-notification-urls).
 :::
 
 ### Template Variables

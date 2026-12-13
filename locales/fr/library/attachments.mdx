@@ -373,6 +373,43 @@ La gestion des pièces jointes est gouvernée par des règles d'emplacement du c
 | `HOSTED`       | Destiné aux services hébergés. Les fichiers locaux et pièces jointes mémoire sont rejetés.                       |
 | `INACCESSIBLE` | Les pièces jointes sont entièrement désactivées. Tous les téléchargements échouent et les objets valent `False`. |
 
+### Fichiers Nommés dans les URL
+
+Certaines URL nomment un fichier à lire, comme un `template=`, `keyfile=`, `subfile=` ou `pgppub=` :
+
+| Réglage                                                     | Contrôle                                                                   | Par défaut         |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------ |
+| `AppriseAsset(location=...)`                                | `LOCAL` : partout. `HOSTED` : web uniquement. `INACCESSIBLE` : nulle part. | Aucune restriction |
+| `AppriseAsset(attach_allow_url=..., attach_reject_url=...)` | Les adresses web qu'un téléchargement peut atteindre.                      | Toute adresse      |
+
+Une configuration lue depuis une adresse web est toujours au moins `HOSTED`.
+
+### Règles d'Adresses Web
+
+`attach_allow_url` et `attach_reject_url` prennent chacun des entrées séparées par des espaces ou des virgules. Une adresse web est refusée si elle correspond à la liste de refus ou ne correspond pas à la liste d'autorisation.
+
+| Entrée                      | Correspond à                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `example.com`               | Cet hôte sur son port par défaut.                                                                               |
+| `example.com:*`             | Cet hôte avec tout port écrit dans l'adresse.                                                                   |
+| `*.example.com`             | Tout sous-domaine, mais pas `example.com` lui-même.                                                             |
+| `example.com/files`         | `/files` et tout ce qui se trouve dessous, en `http` ou `https`.                                                |
+| `https://example.com/files` | La même chose, en `https` uniquement.                                                                           |
+| `internal`                  | Liste de refus uniquement. Toute adresse privée, de bouclage, de lien local ou interne, ou qui se résout ainsi. |
+
+- `*` correspond à toute suite de caractères. `?` correspond à une lettre, un chiffre, `-` ou `_`. Une entrée peut en utiliser jusqu'à 8.
+- La casse n'a pas d'importance.
+- Une liste d'autorisation non définie autorise toute adresse.
+
+```python
+from apprise import AppriseAsset
+
+asset = AppriseAsset(
+    attach_allow_url="https://files.example.com",
+    attach_reject_url="internal",
+)
+```
+
 ## Paramètres d'URL Partagés par les Types de Pièces Jointes
 
 | Valeur | Description                                                                                                                                                                              |
@@ -469,6 +506,8 @@ Si vous conservez des objets pièces jointes au-delà de `send()`, il vous revie
 ## Conseils pour les Auteurs de Plugins
 
 Les plugins devraient valider tôt la taille et le nombre des pièces jointes, et gérer proprement les pièces jointes inaccessibles.
+
+Dans un plugin, chargez un tel fichier avec `AppriseAttachment(asset=self.asset)` pour qu'il suive ces [règles](#fichiers-nommés-dans-les-url). Un test le vérifie.
 
 ## Exemples Pratiques dans les Plugins Principaux
 

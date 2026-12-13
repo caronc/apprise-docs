@@ -281,7 +281,8 @@ Par exemple :
 
 - un fichier local peut inclure un autre fichier local ;
 - une source de configuration distante peut être empêchée d'inclure arbitrairement des fichiers locaux ;
-- la profondeur de récursion est limitée afin d'éviter les boucles infinies.
+- la profondeur de récursion est limitée afin d'éviter les boucles infinies ;
+- `AppriseAsset(location=HOSTED)` n'autorise que les inclusions web, et `INACCESSIBLE` aucune.
 
 Ces règles sont appliquées par le moteur de configuration et peuvent varier selon l'environnement hôte.
 

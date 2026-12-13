@@ -373,6 +373,43 @@ Attachment handling is governed by content location rules:
 | `HOSTED`       | Intended for hosted services. Local file and memory attachments are rejected.              |
 | `INACCESSIBLE` | Attachments are disabled entirely. All downloads fail and attachments evaluate to `False`. |
 
+### Files Named in URLs
+
+Some URLs name a file to read, such as a `template=`, `keyfile=`, `subfile=` or `pgppub=`:
+
+| Setting                                                     | Controls                                                        | Default        |
+| ----------------------------------------------------------- | --------------------------------------------------------------- | -------------- |
+| `AppriseAsset(location=...)`                                | `LOCAL`: anywhere. `HOSTED`: web only. `INACCESSIBLE`: nowhere. | No restriction |
+| `AppriseAsset(attach_allow_url=..., attach_reject_url=...)` | Which web addresses a download may reach.                       | Any address    |
+
+A configuration read from a web address is always at least `HOSTED`.
+
+### Web Address Rules
+
+`attach_allow_url` and `attach_reject_url` each take entries separated by spaces or commas. A web address is refused if it matches the reject list or does not match the allow list.
+
+| Entry                       | Matches                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `example.com`               | That host on its default port.                                                                              |
+| `example.com:*`             | That host with any port written in the address.                                                             |
+| `*.example.com`             | Any subdomain, but not `example.com` itself.                                                                |
+| `example.com/files`         | `/files` and anything below it, over `http` or `https`.                                                     |
+| `https://example.com/files` | The same, over `https` only.                                                                                |
+| `internal`                  | Reject list only. Any address that is, or resolves to, a private, loopback, link-local or internal address. |
+
+- `*` matches any run of characters. `?` matches one letter, digit, `-` or `_`. An entry may use up to 8 of them.
+- Case does not matter.
+- An unset allow list allows any address.
+
+```python
+from apprise import AppriseAsset
+
+asset = AppriseAsset(
+    attach_allow_url="https://files.example.com",
+    attach_reject_url="internal",
+)
+```
+
 ## URL Parameters Shared by Attachment Types
 
 | Value  | Description                                                                                                                                                                                           |
@@ -469,6 +506,8 @@ If you hold on to attachment objects beyond `send()`, you are responsible for un
 ## Guidance for Plugin Authors
 
 Plugins should validate attachment size and count early and handle inaccessible attachments gracefully.
+
+In a plugin, load such a file with `AppriseAttachment(asset=self.asset)` so it follows these [rules](#files-named-in-urls). A test checks this.
 
 ## Practical Examples in Core Plugins
 

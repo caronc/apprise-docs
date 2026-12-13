@@ -110,7 +110,7 @@ include https://my-config-server.com/get/my-key/
 ```
 
 :::note
-Le serveur API Apprise n'autorisera pas l'utilisation de `include` pour des fichiers stockés localement sur le serveur pour des raisons de sécurité.
+Par défaut, le serveur API Apprise n'autorise pas `include` sur des fichiers locaux. Un administrateur peut l'autoriser avec [`APPRISE_ALLOW_LOCAL_FILES`](/api/security/#fichiers-nommés-dans-les-url-de-notification).
 :::
 
 </TabItem>
@@ -505,7 +505,7 @@ include:
 ```
 
 :::note
-Vous ne pouvez pas configurer le serveur API Apprise pour inclure un fichier local.
+Par défaut, le serveur API Apprise n'inclut pas de fichier local. Un administrateur peut l'autoriser avec [`APPRISE_ALLOW_LOCAL_FILES`](/api/security/#fichiers-nommés-dans-les-url-de-notification).
 :::
 
 ### Variables de Substitution
