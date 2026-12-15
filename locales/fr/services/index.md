@@ -1,6 +1,6 @@
 ---
 title: "Services Pris en Charge"
-description: "Parcourez et recherchez tous les services Apprise pris en charge."
+description: "Parcourir et rechercher tous les services pris en charge par Apprise, avec des icônes pour SMS, chat, e-mail, auto-hébergement et pièces jointes."
 tableOfContents: false
 sidebar:
   label: "Services"

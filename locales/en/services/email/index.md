@@ -1,6 +1,6 @@
 ---
 title: "Email Notifications"
-description: "Send Notifications Using SMTP And Built-In Email Providers."
+description: "Send email over SMTP with automatic setup for Gmail, Yahoo, Fastmail and other providers, plus attachments, custom headers and PGP encryption."
 sidebar:
   label: "Email"
 

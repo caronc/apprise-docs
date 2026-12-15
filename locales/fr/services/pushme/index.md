@@ -1,6 +1,6 @@
 ---
 title: "Notifications PushMe"
-description: "Envoyer des notifications PushMe."
+description: "Envoyer des notifications push vers l'application PushMe avec votre seule clé push, avec une étiquette d'état facultative affichée avec chaque message."
 sidebar:
   label: "PushMe"
 

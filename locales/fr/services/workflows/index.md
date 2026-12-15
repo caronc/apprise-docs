@@ -1,6 +1,6 @@
 ---
 title: "Notifications Microsoft Power Automate / Workflows"
-description: "Envoyer des notifications Microsoft Power Automate / Workflows."
+description: "Publier des messages dans Microsoft Teams et ailleurs via le webhook d'un workflow Power Automate, avec modèles Adaptive Card et @mentions Teams."
 sidebar:
   label: "Microsoft Power Automate / Workflows"
 

@@ -1,6 +1,6 @@
 ---
 title: "Africas Talking Notifications"
-description: "Send Africas Talking notifications."
+description: "Send SMS text messages to one or more phone numbers through Africa's Talking, with a custom sender, batch sending and a sandbox mode for testing."
 sidebar:
   label: "Africas Talking"
 

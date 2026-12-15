@@ -1,6 +1,6 @@
 ---
 title: "Notifications Postmark"
-description: "Envoyer des notifications par e-mail transactionnel via Postmark."
+description: "Envoyez des e-mails transactionnels via Postmark depuis un expéditeur vérifié, avec plusieurs destinataires, CC, CCI, Reply-To et pièces jointes."
 sidebar:
   label: "Postmark"
 

@@ -1,6 +1,6 @@
 ---
 title: "Amazon Web Service (AWS) - Simple Email Service (SES) Notifications"
-description: "Send Simple Email Service (SES) notifications."
+description: "Send email through Amazon Web Services Simple Email Service (SES) from a verified sender, with CC, BCC, attachments and temporary session tokens."
 sidebar:
   label: "Amazon Web Service (AWS) - Simple Email Service (SES)"
 

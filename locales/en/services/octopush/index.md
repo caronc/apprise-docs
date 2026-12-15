@@ -1,6 +1,6 @@
 ---
 title: "Octopush Notifications"
-description: "Send Octopush notifications."
+description: "Send SMS messages to one or more phone numbers through Octopush, with a custom sender ID, batch sending, premium or low-cost routes and reply handling."
 sidebar:
   label: "Octopush"
 

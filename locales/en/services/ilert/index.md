@@ -1,6 +1,6 @@
 ---
 title: "ilert Notifications"
-description: "Raise, accept and resolve ilert alerts through an API alert source."
+description: "Raise, acknowledge and resolve ilert alerts through an API alert source to page whoever is on call, with dedup keys, priority, routing and labels."
 sidebar:
   label: "ilert"
 

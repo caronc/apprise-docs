@@ -1,6 +1,6 @@
 ---
 title: "Advanced Usage"
-description: "Async, serialization, and low-level control."
+description: "Advanced Apprise library use in Python: async_notify() in asyncio, pickling configured objects, calling send() directly, config errors and proxies."
 sidebar:
   order: 5
 ---

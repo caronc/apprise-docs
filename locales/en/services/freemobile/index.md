@@ -1,6 +1,6 @@
 ---
 title: "Free-Mobile Notifications"
-description: "Send Free-Mobile notifications."
+description: "Send SMS notifications through your Free Mobile account, using only your account user and password in a single Apprise URL."
 sidebar:
   label: "Free-Mobile"
 

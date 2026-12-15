@@ -1,6 +1,6 @@
 ---
 title: "Notifications CM.com"
-description: "Envoyez des notifications par SMS grâce à CM.com."
+description: "Envoyez des SMS à des numéros de téléphone avec CM.com, avec un expéditeur personnalisé, l'envoi groupé et une livraison WhatsApp, Viber ou RCS en option."
 sidebar:
   label: "CM.com"
 

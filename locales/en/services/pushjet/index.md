@@ -1,6 +1,6 @@
 ---
 title: "Pushjet Notifications"
-description: "Send Pushjet notifications."
+description: "Send notifications to your own self-hosted Pushjet server with its secret key, with HTTP auth support. The original online service appears to be gone."
 sidebar:
   label: "Pushjet"
 

@@ -1,6 +1,6 @@
 ---
 title: "Jellyfin Notifications"
-description: "Send Jellyfin notifications (Emby-compatible on-screen messages)."
+description: "Send on-screen messages through your self-hosted Jellyfin server with a user login, as plain or modal pop-ups. Works the same way as Emby."
 sidebar:
   label: "Jellyfin"
 

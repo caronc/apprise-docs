@@ -1,6 +1,6 @@
 ---
 title: "Stackfield Notifications"
-description: "Send notifications to a Stackfield room via incoming webhook."
+description: "Send chat messages to a Stackfield room through its incoming webhook, using a short stackfield:// URL or the native webhook URL."
 sidebar:
   label: "Stackfield"
 

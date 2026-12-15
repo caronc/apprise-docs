@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushalot"
-description: "Envoyer des notifications Pushalot."
+description: "Pushalot a fermé en 2016 et a été retiré d'Apprise. Cette page conserve son ancienne configuration par jeton d'autorisation pour référence."
 sidebar:
   label: "Pushalot"
 

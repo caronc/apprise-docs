@@ -1,6 +1,6 @@
 ---
 title: "Notifications SMTP2Go"
-description: "Envoyer des notifications SMTP2Go."
+description: "Envoyer des e-mails via l'API SMTP2Go depuis votre domaine à un ou plusieurs destinataires, avec CC, CCI, pièces jointes et nom d'expéditeur personnalisé."
 sidebar:
   label: "SMTP2Go"
 

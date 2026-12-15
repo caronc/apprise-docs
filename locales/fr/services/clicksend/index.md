@@ -1,6 +1,6 @@
 ---
 title: "Notifications ClickEnvoyer"
-description: "Envoyer des notifications ClickSend."
+description: "Envoyez des SMS à un ou plusieurs numéros avec ClickSend grâce aux identifiants de votre compte, avec envoi groupé en option, via une URL Apprise."
 sidebar:
   label: "ClickSend"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Signalgrid"
-description: "Envoyer des notifications push aux appareils iOS et Android avec Signalgrid"
+description: "Envoyer des notifications push aux appareils iOS et Android via des canaux Signalgrid, avec les types de message Apprise et alertes critiques en option."
 sidebar:
   label: "Signalgrid"
 

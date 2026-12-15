@@ -1,6 +1,6 @@
 ---
 title: "Nextcloud Notifications"
-description: "Send Nextcloud notifications."
+description: "Send notifications to users and groups on your self-hosted Nextcloud server through its Notifications app, using an admin account or app password."
 sidebar:
   label: "Nextcloud"
 

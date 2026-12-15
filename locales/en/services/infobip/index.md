@@ -1,6 +1,6 @@
 ---
 title: "Infobip Notifications"
-description: "Send SMS notifications through Infobip."
+description: "Send SMS messages through Infobip to one or more phone numbers, using your API key, your personal base URL and an optional sender name or number."
 sidebar:
   label: "Infobip"
 

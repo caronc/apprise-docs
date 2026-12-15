@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Documentation Apprise",
-    "description": "Documentation Apprise. Envoyez des notifications vers {template:service:count} services, y compris des e-mails, des plateformes de clavardage et des fournisseurs SMS.",
+    "description": "Documentation Apprise. Envoyez des notifications vers {template:service:count} services, y compris des e-mails, des plateformes de clavardage et des fournisseurs SMS, et planifiez des rappels avec Apprise Mobile.",
     "logo": "Apprise"
   },
   "nav": {

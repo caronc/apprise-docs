@@ -1,6 +1,6 @@
 ---
 title: "Notifications SIGNL4"
-description: "Envoyer des notifications SIGNL4."
+description: "Déclencher des alertes SIGNL4 pour votre équipe avec un secret d'équipe ou d'intégration, puis les résoudre, avec options de service, position et alerte."
 sidebar:
   label: "SIGNL4"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications PagerDuty"
-description: "Envoyer des notifications PagerDuty."
+description: "Déclenchez et résolvez des incidents PagerDuty via l'API Events v2, avec source, composant, gravité, liens, détails personnalisés et clés de déduplication."
 sidebar:
   label: "PagerDuty"
 

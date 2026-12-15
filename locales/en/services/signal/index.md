@@ -1,6 +1,6 @@
 ---
 title: "Signal API Notifications"
-description: "Send Signal API notifications."
+description: "Send Signal messages to phone numbers and groups through a self-hosted Signal REST API server linked to your account, with attachment support."
 sidebar:
   label: "Signal API"
 

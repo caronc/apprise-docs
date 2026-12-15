@@ -1,6 +1,6 @@
 ---
 title: "Mailgun Notifications"
-description: "Send Mailgun notifications."
+description: "Send email through your Mailgun domain to one or more recipients, with CC, BCC, attachments, a custom sender name and US or EU regions."
 sidebar:
   label: "Mailgun"
 

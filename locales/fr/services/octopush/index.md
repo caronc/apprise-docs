@@ -1,6 +1,6 @@
 ---
 title: "Notifications Octopush"
-description: "Envoyer des notifications Octopush."
+description: "Envoyez des SMS à un ou plusieurs numéros via Octopush, avec expéditeur personnalisé, envoi groupé, routes premium ou low cost et gestion des réponses."
 sidebar:
   label: "Octopush"
 

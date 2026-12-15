@@ -1,6 +1,6 @@
 ---
 title: "Notifications incident.io"
-description: "Déclencher et résoudre des alertes incident.io à l'aide d'une source d'alertes HTTP."
+description: "Déclencher et résoudre des alertes incident.io via une source d'alertes HTTP pour prévenir l'astreinte ou ouvrir un incident, avec dédoublonnage et liens."
 sidebar:
   label: "incident.io"
 

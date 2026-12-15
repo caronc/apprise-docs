@@ -1,6 +1,6 @@
 ---
 title: "Notifications Stoat (Anciennement Revolt)"
-description: "Envoyer des notifications Stoat (anciennement Revolt)."
+description: "Envoyer des messages dans des salons Stoat (ex-Revolt) avec un jeton de bot, sur le service officiel ou votre serveur auto-hébergé, avec liens et icônes."
 sidebar:
   label: "Stoat (Anciennement Revolt)"
 

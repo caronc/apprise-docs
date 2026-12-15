@@ -1,6 +1,6 @@
 ---
 title: "Notifications Kaleyra"
-description: "Envoyez des notifications par SMS grâce à Kaleyra."
+description: "Envoyer des SMS via Kaleyra vers un ou plusieurs numéros de téléphone, avec choix de la région, modèles DLT, SMS flash et envoi groupé."
 sidebar:
   label: "Kaleyra"
 

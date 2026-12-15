@@ -1,6 +1,6 @@
 ---
 title: "Splunk/VictorOps Notifications"
-description: "Send Splunk/VictorOps notifications."
+description: "Trigger, acknowledge and resolve Splunk On-Call (VictorOps) incidents with your API and routing keys, mapping each Apprise message type to an action."
 sidebar:
   label: "Splunk/VictorOps"
 

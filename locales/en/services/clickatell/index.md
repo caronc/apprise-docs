@@ -1,6 +1,6 @@
 ---
 title: "Clickatell Notifications"
-description: "Send Clickatell notifications."
+description: "Send SMS text messages to one or more phone numbers through Clickatell using your API key, with an optional source number, using one Apprise URL."
 sidebar:
   label: "Clickatell"
 

@@ -1,6 +1,6 @@
 ---
 title: "Chanify Notifications"
-description: "Send Chanify notifications."
+description: "Send notifications to your Chanify account using only the token you generate there. Covers account setup, the URL format and examples."
 sidebar:
   label: "Chanify"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications SelfPing"
-description: "Envoyer un SMS sur votre propre téléphone avec SelfPing."
+description: "Envoyer des SMS sur votre propre téléphone via SelfPing avec une simple clé API. Les longues notifications peuvent être réparties sur plusieurs SMS."
 sidebar:
   label: "SelfPing"
 

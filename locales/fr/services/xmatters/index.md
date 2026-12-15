@@ -1,6 +1,6 @@
 ---
 title: "Notifications xMatters"
-description: "Déclencher des alertes xMatters à l'aide du déclencheur HTTP d'un workflow."
+description: "Déclencher des alertes xMatters pour des utilisateurs, groupes ou équipes dynamiques via le déclencheur webhook d'un workflow, par URL, Basic ou clé API."
 sidebar:
   label: "xMatters"
 

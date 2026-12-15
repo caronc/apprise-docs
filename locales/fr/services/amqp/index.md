@@ -1,6 +1,6 @@
 ---
 title: "Notifications AMQP"
-description: "Publier des notifications vers un courtier de messages AMQP comme RabbitMQ."
+description: "Publiez des notifications vers un courtier AMQP comme RabbitMQ, ActiveMQ Artemis ou Qpid, en AMQP 0.9.1 ou 1.0, vers des files, des échanges ou des sujets."
 sidebar:
   label: "AMQP"
 

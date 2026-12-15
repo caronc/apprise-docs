@@ -1,6 +1,6 @@
 ---
 title: "Notifications Misskey"
-description: "Envoyer des notifications Misskey."
+description: "Publiez des notes sur tout serveur Misskey avec un jeton d'accès, et choisissez qui les voit : public, accueil, abonnés seulement ou utilisateurs choisis."
 sidebar:
   label: "Misskey"
 

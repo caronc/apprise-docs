@@ -1,6 +1,6 @@
 ---
 title: "Showcase"
-description: "A showcase of who uses Apprise and the kind souls that talk about it!"
+description: "Projects that send notifications with Apprise, from Home Assistant and Fail2Ban to Uptime Kuma, plus articles and tutorials that cover Apprise."
 sidebar:
   order: 6
 ---

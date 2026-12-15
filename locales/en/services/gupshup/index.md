@@ -1,6 +1,6 @@
 ---
 title: "Gupshup Notifications"
-description: "Send WhatsApp notifications through Gupshup."
+description: "Send WhatsApp messages to one or more phone numbers through a Gupshup WhatsApp app, including approved message templates with placeholders."
 sidebar:
   label: "Gupshup"
 

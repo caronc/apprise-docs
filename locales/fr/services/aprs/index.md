@@ -1,6 +1,6 @@
 ---
 title: "Notifications APRS"
-description: "Envoyer des notifications APRS."
+description: "Envoyez de courts messages APRS à un ou plusieurs indicatifs radioamateurs via APRS-IS. Nécessite une licence radioamateur et votre propre code APRS-IS."
 sidebar:
   label: "APRS"
 

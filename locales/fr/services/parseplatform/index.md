@@ -1,6 +1,6 @@
 ---
 title: "Notifications Parse Platform"
-description: "Envoyer des notifications Parse Platform."
+description: "Envoyez des notifications via votre serveur Parse Platform auto-hébergé avec son ID d'application et sa master key, en HTTP ou HTTPS."
 sidebar:
   label: "Parse Platform"
 

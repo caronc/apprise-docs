@@ -1,6 +1,6 @@
 ---
 title: "Kodi Notifications"
-description: "Send Kodi notifications."
+description: "Send notifications to your self-hosted Kodi media center over HTTP or HTTPS, with an optional login and status icons for each message type."
 sidebar:
   label: "Kodi"
 

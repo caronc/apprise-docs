@@ -1,6 +1,6 @@
 ---
 title: "Notica Notifications"
-description: "Send Notica notifications."
+description: "Send browser notifications through Notica with just a token and no account, or point Apprise at your own self-hosted Notica server."
 sidebar:
   label: "Notica"
 

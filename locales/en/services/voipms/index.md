@@ -1,6 +1,6 @@
 ---
 title: "Voip.ms Notifications"
-description: "Send Voip.ms notifications."
+description: "Send SMS from your Voip.ms phone number to yourself or to one or more other numbers, using your account email and API password in one Apprise URL."
 sidebar:
   label: "Voip.ms"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Kavenegar"
-description: "Envoyer des notifications Kavenegar."
+description: "Envoyer des SMS via Kavenegar vers un ou plusieurs numéros de téléphone avec votre clé d'API, et un numéro d'expéditeur optionnel."
 sidebar:
   label: "Kavenegar"
 

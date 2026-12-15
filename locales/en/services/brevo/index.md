@@ -1,6 +1,6 @@
 ---
 title: "Brevo Notifications"
-description: "Send Brevo notifications."
+description: "Send transactional email through the Brevo API from a verified sender to one or more recipients, with CC, BCC, reply-to and attachments."
 sidebar:
   label: "Brevo"
 

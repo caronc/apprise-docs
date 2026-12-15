@@ -1,6 +1,6 @@
 ---
 title: "Notifications Clickatell"
-description: "Envoyer des notifications Clickatell."
+description: "Envoyez des SMS à un ou plusieurs numéros de téléphone avec Clickatell grâce à votre clé API, avec un numéro source en option, via une seule URL Apprise."
 sidebar:
   label: "Clickatell"
 

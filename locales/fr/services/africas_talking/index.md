@@ -1,6 +1,6 @@
 ---
 title: "Notifications Africas Talking"
-description: "Envoyer des notifications Africa's Talking."
+description: "Envoyez des SMS à un ou plusieurs numéros avec Africa's Talking, avec un expéditeur personnalisé, l'envoi groupé et un mode bac à sable pour tester."
 sidebar:
   label: "Africas Talking"
 

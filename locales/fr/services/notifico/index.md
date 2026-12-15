@@ -1,6 +1,6 @@
 ---
 title: "Notifications Notifico"
-description: "Envoyer des notifications Notifico vers des canaux IRC."
+description: "Envoyez des messages vers des canaux IRC via un hook Notifico, sur le service d'origine ou votre propre serveur, avec couleurs IRC et préfixes de type."
 sidebar:
   label: "Notifico"
 

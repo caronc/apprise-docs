@@ -1,6 +1,6 @@
 ---
 title: "MailerSend Notifications"
-description: "Send transactional email notifications via MailerSend."
+description: "Send email notifications through the MailerSend API from a verified sender, to one or more recipients with CC, BCC, reply-to and attachments."
 sidebar:
   label: "MailerSend"
 

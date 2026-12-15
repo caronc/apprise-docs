@@ -1,6 +1,6 @@
 ---
 title: "Notifications SerwerSMS"
-description: "Envoyez des notifications SMS et MMS via la passerelle polonaise SerwerSMS."
+description: "Envoyer des SMS via la passerelle polonaise SerwerSMS à des numéros ou des groupes de contacts, avec passage automatique en MMS si un fichier est joint."
 sidebar:
   label: "SerwerSMS"
 

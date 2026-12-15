@@ -1,6 +1,6 @@
 ---
 title: "🪦 Service Graveyard"
-description: "Services that are no longer available for use."
+description: "Upstream apps and tools that are no longer in service and have been removed from Apprise, so their URLs can no longer send notifications."
 tableOfContents: false
 sidebar:
   label: "Graveyard"

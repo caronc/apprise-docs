@@ -1,6 +1,6 @@
 ---
 title: "Notifications Custom FORM"
-description: "Envoyer des notifications HTML/Form."
+description: "Publier des notifications sur votre serveur web sous forme de formulaire HTTP, avec pièces jointes, en-têtes, choix de méthode HTTP et champs modifiables."
 sidebar:
   label: "HTTP/Form"
 group: "custom"

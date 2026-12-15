@@ -1,6 +1,6 @@
 ---
 title: "Emby Notifications"
-description: "Send Emby on-screen message notifications."
+description: "Show on-screen messages through your self-hosted Emby server over HTTP or HTTPS, with an optional modal pop-up. The same plugin also works with Jellyfin."
 sidebar:
   label: "Emby"
 

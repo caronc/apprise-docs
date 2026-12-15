@@ -1,6 +1,6 @@
 ---
 title: "Supported Services"
-description: "Browse and search all supported Apprise services."
+description: "Browse and search every notification service Apprise supports, with at-a-glance icons for SMS, chat, email, self-hosting and attachment support."
 tableOfContents: false
 sidebar:
   label: "Services"

@@ -1,6 +1,6 @@
 ---
 title: "Ryver Notifications"
-description: "Send Ryver notifications."
+description: "Send messages to Ryver forums through an incoming webhook, in Ryver or Slack webhook style, with a custom bot display name."
 sidebar:
   label: "Ryver"
 

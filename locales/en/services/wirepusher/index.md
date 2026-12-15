@@ -1,6 +1,6 @@
 ---
 title: "WirePusher Notifications"
-description: "Send WirePusher notifications to Android, including emergency alerts."
+description: "Send push notifications to Android phones running WirePusher, with custom types, tap actions, images, end-to-end encryption and emergency alerts."
 sidebar:
   label: "WirePusher"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Email"
-description: "Envoyer des notifications avec SMTP et les fournisseurs e-mail intégrés."
+description: "Envoyez des courriels par SMTP avec configuration automatique pour Gmail, Yahoo, Fastmail et d'autres, avec pièces jointes, en-têtes et chiffrement PGP."
 sidebar:
   label: "Email"
 

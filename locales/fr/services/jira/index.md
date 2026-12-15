@@ -1,6 +1,6 @@
 ---
 title: "Notifications Jira"
-description: "Envoyer des notifications Jira."
+description: "Créer, acquitter, annoter et clôturer des alertes Jira pour des utilisateurs, équipes, plannings et escalades, avec priorités, étiquettes et région."
 sidebar:
   label: "Jira"
 

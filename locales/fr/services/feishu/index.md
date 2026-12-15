@@ -1,6 +1,6 @@
 ---
 title: "Notifications Feishu"
-description: "Envoyer des notifications Feishu."
+description: "Envoyez des messages vers Feishu avec le jeton d'un bot personnalisé, en texte brut ou en carte Markdown dont l'en-tête est coloré selon le type."
 sidebar:
   label: "Feishu"
 

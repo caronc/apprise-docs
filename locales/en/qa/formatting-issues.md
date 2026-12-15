@@ -1,6 +1,6 @@
 ---
 title: "Formatting Issues"
-description: "Understand how Apprise manages HTML, TEXT, and Markdown"
+description: "Fix badly formatted messages: force a format with ?format= on the URL, declare your input with the CLI --input-format flag, or set body_format in Python."
 sidebar:
   order: 10
 ---

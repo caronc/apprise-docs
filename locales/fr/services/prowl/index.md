@@ -1,6 +1,6 @@
 ---
 title: "Notifications Prowl"
-description: "Envoyer des notifications Prowl."
+description: "Envoyez des notifications sur votre compte Prowl avec votre clé API, une clé fournisseur en option et un niveau de priorité allant de bas à urgence."
 sidebar:
   label: "Prowl"
 

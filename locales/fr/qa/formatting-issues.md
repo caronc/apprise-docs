@@ -1,6 +1,6 @@
 ---
 title: "Problèmes de Formatage"
-description: "Comprendre comment Apprise gère HTML, TEXT et Markdown"
+description: "Corrigez les messages mal formatés : imposez un format avec ?format= dans l'URL, déclarez l'entrée avec --input-format (CLI) ou body_format en Python."
 sidebar:
   order: 10
 ---

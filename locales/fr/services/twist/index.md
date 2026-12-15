@@ -1,6 +1,6 @@
 ---
 title: "Notifications Twist"
-description: "Envoyer des notifications Twist."
+description: "Publier des messages dans des canaux Twist, de votre équipe par défaut ou d'une autre équipe, avec simplement votre e-mail et votre mot de passe Twist."
 sidebar:
   label: "Twist"
 

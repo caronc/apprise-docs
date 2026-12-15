@@ -1,6 +1,6 @@
 ---
 title: "🪦 Cimetière des Services"
-description: "Services qui ne sont plus disponibles."
+description: "Les applications et outils qui ne sont plus en service et ont été retirés d'Apprise : leurs URL ne permettent plus d'envoyer de notifications."
 tableOfContents: false
 sidebar:
   label: "Cimetière"

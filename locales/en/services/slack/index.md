@@ -1,6 +1,6 @@
 ---
 title: "Slack Notifications"
-description: "Send Slack notifications."
+description: "Send messages to Slack channels and users through an incoming webhook, a bot token or Workflow Builder, with attachments, Markdown and Block Kit templates."
 sidebar:
   label: "Slack"
 

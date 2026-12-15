@@ -1,6 +1,6 @@
 ---
 title: "Trigv Notifications"
-description: "Send alerts to one or more Trigv workspace channels."
+description: "Send alerts to one or more Trigv workspace channels with an ingest API key, with links, images and urgency, on Trigv's cloud or a self-hosted gateway."
 sidebar:
   label: "Trigv"
 

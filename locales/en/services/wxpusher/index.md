@@ -1,6 +1,6 @@
 ---
 title: "WxPusher Notifications"
-description: "Send WxPusher notifications."
+description: "Send WxPusher notifications to individual users by their UID, to topics by number, or a mix of both, using the App Token from your WxPusher account."
 sidebar:
   label: "WxPusher"
 

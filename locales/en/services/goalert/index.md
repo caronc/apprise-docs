@@ -1,6 +1,6 @@
 ---
 title: "GoAlert Notifications"
-description: "Raise and close GoAlert alerts."
+description: "Raise and close alerts on your self-hosted GoAlert server through a Generic API integration key, with dedup keys, metadata and multiple services."
 sidebar:
   label: "GoAlert"
 

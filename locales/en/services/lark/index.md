@@ -1,6 +1,6 @@
 ---
 title: "Lark (Feishu) Notifications"
-description: "Send Lark (Feishu) notifications."
+description: "Send messages to Lark (Feishu) groups and chats through a custom bot webhook, as plain text or Markdown cards colored by notification type."
 sidebar:
   label: "Lark (Feishu)"
 

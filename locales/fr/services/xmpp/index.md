@@ -1,6 +1,6 @@
 ---
 title: "Notifications XMPP"
-description: "Envoyer des notifications XMPP."
+description: "Envoyer des messages XMPP à des utilisateurs et des salons de groupe sur votre serveur ou un serveur hébergé, avec TLS ou STARTTLS et domaine séparé."
 sidebar:
   label: "XMPP"
 

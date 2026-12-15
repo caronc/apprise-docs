@@ -1,6 +1,6 @@
 ---
 title: "Notifly Notifications"
-description: "Send notifications through the workflows you build in Notifly."
+description: "Trigger the workflows you build in Notifly for one or more subscribers, passing the title, body, type and your own values into each workflow."
 sidebar:
   label: "Notifly"
 

@@ -1,6 +1,6 @@
 ---
 title: "XBMC Notifications"
-description: "Send XBMC notifications."
+description: "Send notifications to a self-hosted XBMC server on your network, with an optional login and port, for older devices that can't be updated to Kodi."
 sidebar:
   label: "XBMC"
 

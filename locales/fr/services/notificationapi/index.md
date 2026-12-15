@@ -1,6 +1,6 @@
 ---
 title: "Notifications NotificationAPI"
-description: "Envoyer des notifications NotificationAPI."
+description: "NotificationAPI s'appelle désormais Pingram. Cette page garde l'ancienne configuration napi:// pour e-mails et SMS ; préférez désormais pingram://."
 sidebar:
   label: "NotificationAPI"
 

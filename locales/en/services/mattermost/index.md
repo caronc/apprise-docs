@@ -1,6 +1,6 @@
 ---
 title: "Mattermost Notifications"
-description: "Send Mattermost notifications."
+description: "Post to Mattermost channels on your own server through an incoming webhook or as a bot with an access token, with file attachments in bot mode."
 sidebar:
   label: "Mattermost"
 

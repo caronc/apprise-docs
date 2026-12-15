@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pinglet"
-description: "Envoyer des notifications Pinglet vers un flux de sujet."
+description: "Publiez des notifications dans un sujet d'un espace de noms Pinglet, hébergé ou auto-hébergé, avec priorité au choix, badges et métadonnées."
 sidebar:
   label: "Pinglet"
 

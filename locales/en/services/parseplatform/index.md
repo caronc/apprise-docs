@@ -1,6 +1,6 @@
 ---
 title: "Parse Platform Notifications"
-description: "Send Parse Platform notifications."
+description: "Send notifications through your self-hosted Parse Platform server with its application ID and master key, over HTTP or HTTPS, from one Apprise URL."
 sidebar:
   label: "Parse Platform"
 

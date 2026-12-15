@@ -1,6 +1,6 @@
 ---
 title: "Notifico Notifications"
-description: "Send Notifico notifications to IRC channels."
+description: "Send messages to IRC channels through a Notifico message hook, on the original hosted service or your own server, with IRC colors and type prefixes."
 sidebar:
   label: "Notifico"
 

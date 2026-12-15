@@ -1,6 +1,6 @@
 ---
 title: "Notifications Emby"
-description: "Envoyer des notifications Emby, messages a l'ecran."
+description: "Affichez des messages à l'écran via votre serveur Emby auto-hébergé, avec une fenêtre modale en option. Le même plugin fonctionne aussi avec Jellyfin."
 sidebar:
   label: "Emby"
 

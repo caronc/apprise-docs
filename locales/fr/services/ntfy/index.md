@@ -1,6 +1,6 @@
 ---
 title: "Notifications Ntfy"
-description: "Envoyer des notifications Ntfy (Notify)."
+description: "Envoyez des notifications push vers des topics ntfy sur ntfy.sh ou votre serveur, avec pièces jointes, priorités, tags, liens, boutons et Markdown."
 sidebar:
   label: "Ntfy"
 

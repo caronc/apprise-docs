@@ -1,6 +1,6 @@
 ---
 title: "SerwerSMS Notifications"
-description: "Send SMS and MMS notifications via the SerwerSMS Polish gateway."
+description: "Send SMS through the Polish SerwerSMS gateway to phone numbers or contact groups, switching to MMS automatically when you attach a file."
 sidebar:
   label: "SerwerSMS"
 

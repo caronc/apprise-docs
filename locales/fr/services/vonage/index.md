@@ -1,6 +1,6 @@
 ---
 title: "Notifications Vonage (anciennement Nexmo)"
-description: "Envoyer des notifications Vonage, anciennement Nexmo."
+description: "Envoyer des SMS via Vonage (anciennement Nexmo) depuis votre numéro Vonage vers un ou plusieurs numéros de téléphone, avec votre clé et votre secret API."
 sidebar:
   label: "Vonage (anciennement Nexmo)"
 

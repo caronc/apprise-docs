@@ -1,6 +1,6 @@
 ---
 title: Community & Contributing
-description: Join the Apprise community.
+description: "Ways to help Apprise: contribute code and plugins, improve Apprise API, test the mobile app, improve these docs, or sponsor the project."
 sidebar:
   order: 1
 ---

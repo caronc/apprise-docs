@@ -1,6 +1,6 @@
 ---
 title: "Notifications DingTalk"
-description: "Envoyer des notifications DingTalk."
+description: "Envoyez des messages vers DingTalk avec votre clé API, avec signature des messages en option, numéros de téléphone ciblés et format texte brut ou Markdown."
 sidebar:
   label: "DingTalk"
 

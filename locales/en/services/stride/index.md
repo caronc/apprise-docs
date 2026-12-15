@@ -1,6 +1,6 @@
 ---
 title: "Stride Notifications"
-description: "Send Stride notifications."
+description: "Stride was Atlassian's team chat service, shut down in 2019 and since removed from Apprise. This page keeps its old setup and URL format for reference."
 sidebar:
   label: "Stride"
 

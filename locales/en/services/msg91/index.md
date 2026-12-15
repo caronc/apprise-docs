@@ -1,6 +1,6 @@
 ---
 title: "MSG91 Notifications"
-description: "Send MSG91 notifications."
+description: "Send SMS messages to one or more phone numbers through MSG91 templates, passing the message body, type and your own values into each template."
 sidebar:
   label: "MSG91"
 

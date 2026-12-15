@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Notifications"
-description: "Send Home Assistant persistent or service notifications."
+description: "Post persistent notifications to your Home Assistant dashboard, or call any service such as mobile app push, TTS or media players."
 sidebar:
   label: "Home Assistant"
 

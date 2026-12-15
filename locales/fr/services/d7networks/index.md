@@ -1,6 +1,6 @@
 ---
 title: "Notifications Direct 7 (D7) Networks"
-description: "Envoyer des notifications D7 Networks."
+description: "Envoyez des SMS à un ou plusieurs numéros de téléphone avec Direct 7 (D7) Networks grâce à votre jeton API, avec envoi groupé et options Unicode."
 sidebar:
   label: "Direct 7 (D7) Networks"
 

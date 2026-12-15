@@ -1,6 +1,6 @@
 ---
 title: "Notifications Resend"
-description: "Envoyer des notifications Resend."
+description: "Envoyer des e-mails via l'API Resend depuis votre domaine authentifié à un ou plusieurs destinataires, avec CC, CCI, Reply-To et pièces jointes."
 sidebar:
   label: "Resend"
 

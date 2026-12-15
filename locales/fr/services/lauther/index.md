@@ -1,6 +1,6 @@
 ---
 title: "Notifications Lauther"
-description: "Envoyer des notifications push Lauther."
+description: "Envoyer des notifications push vers l'application mobile Lauther avec un jeton, avec priorité, sons, icônes et couleurs personnalisés et liens à ouvrir."
 sidebar:
   label: "Lauther"
 

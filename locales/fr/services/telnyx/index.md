@@ -1,6 +1,6 @@
 ---
 title: "Notifications Telnyx"
-description: "Envoyer des notifications SMS via Telnyx."
+description: "Envoyer des SMS depuis votre numéro Telnyx vers un ou plusieurs destinataires, ou vers vous-même pour tester, avec une clé API V2 et une URL Apprise."
 sidebar:
   label: "Telnyx"
 

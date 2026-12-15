@@ -1,6 +1,6 @@
 ---
 title: "Notifications Line"
-description: "Envoyer des notifications Line."
+description: "Envoyer des messages à des utilisateurs Line via un canal Messaging API avec un jeton d'accès longue durée, et des icônes d'état selon le type."
 sidebar:
   label: "Line"
 

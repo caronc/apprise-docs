@@ -1,6 +1,6 @@
 ---
 title: "Notifications Guilded"
-description: "Envoyer des notifications Guilded."
+description: "Envoyer des messages sur Guilded via un webhook entrant, avec pièces jointes, nom de bot personnalisé, avatars, pied de page et synthèse vocale."
 sidebar:
   label: "Guilded"
 

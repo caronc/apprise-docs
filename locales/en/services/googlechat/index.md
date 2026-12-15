@@ -1,6 +1,6 @@
 ---
 title: "Google Chat Notifications"
-description: "Send Google Chat notifications."
+description: "Send messages to Google Chat rooms through an incoming webhook, with optional thread keys. Paste the webhook URL from Google as-is or use gchat://."
 sidebar:
   label: "Google Chat"
 

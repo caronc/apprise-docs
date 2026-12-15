@@ -1,6 +1,6 @@
 ---
 title: "Notifications Evolution API"
-description: "Envoyer des notifications WhatsApp via une instance Evolution API auto-hébergée."
+description: "Envoyez des messages WhatsApp à un ou plusieurs numéros via votre passerelle Evolution API auto-hébergée, liée à votre compte WhatsApp par code QR."
 sidebar:
   label: "Evolution API"
 

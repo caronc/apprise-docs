@@ -1,6 +1,6 @@
 ---
 title: "Notifications Boxcar"
-description: "Envoyer des notifications Boxcar."
+description: "Page historique de Boxcar, un service de notification qu'Apprise ne prend plus en charge. Montre l'ancien format d'URL avec clés, tags et appareils."
 sidebar:
   label: "Boxcar"
 

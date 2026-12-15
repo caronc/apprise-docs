@@ -1,6 +1,6 @@
 ---
 title: "SendPulse Notifications"
-description: "Send SendPulse notifications."
+description: "Send HTML or plain-text email through the SendPulse API to one or more recipients, with CC, BCC, attachments and SendPulse templates."
 sidebar:
   label: "SendPulse"
 

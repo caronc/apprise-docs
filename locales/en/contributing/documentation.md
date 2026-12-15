@@ -1,6 +1,6 @@
 ---
 title: "Apprise Docs"
-description: "Contributing to the Apprise Documentation"
+description: "Contribute to the Apprise docs: repository layout, local setup with pnpm, the service page template and frontmatter fields, translations and linting."
 sidebar:
   order: 4
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Notifications OpsiMate"
-description: "Déclenchez et résolvez des alertes sur un serveur OpsiMate auto-hébergé."
+description: "Déclenchez et résolvez des alertes sur votre serveur OpsiMate auto-hébergé, avec gravité selon le type, tags d'équipe, liens source et ID fixes."
 sidebar:
   label: "OpsiMate"
 

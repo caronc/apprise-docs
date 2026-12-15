@@ -1,6 +1,6 @@
 ---
 title: "Notifications SparkPost"
-description: "Envoyer des notifications SparkPost."
+description: "Envoyer des e-mails via l'API SparkPost depuis votre domaine à vos destinataires, avec CC, CCI, pièces jointes, envoi groupé et régions US ou UE."
 sidebar:
   label: "SparkPost"
 

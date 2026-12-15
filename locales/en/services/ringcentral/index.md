@@ -1,6 +1,6 @@
 ---
 title: "RingCentral Notifications"
-description: "Send SMS and MMS notifications via RingCentral."
+description: "Send SMS through RingCentral to one or more phone numbers, switching to MMS when you attach files. Log in with a password or a JWT token."
 sidebar:
   label: "RingCentral"
 

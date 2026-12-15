@@ -1,6 +1,6 @@
 ---
 title: "Débordement de Données"
-description: "Découper ou raccourcir les messages qui dépassent la limite d'un service"
+description: "Utilisez l'option d'URL overflow pour découper un long message en plusieurs notifications, le tronquer ou laisser le service appliquer sa propre limite."
 sidebar:
   order: 10
 ---

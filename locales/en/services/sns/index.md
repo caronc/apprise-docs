@@ -1,6 +1,6 @@
 ---
 title: "Amazon Web Service (AWS) - Simple Notification Service (SNS) Notifications"
-description: "Send Simple Notification Service (SNS) notifications."
+description: "Send SMS to phone numbers and messages to topics through Amazon Web Services Simple Notification Service (SNS), with temporary session token support."
 sidebar:
   label: "Amazon Web Service (AWS) - Simple Notification Service (SNS)"
 

@@ -1,6 +1,6 @@
 ---
 title: "Synology Notifications"
-description: "Send Synology notifications."
+description: "Send messages to your self-hosted Synology Chat server with its incoming integration token, over HTTP or HTTPS, with optional HTTP auth login."
 sidebar:
   label: "Synology"
 

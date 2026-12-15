@@ -1,6 +1,6 @@
 ---
 title: "Notifications Microsoft Teams"
-description: "Envoyer des notifications Microsoft Teams."
+description: "Ancienne configuration pour publier dans des canaux Microsoft Teams via un Incoming Webhook, avec modèles MessageCard. Ce service a été retiré."
 sidebar:
   label: "Microsoft Teams"
 

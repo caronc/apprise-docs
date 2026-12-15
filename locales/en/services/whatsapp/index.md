@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp Notifications"
-description: "Send WhatsApp notifications."
+description: "Send WhatsApp messages to phone numbers or groups through Meta's official WhatsApp Business Cloud API, with optional approved message templates."
 sidebar:
   label: "WhatsApp"
 

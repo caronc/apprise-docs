@@ -1,6 +1,6 @@
 ---
 title: Codes de Réponse
-description: Codes d'état HTTP renvoyés par l'API Apprise et leur signification.
+description: "Chaque code d'état HTTP renvoyé par l'API Apprise, de 200 à 504 : son sens et quand il apparaît, y compris les limites de débit et les envois échoués."
 sidebar:
   order: 2
 ---

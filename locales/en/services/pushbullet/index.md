@@ -1,6 +1,6 @@
 ---
 title: "Pushbullet Notifications"
-description: "Send Pushbullet notifications."
+description: "Send Pushbullet notifications to all your devices, or to chosen devices, channels or email addresses, with file attachments, using your access token."
 sidebar:
   label: "Pushbullet"
 

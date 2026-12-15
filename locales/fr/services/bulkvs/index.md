@@ -1,6 +1,6 @@
 ---
 title: "Notifications BulkVS"
-description: "Envoyer BulkVS notifications."
+description: "Envoyez des SMS depuis votre numéro BulkVS vers un ou plusieurs destinataires avec les identifiants de votre compte, avec envoi groupé en option."
 sidebar:
   label: "BulkVS"
 

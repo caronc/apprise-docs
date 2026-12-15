@@ -1,6 +1,6 @@
 ---
 title: "Whapi.Cloud Notifications"
-description: "Send WhatsApp notifications from your own number through Whapi.Cloud."
+description: "Send WhatsApp messages from your own number through Whapi.Cloud to phone numbers and groups, with attachments and Markdown, without Meta business setup."
 sidebar:
   label: "Whapi.Cloud"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications WPUSH"
-description: "Envoyer des notifications WeChat et multi-canaux via la plateforme WPUSH."
+description: "Envoyer des notifications via WPUSH vers WeChat, son app, SMS, e-mail, DingTalk, Feishu, WeCom ou QQ, à vous-même ou aux abonnés d'un sujet."
 sidebar:
   label: "WPUSH"
 

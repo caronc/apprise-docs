@@ -1,6 +1,6 @@
 ---
 title: "Notifications Stackfield"
-description: "Envoyer des notifications dans une salle Stackfield via webhook entrant."
+description: "Envoyer des messages dans une salle Stackfield via son webhook entrant, avec une URL stackfield:// courte ou l'URL webhook native."
 sidebar:
   label: "Stackfield"
 

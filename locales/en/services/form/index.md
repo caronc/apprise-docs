@@ -1,6 +1,6 @@
 ---
 title: "Custom FORM Notifications"
-description: "Send HTML/Form based notifications."
+description: "Post notifications to your own web server as an HTTP form, with attachments, custom headers, any HTTP method and editable form fields."
 sidebar:
   label: "HTTP/Form"
 group: "custom"

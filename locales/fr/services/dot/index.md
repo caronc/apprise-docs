@@ -1,6 +1,6 @@
 ---
 title: "Notifications Dot."
-description: "Envoyer des notifications Dot."
+description: "Envoyez du texte et des images vers un appareil d'affichage Dot. avec son jeton API et son numéro de série, avec icônes, liens et options de tramage."
 sidebar:
   label: "Dot."
 

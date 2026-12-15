@@ -1,6 +1,6 @@
 ---
 title: "Enigma2 Notifications"
-description: "Send Enigma2 notifications."
+description: "Show on-screen messages on Enigma2 devices such as Dreambox and Vu+ through the OpenWebif plugin, with a custom display timeout and HTTP auth."
 sidebar:
   label: "Enigma2"
 

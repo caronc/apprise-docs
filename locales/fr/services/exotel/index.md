@@ -1,6 +1,6 @@
 ---
 title: "Notifications Exotel"
-description: "Envoyer des notifications Exotel."
+description: "Envoyez des SMS avec Exotel depuis un ExoPhone ou un identifiant d'expéditeur approuvé, avec les régions US ou Inde, priorité haute et envoi groupé."
 sidebar:
   label: "Exotel"
 

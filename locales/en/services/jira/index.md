@@ -1,6 +1,6 @@
 ---
 title: "Jira Notifications"
-description: "Send Jira notifications."
+description: "Create, acknowledge, annotate and close Jira alerts for users, teams, schedules and escalations, with priorities, tags and US or EU regions."
 sidebar:
   label: "Jira"
 

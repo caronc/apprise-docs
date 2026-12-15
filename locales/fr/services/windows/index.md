@@ -1,6 +1,6 @@
 ---
 title: "Notifications Microsoft Windows"
-description: "Envoyer des notifications Microsoft Windows."
+description: "Afficher des notifications de bureau sur l'ordinateur Windows qui exécute Apprise, avec icône et durée d'affichage réglable. Nécessite le paquet pywin32."
 sidebar:
   label: "Microsoft Windows Notifications"
 

@@ -1,6 +1,6 @@
 ---
 title: "Evolution API Notifications"
-description: "Send WhatsApp notifications via a self-hosted Evolution API instance."
+description: "Send WhatsApp messages to one or more phone numbers through your self-hosted Evolution API gateway, linked to your WhatsApp account by QR code."
 sidebar:
   label: "Evolution API"
 

@@ -1,6 +1,6 @@
 ---
 title: "Fastmail"
-description: "Using Apprise with Fastmail and supported Fastmail domains."
+description: "Send email through Fastmail with Apprise using an app password, and see the full list of Fastmail domains that Apprise sets up for you."
 ---
 
 The following Fastmail Email servers are supported (based on what was available on Dec 13th, 2018):

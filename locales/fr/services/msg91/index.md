@@ -1,6 +1,6 @@
 ---
 title: "Notifications MSG91"
-description: "Envoyer des notifications MSG91."
+description: "Envoyez des SMS à un ou plusieurs numéros via les modèles MSG91, en transmettant le corps du message, son type et vos propres valeurs à chaque modèle."
 sidebar:
   label: "MSG91"
 

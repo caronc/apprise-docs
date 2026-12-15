@@ -1,6 +1,6 @@
 ---
 title: "DBus Desktop Notifications"
-description: "Send DBus desktop notifications."
+description: "Show notifications on your own KDE or GNOME desktop through DBus, using the QT or GLib bus. Works only on the machine that runs Apprise."
 
 group: desktop
 

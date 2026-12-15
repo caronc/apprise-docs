@@ -1,6 +1,6 @@
 ---
 title: "PyInstaller Support"
-description: "PyInstaller Notes"
+description: "Package a Python app that uses Apprise with PyInstaller, and fix the FileNotFoundError on apprise/plugins and other folders using --collect-all."
 sidebar:
   order: 10
   title: "PyInstaller"

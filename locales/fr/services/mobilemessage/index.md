@@ -1,6 +1,6 @@
 ---
 title: "Notifications Mobile Message"
-description: "Envoyer des notifications SMS vers des mobiles australiens via Mobile Message."
+description: "Envoyez des alertes SMS vers des mobiles australiens via Mobile Message, avec un Sender ID enregistré, l'envoi groupé et une limite de segments par alerte."
 sidebar:
   label: "Mobile Message"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications HumHub"
-description: "Envoyer des notifications dans des espaces HumHub sous forme de publications."
+description: "Publier des notifications dans un ou plusieurs espaces de votre réseau social HumHub auto-hébergé, avec pièces jointes et jeton ou mot de passe."
 sidebar:
   label: "HumHub"
 

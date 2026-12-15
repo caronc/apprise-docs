@@ -1,6 +1,6 @@
 ---
 title: "httpSMS Notifications"
-description: "Send httpSMS notifications."
+description: "Send SMS messages through httpSMS from the phone number you registered, to one or more phone numbers or groups, using your httpSMS API key."
 sidebar:
   label: "httpSMS"
 

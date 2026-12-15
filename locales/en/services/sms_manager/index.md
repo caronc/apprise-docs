@@ -1,6 +1,6 @@
 ---
 title: "SMS Manager Notifications"
-description: "Send SMS Manager notifications."
+description: "Send SMS through the SMS Manager service to phone numbers or groups using your API key, with a choice of delivery gateway and batch sending."
 sidebar:
   label: "SMS Manager"
 

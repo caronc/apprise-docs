@@ -1,6 +1,6 @@
 ---
 title: "Notifications Home Assistant"
-description: "Envoyer des notifications persistantes ou de service à Home Assistant."
+description: "Publier des notifications persistantes sur le tableau de bord Home Assistant, ou appeler un service : push mobile, synthèse vocale, lecteur multimédia."
 sidebar:
   label: "Home Assistant"
 

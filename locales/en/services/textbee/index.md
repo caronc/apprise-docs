@@ -1,6 +1,6 @@
 ---
 title: "textbee Notifications"
-description: "Send SMS from your own Android device and number with textbee."
+description: "Send SMS from your own Android phone and number through textbee, to one or many recipients, with SIM choice, delayed sending and long-message splitting."
 sidebar:
   label: "textbee"
 

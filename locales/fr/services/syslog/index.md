@@ -1,6 +1,6 @@
 ---
 title: "Notifications Syslog"
-description: "Envoyer des notifications Syslog."
+description: "Écrire les notifications Apprise dans le journal système local (Syslog), avec le choix de la facility (user, daemon, local0 à local7) et le PID en option."
 sidebar:
   label: "Syslog"
 

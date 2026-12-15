@@ -1,6 +1,6 @@
 ---
 title: "Microsoft"
-description: "Using Apprise with Microsoft and supported Microsoft domains."
+description: "Why Outlook, Hotmail and Office 365 mail no longer works over SMTP with Apprise, and how to send through Microsoft Graph with azure:// instead."
 ---
 
 :::caution[SMTP and App Passwords No Longer Work for Microsoft]

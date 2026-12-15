@@ -1,6 +1,6 @@
 ---
 title: "Notifications X (anciennement Twitter)"
-description: "Envoyer des notifications X."
+description: "Envoyer des messages privés aux utilisateurs de X (anciennement Twitter) ou des posts publics avec images, avec les quatre clés OAuth 1.0a de votre app."
 sidebar:
   label: "X (anciennement Twitter)"
 

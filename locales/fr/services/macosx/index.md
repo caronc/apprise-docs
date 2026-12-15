@@ -1,6 +1,6 @@
 ---
 title: "Notifications de bureau macOS"
-description: "Envoyer des notifications sur le bureau macOS."
+description: "Afficher des notifications locales sur votre Mac via terminal-notifier, avec sons, images et liens à ouvrir au clic, et des conseils de dépannage."
 
 group: desktop
 schemas:

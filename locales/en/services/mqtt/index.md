@@ -1,6 +1,6 @@
 ---
 title: "MQTT Notifications"
-description: "Send MQTT notifications."
+description: "Publish notifications to one or more topics on an MQTT broker, with login, TLS, QoS, retain and protocol version options for your own setup."
 sidebar:
   label: "MQTT"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Enigma2"
-description: "Envoyer des notifications Enigma2."
+description: "Affichez des messages à l'écran sur des appareils Enigma2 comme Dreambox et Vu+ via le plugin OpenWebif, avec une durée d'affichage réglable."
 sidebar:
   label: "Enigma2"
 

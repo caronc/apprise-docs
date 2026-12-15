@@ -1,6 +1,6 @@
 ---
 title: "Notifications Zoho Cliq"
-description: "Publiez des messages dans des canaux et des bots Zoho Cliq à l'aide d'un jeton de webhook."
+description: "Publiez des messages dans des canaux et des bots Zoho Cliq avec un jeton de webhook, avec Markdown, nom d'expéditeur, diffusion par bot et choix de région."
 sidebar:
   label: "Zoho Cliq"
 

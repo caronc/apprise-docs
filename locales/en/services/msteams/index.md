@@ -1,6 +1,6 @@
 ---
 title: "Microsoft Teams Notifications"
-description: "Send Microsoft Teams notifications."
+description: "Legacy setup for posting to Microsoft Teams channels through an Incoming Webhook, with custom MessageCard templates. This service has been retired."
 sidebar:
   label: "Microsoft Teams"
 

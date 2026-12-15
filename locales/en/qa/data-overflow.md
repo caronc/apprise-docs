@@ -1,6 +1,6 @@
 ---
 title: "Data Overflow"
-description: "Split or shorten messages that exceed a service's limit"
+description: "Use the overflow URL option to split long messages into several notifications, truncate them to fit, or let the service enforce its own length limit."
 sidebar:
   order: 10
 ---

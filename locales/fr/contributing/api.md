@@ -1,8 +1,11 @@
 ---
 title: "API Apprise"
-description: "Contribuer au dépôt de l'API Apprise"
+description: "Contribuer à Apprise API : cloner le dépôt, le lancer en local avec tox ou Docker Compose, lancer tests et lint, puis tout vérifier avant une pull request."
 sidebar:
   order: 3
+head:
+  - tag: title
+    content: "Contribuer : API Apprise | Apprise Documentation"
 ---
 
 ## Contribuer à l'API Apprise

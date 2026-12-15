@@ -1,6 +1,6 @@
 ---
 title: "Bark Notifications"
-description: "Send Bark notifications."
+description: "Send push notifications to iPhones running the Bark app, with sounds, groups, custom icons, AES-GCM encryption and self-hosted Bark server support."
 sidebar:
   label: "Bark"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications ilert"
-description: "Déclenchez, acceptez et résolvez des alertes ilert via une source d'alertes API."
+description: "Déclencher, acquitter et résoudre des alertes ilert via une source d'alertes API pour prévenir l'astreinte, avec dédoublonnage, priorité et étiquettes."
 sidebar:
   label: "ilert"
 

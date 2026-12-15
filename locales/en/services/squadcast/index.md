@@ -1,6 +1,6 @@
 ---
 title: "Squadcast Notifications"
-description: "Trigger and resolve Squadcast incidents through an Incident Webhook."
+description: "Trigger and resolve Squadcast incidents through an Incident Webhook, with priorities, tags, deduplication keys and US or EU hosted accounts."
 sidebar:
   label: "Squadcast"
 

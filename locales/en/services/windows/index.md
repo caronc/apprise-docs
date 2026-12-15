@@ -1,6 +1,6 @@
 ---
 title: "Microsoft Windows Notifications"
-description: "Send Microsoft Windows notifications."
+description: "Show desktop notifications on the Windows computer running Apprise, with an icon and an adjustable display time. Needs the pywin32 package."
 sidebar:
   label: "Microsoft Windows Notifications"
 

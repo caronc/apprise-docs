@@ -1,6 +1,6 @@
 ---
 title: "Vitrine"
-description: "Aperçu de celles et ceux qui utilisent Apprise et des personnes qui en parlent !"
+description: "Projets qui envoient leurs notifications avec Apprise, de Home Assistant et Fail2Ban à Uptime Kuma, plus des articles et tutoriels qui parlent d'Apprise."
 sidebar:
   order: 6
 ---

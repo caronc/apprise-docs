@@ -1,6 +1,6 @@
 ---
 title: "Gitter Notifications"
-description: "Send Gitter notifications."
+description: "Send messages to one or more Gitter rooms with a personal access token. Gitter now runs on Matrix, so this page covers legacy setups."
 sidebar:
   label: "Gitter"
 

@@ -1,6 +1,6 @@
 ---
 title: "Remote Syslog Notifications"
-description: "Send Remote Syslog messages."
+description: "Send notifications as syslog messages to a remote syslog server, with your choice of port and facility, plus a Docker test server example."
 sidebar:
   label: "Remote Syslog"
 

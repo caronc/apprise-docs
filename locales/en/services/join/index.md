@@ -1,6 +1,6 @@
 ---
 title: "Join Notifications"
-description: "Send Join notifications."
+description: "Send push notifications to your Android devices through the Join app by joaoapps, by device ID, device name or group, with status icons."
 sidebar:
   label: "Join"
 

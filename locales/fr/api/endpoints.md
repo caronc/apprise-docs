@@ -1,6 +1,6 @@
 ---
 title: Points de Terminaison de l'API
-description: Référence condensée des points de terminaison de l'API Apprise.
+description: "Les points de terminaison de l'API Apprise : santé, envois sans état ou par configuration, formats de requête, pièces jointes, rappels et métriques."
 sidebar:
   order: 4
 ---

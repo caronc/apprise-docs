@@ -1,6 +1,6 @@
 ---
 title: "QQ Push Notifications"
-description: "Send QQ Push notifications."
+description: "Send messages to QQ users through the QQ Push gateway (qmsg.zendee.cn) with a personal token, using the native webhook URL or a short qq:// URL."
 sidebar:
   label: "QQ Push"
 

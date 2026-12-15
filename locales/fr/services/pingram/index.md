@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pingram"
-description: "Envoyer des notifications Pingram."
+description: "Envoyez e-mails et SMS via Pingram par type de notification à des utilisateurs, adresses e-mail ou numéros, avec CC, CCI, modèles et régions US, CA ou UE."
 sidebar:
   label: "Pingram"
 

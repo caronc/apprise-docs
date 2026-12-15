@@ -1,6 +1,6 @@
 ---
 title: "Notifications Webex Teams"
-description: "Envoyer des notifications Webex Teams avec prise en charge optionnelle des pièces jointes."
+description: "Publier des messages dans des espaces Webex Teams via un webhook entrant, ou via un jeton de bot vers une ou plusieurs salles avec pièces jointes."
 sidebar:
   label: "Webex Teams"
 

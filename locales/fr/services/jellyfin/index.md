@@ -1,6 +1,6 @@
 ---
 title: "Notifications Jellyfin"
-description: "Envoyer des notifications Jellyfin, messages a l'ecran compatibles Emby."
+description: "Envoyer des messages à l'écran via votre serveur Jellyfin auto-hébergé avec un compte utilisateur, en simple ou en fenêtre modale. Fonctionne comme Emby."
 sidebar:
   label: "Jellyfin"
 

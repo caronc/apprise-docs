@@ -1,6 +1,6 @@
 ---
 title: "CM.com Notifications"
-description: "Send SMS notifications through CM.com."
+description: "Send SMS text messages to phone numbers through CM.com, with a custom sender, batch sending, and optional WhatsApp, Viber or RCS delivery."
 sidebar:
   label: "CM.com"
 

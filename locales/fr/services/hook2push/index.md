@@ -1,6 +1,6 @@
 ---
 title: "Notifications hook2push"
-description: "Envoyer des notifications push vers votre iPhone, iPad ou Mac avec hook2push."
+description: "Envoyer des notifications push vers l'application hook2push sur iPhone, iPad ou Mac, avec points de terminaison sécurisés, liens et alertes urgentes."
 sidebar:
   label: "hook2push"
 

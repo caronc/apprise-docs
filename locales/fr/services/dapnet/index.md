@@ -1,6 +1,6 @@
 ---
 title: "Notifications DAPNET/Hampager"
-description: "Envoyer des notifications DAPNET/Hampager."
+description: "Envoyez de courts messages de radiomessagerie à des indicatifs radioamateurs via DAPNET (Hampager), avec priorité et groupes d'émetteurs."
 sidebar:
   label: "DAPNET/Hampager"
 

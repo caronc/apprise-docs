@@ -1,6 +1,6 @@
 ---
 title: "Notifications Amazon Chime"
-description: "Envoyer des notifications dans les salles de chat Amazon Chime via les webhooks entrants."
+description: "Page historique d'Amazon Chime, désormais retiré par Amazon. Montre comment Apprise publiait des messages dans les salles Chime via un webhook entrant."
 sidebar:
   label: "Amazon Chime"
 

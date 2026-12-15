@@ -1,6 +1,6 @@
 ---
 title: "WeCom Bot Notifications"
-description: "Send WeCom Bot notifications."
+description: "Post alerts to a WeCom group chat through a Group Bot webhook, using either the bot key or the full webhook URL that WeCom gives you."
 sidebar:
   label: "WeCom Bot"
 

@@ -1,6 +1,6 @@
 ---
 title: "Utilisation Avancée"
-description: "Asynchrone, sérialisation et contrôle bas niveau."
+description: "Usage avancé d'Apprise en Python : async_notify() avec asyncio, sérialisation pickle, appel direct à send(), erreurs de configuration et proxys."
 sidebar:
   order: 5
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Firebase Cloud Messaging (FCM)"
-description: "Envoyer des notifications Firebase Cloud Messaging (FCM)."
+description: "Envoyez des messages Firebase Cloud Messaging (FCM) à des appareils et des sujets, avec une clé API ou un fichier de clé OAuth2, plus priorité et image."
 sidebar:
   label: "Firebase Cloud Messaging (FCM)"
 

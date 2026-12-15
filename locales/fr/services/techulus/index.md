@@ -1,6 +1,6 @@
 ---
 title: "Notifications Techulus Push"
-description: "Envoyer des notifications Techulus Push."
+description: "Envoyer des notifications push vers votre iPhone ou téléphone Android via l'application Techulus Push, avec la clé API de votre compte."
 sidebar:
   label: "Techulus Push"
 

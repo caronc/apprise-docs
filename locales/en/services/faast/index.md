@@ -1,6 +1,6 @@
 ---
 title: "Faast Notifications"
-description: "Send Faast notifications."
+description: "Legacy page for Faast, a notification service that Apprise no longer supports. Shows the old URL format, which used your authorization token."
 sidebar:
   label: "Faast"
 

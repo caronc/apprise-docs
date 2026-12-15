@@ -1,6 +1,6 @@
 ---
 title: "Notifications IFTTT (If This Then That)"
-description: "Envoyer des notifications IFTTT (If This Then That)."
+description: "Déclencher vos applets IFTTT via le service Webhooks, en transmettant le titre, le corps et le type de message, avec des champs personnalisés."
 sidebar:
   label: "IFTTT (If This Then That)"
 

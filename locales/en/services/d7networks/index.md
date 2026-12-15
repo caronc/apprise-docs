@@ -1,6 +1,6 @@
 ---
 title: "Direct 7 (D7) Networks Notifications"
-description: "Send D7 Networks notifications."
+description: "Send SMS text messages to one or more phone numbers through Direct 7 (D7) Networks using your API token, with batch sending and Unicode options."
 sidebar:
   label: "Direct 7 (D7) Networks"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Notica"
-description: "Envoyer des notifications Notica."
+description: "Envoyez des notifications de navigateur via Notica avec un simple jeton et sans compte, ou utilisez votre propre serveur Notica auto-hébergé."
 sidebar:
   label: "Notica"
 

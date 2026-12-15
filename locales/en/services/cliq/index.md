@@ -1,6 +1,6 @@
 ---
 title: "Zoho Cliq Notifications"
-description: "Post messages to Zoho Cliq channels and bots using a Webhook Token."
+description: "Post messages to Zoho Cliq channels and bots with a Webhook Token, with Markdown, a custom sender name, bot broadcasts and regional data centers."
 sidebar:
   label: "Zoho Cliq"
 

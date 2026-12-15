@@ -1,6 +1,6 @@
 ---
 title: "SpugPush Notifications"
-description: "Send SpugPush notifications."
+description: "Send alert messages through SpugPush, the webhook service of the Spug monitoring platform, using your token in a short URL or the native webhook."
 sidebar:
   label: "SpugPush"
 

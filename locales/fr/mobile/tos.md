@@ -1,6 +1,6 @@
 ---
 title: Conditions d'Utilisation d'Apprise Mobile
-description: Conditions régissant l'utilisation d'Apprise Mobile.
+description: "Conditions d'utilisation d'Apprise Mobile : rôle de l'application, vos responsabilités, serveurs auto-hébergés, version complète, garantie, responsabilité."
 sidebar:
   label: Conditions d'Utilisation
   order: 6

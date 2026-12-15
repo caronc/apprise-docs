@@ -1,6 +1,6 @@
 ---
 title: "Notifications RingCentral"
-description: "Envoyer des notifications SMS et MMS via RingCentral."
+description: "Envoyer des SMS via RingCentral à un ou plusieurs numéros, avec passage en MMS quand des fichiers sont joints. Connexion par mot de passe ou jeton JWT."
 sidebar:
   label: "RingCentral"
 

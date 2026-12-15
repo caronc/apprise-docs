@@ -1,6 +1,6 @@
 ---
 title: "Notifications Seven"
-description: "Envoyer des notifications Seven."
+description: "Envoyer des SMS à un ou plusieurs numéros via la passerelle Seven (seven.io) avec votre jeton d'accès, avec messages flash et libellés en option."
 sidebar:
   label: "Seven"
 

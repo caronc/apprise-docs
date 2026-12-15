@@ -1,6 +1,6 @@
 ---
 title: "Notifications Join"
-description: "Envoyer des notifications Join."
+description: "Envoyer des notifications push vers vos appareils Android avec l'application Join de joaoapps, par identifiant, nom d'appareil ou groupe."
 sidebar:
   label: "Join"
 

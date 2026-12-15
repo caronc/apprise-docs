@@ -1,6 +1,6 @@
 ---
 title: "Notifications Custom XML"
-description: "Envoyer des notifications basées sur HTML/XML."
+description: "Publier des notifications XML sur votre serveur web (HTTP ou HTTPS), avec en-têtes personnalisés, toute méthode HTTP, pièces jointes et champs modifiables."
 sidebar:
   label: "HTTP/XML"
 group: "custom"

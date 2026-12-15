@@ -1,6 +1,6 @@
 ---
 title: "Threema Gateway Notifications"
-description: "Send Threema Gateway notifications."
+description: "Send Threema Gateway messages to Threema users by ID, email address or phone number, using a Basic Gateway ID and its secret in one Apprise URL."
 sidebar:
   label: "Threema Gateway"
 

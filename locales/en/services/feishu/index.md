@@ -1,6 +1,6 @@
 ---
 title: "Feishu Notifications"
-description: "Send Feishu notifications."
+description: "Send messages to Feishu through a custom bot token, as plain text or as a Markdown card with a header colored by notification type."
 sidebar:
   label: "Feishu"
 

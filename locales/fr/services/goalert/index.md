@@ -1,6 +1,6 @@
 ---
 title: "Notifications GoAlert"
-description: "Déclencher et clôturer des alertes GoAlert."
+description: "Déclencher et clôturer des alertes sur votre serveur GoAlert auto-hébergé via une clé Generic API, avec dédoublonnage, métadonnées et plusieurs services."
 sidebar:
   label: "GoAlert"
 

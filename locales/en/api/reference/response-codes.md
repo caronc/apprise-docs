@@ -1,6 +1,6 @@
 ---
 title: Response Codes
-description: HTTP status codes returned by Apprise API and what they mean.
+description: "Every HTTP status code Apprise API can return, from 200 to 504, what each one means and when you will see it, including rate limits and failed sends."
 sidebar:
   order: 2
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Notifications PagerTree"
-description: "Envoyer des notifications PagerTree."
+description: "Créez, acquittez et résolvez des alertes PagerTree via une intégration webhook, avec niveaux d'urgence, tags et valeurs de payload, d'en-tête et de meta."
 sidebar:
   label: "PagerTree"
 

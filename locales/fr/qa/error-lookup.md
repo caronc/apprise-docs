@@ -1,6 +1,6 @@
 ---
 title: "Messages d'Erreur"
-description: "Messages d'erreur courants et comment les gérer."
+description: "Solutions aux erreurs Apprise courantes, comme 'asyncio.run() cannot be called from a running event loop', avec async_notify() ou nest-asyncio."
 sidebar:
   order: 10
 ---

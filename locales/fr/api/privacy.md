@@ -1,6 +1,6 @@
 ---
 title: Politique de Confidentialité d'Apprise API
-description: Comment Apprise API traite les informations sur le serveur où vous l'exécutez.
+description: "Apprise API est auto-hébergé : ce qu'il stocke sur votre serveur, ce qu'il envoie et à qui, ce que nous ne recevons jamais et comment effacer vos données."
 sidebar:
   label: Politique de Confidentialité
   order: 30

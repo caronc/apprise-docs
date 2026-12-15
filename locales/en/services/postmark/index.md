@@ -1,6 +1,6 @@
 ---
 title: "Postmark Notifications"
-description: "Send transactional email notifications via Postmark."
+description: "Send transactional email through Postmark from a verified sender to one or more recipients, with CC, BCC, Reply-To, attachments and HTML or plain text."
 sidebar:
   label: "Postmark"
 

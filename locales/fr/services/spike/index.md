@@ -1,6 +1,6 @@
 ---
 title: "Notifications Spike.sh"
-description: "Envoyer des notifications Spike.sh."
+description: "Envoyer des alertes vers une source d'alertes Spike.sh avec sa clé d'intégration, via l'URL webhook complète ou une URL spike:// courte."
 sidebar:
   label: "Spike.sh"
 

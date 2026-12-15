@@ -1,6 +1,6 @@
 ---
 title: Spécification OpenAPI
-description: Spécification OpenAPI (Swagger) pour l'API Apprise.
+description: "Où trouver la spécification OpenAPI 3 (Swagger) de l'API Apprise et comment la parcourir en local dans une Swagger UI autonome avec Docker Compose."
 sidebar:
   order: 3
 ---

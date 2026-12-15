@@ -1,6 +1,6 @@
 ---
 title: "Core Library"
-description: "Contributing to the Apprise Core library"
+description: "Contribute to the Apprise core library and CLI: set up tox or uv, try your changes locally, test and lint them, and follow the pull request guidelines."
 sidebar:
   order: 2
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Flock"
-description: "Envoyer des notifications Flock."
+description: "Envoyez des messages vers des canaux et des utilisateurs Flock via un webhook entrant ou une app bot, avec un nom de bot personnalisé et des images."
 sidebar:
   label: "Flock"
 

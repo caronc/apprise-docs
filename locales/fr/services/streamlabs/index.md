@@ -1,6 +1,6 @@
 ---
 title: "Notifications Streamlabs"
-description: "Envoyer des notifications Streamlabs."
+description: "Déclencher des alertes ou des messages de dons Streamlabs sur l'overlay de votre stream Twitch, YouTube ou Facebook, avec un jeton d'accès."
 sidebar:
   label: "Streamlabs"
 

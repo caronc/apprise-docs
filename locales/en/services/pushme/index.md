@@ -1,6 +1,6 @@
 ---
 title: "PushMe Notifications"
-description: "Send PushMe notifications."
+description: "Send push notifications to the PushMe phone app with just your push key, with an optional status tag shown alongside each message."
 sidebar:
   label: "PushMe"
 

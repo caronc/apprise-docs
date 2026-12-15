@@ -1,6 +1,6 @@
 ---
 title: "HumHub Notifications"
-description: "Send notifications to HumHub spaces as posts."
+description: "Post notifications to one or more spaces on your self-hosted HumHub social network, with attachments and bearer token or password login."
 sidebar:
   label: "HumHub"
 

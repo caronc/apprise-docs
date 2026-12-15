@@ -1,6 +1,6 @@
 ---
 title: "Fluxer Notifications"
-description: "Send Fluxer notifications."
+description: "Send messages to Fluxer channels through a webhook, with attachments, embeds, mentions and threads, on Fluxer Cloud or your own self-hosted server."
 sidebar:
   label: "Fluxer"
 

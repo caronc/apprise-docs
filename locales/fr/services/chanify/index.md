@@ -1,6 +1,6 @@
 ---
 title: "Notifications Chanify"
-description: "Envoyer des notifications Chanify."
+description: "Envoyez des notifications vers votre compte Chanify avec le seul jeton que vous y générez. Couvre la création du compte, le format d'URL et des exemples."
 sidebar:
   label: "Chanify"
 

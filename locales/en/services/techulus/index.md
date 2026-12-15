@@ -1,6 +1,6 @@
 ---
 title: "Techulus Push Notifications"
-description: "Send Techulus Push notifications."
+description: "Send push notifications to your iPhone or Android phone through the Techulus Push app, using the API key from your account in one Apprise URL."
 sidebar:
   label: "Techulus Push"
 

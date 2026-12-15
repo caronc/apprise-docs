@@ -1,6 +1,6 @@
 ---
 title: "IPP Printer Notifications"
-description: "Print notifications on a network printer using IPP."
+description: "Print notifications and attachments such as PDFs or photos on a network printer using IPP, including AirPrint and Mopria printers or a CUPS server."
 sidebar:
   label: "IPP Printer"
 

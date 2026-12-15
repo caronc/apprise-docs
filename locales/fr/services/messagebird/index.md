@@ -1,6 +1,6 @@
 ---
 title: "Notifications MessageBird"
-description: "Envoyer des notifications MessageBird."
+description: "Envoyez des SMS à un ou plusieurs numéros de téléphone via MessageBird, avec votre clé API et un numéro d'expéditeur dans une seule URL Apprise."
 sidebar:
   label: "MessageBird"
 

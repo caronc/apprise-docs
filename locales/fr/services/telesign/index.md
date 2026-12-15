@@ -1,6 +1,6 @@
 ---
 title: "Notifications Telesign"
-description: "Envoyez des notifications par SMS grâce à Telesign."
+description: "Envoyer des alertes SMS en texte seul à un ou plusieurs numéros via Telesign, avec votre Customer ID et votre clé API, et un Sender ID en option."
 sidebar:
   label: "Telesign"
 

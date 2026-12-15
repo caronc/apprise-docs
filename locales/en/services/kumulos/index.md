@@ -1,6 +1,6 @@
 ---
 title: "Kumulos Notifications"
-description: "Send Kumulos notifications."
+description: "Send push notifications through Kumulos to the phones linked to your account, using your Kumulos API key and server key."
 sidebar:
   label: "Kumulos"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Short Message Peer-to-Peer (SMPP)"
-description: "Envoyer des notifications SMS via un serveur SMPP."
+description: "Envoyer des SMS à un ou plusieurs numéros via n'importe quel serveur SMPP, le vôtre ou celui de votre fournisseur SMS, avec connexion sécurisée en option."
 sidebar:
   label: "Short Message Peer-to-Peer (SMPP)"
 

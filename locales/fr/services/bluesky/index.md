@@ -1,6 +1,6 @@
 ---
 title: "Notifications Bluesky"
-description: "Envoyer des notifications Bluesky."
+description: "Publiez des messages sur votre compte Bluesky avec un mot de passe d'application, avec pièces jointes et prise en charge des comptes hors de bsky.social."
 sidebar:
   label: "Bluesky"
 

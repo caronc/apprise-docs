@@ -1,6 +1,6 @@
 ---
 title: "Kaleyra Notifications"
-description: "Send SMS notifications through Kaleyra."
+description: "Send SMS messages through Kaleyra to one or more phone numbers, with region selection, DLT templates, flash SMS and batch sending."
 sidebar:
   label: "Kaleyra"
 

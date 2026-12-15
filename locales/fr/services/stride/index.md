@@ -1,6 +1,6 @@
 ---
 title: "Notifications Stride"
-description: "Envoyer des notifications Stride."
+description: "Stride était la messagerie d'équipe d'Atlassian, fermée en 2019 puis retirée d'Apprise. Cette page conserve son ancienne configuration et son format d'URL."
 sidebar:
   label: "Stride"
 

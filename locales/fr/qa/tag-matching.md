@@ -1,6 +1,6 @@
 ---
 title: "Correspondance des Tags"
-description: "Problèmes liés aux affectations de tags et aux notifications déclenchées à partir des tags définis"
+description: "Pourquoi les URL étiquetées sont ignorées sans --tag, et comment vérifier quelles URL un tag sélectionne avec la CLI Apprise et --dry-run avant l'envoi."
 sidebar:
   order: 10
 ---

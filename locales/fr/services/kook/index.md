@@ -1,6 +1,6 @@
 ---
 title: "Notifications Kook"
-description: "Envoyez des notifications aux canaux et messages directs Kook."
+description: "Envoyer des messages dans les canaux Kook ou en privé via un jeton de bot ou un webhook, avec pièces jointes en mode bot. Kook ressemble à Discord."
 sidebar:
   label: "Kook"
 

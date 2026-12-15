@@ -1,6 +1,6 @@
 ---
 title: "macOS Desktop Notifications"
-description: "Send macOS desktop notifications."
+description: "Show local notifications on your Mac through terminal-notifier, with custom sounds, images and click-to-open links, plus tips for fixing permissions."
 
 group: desktop
 schemas:

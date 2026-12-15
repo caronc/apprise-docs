@@ -1,6 +1,6 @@
 ---
 title: "Kudosity Notifications"
-description: "Send Kudosity (formerly Burst SMS) notifications."
+description: "Send SMS text messages to phone numbers through Kudosity (formerly Burst SMS) from your sender ID, with country, validity and batch options."
 sidebar:
   label: "Kudosity"
 

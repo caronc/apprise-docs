@@ -1,6 +1,6 @@
 ---
 title: "Spontit Notifications"
-description: "Send Spontit notifications."
+description: "Send Spontit push notifications to yourself or to channels you created, with an optional iOS subtitle. The Spontit service ended in 2022."
 sidebar:
   label: "Spontit"
 

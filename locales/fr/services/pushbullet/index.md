@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushbullet"
-description: "Envoyer des notifications Pushbullet."
+description: "Envoyez des notifications Pushbullet à tous vos appareils ou à des appareils, canaux ou e-mails précis, avec pièces jointes, via votre jeton d'accès."
 sidebar:
   label: "Pushbullet"
 

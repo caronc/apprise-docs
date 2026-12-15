@@ -1,6 +1,6 @@
 ---
 title: "NextMsg Notifications"
-description: "Send push notifications to your iPhone or Android phone with NextMsg."
+description: "Send push notifications to your iPhone or Android phone with the NextMsg app, filed into channels, with Markdown formatting and no account needed."
 sidebar:
   label: "NextMsg"
 

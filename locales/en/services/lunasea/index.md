@@ -1,6 +1,6 @@
 ---
 title: "Lunasea Notifications"
-description: "Send Lunasea notifications."
+description: "Reference for the retired Lunasea service, which sent push notifications to Firebase user or device IDs. Lunasea has ended and was removed from Apprise."
 
 sidebar:
   label: "Lunasea"

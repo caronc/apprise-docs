@@ -1,6 +1,6 @@
 ---
 title: "PopcornNotify Notifications"
-description: "Send PopcornNotify notifications."
+description: "PopcornNotify, a single API for sending SMS and email messages, is no longer running. This page keeps its old Apprise setup for reference."
 sidebar:
   label: "PopcornNotify"
 

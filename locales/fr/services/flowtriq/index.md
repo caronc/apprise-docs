@@ -1,6 +1,6 @@
 ---
 title: "Notifications Flowtriq"
-description: "Envoyer des notifications Flowtriq pour les alertes de detection DDoS."
+description: "Envoyez des alertes vers Flowtriq, plateforme de détection DDoS, via un canal webhook, avec les types Apprise associés aux niveaux de gravité Flowtriq."
 sidebar:
   label: "Flowtriq"
 

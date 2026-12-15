@@ -1,6 +1,6 @@
 ---
 title: Stockage Persistant
-description: Comprendre comment Apprise met en cache des données pour réduire les appels API.
+description: "Comment Apprise met des données en cache sur disque pour limiter les appels API, où sont les fichiers et comment les lister, purger ou effacer."
 sidebar:
   order: 3
 ---

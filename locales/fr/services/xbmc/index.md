@@ -1,6 +1,6 @@
 ---
 title: "Notifications XBMC"
-description: "Envoyer des notifications XBMC."
+description: "Envoyer des notifications à un serveur XBMC auto-hébergé sur votre réseau, avec identifiant et port en option, pour les vieux appareils restés sans Kodi."
 sidebar:
   label: "XBMC"
 

@@ -1,6 +1,6 @@
 ---
 title: "DAPNET/Hampager Notifications"
-description: "Send DAPNET/Hampager notifications."
+description: "Send short pager messages to amateur radio call signs through DAPNET (Hampager), with priority and transmitter groups. Requires a ham radio license."
 sidebar:
   label: "DAPNET/Hampager"
 

@@ -1,6 +1,6 @@
 ---
 title: "notifiarr Notifications"
-description: "Send notifiarr notifications."
+description: "Send messages to one or more Discord channels through Notifiarr using your API key, with user and role pings and optional event updates."
 
 sample_urls:
   - notifiarr://{api_key}/{channel_id}

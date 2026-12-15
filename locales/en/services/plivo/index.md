@@ -1,6 +1,6 @@
 ---
 title: "Plivo Notifications"
-description: "Send Plivo notifications."
+description: "Send SMS text messages to one or more phone numbers through Plivo, using your Auth ID, Auth Token and a sender number, with optional batch sending."
 sidebar:
   label: "Plivo"
 

@@ -1,6 +1,6 @@
 ---
 title: "OpsiMate Notifications"
-description: "Fire and resolve alerts on a self-hosted OpsiMate server."
+description: "Fire and resolve alerts on your self-hosted OpsiMate server, with severity taken from the notification type, team tags, source links and fixed alert IDs."
 sidebar:
   label: "OpsiMate"
 

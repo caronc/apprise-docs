@@ -1,6 +1,6 @@
 ---
 title: "Notifications Viber"
-description: "Envoyer des notifications Viber."
+description: "Envoyer des messages via un bot Viber à ses abonnés, avec nom d'expéditeur et avatar personnalisés, grâce au jeton du bot et aux ID de destinataires."
 sidebar:
   label: "Viber"
 

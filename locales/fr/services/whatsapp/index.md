@@ -1,6 +1,6 @@
 ---
 title: "Notifications WhatsApp"
-description: "Envoyer des notifications WhatsApp."
+description: "Envoyer des messages WhatsApp à des numéros ou des groupes via l'API Cloud officielle WhatsApp Business de Meta, avec des modèles approuvés en option."
 sidebar:
   label: "WhatsApp"
 

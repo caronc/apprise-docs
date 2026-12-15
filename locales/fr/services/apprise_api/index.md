@@ -1,6 +1,6 @@
 ---
 title: "Notifications API Apprise"
-description: "Envoyer des notifications API Apprise."
+description: "Relayez des notifications vers votre serveur Apprise API auto-hébergé avec un jeton de configuration, avec filtrage par tags et pièces jointes."
 sidebar:
   label: "API Apprise"
 

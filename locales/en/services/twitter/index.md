@@ -1,6 +1,6 @@
 ---
 title: "X (Formerly Twitter) Notifications"
-description: "Send X Notifications."
+description: "Send Direct Messages to X (formerly Twitter) users or publish public posts with images, using your app's four OAuth 1.0a keys in one Apprise URL."
 sidebar:
   label: "X (Formerly Twitter)"
 

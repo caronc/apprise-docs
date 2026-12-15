@@ -1,6 +1,6 @@
 ---
 title: "WPUSH Notifications"
-description: "Send WeChat and multi-channel notifications via the WPUSH platform."
+description: "Send notifications through WPUSH to WeChat, its app, SMS, email, DingTalk, Feishu, WeCom or QQ, to yourself or to topic subscribers, with one API key."
 sidebar:
   label: "WPUSH"
 

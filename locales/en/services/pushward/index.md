@@ -1,6 +1,6 @@
 ---
 title: "PushWard Notifications"
-description: "Send push notifications to your iPhone via PushWard."
+description: "Send push notifications to your iPhone through PushWard, with alert levels, repeat until acknowledged, snooze buttons and end-to-end encryption."
 sidebar:
   label: "PushWard"
 

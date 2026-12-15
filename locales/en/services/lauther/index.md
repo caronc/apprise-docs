@@ -1,6 +1,6 @@
 ---
 title: "Lauther Notifications"
-description: "Send Lauther push notifications."
+description: "Send push notifications to the Lauther phone app with a token, with priority levels, sounds, custom icons and colors, and tap-to-open links."
 sidebar:
   label: "Lauther"
 

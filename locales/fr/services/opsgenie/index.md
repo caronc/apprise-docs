@@ -1,6 +1,6 @@
 ---
 title: "Notifications Opsgenie"
-description: "Envoyer des notifications Opsgenie."
+description: "Créez, fermez, acquittez ou annotez des alertes Opsgenie pour des utilisateurs, équipes, plannings et escalades, avec priorités, tags et détails en plus."
 sidebar:
   label: "Opsgenie"
 

@@ -1,6 +1,6 @@
 ---
 title: Communauté et Contributions
-description: Rejoignez la communauté Apprise.
+description: "Comment aider Apprise : contribuer du code et des plugins, améliorer Apprise API, tester l'application mobile, enrichir ces pages ou soutenir le projet."
 sidebar:
   order: 1
 ---

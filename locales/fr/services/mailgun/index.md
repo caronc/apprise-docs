@@ -1,6 +1,6 @@
 ---
 title: "Notifications Mailgun"
-description: "Envoyer des notifications Mailgun."
+description: "Envoyez des e-mails depuis votre domaine Mailgun à un ou plusieurs destinataires, avec CC, CCI, pièces jointes, nom d'expéditeur et régions US ou UE."
 sidebar:
   label: "Mailgun"
 

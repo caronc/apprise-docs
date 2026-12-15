@@ -1,6 +1,6 @@
 ---
 title: "Twist Notifications"
-description: "Send Twist notifications."
+description: "Post messages to Twist channels, in your default team or another team, using just your Twist email and password in one Apprise URL."
 sidebar:
   label: "Twist"
 

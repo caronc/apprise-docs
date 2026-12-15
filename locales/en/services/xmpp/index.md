@@ -1,6 +1,6 @@
 ---
 title: "XMPP Notifications"
-description: "Send XMPP notifications."
+description: "Send XMPP chat messages to users and multi-user chat rooms on your own or a hosted server, with TLS or STARTTLS, split-domain hosts and keepalive."
 sidebar:
   label: "XMPP"
 

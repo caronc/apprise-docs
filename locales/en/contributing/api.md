@@ -1,8 +1,11 @@
 ---
 title: "Apprise API"
-description: "Contributing to the Apprise API repository"
+description: "Contribute to Apprise API: clone the repository, run it locally with tox or Docker Compose, run tests and linting, and check your work before opening a PR."
 sidebar:
   order: 3
+head:
+  - tag: title
+    content: "Contributing: Apprise API | Apprise Documentation"
 ---
 
 ## Contributing to Apprise API

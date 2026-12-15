@@ -1,6 +1,6 @@
 ---
 title: "SMSC Notifications"
-description: "Send SMS and MMS notifications via SMSC (smsc.ru)."
+description: "Send SMS through SMSC (smsc.ru) to one or more phone numbers with your account login, switching to MMS automatically when you attach a file."
 sidebar:
   label: "SMSC"
 

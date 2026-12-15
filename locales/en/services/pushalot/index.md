@@ -1,6 +1,6 @@
 ---
 title: "Pushalot Notifications"
-description: "Send Pushalot notifications."
+description: "Pushalot shut down in 2016 and was removed from Apprise. This page keeps its old authorization token setup for reference."
 sidebar:
   label: "Pushalot"
 

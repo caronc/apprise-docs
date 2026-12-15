@@ -1,6 +1,6 @@
 ---
 title: "Pinglet Notifications"
-description: "Send Pinglet notifications to a topic feed."
+description: "Publish notifications to a topic in a Pinglet namespace, hosted or self-hosted, with silent, normal or urgent priority, badges and extra metadata."
 sidebar:
   label: "Pinglet"
 

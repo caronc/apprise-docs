@@ -1,6 +1,6 @@
 ---
 title: "SMSEagle Notifications"
-description: "Send SMSEagle notifications."
+description: "Send SMS through your SMSEagle hardware gateway to phone numbers, contacts or groups, with image attachments, flash messages and high priority."
 sidebar:
   label: "SMSEagle"
 

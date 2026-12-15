@@ -1,6 +1,6 @@
 ---
 title: Apprise Mobile Terms of Service
-description: Terms governing the use of Apprise Mobile.
+description: "Terms for using Apprise Mobile: what the app does, your responsibilities, self-hosted servers, the optional Full Version purchase, warranty and liability."
 sidebar:
   label: Terms of Service
   order: 6

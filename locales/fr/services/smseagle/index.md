@@ -1,6 +1,6 @@
 ---
 title: "Notifications SMSEagle"
-description: "Envoyer des notifications SMSEagle."
+description: "Envoyer des SMS via votre passerelle matérielle SMSEagle à des numéros, des contacts ou des groupes, avec images jointes, messages flash et priorité haute."
 sidebar:
   label: "SMSEagle"
 

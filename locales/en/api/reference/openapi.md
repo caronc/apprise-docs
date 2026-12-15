@@ -1,6 +1,6 @@
 ---
 title: OpenAPI Specification
-description: OpenAPI (Swagger) specification for Apprise API.
+description: "Where to find the Apprise API OpenAPI 3 (Swagger) specification, and how to browse it locally in a standalone Swagger UI using Docker Compose."
 sidebar:
   order: 3
 ---

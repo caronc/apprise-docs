@@ -1,6 +1,6 @@
 ---
 title: "Apprise API Notifications"
-description: "Send Apprise API notifications."
+description: "Relay notifications to your self-hosted Apprise API server using a config token, with tag filtering, attachments and optional HTTP Basic Auth."
 sidebar:
   label: "Apprise API"
 

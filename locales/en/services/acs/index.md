@@ -1,6 +1,6 @@
 ---
 title: "Azure Communication Services Notifications"
-description: "Send email through Azure Communication Services."
+description: "Send email through Azure Communication Services to one or more recipients, with CC, BCC, reply-to addresses and attachments, using one Apprise URL."
 sidebar:
   label: "Azure Communication Services"
 

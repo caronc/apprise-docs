@@ -1,6 +1,6 @@
 ---
 title: "Dot. Notifications"
-description: "Send Dot. notifications."
+description: "Send text and images to a Dot. display device using its API token and serial number, with corner icons, tap links and image dithering options."
 sidebar:
   label: "Dot."
 

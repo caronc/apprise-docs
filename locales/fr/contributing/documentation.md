@@ -1,6 +1,6 @@
 ---
 title: "Documentation Apprise"
-description: "Contribuer à la documentation Apprise"
+description: "Contribuer à la documentation Apprise : organisation du dépôt, installation avec pnpm, modèle de page de service, frontmatter, traductions et validation."
 sidebar:
   order: 4
 ---

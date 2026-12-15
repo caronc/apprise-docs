@@ -1,6 +1,6 @@
 ---
 title: "Matrix Notifications"
-description: "Send Matrix notifications."
+description: "Send messages to Matrix rooms and direct messages to users on your homeserver, with end-to-end encryption, attachments, Markdown and webhook modes."
 sidebar:
   label: "Matrix"
 

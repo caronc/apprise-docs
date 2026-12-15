@@ -1,6 +1,6 @@
 ---
 title: "SelfPing Notifications"
-description: "Send a text message to your own phone with SelfPing."
+description: "Send text messages to your own phone through SelfPing with just an API key. Long notifications can be split across several texts."
 sidebar:
   label: "SelfPing"
 

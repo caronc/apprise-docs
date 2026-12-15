@@ -1,6 +1,6 @@
 ---
 title: "Zalo Notifications"
-description: "Send notifications to Zalo users and groups through a Zalo Bot."
+description: "Send messages to Zalo users and groups through your own Zalo Bot, using the bot token and chat IDs, with Markdown or plain-text formatting."
 sidebar:
   label: "Zalo"
 

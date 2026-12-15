@@ -1,6 +1,6 @@
 ---
 title: "Super Toasty Notifications"
-description: "Send Super Toasty notifications."
+description: "Super Toasty relayed notifications to your devices through an online account. It was removed from Apprise. This page keeps its old URL format."
 sidebar:
   label: "Super Toasty"
 

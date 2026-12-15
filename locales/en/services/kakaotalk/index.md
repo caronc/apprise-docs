@@ -1,6 +1,6 @@
 ---
 title: "KakaoTalk Notifications"
-description: "Send KakaoTalk messages to yourself or your friends."
+description: "Send KakaoTalk messages from your own account to yourself or to friends, using a Kakao Developers app and a refresh token."
 sidebar:
   label: "KakaoTalk"
 

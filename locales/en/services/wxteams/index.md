@@ -1,6 +1,6 @@
 ---
 title: "Webex Teams Notifications"
-description: "Send Webex Teams notifications with optional file attachments."
+description: "Post messages to Webex Teams spaces through an incoming webhook, or use a bot token to reach one or more rooms with file attachments."
 sidebar:
   label: "Webex Teams"
 

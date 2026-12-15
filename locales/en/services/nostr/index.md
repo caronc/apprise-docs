@@ -1,6 +1,6 @@
 ---
 title: "Nostr Notifications"
-description: "Post public notes or send private direct messages on Nostr."
+description: "Post public notes or send private encrypted direct messages on Nostr, through public relays or your own, with attachments uploaded to Blossom."
 sidebar:
   label: "Nostr"
 

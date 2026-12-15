@@ -1,6 +1,6 @@
 ---
 title: "AMQP Notifications"
-description: "Publish notifications to an AMQP message broker such as RabbitMQ."
+description: "Publish notifications to an AMQP broker such as RabbitMQ, ActiveMQ Artemis or Qpid, over AMQP 0.9.1 or 1.0, to queues, exchanges or topics."
 sidebar:
   label: "AMQP"
 

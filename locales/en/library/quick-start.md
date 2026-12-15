@@ -1,6 +1,6 @@
 ---
 title: "Quick Start"
-description: "Core methods: add, notify, tagging, and loading configurations."
+description: "Start using Apprise in Python: add services with add(), send with notify(), set message types, filter by tags, attach files and load config files."
 sidebar:
   order: 2
 ---

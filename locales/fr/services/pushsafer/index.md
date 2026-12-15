@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushsafer"
-description: "Envoyer Pushsafer notifications."
+description: "Envoyer des notifications push Pushsafer à tous vos appareils ou seulement à certains, avec priorité, son, vibration et prise en charge des pièces jointes."
 sidebar:
   label: "Pushsafer"
 

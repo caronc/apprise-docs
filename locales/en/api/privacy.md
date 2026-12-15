@@ -1,6 +1,6 @@
 ---
 title: Apprise API Privacy Policy
-description: How Apprise API handles information on the server you run it on.
+description: "Apprise API is self-hosted: what it stores on your server, what it sends and to whom, what we never receive, and how to remove your data."
 sidebar:
   label: Privacy Policy
   order: 30

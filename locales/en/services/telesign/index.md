@@ -1,6 +1,6 @@
 ---
 title: "Telesign Notifications"
-description: "Send SMS notifications through Telesign."
+description: "Send text-only SMS alerts to one or more phone numbers through Telesign, using your Customer ID and API key, with an optional Sender ID."
 sidebar:
   label: "Telesign"
 

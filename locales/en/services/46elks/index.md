@@ -1,6 +1,6 @@
 ---
 title: "46elks Notifications"
-description: "Send 46elks notifications."
+description: "Send SMS text messages to one or more phone numbers through 46elks, with an optional sender ID or number of your own, using one Apprise URL."
 sidebar:
   label: "46elks"
 

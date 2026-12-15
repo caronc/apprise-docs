@@ -1,6 +1,6 @@
 ---
 title: "Notifications Amazon Web Service (AWS) - Simple Notification Service (SNS)"
-description: "Envoyer des notifications Simple Notification Service (SNS)."
+description: "Envoyer des SMS à des numéros et des messages à des sujets via Amazon Simple Notification Service (SNS), avec jetons de session temporaires."
 sidebar:
   label: "Amazon Web Service (AWS) - Simple Notification Service (SNS)"
 

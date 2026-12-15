@@ -1,6 +1,6 @@
 ---
 title: "Pingram Notifications"
-description: "Send Pingram notifications."
+description: "Send email and SMS through Pingram by notification type to users, email addresses or phone numbers, with CC, BCC, templates and US, CA or EU regions."
 sidebar:
   label: "Pingram"
 

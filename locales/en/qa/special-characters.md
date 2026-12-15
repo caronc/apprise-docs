@@ -1,6 +1,6 @@
 ---
 title: "URL Construction"
-description: "Apprise URL Construction Troubleshooting"
+description: "Fix Apprise URLs that break on special characters: a table of %XX encoded values for passwords and user names, and why to quote URLs on the command line."
 sidebar:
   order: 10
 ---

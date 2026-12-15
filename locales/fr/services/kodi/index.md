@@ -1,6 +1,6 @@
 ---
 title: "Notifications Kodi"
-description: "Envoyer des notifications Kodi."
+description: "Envoyer des notifications vers votre centre multimédia Kodi auto-hébergé en HTTP ou HTTPS, avec identifiants optionnels et icônes d'état selon le type."
 sidebar:
   label: "Kodi"
 

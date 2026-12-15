@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushy"
-description: "Envoyer des notifications Pushy."
+description: "Envoyer des notifications push Pushy à des appareils ou des sujets avec la clé API secrète de votre application, avec sons et badges iOS en option."
 sidebar:
   label: "Pushy"
 

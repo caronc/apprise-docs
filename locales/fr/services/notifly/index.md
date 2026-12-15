@@ -1,6 +1,6 @@
 ---
 title: "Notifications Notifly"
-description: "Envoyer des notifications via les workflows que vous créez dans Notifly."
+description: "Déclenchez les workflows que vous créez dans Notifly pour un ou plusieurs abonnés, en leur transmettant le titre, le corps, le type et vos propres valeurs."
 sidebar:
   label: "Notifly"
 

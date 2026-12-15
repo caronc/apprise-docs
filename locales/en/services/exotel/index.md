@@ -1,6 +1,6 @@
 ---
 title: "Exotel Notifications"
-description: "Send Exotel notifications."
+description: "Send SMS text messages through Exotel from an ExoPhone or approved sender ID, with US or India regions, high priority, Unicode and batch sending."
 sidebar:
   label: "Exotel"
 

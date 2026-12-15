@@ -1,6 +1,6 @@
 ---
 title: "Gotify Notifications"
-description: "Send Gotify notifications."
+description: "Send push notifications to your self-hosted Gotify server with an application token, with priority levels, Markdown and sub-path support."
 sidebar:
   label: "Gotify"
 

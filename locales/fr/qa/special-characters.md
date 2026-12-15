@@ -1,6 +1,6 @@
 ---
 title: "Construction d'URL"
-description: "Dépannage de la construction d'URL Apprise"
+description: "Réparez les URL Apprise cassées par des caractères spéciaux : valeurs encodées %XX pour mots de passe et identifiants, et guillemets en ligne de commande."
 sidebar:
   order: 10
 ---

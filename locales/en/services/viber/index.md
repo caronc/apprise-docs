@@ -1,6 +1,6 @@
 ---
 title: "Viber Notifications"
-description: "Send Viber Bot notifications."
+description: "Send messages through a Viber bot to users who subscribed to it, with a custom sender name and avatar, using the bot token and receiver IDs."
 sidebar:
   label: "Viber"
 

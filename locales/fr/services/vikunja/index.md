@@ -1,6 +1,6 @@
 ---
 title: "Notifications Vikunja"
-description: "Transformez les notifications en tâches Vikunja avec une priorité, une échéance, des rappels et des étiquettes, ou ajoutez-les en commentaire sur une tâche existante."
+description: "Transformer les notifications en tâches Vikunja avec priorité, échéance, rappels et étiquettes, ou les ajouter en commentaire à une tâche existante."
 sidebar:
   label: "Vikunja"
 

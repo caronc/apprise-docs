@@ -1,6 +1,6 @@
 ---
 title: "Fastmail"
-description: "Utiliser Apprise avec Fastmail et les domaines Fastmail pris en charge."
+description: "Envoyez des courriels avec Fastmail et Apprise grâce à un mot de passe d'application, et consultez la liste des domaines Fastmail pris en charge."
 ---
 
 Les serveurs e-mail Fastmail suivants sont pris en charge, d'après ce qui était disponible au 13 décembre 2018 :

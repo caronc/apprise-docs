@@ -1,6 +1,6 @@
 ---
 title: "Notifications MailerSend"
-description: "Envoyer des notifications par e-mail via MailerSend."
+description: "Envoyer des notifications par e-mail via l'API MailerSend depuis un expéditeur vérifié, avec plusieurs destinataires, Cc, Cci, réponse et pièces jointes."
 sidebar:
   label: "MailerSend"
 

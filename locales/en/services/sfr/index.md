@@ -1,6 +1,6 @@
 ---
 title: "Société Française du Radiotéléphone (SFR) Notifications"
-description: "Send Société Française du Radiotéléphone (SFR) notifications."
+description: "Send SMS to one or more phone numbers through the French provider SFR (Société Française du Radiotéléphone) using your SFR account."
 sidebar:
   label: "Société Française du Radiotéléphone (SFR)"
 

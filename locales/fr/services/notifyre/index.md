@@ -1,6 +1,6 @@
 ---
 title: "Notifications Notifyre"
-description: "Envoyez des SMS et des fax via l'API Notifyre."
+description: "Envoyez des SMS ou des fax à un ou plusieurs numéros via l'API Notifyre, avec un numéro d'expéditeur au choix, et PDF et en-têtes pour les fax."
 sidebar:
   label: "Notifyre"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications ServerChan"
-description: "Envoyer des notifications ServerChan."
+description: "Envoyer des notifications via ServerChan avec votre sendkey. Les clés Turbo, ServerChan3 et Max sont acceptées, et Apprise choisit le bon serveur."
 sidebar:
   label: "ServerChan"
 

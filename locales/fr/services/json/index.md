@@ -1,6 +1,6 @@
 ---
 title: "Notifications Custom JSON"
-description: "Envoyer des notifications HTML/JSON."
+description: "Publier des notifications sur votre serveur web sous forme de données JSON, avec pièces jointes, en-têtes, choix de la méthode HTTP et champs modifiables."
 sidebar:
   label: "HTTP/JSON"
 group: "custom"

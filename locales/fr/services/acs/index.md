@@ -1,6 +1,6 @@
 ---
 title: "Notifications Azure Communication Services"
-description: "Envoyer des courriels avec Azure Communication Services."
+description: "Envoyez des courriels avec Azure Communication Services à un ou plusieurs destinataires, avec CC, CCI, adresses de réponse et pièces jointes."
 sidebar:
   label: "Azure Communication Services"
 

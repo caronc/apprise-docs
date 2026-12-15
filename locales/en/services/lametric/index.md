@@ -1,6 +1,6 @@
 ---
 title: "LaMetric Time/Clock Notifications"
-description: "Send LaMetric Time/Clock notifications."
+description: "Show notifications on a LaMetric Time clock over your local network, with sounds, icons, priority and display cycles. Cloud mode is also covered."
 sidebar:
   label: "LaMetric Time/Clock"
 

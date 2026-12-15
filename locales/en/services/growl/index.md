@@ -1,6 +1,6 @@
 ---
 title: "Growl Notifications"
-description: "Send Growl notifications."
+description: "Send notifications to a Growl server on your network, with an optional password, priority levels, sticky messages and status icons."
 sidebar:
   label: "Growl"
 

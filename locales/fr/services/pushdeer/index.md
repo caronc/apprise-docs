@@ -1,6 +1,6 @@
 ---
 title: "Notifications PushDeer"
-description: "Envoyer des notifications PushDeer."
+description: "Envoyez des notifications vers l'app PushDeer avec votre clé push, via le service PushDeer ou votre propre copie auto-hébergée de son serveur open source."
 sidebar:
   label: "PushDeer"
 

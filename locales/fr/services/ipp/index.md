@@ -1,6 +1,6 @@
 ---
 title: "Notifications Imprimante IPP"
-description: "Imprimer des notifications sur une imprimante réseau avec IPP."
+description: "Imprimer des notifications et des pièces jointes (PDF, photos) sur une imprimante réseau via IPP, dont les imprimantes AirPrint, Mopria ou un serveur CUPS."
 sidebar:
   label: "Imprimante IPP"
 

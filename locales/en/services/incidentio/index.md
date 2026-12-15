@@ -1,6 +1,6 @@
 ---
 title: "incident.io Notifications"
-description: "Raise and resolve incident.io alerts through an HTTP alert source."
+description: "Raise and resolve incident.io alerts through an HTTP alert source to page whoever is on call or open an incident, with dedup keys and links."
 sidebar:
   label: "incident.io"
 

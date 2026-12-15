@@ -1,6 +1,6 @@
 ---
 title: "Zulip Notifications"
-description: "Send Zulip notifications."
+description: "Post messages to Zulip streams or send private messages to users by email through a Zulip bot, with the title used as the message topic."
 sidebar:
   label: "Zulip"
 

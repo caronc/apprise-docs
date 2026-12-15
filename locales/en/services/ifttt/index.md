@@ -1,6 +1,6 @@
 ---
 title: "IFTTT (If This Then That) Notifications"
-description: "Send IFTTT (If This Then That) notifications."
+description: "Trigger your IFTTT applets through the Webhooks service, passing the title, body and message type as values, with custom payload fields."
 sidebar:
   label: "IFTTT (If This Then That)"
 

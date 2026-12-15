@@ -1,6 +1,6 @@
 ---
 title: "Notifications Free-Mobile"
-description: "Envoyer des notifications Free-Mobile."
+description: "Envoyer des notifications par SMS via votre compte Free Mobile, avec seulement l'identifiant et le mot de passe du compte dans une seule URL Apprise."
 sidebar:
   label: "Free-Mobile"
 

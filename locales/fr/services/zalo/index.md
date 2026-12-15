@@ -1,6 +1,6 @@
 ---
 title: "Notifications Zalo"
-description: "Envoyez des notifications à des utilisateurs et des groupes Zalo grâce à un Bot Zalo."
+description: "Envoyer des messages à des utilisateurs et des groupes Zalo via votre propre Bot Zalo, avec le jeton du bot et les Chat ID, en Markdown ou en texte brut."
 sidebar:
   label: "Zalo"
 

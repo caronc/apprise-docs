@@ -1,6 +1,6 @@
 ---
 title: "Notifications Trigv"
-description: "Envoyer des alertes vers un ou plusieurs canaux d'un espace de travail Trigv."
+description: "Envoyer des alertes vers des canaux Trigv avec une clé API d'ingestion, avec liens, images et urgence, sur le cloud Trigv ou une passerelle auto-hébergée."
 sidebar:
   label: "Trigv"
 

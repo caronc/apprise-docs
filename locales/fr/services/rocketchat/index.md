@@ -1,6 +1,6 @@
 ---
 title: "Notifications Rocket.Chat"
-description: "Envoyer des notifications Rocket.Chat."
+description: "Envoyer des messages dans les canaux et salons Rocket.Chat de votre serveur, ou à des utilisateurs, avec un compte utilisateur ou un webhook entrant."
 sidebar:
   label: "Rocket.Chat"
 

@@ -1,6 +1,6 @@
 ---
 title: "Custom JSON Notifications"
-description: "Send HTML/JSON based notifications."
+description: "Post notifications to your own web server as a JSON payload, with attachments, custom headers, any HTTP method and editable payload fields."
 sidebar:
   label: "HTTP/JSON"
 group: "custom"

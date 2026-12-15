@@ -1,6 +1,6 @@
 ---
 title: "Stoat (Formerly Revolt) Notifications"
-description: "Send Stoat (formerly Revolt) notifications."
+description: "Send messages to Stoat (formerly Revolt) channels with a bot token, on the official service or your own self-hosted server, with embed links and icons."
 sidebar:
   label: "Stoat (Formerly Revolt)"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications SpugPush"
-description: "Envoyer des notifications SpugPush."
+description: "Envoyer des alertes via SpugPush, le service webhook de la plateforme de supervision Spug, avec votre jeton dans une URL courte ou le webhook natif."
 sidebar:
   label: "SpugPush"
 

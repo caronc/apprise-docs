@@ -1,6 +1,6 @@
 ---
 title: "Notifications Twilio"
-description: "Envoyer des notifications Twilio par SMS, WhatsApp ou appel téléphonique."
+description: "Envoyer des SMS ou messages WhatsApp, ou passer des appels vocaux lisant votre message à voix haute, vers un ou plusieurs numéros via votre compte Twilio."
 sidebar:
   label: "Twilio"
 

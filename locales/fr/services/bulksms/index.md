@@ -1,6 +1,6 @@
 ---
 title: "Notifications BulkSMS"
-description: "Envoyer des notifications BulkSMS."
+description: "Envoyez des SMS avec BulkSMS à des numéros de téléphone et à des groupes de contacts, avec choix de la route d'envoi, envoi groupé et Unicode."
 sidebar:
   label: "BulkSMS"
 

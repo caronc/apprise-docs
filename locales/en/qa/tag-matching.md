@@ -1,6 +1,6 @@
 ---
 title: "Tag Matching"
-description: "Issues with tag assignments and notifications triggered based on tags defined"
+description: "Why tagged URLs are skipped without --tag, and how to check which URLs a tag selects with the Apprise CLI and --dry-run before sending."
 sidebar:
   order: 10
 ---

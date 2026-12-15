@@ -1,6 +1,6 @@
 ---
 title: "Notifications Fluxer"
-description: "Envoyer des notifications via Fluxer."
+description: "Envoyer des messages dans les salons Fluxer via un webhook, avec pièces jointes, embeds, mentions et fils, sur Fluxer Cloud ou votre serveur auto-hébergé."
 sidebar:
   label: "Fluxer"
 

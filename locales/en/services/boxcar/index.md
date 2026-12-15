@@ -1,6 +1,6 @@
 ---
 title: "Boxcar Notifications"
-description: "Send Boxcar notifications."
+description: "Legacy page for Boxcar, a notification service that Apprise no longer supports. Shows the old URL format for access keys, tags and device IDs."
 sidebar:
   label: "Boxcar"
 

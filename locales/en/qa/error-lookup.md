@@ -1,6 +1,6 @@
 ---
 title: "Error Messages"
-description: "Common error messages and handling of them."
+description: "Fixes for common Apprise errors, such as 'asyncio.run() cannot be called from a running event loop', using async_notify() or nest-asyncio."
 sidebar:
   order: 10
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Bibliothèque Principale"
-description: "Contribuer à la bibliothèque principale d'Apprise"
+description: "Contribuer à la bibliothèque et à la CLI d'Apprise : installer tox ou uv, essayer vos changements en local, les tester et respecter les règles des PR."
 sidebar:
   order: 2
 ---

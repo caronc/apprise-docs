@@ -1,6 +1,6 @@
 ---
 title: "Pushy Notifications"
-description: "Send Pushy notifications."
+description: "Send Pushy push notifications to devices or topics using your app's secret API key, with optional custom sounds and iOS badge counts."
 sidebar:
   label: "Pushy"
 

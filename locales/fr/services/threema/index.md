@@ -1,6 +1,6 @@
 ---
 title: "Notifications Threema Gateway"
-description: "Envoyer des notifications Threema Gateway."
+description: "Envoyer des messages Threema Gateway à des utilisateurs Threema par identifiant, e-mail ou numéro de téléphone, avec un Gateway ID Basic et son secret."
 sidebar:
   label: "Threema Gateway"
 

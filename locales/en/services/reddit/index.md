@@ -1,6 +1,6 @@
 ---
 title: "Reddit Notifications"
-description: "Send Reddit notifications."
+description: "Post messages to one or more subreddits through a Reddit script app, as text or link posts, with flair, NSFW and spoiler options."
 sidebar:
   label: "Reddit"
 

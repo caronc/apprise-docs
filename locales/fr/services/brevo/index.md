@@ -1,6 +1,6 @@
 ---
 title: "Notifications Brevo"
-description: "Envoyer des notifications Brevo."
+description: "Envoyez des courriels transactionnels avec l'API Brevo depuis un expéditeur vérifié vers un ou plusieurs destinataires, avec CC, CCI et pièces jointes."
 sidebar:
   label: "Brevo"
 

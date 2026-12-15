@@ -1,6 +1,6 @@
 ---
 title: "Notifications Matrix"
-description: "Envoyer des notifications Matrix."
+description: "Envoyez des messages dans des salons Matrix et en privé aux utilisateurs de votre serveur, avec chiffrement, pièces jointes, Markdown et webhooks."
 sidebar:
   label: "Matrix"
 

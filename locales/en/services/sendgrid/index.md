@@ -1,6 +1,6 @@
 ---
 title: "SendGrid Notifications"
-description: "Send SendGrid notifications."
+description: "Send email through the SendGrid API from your authenticated domain to one or more recipients, with CC, BCC, attachments and dynamic templates."
 sidebar:
   label: "SendGrid"
 

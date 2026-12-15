@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushjet"
-description: "Envoyer des notifications Pushjet."
+description: "Envoyez des notifications vers votre serveur Pushjet auto-hébergé avec sa clé secrète et l'authentification HTTP. Le service en ligne semble arrêté."
 sidebar:
   label: "Pushjet"
 

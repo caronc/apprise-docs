@@ -1,6 +1,6 @@
 ---
 title: "Notifications WirePusher"
-description: "Envoyer des notifications WirePusher vers Android, y compris des alertes d'urgence."
+description: "Envoyer des notifications push vers des téléphones Android avec WirePusher : types personnalisés, images, chiffrement de bout en bout et alertes d'urgence."
 sidebar:
   label: "WirePusher"
 

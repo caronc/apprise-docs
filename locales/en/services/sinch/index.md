@@ -1,6 +1,6 @@
 ---
 title: "Sinch Notifications"
-description: "Send Sinch notifications."
+description: "Send SMS through Sinch to one or more phone numbers, from an active number or a short code, using the US or EU region."
 sidebar:
   label: "Sinch"
 

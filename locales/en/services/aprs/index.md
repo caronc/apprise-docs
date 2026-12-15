@@ -1,6 +1,6 @@
 ---
 title: "APRS Notifications"
-description: "Send APRS notifications."
+description: "Send short APRS messages to one or more amateur radio call signs through APRS-IS. Requires a ham radio license and your own APRS-IS passcode."
 sidebar:
   label: "APRS"
 

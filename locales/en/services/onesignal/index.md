@@ -1,6 +1,6 @@
 ---
 title: "OneSignal Notifications"
-description: "Send OneSignal notifications."
+description: "Send push notifications through OneSignal to player IDs, users, segments or email addresses, with templates, subtitles, language and custom data."
 sidebar:
   label: "OneSignal"
 

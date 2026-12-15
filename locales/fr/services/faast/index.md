@@ -1,6 +1,6 @@
 ---
 title: "Notifications Faast"
-description: "Envoyer des notifications Faast."
+description: "Page historique de Faast, un service de notification qu'Apprise ne prend plus en charge. Montre l'ancien format d'URL avec jeton d'autorisation."
 sidebar:
   label: "Faast"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Mattermost"
-description: "Envoyer des notifications Mattermost."
+description: "Publiez dans des canaux Mattermost sur votre serveur via un webhook entrant ou en tant que bot avec un jeton d'accès, avec pièces jointes en mode bot."
 sidebar:
   label: "Mattermost"
 

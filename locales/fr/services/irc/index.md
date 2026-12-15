@@ -1,6 +1,6 @@
 ---
 title: "Notifications IRC"
-description: "Envoyer des notifications IRC."
+description: "Envoyer des messages vers des canaux et utilisateurs IRC, avec clés de canal, connexion NickServ ou mode bouncer ZNC, en connexion simple ou sécurisée."
 sidebar:
   label: "IRC"
 

@@ -1,6 +1,6 @@
 ---
 title: "BulkVS Notifications"
-description: "Send BulkVS notifications."
+description: "Send SMS text messages from your BulkVS phone number to one or more recipients using your account login, with optional batch sending."
 sidebar:
   label: "BulkVS"
 

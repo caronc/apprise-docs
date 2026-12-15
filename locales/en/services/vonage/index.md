@@ -1,6 +1,6 @@
 ---
 title: "Vonage (formerly Nexmo) Notifications"
-description: "Send Vonage (formerly Nexmo) notifications."
+description: "Send SMS messages through Vonage (formerly Nexmo) from your Vonage number to one or more phone numbers, using your API key and secret."
 sidebar:
   label: "Vonage (formerly Nexmo)"
 

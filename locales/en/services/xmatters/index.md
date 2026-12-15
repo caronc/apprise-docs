@@ -1,6 +1,6 @@
 ---
 title: "xMatters Notifications"
-description: "Raise xMatters alerts through a workflow's HTTP trigger."
+description: "Raise xMatters incident alerts for users, groups or dynamic teams through a workflow's webhook trigger, with URL, Basic or API key authentication."
 sidebar:
   label: "xMatters"
 

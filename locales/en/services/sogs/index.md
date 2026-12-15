@@ -1,6 +1,6 @@
 ---
 title: "Session Open Group Server Notifications"
-description: "Send notifications to a Session Open Group Server (SOGS) room."
+description: "Post messages into one or more rooms on a Session Open Group Server (SOGS) using a bot identity, on public or self-hosted community servers."
 sidebar:
   label: "Session Open Group Server"
 

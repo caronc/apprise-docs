@@ -1,6 +1,6 @@
 ---
 title: "Notifications Signal API"
-description: "Envoyer des notifications via Signal API."
+description: "Envoyer des messages Signal à des numéros et des groupes via un serveur Signal REST API auto-hébergé lié à votre compte, avec pièces jointes."
 sidebar:
   label: "Signal API"
 

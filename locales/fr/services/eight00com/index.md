@@ -1,6 +1,6 @@
 ---
 title: "Notifications 800.com"
-description: "Envoyer des notifications SMS et MMS via 800.com."
+description: "Envoyez des SMS et des MMS depuis votre numéro 800.com vers un ou plusieurs destinataires, avec des images en pièce jointe, via une seule URL Apprise."
 sidebar:
   label: "800.com"
 

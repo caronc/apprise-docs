@@ -1,6 +1,6 @@
 ---
 title: "Notifications Synology"
-description: "Envoyer des notifications Synology Chat."
+description: "Envoyer des messages vers votre serveur Synology Chat auto-hébergé avec son jeton d'intégration entrante, en HTTP ou HTTPS, et identifiants en option."
 sidebar:
   label: "Synology"
 

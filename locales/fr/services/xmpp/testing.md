@@ -1,6 +1,6 @@
 ---
 title: "Tests de Notification XMPP"
-description: "Tester les notifications XMPP"
+description: "Tester les notifications XMPP d'Apprise avec un serveur Prosody local sous Docker et le client Gajim, et corriger l'erreur 'Invalid channel binding'."
 sidebar:
   label: "Tests XMPP"
 ---

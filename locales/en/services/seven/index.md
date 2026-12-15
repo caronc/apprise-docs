@@ -1,6 +1,6 @@
 ---
 title: "Seven Notifications"
-description: "Send Seven notifications."
+description: "Send SMS to one or more phone numbers through the Seven (seven.io) gateway with your access token, with optional flash messages and labels."
 sidebar:
   label: "Seven"
 

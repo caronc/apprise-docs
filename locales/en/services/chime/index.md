@@ -1,6 +1,6 @@
 ---
 title: "Amazon Chime Notifications"
-description: "Send notifications to Amazon Chime chat rooms via incoming webhooks."
+description: "Legacy page for Amazon Chime, now retired upstream. Shows how Apprise posted messages to Chime chat rooms through an incoming webhook."
 sidebar:
   label: "Amazon Chime"
 

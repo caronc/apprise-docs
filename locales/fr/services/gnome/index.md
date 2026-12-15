@@ -1,6 +1,6 @@
 ---
 title: "Notifications Gnome Desktop"
-description: "Envoyer des notifications Gnome Desktop."
+description: "Afficher des notifications sur votre bureau GNOME local, sans configuration ni option. Fonctionne uniquement sur la machine qui envoie le message."
 sidebar:
   label: "Gnome Desktop Notifications"
 

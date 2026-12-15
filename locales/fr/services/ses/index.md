@@ -1,6 +1,6 @@
 ---
 title: "Notifications Amazon Web Service (AWS) - Simple Email Service (SES)"
-description: "Envoyer des notifications Simple Email Service (SES)."
+description: "Envoyer des e-mails via Amazon Simple Email Service (SES) depuis un expéditeur vérifié, avec CC, CCI, pièces jointes et jetons de session temporaires."
 sidebar:
   label: "Amazon Web Service (AWS) - Simple Email Service (SES)"
 

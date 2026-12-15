@@ -1,6 +1,6 @@
 ---
 title: "Pushed Notifications"
-description: "Send Pushed notifications."
+description: "Send Pushed notifications to your app's subscribers, or to chosen users and channels, using the app key and app secret from your Pushed account."
 sidebar:
   label: "Pushed"
 

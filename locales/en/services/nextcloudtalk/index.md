@@ -1,6 +1,6 @@
 ---
 title: "Nextcloud Talk Notifications"
-description: "Send Nextcloud Talk notifications."
+description: "Post messages to one or more Nextcloud Talk conversations on your own server, as a regular user or as a bot, with an option to post silently."
 sidebar:
   label: "Nextcloud Talk"
 

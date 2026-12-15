@@ -1,6 +1,6 @@
 ---
 title: "Notifications Session Open Group Server"
-description: "Envoyer des notifications vers un salon Session Open Group Server (SOGS)."
+description: "Publier des messages dans un ou plusieurs salons d'un Session Open Group Server (SOGS) avec une identité de bot, sur un serveur public ou auto-hébergé."
 sidebar:
   label: "Session Open Group Server"
 

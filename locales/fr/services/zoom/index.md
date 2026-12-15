@@ -1,6 +1,6 @@
 ---
 title: "Notifications Zoom Team Chat"
-description: "Envoyer des notifications vers les canaux Zoom Team Chat via les Webhooks entrants."
+description: "Publier des messages dans un canal Zoom Team Chat via l'application Incoming Webhook, sous forme de message structuré avec titre ou en texte brut."
 sidebar:
   label: "Zoom"
 

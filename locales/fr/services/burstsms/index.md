@@ -1,6 +1,6 @@
 ---
 title: "Notifications Kudosity"
-description: "Envoyer des notifications Kudosity (anciennement Burst SMS)."
+description: "Envoyez des SMS avec Kudosity (anciennement Burst SMS) depuis votre identifiant d'expéditeur, avec options de pays, de validité et d'envoi groupé."
 sidebar:
   label: "Kudosity"
 

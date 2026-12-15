@@ -1,6 +1,6 @@
 ---
 title: "Notifications SMS Manager"
-description: "Envoyer des notifications SMS Manager."
+description: "Envoyer des SMS via le service SMS Manager à des numéros ou des groupes avec votre clé API, avec choix de la passerelle d'envoi et envoi groupé."
 sidebar:
   label: "SMS Manager"
 

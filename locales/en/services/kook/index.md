@@ -1,6 +1,6 @@
 ---
 title: "Kook Notifications"
-description: "Send notifications to Kook channels and direct messages."
+description: "Send messages to Kook channels and direct messages with a bot token or a webhook, with file attachments in bot mode. Kook is a Discord-like chat app."
 sidebar:
   label: "Kook"
 

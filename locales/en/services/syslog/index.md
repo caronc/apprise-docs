@@ -1,6 +1,6 @@
 ---
 title: "Syslog Notifications"
-description: "Send Syslog notifications."
+description: "Write Apprise notifications to the local system log (Syslog), with a choice of facility such as user, daemon or local0 to local7, and optional PID logging."
 sidebar:
   label: "Syslog"
 

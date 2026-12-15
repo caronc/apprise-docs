@@ -1,6 +1,6 @@
 ---
 title: "Notifications Pushed"
-description: "Envoyer des notifications Pushed."
+description: "Envoyez des notifications Pushed aux abonnés de votre app, ou à des utilisateurs et canaux précis, avec la clé et le secret d'app de votre compte Pushed."
 sidebar:
   label: "Pushed"
 

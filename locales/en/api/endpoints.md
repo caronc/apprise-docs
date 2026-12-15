@@ -1,6 +1,6 @@
 ---
 title: API Endpoints
-description: Compact reference of Apprise API endpoints.
+description: "Reference for each Apprise API endpoint: health checks, stateless and saved-config notifications, request formats, attachments, reminders and metrics."
 sidebar:
   order: 4
 ---

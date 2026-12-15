@@ -1,6 +1,6 @@
 ---
 title: "Notifications Super Toasty"
-description: "Envoyer des notifications Super Toasty."
+description: "Super Toasty relayait les notifications vers vos appareils via un compte en ligne. Il a été retiré d'Apprise. Cette page conserve son ancien format d'URL."
 sidebar:
   label: "Super Toasty"
 

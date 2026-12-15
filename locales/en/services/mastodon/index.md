@@ -1,6 +1,6 @@
 ---
 title: "Mastodon Notifications"
-description: "Send Mastodon notifications."
+description: "Post toots or private direct messages to any Mastodon server, with attachments, mentions, hashtags, spoiler text and visibility control."
 sidebar:
   label: "Mastodon"
 

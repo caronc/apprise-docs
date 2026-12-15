@@ -1,6 +1,6 @@
 ---
 title: "Notifications Nextcloud"
-description: "Envoyer des notifications Nextcloud."
+description: "Envoyez des notifications aux utilisateurs et groupes de votre Nextcloud auto-hébergé via l'app Notifications, avec compte admin ou mot de passe d'app."
 sidebar:
   label: "Nextcloud"
 

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Spontit"
-description: "Envoyer des notifications Spontit."
+description: "Envoyer des notifications push Spontit à vous-même ou à vos propres canaux, avec un sous-titre iOS en option. Le service Spontit a pris fin en 2022."
 sidebar:
   label: "Spontit"
 

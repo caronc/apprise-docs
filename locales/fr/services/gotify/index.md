@@ -1,6 +1,6 @@
 ---
 title: "Notifications Gotify"
-description: "Envoyer des notifications Gotify."
+description: "Envoyer des notifications push vers votre serveur Gotify auto-hébergé avec un jeton d'application, avec niveaux de priorité, Markdown et sous-chemins."
 sidebar:
   label: "Gotify"
 

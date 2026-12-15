@@ -1,6 +1,6 @@
 ---
 title: "Notifications Gitter"
-description: "Envoyer des notifications Gitter."
+description: "Envoyer des messages vers un ou plusieurs salons Gitter avec un jeton d'accès personnel. Gitter passe désormais par Matrix : page pour l'ancien service."
 sidebar:
   label: "Gitter"
 

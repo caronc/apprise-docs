@@ -1,6 +1,6 @@
 ---
 title: "AWS End User Messaging Social (WhatsApp) Notifications"
-description: "Send WhatsApp notifications through AWS."
+description: "Send WhatsApp messages to phone numbers through AWS End User Messaging Social, with approved templates and attachments sent through an S3 bucket."
 sidebar:
   label: "AWS End User Messaging Social (WhatsApp)"
 

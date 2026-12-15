@@ -1,6 +1,6 @@
 ---
 title: "SMTP2Go Notifications"
-description: "Send SMTP2Go notifications."
+description: "Send email through the SMTP2Go API from your own domain to one or more recipients, with CC, BCC, attachments and a custom sender name."
 sidebar:
   label: "SMTP2Go"
 

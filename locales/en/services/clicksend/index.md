@@ -1,6 +1,6 @@
 ---
 title: "ClickSend Notifications"
-description: "Send ClickSend notifications."
+description: "Send SMS text messages to one or more phone numbers through ClickSend using your account login, with optional batch sending, in one Apprise URL."
 sidebar:
   label: "ClickSend"
 

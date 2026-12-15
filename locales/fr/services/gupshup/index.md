@@ -1,6 +1,6 @@
 ---
 title: "Notifications Gupshup"
-description: "Envoyer des notifications WhatsApp avec Gupshup."
+description: "Envoyer des messages WhatsApp à un ou plusieurs numéros via une application WhatsApp Gupshup, y compris des modèles de message approuvés avec variables."
 sidebar:
   label: "Gupshup"
 

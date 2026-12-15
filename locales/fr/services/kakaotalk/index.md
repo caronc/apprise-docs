@@ -1,6 +1,6 @@
 ---
 title: "Notifications KakaoTalk"
-description: "Envoyez des messages KakaoTalk à vous-même ou à vos amis."
+description: "Envoyer des messages KakaoTalk depuis votre propre compte, à vous-même ou à vos amis, avec une application Kakao Developers et un jeton d'actualisation."
 sidebar:
   label: "KakaoTalk"
 

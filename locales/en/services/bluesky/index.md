@@ -1,6 +1,6 @@
 ---
 title: "Bluesky Notifications"
-description: "Send Bluesky notifications."
+description: "Post messages to your Bluesky account using an app password, with attachments and support for accounts hosted outside of bsky.social."
 sidebar:
   label: "Bluesky"
 

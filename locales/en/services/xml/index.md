@@ -1,6 +1,6 @@
 ---
 title: "Custom XML Notifications"
-description: "Send HTML/XML based notifications."
+description: "Post notifications as an XML document to your own web server over HTTP or HTTPS, with custom headers, any HTTP method, attachments and editable XML fields."
 sidebar:
   label: "HTTP/XML"
 group: "custom"

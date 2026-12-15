@@ -1,6 +1,6 @@
 ---
 title: "Démarrage Rapide"
-description: "Méthodes principales : add, notify, tags et chargement de configurations."
+description: "Démarrez avec Apprise en Python : add() pour ajouter des services, notify() pour envoyer, types de message, tags, pièces jointes et configuration."
 sidebar:
   order: 2
 ---

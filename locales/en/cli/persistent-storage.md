@@ -1,6 +1,6 @@
 ---
 title: Persistent Storage
-description: Understanding how Apprise caches data to reduce API calls.
+description: "How Apprise caches login and lookup data on disk to cut API calls, where the files live, and how to list, prune or clear them with apprise storage."
 sidebar:
   order: 3
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Notifications Delta Chat"
-description: "Envoyer des notifications Delta Chat via SMTP."
+description: "Envoyez des messages Delta Chat à des personnes ou des bots par adresse e-mail via le SMTP de votre bot, avec pièces jointes, PGP et relais chatmail."
 sidebar:
   label: "Delta Chat"
 

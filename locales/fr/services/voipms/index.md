@@ -1,6 +1,6 @@
 ---
 title: "Notifications Voip.ms"
-description: "Envoyer des notifications Voip.ms."
+description: "Envoyer des SMS depuis votre numéro Voip.ms vers vous-même ou vers un ou plusieurs autres numéros, avec l'e-mail de votre compte et votre mot de passe API."
 sidebar:
   label: "Voip.ms"
 

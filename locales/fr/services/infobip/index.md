@@ -1,6 +1,6 @@
 ---
 title: "Notifications Infobip"
-description: "Envoyez des notifications par SMS grâce à Infobip."
+description: "Envoyer des SMS via Infobip vers un ou plusieurs numéros de téléphone, avec votre clé d'API, votre Base URL personnelle et un expéditeur optionnel."
 sidebar:
   label: "Infobip"
 

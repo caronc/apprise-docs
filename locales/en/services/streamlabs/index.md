@@ -1,6 +1,6 @@
 ---
 title: "Streamlabs Notifications"
-description: "Send Streamlabs notifications."
+description: "Trigger Streamlabs alerts or donation messages on your Twitch, YouTube or Facebook stream overlay, using an access token in one Apprise URL."
 sidebar:
   label: "Streamlabs"
 
