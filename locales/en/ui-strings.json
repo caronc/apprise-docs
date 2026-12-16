@@ -51,6 +51,7 @@
     "default_body_format": "Default",
     "default_limit_name": "Body",
     "build_url": "Build Your Apprise URL",
+    "server_hint": "Keep this URL in your own Apprise Server and notify by tag from anything on your network.",
     "sponsor_badge": "This provider proudly supports Apprise open source development."
   },
   "tables": {

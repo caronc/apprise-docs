@@ -1,6 +1,6 @@
 ---
 title: Bienvenue dans Apprise
-description: "Un seul format d'URL pour notifier presque tout service, depuis la ligne de commande, Python, l'API Apprise ou Apprise Mobile, qui planifie aussi des rappels."
+description: "Apprise envoie des notifications à plus de 200 services avec un format d'URL. Apprise Server les garde en un lieu privé, avec rappels et application mobile."
 tableOfContents: false
 ---
 
@@ -8,6 +8,7 @@ import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 import {
   Card,
   CardGrid,
+  Code,
   Icon,
   LinkButton,
 } from "@astrojs/starlight/components";
@@ -20,6 +21,7 @@ import SyntaxIcon from "~/components/icons/SyntaxIcon.astro";
 import CoreLibraryIcon from "~/components/icons/CoreLibraryIcon.astro";
 import DocsIcon from "~/components/icons/DocsIcon.astro";
 import SupportProject from "~/components/SupportProject.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
 import "~/styles/landing.css";
 
 <div class="apprise-landing">
@@ -43,12 +45,15 @@ import "~/styles/landing.css";
     </div>
 
     <p class="apprise-tagline">
-      <em>Apprise</em> vous permet d'envoyer des notifications vers la plupart des services populaires via un format d'URL unique et cohérent, pour vos applications, automatisations et infrastructures.
+      <em>Apprise</em> envoie des notifications vers la plupart des services populaires via un format d'URL unique et cohérent. Avec <a href="./server/">Apprise Server</a>, gardez-les tous en un seul lieu privé que vos applications, scripts et appareils peuvent utiliser.
     </p>
 
     <div class="apprise-cta">
       <LinkButton href="./getting-started/" variant="primary" icon="right-arrow">
         Commencer
+      </LinkButton>
+      <LinkButton href="./server/" variant="secondary" icon="laptop">
+        Apprise Server
       </LinkButton>
       <LinkButton href="./services/" variant="secondary" icon="list-format">
         Services pris en charge
@@ -64,11 +69,75 @@ import "~/styles/landing.css";
         <span>services pris en charge</span>
       </span>
       <span class="apprise-badge">Bibliothèque Python et CLI</span>
-      <span class="apprise-badge">Passerelle API auto-hébergée</span>
+      <span class="apprise-badge">Apprise Server auto-hébergé</span>
       <span class="apprise-badge">Pièces jointes et texte enrichi</span>
     </div>
 
   </div>
+
+<section class="apprise-server" aria-labelledby="apprise-server-title">
+  <div class="apprise-server-inner">
+    <div class="apprise-server-text">
+      <h2 id="apprise-server-title" class="apprise-server-title">
+        Apprise Server
+      </h2>
+      <p class="apprise-server-lede">
+        Un seul lieu privé pour toutes vos notifications.
+      </p>
+      <p>
+        Enregistrez vos URL de notification une seule fois, sur un serveur que
+        vous gérez. Home Assistant, les tâches cron, la CI, vos outils de
+        surveillance et vos scripts notifient ensuite par tag, sans qu'aucun
+        d'eux ne détienne vos mots de passe et jetons.
+      </p>
+      <ul class="apprise-server-points">
+        <li>
+          Une interface Web pour écrire, vérifier et tester vos configurations.
+        </li>
+        <li>
+          Des rappels qu'il envoie pour vous, une fois ou de façon répétée.
+        </li>
+        <li>
+          Des connexions utilisateur, des configurations verrouillées et des
+          modèles qui gardent les secrets hors des requêtes.
+        </li>
+        <li>
+          Fonctionne avec <a href="./mobile/">Apprise Mobile</a> : votre
+          téléphone peut aussi envoyer et suivre la livraison.
+        </li>
+      </ul>
+      <Code
+        lang="bash"
+        title="Démarrer avec Docker"
+        code={`docker run -d --name apprise -p 8000:8000 \\
+  -v ./config:/config -e APPRISE_STATEFUL_MODE=simple \\
+  caronc/apprise:latest`}
+      />
+      <div class="apprise-server-actions">
+        <LinkButton href="./server/" variant="primary" icon="right-arrow">
+          Installer Apprise Server
+        </LinkButton>
+        <LinkButton
+          href="https://github.com/caronc/apprise-api"
+          variant="secondary"
+          icon="github"
+        >
+          GitHub
+        </LinkButton>
+      </div>
+    </div>
+    <div class="apprise-server-shot">
+      <WebGuideShot
+        name="config"
+        lang="fr"
+        url="localhost:8000/cfg/my-alerts"
+        width={1400}
+        height={1365}
+        alt="L'interface Web d'Apprise Server, avec une configuration d'URL de notification enregistrée."
+      />
+    </div>
+  </div>
+</section>
 
   <CardGrid>
     <Card>
@@ -147,18 +216,18 @@ import "~/styles/landing.css";
     <Card>
       <div class="apprise-card-title">
         <span class="apprise-card-icon"><ApiServerIcon /></span>
-        <span class="apprise-card-title-text">Serveur API Apprise</span>
+        <span class="apprise-card-title-text">Apprise Server</span>
       </div>
 
       <div class="apprise-card-body">
-        Auto-hébergez une passerelle de notifications sans état avec interface Web, idéale comme service compagnon.
+        Gardez vos URL de notification en un seul lieu privé, sur votre propre serveur. Gérez-les depuis une interface Web, envoyez par tag depuis n'importe quel appareil de votre réseau et planifiez des rappels.
         Enregistrez des rappels qu'elle enverra plus tard, une fois ou selon un calendrier.
       </div>
 
       <div class="apprise-card-actions">
-        <LinkButton href="./api/" variant="minimal">
+        <LinkButton href="./server/" variant="minimal">
           <span class="apprise-card-action">
-           <span class="apprise-card-action-label">Documentation API</span>
+           <span class="apprise-card-action-label">Documentation serveur</span>
            <span class="apprise-card-action-icon">
             <DocsIcon />
            </span>
@@ -182,7 +251,7 @@ import "~/styles/landing.css";
       </div>
 
       <div class="apprise-card-body">
-        Connectez-vous à votre serveur API Apprise auto-hébergé depuis Android, iPhone ou iPad. Envoyez des notifications,
+        L'application compagnon de votre Apprise Server, sur Android, iPhone ou iPad. Envoyez des notifications,
         gérez vos services et consultez les résultats où que vous soyez.
       </div>
 
@@ -262,15 +331,15 @@ import "~/styles/landing.css";
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Configuration</span>
-        <span class="apprise-why-text">Un seul fichier YAML ou texte pour vos URL et vos tags, utilisé par la CLI, l'API, la bibliothèque et l'application mobile.</span>
+        <span class="apprise-why-text">Un seul fichier YAML ou texte pour vos URL et vos tags, utilisé par la CLI, Apprise Server, la bibliothèque et l'application mobile.</span>
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Application Mobile</span>
-        <span class="apprise-why-text">Une application compagnon pour votre serveur API Apprise. Envoyez des notifications et suivez leur livraison depuis Android ou iOS.</span>
+        <span class="apprise-why-text">Une application compagnon pour votre Apprise Server. Envoyez des notifications et suivez leur livraison depuis Android ou iOS.</span>
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Rappels</span>
-        <span class="apprise-why-text">Enregistrez une notification que le serveur API enverra plus tard : une fois, de façon répétée ou lors d'un jour férié.</span>
+        <span class="apprise-why-text">Enregistrez une notification qu'Apprise Server enverra plus tard : une fois, de façon répétée ou lors d'un jour férié.</span>
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Tags</span>
@@ -278,7 +347,7 @@ import "~/styles/landing.css";
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Sécurisé</span>
-        <span class="apprise-why-text">Authentification sur le serveur API, une connexion par configuration et des mots de passe masqués.</span>
+        <span class="apprise-why-text">Authentification sur Apprise Server, une connexion par configuration et des mots de passe masqués.</span>
       </li>
       <li class="apprise-why-item">
         <span class="apprise-why-term">Privé</span>
