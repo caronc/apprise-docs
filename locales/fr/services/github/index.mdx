@@ -145,7 +145,7 @@ apprise -vv -b "C'est maintenant corrigé." \
 
 ## GitHub Actions
 
-GitHub Actions peut envoyer directement avec `github://` ou appeler un serveur Apprise API auto-hébergé. Conservez les jetons et les identifiants de l'API dans les secrets GitHub ; GitHub masque leurs valeurs dans les journaux du workflow.
+GitHub Actions peut envoyer directement avec `github://` ou appeler un Apprise Server auto-hébergé. Conservez les jetons et les identifiants de l'API dans les secrets GitHub ; GitHub masque leurs valeurs dans les journaux du workflow.
 
 Le jeton intégré `secrets.GITHUB_TOKEN` fonctionne uniquement avec le dépôt qui exécute le workflow. Définissez ses droits avec un bloc `permissions:` :
 
@@ -227,14 +227,14 @@ jobs:
 La ligne `environment: notifications` utilise les secrets d'un environnement GitHub nommé `notifications`. Omettez-la si vous utilisez des secrets de dépôt.
 
 </TabItem>
-<TabItem label="Apprise API Auto-Hébergée">
+<TabItem label="Apprise Server Auto-Hébergé">
 
-Commencez par enregistrer l'URL `github://` souhaitée dans Apprise API sous une clé de configuration telle que `github-alerts`. Le jeton GitHub reste ainsi sur votre serveur.
+Commencez par enregistrer l'URL `github://` souhaitée dans votre Apprise Server sous une clé de configuration telle que `github-alerts`. Le jeton GitHub reste ainsi sur votre serveur.
 
 Créez un environnement GitHub nommé `notifications` avec les secrets suivants :
 
 - `APPRISE_API_NOTIFY_URL` : le point de terminaison complet, par exemple `https://apprise.example.com/notify/github-alerts`
-- `APPRISE_API_AUTH` : les identifiants Apprise API au format `utilisateur:mot_de_passe`
+- `APPRISE_API_AUTH` : les identifiants Apprise Server au format `utilisateur:mot_de_passe`
 
 Ce workflow appelle ce point de terminaison avec `curl` après l'échec des tests :
 
@@ -254,7 +254,7 @@ jobs:
       - name: Lancer les tests
         run: ./run-tests.sh
 
-      - name: Notifier Apprise API
+      - name: Notifier Apprise Server
         if: failure()
         env:
           APPRISE_API_NOTIFY_URL: ${{ secrets.APPRISE_API_NOTIFY_URL }}

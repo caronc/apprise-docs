@@ -170,7 +170,7 @@ Ce qui a produit :
 ### Signal API envoie mon SMS, mais Apprise signale un échec
 
 Le message a bien été envoyé, mais `signal-cli-rest-api` a dépassé le délai
-d'attente de 4 secondes d'Apprise avant de le confirmer. Avec l'API Apprise,
+d'attente de 4 secondes d'Apprise avant de le confirmer. Avec Apprise Server,
 le journal peut afficher `A Connection error occured sending ...`, et une
 chaîne de priorité peut alors passer au service suivant. Le problème peut être
 plus visible lors du premier message après le redémarrage d'un processus

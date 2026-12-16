@@ -43,7 +43,7 @@ Les imprimantes utilisent souvent un certificat auto-signé. Ajoutez `?verify=no
 :::
 
 :::note
-L'API Apprise désactive ce service par défaut afin que les appelants ne puissent pas imprimer sur votre réseau. Retirez `ipp` de `APPRISE_DENY_SERVICES` pour l'y utiliser.
+Apprise Server désactive ce service par défaut afin que les appelants ne puissent pas imprimer sur votre réseau. Retirez `ipp` de `APPRISE_DENY_SERVICES` pour l'y utiliser.
 :::
 
 ## Syntaxe

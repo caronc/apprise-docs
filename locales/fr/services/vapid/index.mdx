@@ -164,7 +164,7 @@ Si Apprise peut écrire dans le fichier, il en retire également les abonnements
 </TabItem>
 <TabItem label="L'héberger ailleurs">
 
-Idéal lorsque vous n'avez aucun accès au système de fichiers, ce qui est la situation habituelle derrière l'[API Apprise](https://github.com/caronc/apprise-api).
+Idéal lorsque vous n'avez aucun accès au système de fichiers, ce qui est la situation habituelle derrière [Apprise Server](https://github.com/caronc/apprise-api).
 
 Pointez vers une adresse web au lieu d'un chemin. Apprise la récupère au moment de l'envoi, et un nom d'utilisateur et un mot de passe sont pris en charge :
 
@@ -420,7 +420,7 @@ Les deux dernières formes contiennent l'abonnement lui-même au lieu de le nomm
 | ttl      | Non    | Durée, en secondes, pendant laquelle le service de push peut conserver un message pour un appareil hors ligne (par défaut `0`, maximum `60`). `0` signifie livrer immédiatement ou abandonner le message.                                                                                     |
 
 :::note
-Un `subfile` distant est récupéré pour la durée de la notification et traité en lecture seule, puisqu'il n'y a rien en local qu'Apprise puisse mettre à jour. C'est le choix pratique lorsque vous exécutez Apprise derrière l'[API Apprise](https://github.com/caronc/apprise-api) sur un serveur où vous ne pouvez pas déposer vous-même un fichier dans le répertoire de stockage.
+Un `subfile` distant est récupéré pour la durée de la notification et traité en lecture seule, puisqu'il n'y a rien en local qu'Apprise puisse mettre à jour. C'est le choix pratique lorsque vous exécutez Apprise derrière [Apprise Server](https://github.com/caronc/apprise-api) sur un serveur où vous ne pouvez pas déposer vous-même un fichier dans le répertoire de stockage.
 :::
 
 ### À Propos du Paramètre `mode`
@@ -556,7 +556,7 @@ urls:
       subfile: /path/to/subscriptions.json
 ```
 
-Le `keyfile` et le `subfile` peuvent également être hébergés ailleurs, y compris derrière un nom d'utilisateur et un mot de passe. C'est ainsi que vous feriez fonctionner Vapid sous l'API Apprise, où vous n'avez aucun moyen simple de placer des fichiers sur le serveur :
+Le `keyfile` et le `subfile` peuvent également être hébergés ailleurs, y compris derrière un nom d'utilisateur et un mot de passe. C'est ainsi que vous feriez fonctionner Vapid sous Apprise Server, où vous n'avez aucun moyen simple de placer des fichiers sur le serveur :
 
 ```yaml
 urls:

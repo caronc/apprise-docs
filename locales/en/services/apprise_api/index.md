@@ -1,10 +1,11 @@
 ---
-title: "Apprise API Notifications"
-description: "Relay notifications to your self-hosted Apprise API server using a config token, with tag filtering, attachments and optional HTTP Basic Auth."
+title: "Apprise Server Notifications"
+description: "Relay notifications to your self-hosted Apprise Server using a config token, with tag filtering, attachments and optional HTTP Basic Auth."
 sidebar:
-  label: "Apprise API"
+  label: "Apprise Server"
 
 source: https://github.com/caronc/apprise-api
+keywords: "apprise api, apprise-api"
 
 schemas:
   - apprise: insecure
@@ -31,7 +32,7 @@ has_selfhosted: true
 
 ## Account Setup
 
-Set up a self-hosted [Apprise API](https://github.com/caronc/apprise-api) instance, then use this service to send notifications to it.
+Set up a self-hosted [Apprise Server](https://github.com/caronc/apprise-api) (formerly Apprise API), then use this service to send notifications to it.
 
 ## Syntax
 
@@ -75,7 +76,7 @@ apprise --body="Test Message" \
 
 ### Without Authentication
 
-Send a notification along to an Apprise API server listening on port 80:
+Send a notification along to an Apprise Server listening on port 80:
 
 ```bash
 # Assuming our {hostname} is apprise.server.local
@@ -171,12 +172,12 @@ apprise -vv -t "Test Message Title" -b "Test Message Body" \
 # Assuming our {port} is 8080
 # Assuming our {token} is apprise
 # In this example we allow for a custom URL path to be defined
-# in the event we're hosting our Apprise API here instead
+# in the event we're hosting our Apprise Server here instead
 apprise -vv -t "Test Message Title" -b "Test Message Body" \
    "apprise://localhost:8080/path/apprise/?+X-Token=abcdefg&+X-Apprise=is%20great"
 ```
 
-**Note:** The CLI `--config` option and the `AppriseConfig()` class can also load configuration from an Apprise API server.
+**Note:** The CLI `--config` option and the `AppriseConfig()` class can also load configuration from an Apprise Server.
 
 ```bash
 # A simple example of the Apprise CLI using a Config file instead:

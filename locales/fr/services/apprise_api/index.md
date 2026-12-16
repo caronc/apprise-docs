@@ -1,10 +1,11 @@
 ---
-title: "Notifications API Apprise"
-description: "Relayez des notifications vers votre serveur Apprise API auto-hébergé avec un jeton de configuration, avec filtrage par tags et pièces jointes."
+title: "Notifications Apprise Server"
+description: "Relayez des notifications vers votre Apprise Server auto-hébergé avec un jeton de configuration, avec filtrage par tags et pièces jointes."
 sidebar:
-  label: "API Apprise"
+  label: "Apprise Server"
 
 source: https://github.com/caronc/apprise-api
+keywords: "apprise api, apprise-api"
 
 schemas:
   - apprise: insecure
@@ -31,7 +32,7 @@ has_selfhosted: true
 
 ## Configuration du Compte
 
-Installez une instance [Apprise API](https://github.com/caronc/apprise-api) auto-hébergée, puis utilisez ce service pour lui envoyer des notifications.
+Installez un [Apprise Server](https://github.com/caronc/apprise-api) (anciennement Apprise API) auto-hébergé, puis utilisez ce service pour lui envoyer des notifications.
 
 ## Syntaxe
 
@@ -75,7 +76,7 @@ apprise --body="Message de Test" \
 
 ### Sans Authentification
 
-Envoyez une notification à un serveur API Apprise à l'écoute sur le port 80 :
+Envoyez une notification à un Apprise Server à l'écoute sur le port 80 :
 
 ```bash
 # Supposons que notre {hostname} soit apprise.server.local
@@ -170,12 +171,12 @@ apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
 # Supposons que notre {hostname} soit localhost
 # Supposons que notre {port} soit 8080
 # Supposons que notre {token} soit apprise
-# Cet exemple utilise un chemin URL personnalisé pour l'API Apprise.
+# Cet exemple utilise un chemin URL personnalisé pour Apprise Server.
 apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
    "apprise://localhost:8080/path/apprise/?+X-Token=abcdefg&+X-Apprise=is%20great"
 ```
 
-**Remarque :** l'option `--config` de la CLI et la classe `AppriseConfig()` peuvent aussi charger la configuration depuis un serveur API Apprise.
+**Remarque :** l'option `--config` de la CLI et la classe `AppriseConfig()` peuvent aussi charger la configuration depuis un Apprise Server.
 
 ```bash
 # Exemple de la CLI chargeant une configuration déjà enregistrée :
