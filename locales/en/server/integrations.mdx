@@ -1,6 +1,6 @@
 ---
 title: Integrations
-description: Call Apprise API from curl, Go, Rust, JavaScript, TypeScript, PHP, or Python.
+description: Call your Apprise Server from curl, Go, Rust, JavaScript, TypeScript, PHP, or Python.
 sidebar:
   order: 5
 ---
@@ -32,21 +32,20 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-Apprise API is meant to be a single notification gateway.
-Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to Apprise API and let it route the message.
+Apprise Server is meant to be a single notification gateway. Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to your Apprise Server and let it route the message.
 
 ## Endpoints
 
 :::note
 **Apprise does not require you to add Python in your application.**  
-Apprise itself is written in Python, but most integrations interact with it purely over HTTP using the Apprise API. Applications in any language can send notifications without embedding Python or managing notification logic locally.
+Apprise itself is written in Python, but most integrations interact with it purely over HTTP using the Apprise Server API. Applications in any language can send notifications without embedding Python or managing notification logic locally.
 :::
 
 | If you want to...                                   | Recommended Approach                                                                                  |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Avoid embedding Python in your application          | Apprise API (Stateful or Stateless)                                                                   |
-| Keep notification logic out of your codebase        | Apprise API (Stateful)                                                                                |
-| Use Apprise as a simple HTTP gateway                | Apprise API (Stateless)                                                                               |
+| Avoid embedding Python in your application          | Apprise Server (Stateful or Stateless)                                                                |
+| Keep notification logic out of your codebase        | Apprise Server (Stateful)                                                                             |
+| Use Apprise as a simple HTTP gateway                | Apprise Server (Stateless)                                                                            |
 | Send notifications from scripts or the command line | [Apprise CLI](../../cli/getting-started/) or [Apprise Python Library](../../library/getting-started/) |
 
 ### Stateless
@@ -63,8 +62,7 @@ Apprise itself is written in Python, but most integrations interact with it pure
   />
 </picture>
 
-If you cannot (or do not want to) store configuration server-side, you can also use
-stateless notifications:
+If you cannot (or do not want to) store configuration server-side, you can also use stateless notifications:
 
 - `POST /notify`
 
@@ -90,16 +88,14 @@ For stateful notifications (recommended for most integrations), you call one end
 
 - `POST /notify/{KEY}`
 
-Where `{KEY}` identifies a configuration saved on the server.
-Your client code stays small and stable, while the Apprise API instance holds the actual
-notification URLs and any routing tags.
+Where `{KEY}` identifies a configuration saved on the server. Your client code stays small and stable, while your Apprise Server holds the actual notification URLs and any routing tags.
 
 ## Build the Request URL
 
 Given:
 
 - `scheme`: `http` or `https`
-- `host`: the Apprise API hostname or IP
+- `host`: your Apprise Server hostname or IP
 - `port`: optional, omit for 80 (http) or 443 (https)
 - `key`: your saved configuration key
 
@@ -110,14 +106,12 @@ Construct:
 - `NOTIFY = {BASE}/notify/{key}`
 
 :::note
-If your Apprise API is hosted behind a reverse proxy under a subpath, you may need to
-prefix your base URL with that path (for example, `https://example.com/apprise`).
+If your Apprise Server is hosted behind a reverse proxy under a subpath, you may need to prefix your base URL with that path (for example, `https://example.com/apprise`).
 :::
 
 ## Common Payload Fields
 
-Apprise API accepts both form and JSON payloads in many cases.
-For integrations, JSON is usually easiest.
+Apprise Server accepts both form and JSON payloads in many cases. For integrations, JSON is usually easiest.
 
 - `body` (required): message content
 - `title` (optional): message title
@@ -127,8 +121,7 @@ For integrations, JSON is usually easiest.
 
 ### Tags
 
-Tags are only meaningful for stateful calls (`/notify/{KEY}`), because the server already
-knows which URLs belong to that key.
+Tags are only meaningful for stateful calls (`/notify/{KEY}`), because the server already knows which URLs belong to that key.
 
 The `tag` value follows these rules:
 
@@ -149,13 +142,12 @@ To send attachments, use `multipart/form-data`.
 - Use `attach` as the recommended field name. The aliases `attachment` and `attachments` are also accepted.
 - The attachment value can be:
   - a local file upload
-  - a remote URL that Apprise API downloads and forwards
+  - a remote URL that Apprise Server downloads and forwards
 - JSON payloads that supply remote or encoded attachment values use the same field names.
 
 ## Payload Mapping Hooks
 
-If a third-party tool cannot change its JSON keys, Apprise API can map incoming fields
-to Apprise fields using query parameters prefixed with a colon (`:`).
+If a third-party tool cannot change its JSON keys, Apprise Server can map incoming fields to Apprise fields using query parameters prefixed with a colon (`:`).
 
 ### Mapping Rules
 
@@ -173,9 +165,7 @@ POST /notify/{KEY}?:message=body
 
 ### Nested / Subfield Mapping
 
-When a third-party payload contains nested objects or arrays, Apprise API can reach into
-them using **dot-notation** for nested objects and **bracket-notation** for array elements.
-Both syntaxes can be freely mixed on the source side of the mapping rule.
+When a third-party payload contains nested objects or arrays, Apprise Server can reach into them using **dot-notation** for nested objects and **bracket-notation** for array elements. Both syntaxes can be freely mixed on the source side of the mapping rule.
 
 #### Nested Objects (Dot-Notation)
 
@@ -195,8 +185,7 @@ curl -X POST \
 
 #### Array Elements (Bracket-Notation)
 
-Append `[N]` after a key name to dereference index `N` of that array. Multiple subscripts
-and mixing with dot-notation are both supported:
+Append `[N]` after a key name to dereference index `N` of that array. Multiple subscripts and mixing with dot-notation are both supported:
 
 ```bash
 # Payload from a forum / project-management webhook (e.g. Scoold / Para):
@@ -224,18 +213,11 @@ Quick-reference for path expressions:
 
 **Rules and limits:**
 
-- Only the **source** side of the rule may use path notation; the target must be a flat
-  Apprise field (`title`, `body`, `type`, `format`, `tag`, etc.).
-- `N` in `[N]` must be a non-negative integer. Both `key[abc]` (non-integer) and
-  `key[0` / `key0]` (unmatched bracket) are rejected immediately.
-- If any step is unresolvable (missing key, index out of range, or a non-list node at
-  an index step), the server returns **400** and logs a `WARNING`. No notification is sent,
-  so misconfigured rules are visible in logs rather than silently dropped.
-- **Depth** is the total number of traversal operations: each dict-key lookup _and_ each
-  array-index dereference counts as one step. `items[0].objectURI` = 3 steps;
-  `a[0][1][2].value[3]` = 6 steps.
-- The maximum traversal depth defaults to **5**. Set
-  `APPRISE_WEBHOOK_MAPPING_MAX_DEPTH` to change this limit.
+- Only the **source** side of the rule may use path notation; the target must be a flat Apprise field (`title`, `body`, `type`, `format`, `tag`, etc.).
+- `N` in `[N]` must be a non-negative integer. Both `key[abc]` (non-integer) and `key[0` / `key0]` (unmatched bracket) are rejected immediately.
+- If any step is unresolvable (missing key, index out of range, or a non-list node at an index step), the server returns **400** and logs a `WARNING`. No notification is sent, so misconfigured rules are visible in logs rather than silently dropped.
+- **Depth** is the total number of traversal operations: each dict-key lookup _and_ each array-index dereference counts as one step. `items[0].objectURI` = 3 steps; `a[0][1][2].value[3]` = 6 steps.
+- The maximum traversal depth defaults to **5**. Set `APPRISE_WEBHOOK_MAPPING_MAX_DEPTH` to change this limit.
 
 ## Examples
 
@@ -271,8 +253,7 @@ curl -X POST "http://localhost:8000/notify" \
 <TabItem value="sl-python" label="Python">
 
 :::note
-The first example uses `requests` for synchronous calls.
-The second example uses `aiohttp` for async workflows and also shows multipart attachments.
+The first example uses `requests` for synchronous calls. The second example uses `aiohttp` for async workflows and also shows multipart attachments.
 :::
 
 The following leverages the `requests` library:
@@ -835,8 +816,7 @@ curl -X POST \
 <TabItem value="sf-python" label="Python">
 
 :::note
-The first example uses `requests` for synchronous calls.
-The second example uses `aiohttp` for async workflows and also shows multipart attachments.
+The first example uses `requests` for synchronous calls. The second example uses `aiohttp` for async workflows and also shows multipart attachments.
 :::
 
 The following leverages the `requests` library:
@@ -1584,8 +1564,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 :::note
-The example uses `reqwest`, `serde`, `tokio`, and `urlencoding` crates.
-If you prefer fewer dependencies, you can do the same POST with `hyper` or `ureq`.
+The example uses `reqwest`, `serde`, `tokio`, and `urlencoding` crates. If you prefer fewer dependencies, you can do the same POST with `hyper` or `ureq`.
 :::
 
 </TabItem>

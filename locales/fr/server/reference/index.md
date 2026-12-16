@@ -1,12 +1,12 @@
 ---
 title: Référence
-description: Références détaillées de l'API Apprise pour les opérateurs et les intégrateurs.
+description: Références détaillées d'Apprise Server pour les opérateurs et les intégrateurs.
 sidebar:
   hidden: true
   order: 10
 ---
 
-Cette section regroupe les documents de référence détaillés pour l'API Apprise.
+Cette section regroupe les documents de référence détaillés pour Apprise Server.
 
 - [Points de terminaison de l'API](../endpoints/)
 - [Variables d'environnement](./environment/)

@@ -1,11 +1,11 @@
 ---
 title: Codes de Réponse
-description: "Chaque code d'état HTTP renvoyé par l'API Apprise, de 200 à 504 : son sens et quand il apparaît, y compris les limites de débit et les envois échoués."
+description: "Chaque code d'état HTTP renvoyé par Apprise Server, de 200 à 504 : son sens et quand il apparaît, y compris les limites de débit et les envois échoués."
 sidebar:
   order: 2
 ---
 
-L'API Apprise utilise les codes d'état HTTP standard. De nombreuses réponses d'erreur renvoient un court message en `text/plain`. Si vous demandez du JSON (en envoyant `Accept: application/json`), les réponses d'erreur incluent un champ `error`.
+Apprise Server utilise les codes d'état HTTP standard. De nombreuses réponses d'erreur renvoient un court message en `text/plain`. Si vous demandez du JSON (en envoyant `Accept: application/json`), les réponses d'erreur incluent un champ `error`.
 
 | Code  | Signification                   | Où vous le verrez                                                                                                                                                                                                                                                                                                                             |
 | :---- | :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

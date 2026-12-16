@@ -1,11 +1,11 @@
 ---
 title: Response Codes
-description: "Every HTTP status code Apprise API can return, from 200 to 504, what each one means and when you will see it, including rate limits and failed sends."
+description: "Every HTTP status code Apprise Server can return, from 200 to 504, what each one means and when you will see it, including rate limits and failed sends."
 sidebar:
   order: 2
 ---
 
-Apprise API uses standard HTTP status codes. Many error responses return a short message as `text/plain`. If you request JSON (send `Accept: application/json`), error responses include an `error` field.
+Apprise Server uses standard HTTP status codes. Many error responses return a short message as `text/plain`. If you request JSON (send `Accept: application/json`), error responses include an `error` field.
 
 | Code  | Meaning                         | Where you will see it                                                                                                                                                                                                                                                                  |
 | :---- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

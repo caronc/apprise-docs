@@ -1,6 +1,6 @@
 ---
-title: API Apprise
-description: "Apprise API, serveur auto-hébergé, permet à tout outil d'envoyer des notifications par une requête HTTP. Clés de configuration, interface web et rappels."
+title: Apprise Server
+description: "Apprise Server est un hub de notification auto-hébergé : gardez vos URL de notification en un lieu privé, et tout outil envoie via HTTP."
 sidebar:
   label: "Introduction"
   order: 1
@@ -208,13 +208,15 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-L'**API Apprise** transforme Apprise en service. Vous la lancez une fois, vous y dirigez vos systèmes, et tous peuvent envoyer des notifications par de simples requêtes HTTP(S), sans installer Python, sans la CLI et sans rien connaître des services situés derrière.
+**Apprise Server** (anciennement Apprise API) est un hub de notification auto-hébergé. Gardez toutes vos URL de notification en un seul lieu privé, sur un serveur que vous gérez, et laissez tous vos outils envoyer par son intermédiaire.
 
-C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauche lui confie un message, et elle se charge de la remise vers tout ce qui se trouve à droite.
+Tout ce qui sait faire une requête HTTP peut notifier par son intermédiaire : Home Assistant, tâches cron, pipelines CI, outils de supervision et scripts shell. Ils n'ont besoin ni de Python ni de la CLI Apprise, et ne voient jamais les identifiants des services situés derrière.
+
+C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauche lui confie un message, et il se charge de la remise vers tout ce qui se trouve à droite.
 
 <AppriseOverview
-  highlight="api"
-  alt="Les sources à gauche envoient vers l'API Apprise au centre, qui distribue vers les services de notification à droite."
+  highlight="server"
+  alt="Les sources à gauche envoient vers Apprise Server au centre, qui distribue vers les services de notification à droite."
 />
 
 ## Cas d'Usage
@@ -224,6 +226,8 @@ C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauc
 - **Ou ne rien stocker du tout.** Envoyez plutôt les URL de destination avec chaque requête, ce qui convient aux conteneurs éphémères. Un même serveur fait les deux.
 - **Python n'est pas requis.** Tout ce qui sait faire une requête HTTP peut envoyer une notification, y compris des outils et des équipements sans aucun langage de script.
 - **Une interface web incluse.** Gérez les configurations enregistrées et envoyez des tests depuis votre navigateur. Elle suit la langue de votre navigateur et se désactive avec `APPRISE_API_ONLY=yes`.
+- **Des connexions si besoin.** Activez l'[authentification](./deployment/#authentification-et-contrôle-daccès) pour donner à chaque ID de configuration sa propre connexion, avec un administrateur qui les gère toutes.
+- **Des valeurs fournies à l'envoi.** Les URL enregistrées peuvent contenir des marqueurs `${NAME}` que chaque requête [renseigne](./usage/#fournir-des-valeurs-de-substitution).
 - **Envoyer plus tard, ou selon un calendrier.** Enregistrez un [rappel](./endpoints/#rappels) et le serveur l'envoie une fois, de façon répétée ou lors d'un jour férié. Rien d'autre n'a besoin de rester en marche pour l'envoyer.
 - **S'exécute partout.** Un petit conteneur à l'aise sous Docker, Docker Compose ou Kubernetes.
 
@@ -294,9 +298,8 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
       </div>
     </div>
     <p>
-      Apprise Mobile est l'application compagnon officielle du serveur que vous
-      hébergez déjà. Scannez le code QR de l'interface web pour vous connecter,
-      puis :
+      Apprise Mobile est l'application compagnon officielle de votre Apprise
+      Server. Scannez le code QR de l'interface web pour vous connecter, puis :
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
@@ -344,7 +347,7 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
 
 ## Étapes Suivantes
 
-- **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre instance de l'API Apprise.
+- **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre Apprise Server.
 - **[Ciblez les Destinations](./usage/) :** utilisez une clé de configuration enregistrée, fournissez les URL de notification avec chaque requête ou combinez les deux approches.
 - **[Envoyez Votre Première Notification](./endpoints/) :** choisissez l'endpoint adapté à votre application et effectuez une requête HTTP standard.
 - **[Sécurisez le Serveur](./security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

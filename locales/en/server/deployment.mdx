@@ -1,14 +1,13 @@
 ---
 title: Deployment
-description: How to deploy and operate the Apprise API using containers, Docker Compose, or Kubernetes.
+description: How to deploy and operate Apprise Server using containers, Docker Compose, or Kubernetes.
 sidebar:
   order: 2
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-The **Apprise API** is designed to run as a containerized service.  
-This page explains **how to deploy and operate it**, not how to use the API endpoints.
+**Apprise Server** is designed to run as a containerized service. This page explains **how to deploy and operate it**, not how to use its API endpoints.
 
 If you are looking to:
 
@@ -18,7 +17,7 @@ If you are looking to:
 
 ## Quick Start
 
-Choose one deployment method below to get Apprise API running quickly.
+Choose one deployment method below to get your Apprise Server running quickly.
 
 The self-hosted examples publish port `8000` normally so trusted devices on your home or internal network can connect without extra proxy configuration. They use normal mode. Do not expose them directly to the Internet. Use the **Deployment Behind a Proxy** tab for a public server with HTTPS, authentication, strict routing, and a loopback-only container port.
 
@@ -630,7 +629,7 @@ spec:
 </TabItem>
 
 <TabItem label="Hardened (Rootless + Read-only)">
-For a more security conscious setup, you can run Apprise API as a non-root user with a read only root filesystem and explicit ephemeral volumes.
+For a more security conscious setup, you can run Apprise Server as a non-root user with a read only root filesystem and explicit ephemeral volumes.
 
 The following example assumes you already created persistent volume claims for `/config`, `/plugin`, and `/attach`.
 
@@ -807,7 +806,7 @@ spec:
 </TabItem>
 <TabItem label="Bare Metal">
 
-Use these instructions to run Apprise API directly on a host, without Docker. Each installation uses a Python virtual environment, the operating system's service manager, and Nginx. The examples keep Gunicorn on the loopback address and expose Nginx over plain HTTP for a local or trusted network. For an Internet-facing installation, add HTTPS and authentication as described in **Deployment Behind a Proxy**.
+Use these instructions to run Apprise Server directly on a host, without Docker. Each installation uses a Python virtual environment, the operating system's service manager, and Nginx. The examples keep Gunicorn on the loopback address and expose Nginx over plain HTTP for a local or trusted network. For an Internet-facing installation, add HTTPS and authentication as described in **Deployment Behind a Proxy**.
 
   <Tabs>
 <TabItem label="Ubuntu 24.04">
@@ -819,7 +818,7 @@ sudo apt update
 sudo apt install -y python3 python3-pip python3-venv git nginx
 ```
 
-**Clone Apprise API and install its Python dependencies:**
+**Clone Apprise Server and install its Python dependencies:**
 
 ```bash
 cd /opt
@@ -938,7 +937,7 @@ sudo nginx -t
 sudo systemctl enable --now nginx
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Apprise API should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
 
 **Logs and files**
 
@@ -975,7 +974,7 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
 
-**Clone Apprise API and install its Python dependencies:**
+**Clone Apprise Server and install its Python dependencies:**
 
 ```bash
 cd /opt
@@ -1105,7 +1104,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Apprise API should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
 
 **Logs and files**
 
@@ -1139,7 +1138,7 @@ sudo pkg install -y "py${python_version}-virtualenv"
 
 FreeBSD builds Python without `ensurepip`, so the version-matched `virtualenv` package is required to create an environment that contains Pip. Rust and `pkgconf` allow Pip to build dependencies such as `cryptography`, for which FreeBSD wheels may not be available.
 
-**Clone Apprise API and install its Python dependencies:**
+**Clone Apprise Server and install its Python dependencies:**
 
 ```bash
 cd /usr/local
@@ -1264,7 +1263,7 @@ sudo nginx -t
 sudo service nginx start
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Apprise API should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
 
 **Logs and files**
 
@@ -1297,7 +1296,7 @@ http://localhost:8000/
 
 ## Persistent Storage
 
-Apprise API supports persistent storage for:
+Apprise Server supports persistent storage for:
 
 - saved configurations
 - cached authentication metadata
@@ -1336,7 +1335,7 @@ Global mode switches always win. Even an administrator cannot send a stateful or
 
 ## Hardened Deployments
 
-Apprise API also supports process and filesystem hardening. This protects the container itself, but it does not add HTTPS, authentication, or strict routing. For a public or multi-tenant server, combine these controls with the **Deployment Behind a Proxy** setup above.
+Apprise Server also supports process and filesystem hardening. This protects the container itself, but it does not add HTTPS, authentication, or strict routing. For a public or multi-tenant server, combine these controls with the **Deployment Behind a Proxy** setup above.
 
 Example hardened container configuration:
 
@@ -1388,7 +1387,7 @@ If you deploy in Kubernetes, see **Quick Start -> Kubernetes -> Hardened (rootle
 
 ## Health Checks
 
-Apprise API exposes a health endpoint:
+Apprise Server exposes a health endpoint:
 
 ```text
 GET /status
@@ -1411,7 +1410,7 @@ This endpoint is suitable for:
 
 ## Reverse Proxies and Base Paths
 
-If Apprise API is hosted behind a reverse proxy or served under a subpath, set `APPRISE_BASE_URL` to accommodate this.
+If your Apprise Server is hosted behind a reverse proxy or served under a subpath, set `APPRISE_BASE_URL` to accommodate this.
 
 For a complete HTTPS proxy example with loopback-only container access, see **Quick Start -> Docker + External Nginx** above.
 
@@ -1429,7 +1428,7 @@ This ensures:
 
 ## Authentication and Access Control
 
-Apprise API does not require authentication by default. Set `APPRISE_AUTH_REQUIRED=yes` to protect its endpoints with HTTP Basic Auth. Only Config IDs explicitly made public can bypass it, and only for tagged notifications.
+Apprise Server does not require authentication by default. Set `APPRISE_AUTH_REQUIRED=yes` to protect its endpoints with HTTP Basic Auth. Only Config IDs explicitly made public can bypass it, and only for tagged notifications.
 
 | Mode                   | Settings                                               | Result                                                                                                                                   |
 | :--------------------- | :----------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1486,9 +1485,9 @@ Old locks without configuration are removed after `APPRISE_AUTH_PRUNE_SECONDS` (
 
 ### Browser Origin Checks
 
-Browsers add an `Origin` header when a page changes data. Apprise API checks this header and rejects changes sent from another website. Requests from the same site are allowed.
+Browsers add an `Origin` header when a page changes data. Apprise Server checks this header and rejects changes sent from another website. Requests from the same site are allowed.
 
-Apprise API does not require Django's CSRF token exchange. Direct calls from `curl`, mobile apps, and other programs normally omit `Origin` and continue to work.
+Apprise Server does not require Django's CSRF token exchange. Direct calls from `curl`, mobile apps, and other programs normally omit `Origin` and continue to work.
 
 For an HTTPS site behind a reverse proxy, set `APPRISE_TRUSTED_ORIGINS` to the full public address, such as `https://apprise.example.com`. Separate multiple addresses with commas.
 
@@ -1580,5 +1579,5 @@ Only turn this on when everyone who can reach the server is trusted, since a pre
 
 - **[Address Destinations](/server/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.
 - **[Send Notifications](/server/endpoints/):** Use `/notify` or `/notify/{KEY}` from any HTTP client.
-- **[Connect Other Systems](/server/integrations/):** Integrate applications and automation tools with the Apprise API.
+- **[Connect Other Systems](/server/integrations/):** Integrate applications and automation tools with the Apprise Server API.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

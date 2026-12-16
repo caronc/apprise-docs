@@ -1,6 +1,6 @@
 ---
 title: Utilisation de l'API
-description: Apprenez à envoyer des notifications sans état et avec état via l'API Apprise.
+description: Apprenez à envoyer des notifications sans état et avec état via votre Apprise Server.
 sidebar:
   order: 3
 ---
@@ -32,7 +32,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-Ce guide couvre la fonctionnalité centrale de l'API Apprise : l'envoi de notifications. Vous pouvez envoyer des notifications de deux manières :
+Ce guide couvre la fonctionnalité centrale d'Apprise Server : l'envoi de notifications. Vous pouvez envoyer des notifications de deux manières :
 
 1. **Sans état :** vous fournissez les URL de configuration dans la charge utile de la requête.
 1. **Avec état :** vous référencez une clé de configuration préalablement enregistrée.
@@ -468,7 +468,7 @@ Au maximum, `APPRISE_STREAM_WORKER_COUNT` notifications diffusées s'exécutent 
 
 `APPRISE_STREAM_QUEUE_SIZE` permet à `8` flux supplémentaires de rester connectés dans chaque processus worker pendant l'attente d'un emplacement actif ou la fin de leur réponse. Lorsque tous les emplacements actifs et la file d'attente sont occupés, un nouveau flux reçoit le code HTTP `503` avec un en-tête `Retry-After`. Les notifications qui ne diffusent pas leur progression ne sont pas concernées.
 
-Un envoi continue d'occuper son emplacement si le client se déconnecte pendant son exécution. Un proxy inverse peut aussi appliquer ses propres limites avant qu'une requête atteigne l'API Apprise.
+Un envoi continue d'occuper son emplacement si le client se déconnecte pendant son exécution. Un proxy inverse peut aussi appliquer ses propres limites avant qu'une requête atteigne votre Apprise Server.
 
 Dans le conteneur fourni, `APPRISE_CONNECTION_TIMEOUT` définit la durée pendant laquelle le proxy attend une activité du flux. La valeur par défaut est de 10 minutes.
 
@@ -492,7 +492,7 @@ Dans le conteneur fourni, `APPRISE_CONNECTION_TIMEOUT` définit la durée pendan
 
 Les notifications sans état sont idéales pour un usage de type « sidecar » lorsque vous ne voulez pas gérer de configuration persistante sur le serveur. Fournissez le paramètre `urls` avec chaque requête, ou définissez `APPRISE_STATELESS_URLS` sur le serveur pour l'utiliser lorsqu'il est omis.
 
-Lorsque l'authentification est activée, utilisez les identifiants administrateur ou envoyez des `urls` explicites avec les identifiants d'un utilisateur de configuration et l'en-tête `X-Apprise-Config-ID` correspondant. L'accès de cet utilisateur doit être `user` ; `locked`, `public` et `disabled` ne peuvent pas envoyer de notifications sans état. Pour rester compatible avec l'API Apprise v2, l'en-tête envoyé sans `urls` reste un envoi avec état via la configuration enregistrée.
+Lorsque l'authentification est activée, utilisez les identifiants administrateur ou envoyez des `urls` explicites avec les identifiants d'un utilisateur de configuration et l'en-tête `X-Apprise-Config-ID` correspondant. L'accès de cet utilisateur doit être `user` ; `locked`, `public` et `disabled` ne peuvent pas envoyer de notifications sans état. Pour rester compatible avec la version 2 de l'API, l'en-tête envoyé sans `urls` reste un envoi avec état via la configuration enregistrée.
 
 ### Requête JSON de Base
 
@@ -553,7 +553,7 @@ Les notifications avec état vous permettent de simplifier votre code client. Vo
 
 **Point de terminaison :** `POST /notify/{KEY}`
 
-### Envoyer vers une Clé
+### Envoyer Vers une Clé
 
 Si vous avez enregistré une configuration sous la clé `my-alerts` :
 
@@ -676,7 +676,7 @@ Tout appelant autorisé à envoyer via une configuration enregistrée peut fourn
 `X-Apprise-Log-Level: debug` (ou `trace`) peut révéler une configuration enregistrée. Ce niveau exige les droits d'administrateur ou l'accès `user`. Les accès `locked`, `public` et `disabled` ne reçoivent pas plus que `info`.
 :::
 
-### Voir ce dont une Configuration a Besoin
+### Voir Ce Dont une Configuration a Besoin
 
 `GET /json/urls/{KEY}` liste chaque URL enregistrée avec les noms de substitution qu'elle utilise :
 
@@ -737,7 +737,7 @@ Consultez [Rappels](../endpoints/#rappels) pour l'API.
 
 ## Mapping de la Charge Utile (Hooks)
 
-Parfois, vous ne pouvez pas changer le format de la charge utile envoyée par un outil tiers (par ex. Grafana, Prometheus). L'API Apprise permet de faire correspondre les champs entrants avec les champs compatibles Apprise via des paramètres de requête préfixés par deux-points (`:`).
+Parfois, vous ne pouvez pas changer le format de la charge utile envoyée par un outil tiers (par ex. Grafana, Prometheus). Apprise Server permet de faire correspondre les champs entrants avec les champs compatibles Apprise via des paramètres de requête préfixés par deux-points (`:`).
 
 :::note
 Les clés de mapping passent dans la chaîne de requête et doivent être encodées pour une URL si elles contiennent des caractères spéciaux.
@@ -821,7 +821,7 @@ L'interface Web choisit une langue pour chaque page qu'elle affiche, dans cet or
 3. Chaque tag complet de cet en-tête est essayé avant tout tag raccourci. Demander `pt-BR, de` essaie `pt-BR`, puis `de`, et seulement ensuite `pt`.
 4. L'anglais, lorsqu'aucune de vos langues n'est disponible.
 
-### Demander une Langue depuis Votre Propre Code
+### Demander une Langue Depuis Votre Propre Code
 
 Cet en-tête n'est pas réservé aux navigateurs. N'importe quel client peut l'envoyer, et les étapes 2 à 4 ci-dessus s'appliquent de la même manière :
 
@@ -832,7 +832,7 @@ Accept-Language: en-US,en;q=0.9,de;q=0.5
 
 Chaque réponse indique la langue utilisée grâce à un en-tête `Content-Language`. Les textes lus par une personne la suivent : les noms de services et les descriptions de champs renvoyés par `/details` arrivent donc dans cette langue.
 
-Apprise API est traduite en allemand, anglais, arabe, chinois, coréen, espagnol, français, hindi, indonésien, italien, japonais, malais, néerlandais, polonais, portugais, russe, tagalog, thaï, turc et vietnamien.
+Apprise Server est traduit en allemand, anglais, arabe, chinois, coréen, espagnol, français, hindi, indonésien, italien, japonais, malais, néerlandais, polonais, portugais, russe, tagalog, thaï, turc et vietnamien.
 
 :::note
 Seuls les textes lus par une personne sont traduits. Les valeurs acceptées par l'API, comme `type=success` ou `format=text`, restent toujours en anglais, tout comme les clés JSON et les mots d'état que votre code lit.

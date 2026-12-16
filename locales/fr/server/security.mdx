@@ -1,11 +1,11 @@
 ---
 title: Sécurité
-description: Des mesures pour rendre un serveur Apprise API plus sûr, avec les compromis de chaque réglage.
+description: Des mesures pour rendre votre Apprise Server plus sûr, avec les compromis de chaque réglage.
 sidebar:
   order: 6
 ---
 
-Apprise API démarre ouverte pour être facile à essayer sur un réseau domestique. Avant que d'autres personnes ou Internet puissent l'atteindre, parcourez cette page.
+Apprise Server démarre ouvert pour être facile à essayer sur un réseau domestique. Avant que d'autres personnes ou Internet puissent l'atteindre, parcourez cette page.
 
 ## Liste de Contrôle
 
@@ -18,7 +18,7 @@ Apprise API démarre ouverte pour être facile à essayer sur un réseau domesti
 - **Limitez les services.** `APPRISE_DENY_SERVICES` et `APPRISE_ALLOW_SERVICES` déterminent quels services de notification peuvent être utilisés.
 - **Limitez les rappels.** Vérifiez `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` et `APPRISE_REMINDER_ATTACH_QUOTA`, et définissez `APPRISE_REMINDER_STORE_MAX` pour plafonner l'espace disque que les pièces jointes stockées des rappels peuvent occuper ensemble. Il s'applique aux identifiants des configurations et aux appelants sans identifiant ; les fichiers envoyés par l'administrateur n'y sont pas soumis. Les adresses web sont téléchargées à chaque envoi d'un rappel et ne comptent pas.
 - **Utilisez HTTPS et un routage strict.** Placez le serveur derrière un proxy inverse avec HTTPS, et utilisez `STRICT_MODE=yes` (voir l'onglet de déploiement derrière un proxy dans [Déploiement](/server/deployment/#démarrage-rapide)).
-- **Bannissez les récidivistes.** Utilisez Fail2ban pour bloquer les clients qui échouent sans cesse à se connecter ou qui sondent les routes. Voir [Protéger l'API Apprise avec Fail2ban](/guides/fail2ban/#protéger-lapi-apprise).
+- **Bannissez les récidivistes.** Utilisez Fail2ban pour bloquer les clients qui échouent sans cesse à se connecter ou qui sondent les routes. Voir [Protéger Apprise Server avec Fail2ban](/guides/fail2ban/#protéger-apprise-server).
 
 ## Compromis
 

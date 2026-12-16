@@ -1,6 +1,6 @@
 ---
-title: Apprise API
-description: "Apprise API is a self-hosted server that lets any tool send notifications with one HTTP request. Save URLs under a key, use the web UI or set reminders."
+title: Apprise Server
+description: "Apprise Server is a self-hosted notification hub. Keep every notification URL in one private place and let any tool send through it over HTTP."
 sidebar:
   label: "Introduction"
   order: 1
@@ -208,13 +208,15 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-The **Apprise API** turns Apprise into a service. You run it once, point your systems at it, and they can all send notifications with simple HTTP(S) requests without installing Python, without the CLI, and without knowing anything about the services behind it.
+**Apprise Server** (formerly Apprise API) is a self-hosted notification hub. Keep every notification URL in one private place, on a server you run, and let all your tools send through it.
+
+Anything that can make an HTTP request can notify through it: Home Assistant, cron jobs, CI pipelines, monitoring tools, and shell scripts. They do not need Python or the Apprise CLI, and they never see the credentials of the services behind it.
 
 It is the middle box in the picture below: everything on the left hands it a message, and it takes care of delivering to everything on the right.
 
 <AppriseOverview
-  highlight="api"
-  alt="Sources on the left send to the Apprise API in the middle, which delivers to notification services on the right."
+  highlight="server"
+  alt="Sources on the left send to Apprise Server in the middle, which delivers to notification services on the right."
 />
 
 ## Use Cases
@@ -224,12 +226,14 @@ It is the middle box in the picture below: everything on the left hands it a mes
 - **Or store nothing at all.** Send the destination URLs with each request instead, which suits short-lived containers and sidecars. One server does both.
 - **No Python required.** Anything that can make an HTTP request can send a notification, including tools and appliances that have no scripting at all.
 - **A web interface included.** Manage saved configurations and send test notifications from your browser. It follows your browser language, and you can turn it off with `APPRISE_API_ONLY=yes`.
+- **Logins when you need them.** Turn on [authentication](/server/deployment/#authentication-and-access-control) to give each Config ID its own login, with an administrator who can manage them all.
+- **Values filled in at send time.** Saved URLs can hold `${NAME}` markers that each request [fills in](/server/usage/#supplying-template-values).
 - **Send later, or on a schedule.** Save a [reminder](/server/endpoints/#reminders) and the server sends it once, on a repeating schedule, or on a public holiday. Nothing else has to stay running to send it.
 - **Runs anywhere.** A small container that is at home under Docker, Docker Compose, or Kubernetes.
 
 ## Optional Web Interface
 
-Everything above works through plain HTTP requests, and that is what most people use the server for. If you would rather click than script, the server also includes a web interface at `http://localhost:8000` where you can save your URLs, check what loaded, and send a test. Running the API only? Turn it off with `APPRISE_API_ONLY=yes`.
+Everything above works through plain HTTP requests, and that is what most people use the server for. If you would rather click than script, the server also includes a web interface at `http://localhost:8000` where you can save your URLs, check what loaded, and send a test. Only need the API? Turn it off with `APPRISE_API_ONLY=yes`.
 
 <Tabs>
 <TabItem label="Configure">
@@ -292,8 +296,8 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
       </div>
     </div>
     <p>
-      Apprise Mobile is the official companion app for the server you already
-      run. Scan the QR code in the web interface to connect, then:
+      Apprise Mobile is the official companion app for your Apprise Server. Scan
+      the QR code in the web interface to connect, then:
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
@@ -339,7 +343,7 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
 
 ## Next Steps
 
-- **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your Apprise API instance.
+- **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your Apprise Server.
 - **[Address Destinations](/server/usage/):** Use a saved configuration key, provide notification URLs with each request, or combine the two approaches.
 - **[Send Your First Notification](/server/endpoints/):** Pick the endpoint that fits your application and make a standard HTTP request.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

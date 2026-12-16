@@ -1,14 +1,13 @@
 ---
 title: Déploiement
-description: Comment déployer et exploiter l'API Apprise avec des conteneurs, Docker Compose ou Kubernetes.
+description: Comment déployer et exploiter Apprise Server avec des conteneurs, Docker Compose ou Kubernetes.
 sidebar:
   order: 2
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-L'**API Apprise** est conçue pour fonctionner comme un service conteneurisé.  
-Cette page explique **comment la déployer et l'exploiter**, pas comment utiliser les endpoints de l'API.
+**Apprise Server** est conçu pour fonctionner comme un service conteneurisé. Cette page explique **comment le déployer et l'exploiter**, pas comment utiliser les endpoints de son API.
 
 Si vous cherchez à :
 
@@ -18,7 +17,7 @@ Si vous cherchez à :
 
 ## Démarrage Rapide
 
-Choisissez ci-dessous une méthode de déploiement pour démarrer rapidement l'API Apprise.
+Choisissez ci-dessous une méthode de déploiement pour démarrer rapidement votre Apprise Server.
 
 Les exemples auto-hébergés publient normalement le port `8000` afin que les appareils de confiance de votre réseau domestique ou interne puissent se connecter sans proxy supplémentaire. Ils utilisent le mode normal. Ne les exposez pas directement à Internet. Utilisez l'onglet **Déploiement derrière un proxy** pour un serveur public avec HTTPS, authentification, routage strict et port de conteneur limité à l'adresse locale.
 
@@ -630,7 +629,7 @@ spec:
 </TabItem>
 
 <TabItem label="Durci (Rootless + Lecture Seule)">
-Pour une configuration davantage orientée sécurité, vous pouvez exécuter l'API Apprise comme utilisateur non-root avec un système de fichiers racine en lecture seule et des volumes éphémères explicites.
+Pour une configuration davantage orientée sécurité, vous pouvez exécuter Apprise Server comme utilisateur non-root avec un système de fichiers racine en lecture seule et des volumes éphémères explicites.
 
 L'exemple suivant suppose que vous avez déjà créé des persistent volume claims pour `/config`, `/plugin` et `/attach`.
 
@@ -807,7 +806,7 @@ spec:
 </TabItem>
 <TabItem label="Sans conteneur">
 
-Suivez ces instructions pour exécuter l'API Apprise directement sur un hôte, sans Docker. Chaque installation utilise un environnement virtuel Python, le gestionnaire de services du système d'exploitation et Nginx. Dans ces exemples, Gunicorn n'écoute que sur l'adresse locale et Nginx expose le service en HTTP simple sur un réseau local ou de confiance. Pour une installation accessible depuis Internet, ajoutez HTTPS et l'authentification comme décrit dans **Déploiement derrière un proxy**.
+Suivez ces instructions pour exécuter Apprise Server directement sur un hôte, sans Docker. Chaque installation utilise un environnement virtuel Python, le gestionnaire de services du système d'exploitation et Nginx. Dans ces exemples, Gunicorn n'écoute que sur l'adresse locale et Nginx expose le service en HTTP simple sur un réseau local ou de confiance. Pour une installation accessible depuis Internet, ajoutez HTTPS et l'authentification comme décrit dans **Déploiement derrière un proxy**.
 
   <Tabs>
 <TabItem label="Ubuntu 24.04">
@@ -819,7 +818,7 @@ sudo apt update
 sudo apt install -y python3 python3-pip python3-venv git nginx
 ```
 
-**Clonez l'API Apprise et installez ses dépendances Python :**
+**Clonez Apprise Server et installez ses dépendances Python :**
 
 ```bash
 cd /opt
@@ -938,7 +937,7 @@ sudo nginx -t
 sudo systemctl enable --now nginx
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). L'API Apprise devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
 
 **Journaux et fichiers**
 
@@ -975,7 +974,7 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
 
-**Clonez l'API Apprise et installez ses dépendances Python :**
+**Clonez Apprise Server et installez ses dépendances Python :**
 
 ```bash
 cd /opt
@@ -1105,7 +1104,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). L'API Apprise devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
 
 **Journaux et fichiers**
 
@@ -1139,7 +1138,7 @@ sudo pkg install -y "py${python_version}-virtualenv"
 
 Sous FreeBSD, Python est compilé sans `ensurepip`. Le paquet `virtualenv` correspondant à la version de Python est donc nécessaire pour créer un environnement qui contient Pip. Rust et `pkgconf` permettent à Pip de compiler des dépendances telles que `cryptography`, pour lesquelles aucun paquet binaire Python n'est nécessairement disponible sous FreeBSD.
 
-**Clonez l'API Apprise et installez ses dépendances Python :**
+**Clonez Apprise Server et installez ses dépendances Python :**
 
 ```bash
 cd /usr/local
@@ -1264,7 +1263,7 @@ sudo nginx -t
 sudo service nginx start
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). L'API Apprise devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
 
 **Journaux et fichiers**
 
@@ -1297,7 +1296,7 @@ http://localhost:8000/
 
 ## Stockage Persistant
 
-L'API Apprise prend en charge le stockage persistant pour :
+Apprise Server prend en charge le stockage persistant pour :
 
 - les configurations enregistrées ;
 - les métadonnées d'authentification mises en cache ;
@@ -1336,7 +1335,7 @@ Les modes globaux sont toujours prioritaires. Même un administrateur ne peut pa
 
 ## Déploiements Durcis
 
-L'API Apprise permet également de durcir les processus et le système de fichiers. Ces mesures protègent le conteneur, mais n'ajoutent ni HTTPS, ni authentification, ni routage strict. Pour un serveur public ou multi-tenant, combinez-les avec le **Déploiement derrière un proxy** présenté ci-dessus.
+Apprise Server permet également de durcir les processus et le système de fichiers. Ces mesures protègent le conteneur, mais n'ajoutent ni HTTPS, ni authentification, ni routage strict. Pour un serveur public ou multi-tenant, combinez-les avec le **Déploiement derrière un proxy** présenté ci-dessus.
 
 Exemple de configuration conteneur durci :
 
@@ -1388,7 +1387,7 @@ Si vous déployez dans Kubernetes, consultez **Démarrage Rapide -> Kubernetes -
 
 ## Vérifications d'État
 
-L'API Apprise expose un endpoint de santé :
+Apprise Server expose un endpoint de santé :
 
 ```text
 GET /status
@@ -1411,7 +1410,7 @@ Cet endpoint convient pour :
 
 ## Reverse Proxies et Chemins de Base
 
-Si l'API Apprise est hébergée derrière un proxy inverse ou servie sous un sous-chemin, définissez `APPRISE_BASE_URL` en conséquence.
+Si votre Apprise Server est hébergé derrière un proxy inverse ou servi sous un sous-chemin, définissez `APPRISE_BASE_URL` en conséquence.
 
 Pour un exemple complet de proxy HTTPS avec un accès au conteneur limité à l'adresse locale, consultez **Démarrage Rapide -> Docker + Nginx externe** ci-dessus.
 
@@ -1429,7 +1428,7 @@ Cela garantit :
 
 ## Authentification et Contrôle d'Accès
 
-L'API Apprise ne requiert aucune authentification par défaut. Définissez `APPRISE_AUTH_REQUIRED=yes` pour protéger ses points de terminaison avec HTTP Basic. Seuls les ID de configuration rendus publics peuvent la contourner, uniquement pour les notifications avec tag.
+Apprise Server ne requiert aucune authentification par défaut. Définissez `APPRISE_AUTH_REQUIRED=yes` pour protéger ses points de terminaison avec HTTP Basic. Seuls les ID de configuration rendus publics peuvent la contourner, uniquement pour les notifications avec tag.
 
 | Mode                     | Paramètres                                          | Résultat                                                                                                                                                                      |
 | :----------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1486,9 +1485,9 @@ Les anciens verrous sans configuration sont supprimés après `APPRISE_AUTH_PRUN
 
 ### Vérification de l'Origine du Navigateur
 
-Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. L'API Apprise vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
+Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. Apprise Server vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
 
-L'API Apprise n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
+Apprise Server n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
 
 Pour un site HTTPS derrière un proxy inverse, définissez `APPRISE_TRUSTED_ORIGINS` avec l'adresse publique complète, par exemple `https://apprise.example.com`. Séparez plusieurs adresses par des virgules.
 
@@ -1580,5 +1579,5 @@ N'activez ce réglage que si toutes les personnes qui peuvent joindre le serveur
 
 - **[Ciblez les Destinations](../usage/) :** enregistrez des clés de configuration via l'interface web ou fournissez les URL de notification avec chaque requête.
 - **[Envoyez des Notifications](../endpoints/) :** utilisez `/notify` ou `/notify/{KEY}` depuis n'importe quel client HTTP.
-- **[Connectez d'Autres Systèmes](../integrations/) :** intégrez des applications et des outils d'automatisation à l'API Apprise.
+- **[Connectez d'Autres Systèmes](../integrations/) :** intégrez des applications et des outils d'automatisation à l'API d'Apprise Server.
 - **[Sécurisez le Serveur](../security/) :** renforcez votre instance avec la liste de contrôle de sécurité.
