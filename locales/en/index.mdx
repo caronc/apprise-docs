@@ -106,8 +106,9 @@ import "~/styles/landing.css";
       <Code
         lang="bash"
         title="Start it with Docker"
-        code={`docker run -d --name apprise -p 8000:8000 \\
-  -v ./config:/config -e APPRISE_STATEFUL_MODE=simple \\
+        code={`docker run -d --name apprise \\
+  -p 8000:8000 -v ./config:/config \\
+  -e APPRISE_STATEFUL_MODE=simple \\
   caronc/apprise:latest`}
       />
       <div class="apprise-server-actions">
