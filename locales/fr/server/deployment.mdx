@@ -422,7 +422,7 @@ metadata:
   namespace: apprise
 data:
   location-override.conf: |
-    auth_basic            "Apprise API Restricted Area";
+    auth_basic            "Apprise Server Restricted Area";
     auth_basic_user_file  /etc/nginx/.htpasswd;
 ---
 apiVersion: v1
@@ -834,7 +834,7 @@ sudo install -d -o www-data -g www-data \
 
 ```ini
 [Unit]
-Description=Apprise API Service
+Description=Apprise Server Service
 After=network.target
 
 [Service]
@@ -872,7 +872,7 @@ sudo systemctl enable --now apprise
 
 ```ini
 [Unit]
-Description=Apprise API Reminder Scheduler
+Description=Apprise Server Reminder Scheduler
 After=network.target
 
 [Service]
@@ -990,7 +990,7 @@ sudo install -d -o nginx -g nginx \
 
 ```ini
 [Unit]
-Description=Apprise API Service
+Description=Apprise Server Service
 After=network.target
 
 [Service]
@@ -1028,7 +1028,7 @@ sudo systemctl enable --now apprise
 
 ```ini
 [Unit]
-Description=Apprise API Reminder Scheduler
+Description=Apprise Server Reminder Scheduler
 After=network.target
 
 [Service]

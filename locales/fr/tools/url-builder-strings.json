@@ -74,7 +74,7 @@
   "formBrokeStartOver": "Recommencer",
   "configButton": "Afficher comme fichier de configuration",
   "configTitle": "Fichier de Configuration",
-  "configIntro": "Collez ceci dans un nouveau fichier pour charger votre URL depuis un fichier de configuration. Il fonctionne avec la CLI Apprise et l'API Apprise.",
+  "configIntro": "Collez ceci dans un nouveau fichier pour charger votre URL depuis un fichier de configuration. Il fonctionne avec la CLI Apprise et Apprise Server.",
   "configFormatLabel": "Format de configuration",
   "configTabYaml": "YAML",
   "configTabText": "TEXT",

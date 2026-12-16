@@ -145,7 +145,7 @@ curl -X POST http://localhost:8000/notify/team-alerts/\
 If you're using Apprise already, consider using your [Apprise Server](../../services/apprise_api/) to simplify stateful queries:
 
 ```bash
-# --config= allows you to source an upstream Apprise API for your
+# --config= allows you to source an upstream Apprise Server for your
 # configuration.
 apprise --config=http://localhost:8000/cfg/team-alerts/ \
   --tag=outage \

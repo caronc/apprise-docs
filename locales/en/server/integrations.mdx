@@ -387,7 +387,7 @@ asyncio.run(apprise_notify_with_attachment(
 <TabItem value="sl-ts" label="TypeScript">
 
 ```ts
-// Stateless Apprise API call using fetch (TypeScript)
+// Stateless Apprise Server call using fetch (TypeScript)
 const scheme = "http";
 const host = "localhost";
 const port = 8000;
@@ -411,7 +411,7 @@ await fetch(url, {
 <TabItem value="sl-js" label="JavaScript">
 
 ```js
-// Stateless Apprise API call using fetch (Vanilla JS)
+// Stateless Apprise Server call using fetch (Vanilla JS)
 const scheme = "http";
 const host = "localhost";
 const port = 8000;
@@ -432,7 +432,7 @@ fetch(`${scheme}://${host}:${port}/notify`, {
 
 ```php
 <?php
-// Stateless Apprise API call using PHP cURL
+// Stateless Apprise Server call using PHP cURL
 
 $payload = json_encode([
     "urls" => [
@@ -977,7 +977,7 @@ export async function appriseNotifyJson(
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Apprise API failed: ${res.status} ${text}`);
+    throw new Error(`Apprise Server failed: ${res.status} ${text}`);
   }
 }
 
@@ -1006,7 +1006,7 @@ export async function appriseNotifyWithAttachment(
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Apprise API failed: ${res.status} ${text}`);
+    throw new Error(`Apprise Server failed: ${res.status} ${text}`);
   }
 }
 
@@ -1048,7 +1048,7 @@ async function appriseNotify(url, payload) {
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Apprise API failed: ${res.status} ${text}`);
+    throw new Error(`Apprise Server failed: ${res.status} ${text}`);
   }
 }
 
@@ -1108,13 +1108,13 @@ function apprise_notify_json(string $url, array $payload): void {
     if ($resp === false) {
         $err = curl_error($ch);
         curl_close($ch);
-        throw new RuntimeException('Apprise API request failed: ' . $err);
+        throw new RuntimeException('Apprise Server request failed: ' . $err);
     }
 
     curl_close($ch);
 
     if ($code < 200 || $code >= 300) {
-        throw new RuntimeException(sprintf('Apprise API failed: %d %s', $code, trim((string)$resp)));
+        throw new RuntimeException(sprintf('Apprise Server failed: %d %s', $code, trim((string)$resp)));
     }
 }
 
@@ -1145,13 +1145,13 @@ function apprise_notify_with_attachment(string $url, string $body, string $file_
     if ($resp === false) {
         $err = curl_error($ch);
         curl_close($ch);
-        throw new RuntimeException('Apprise API request failed: ' . $err);
+        throw new RuntimeException('Apprise Server request failed: ' . $err);
     }
 
     curl_close($ch);
 
     if ($code < 200 || $code >= 300) {
-        throw new RuntimeException(sprintf('Apprise API failed: %d %s', $code, trim((string)$resp)));
+        throw new RuntimeException(sprintf('Apprise Server failed: %d %s', $code, trim((string)$resp)));
     }
 }
 
@@ -1230,7 +1230,7 @@ func notifyJSON(endpoint string, payload NotifyPayload) error {
 
   if res.StatusCode < 200 || res.StatusCode >= 300 {
     body, _ := io.ReadAll(res.Body)
-    return fmt.Errorf("apprise api failed: %d %s", res.StatusCode, strings.TrimSpace(string(body)))
+    return fmt.Errorf("apprise server failed: %d %s", res.StatusCode, strings.TrimSpace(string(body)))
   }
 
   return nil
@@ -1289,7 +1289,7 @@ func notifyWithAttachment(endpoint string, payload NotifyPayload, filePath strin
 
   if res.StatusCode < 200 || res.StatusCode >= 300 {
     body, _ := io.ReadAll(res.Body)
-    return fmt.Errorf("apprise api failed: %d %s", res.StatusCode, strings.TrimSpace(string(body)))
+    return fmt.Errorf("apprise server failed: %d %s", res.StatusCode, strings.TrimSpace(string(body)))
   }
 
   return nil
@@ -1515,7 +1515,7 @@ async fn notify_json(endpoint: &str, payload: NotifyPayload<'_>) -> Result<(), r
 
   if !res.status().is_success() {
     let text = res.text().await.unwrap_or_default();
-    panic!("Apprise API failed: {} {}", res.status(), text);
+    panic!("Apprise Server failed: {} {}", res.status(), text);
   }
 
   Ok(())
@@ -1535,7 +1535,7 @@ async fn notify_with_attachment(endpoint: &str, body: &str, file_path: &str) -> 
 
   if !res.status().is_success() {
     let text = res.text().await.unwrap_or_default();
-    panic!("Apprise API failed: {} {}", res.status(), text);
+    panic!("Apprise Server failed: {} {}", res.status(), text);
   }
 
   Ok(())

@@ -74,7 +74,7 @@
   "formBrokeStartOver": "Start over",
   "configButton": "Show as a configuration file",
   "configTitle": "Configuration File",
-  "configIntro": "Paste this into a new file to load your URL from a configuration file. It works with both the Apprise CLI and the Apprise API.",
+  "configIntro": "Paste this into a new file to load your URL from a configuration file. It works with both the Apprise CLI and Apprise Server.",
   "configFormatLabel": "Configuration format",
   "configTabYaml": "YAML",
   "configTabText": "TEXT",

@@ -474,7 +474,7 @@ Pour trouver le répertoire d'espace de noms associé à une URL donnée, utilis
 apprise storage list "mailtos://user:pass@example.com"
 ```
 
-La colonne uid dans la sortie (ex. `2a3f8b1c`) est le hash d'espace de noms à 8 caractères de cette URL, le même identifiant affiché dans l'onglet de révision d'Apprise-API. Le répertoire de cache complet est `{storage-path}/2a3f8b1c/`. Copiez votre fichier de clé dans ce répertoire avec un nom correspondant, par exemple `user@example.com-pub.asc` pour une clé publique ou `user-prv.asc` pour une clé privée, et Apprise la trouvera sans paramètre `pgppub=` ni `pgpprv=`.
+La colonne uid dans la sortie (ex. `2a3f8b1c`) est le hash d'espace de noms à 8 caractères de cette URL, le même identifiant affiché dans l'onglet de révision d'Apprise Server. Le répertoire de cache complet est `{storage-path}/2a3f8b1c/`. Copiez votre fichier de clé dans ce répertoire avec un nom correspondant, par exemple `user@example.com-pub.asc` pour une clé publique ou `user-prv.asc` pour une clé privée, et Apprise la trouvera sans paramètre `pgppub=` ni `pgpprv=`.
 
 #### Clés par Destinataire (Destinataires Multiples)
 
