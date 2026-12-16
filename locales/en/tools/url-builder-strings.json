@@ -64,7 +64,7 @@
   "copied": "Copied!",
   "showUrl": "Show URL",
   "hideUrl": "Hide URL",
-  "serverHint": "Keep this URL in your own Apprise Server, and every app and script on your network can notify through it.",
+  "serverHint": "Keep this URL in your own Apprise Server: every app and script on your network can notify through it, and it can send this as a scheduled reminder.",
   "serverHintLink": "See how",
   "selectServiceToBegin": "Select a service above to begin",
   "metadataLoading": "Loading the list of services...",

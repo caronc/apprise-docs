@@ -64,7 +64,7 @@
   "copied": "Copié !",
   "showUrl": "Afficher l'URL",
   "hideUrl": "Masquer l'URL",
-  "serverHint": "Gardez cette URL dans votre propre Apprise Server : toutes les applications et scripts de votre réseau peuvent alors notifier à travers lui.",
+  "serverHint": "Gardez cette URL dans votre propre Apprise Server : toutes les applications et scripts de votre réseau peuvent notifier à travers lui, et il peut l'utiliser pour vos rappels planifiés.",
   "serverHintLink": "Découvrir comment",
   "selectServiceToBegin": "Sélectionnez un service ci-dessus pour commencer",
   "metadataLoading": "Chargement de la liste des services...",

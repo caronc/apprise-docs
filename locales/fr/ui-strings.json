@@ -51,7 +51,7 @@
     "default_body_format": "Par défaut",
     "default_limit_name": "Corps",
     "build_url": "Créer votre URL Apprise",
-    "server_hint": "Gardez cette URL dans votre propre Apprise Server et notifiez par tag depuis n'importe quel appareil de votre réseau.",
+    "server_hint": "Gardez cette URL dans votre propre Apprise Server pour notifier par tag depuis n'importe quel appareil de votre réseau, ou pour lui envoyer des rappels planifiés.",
     "sponsor_badge": "Ce prestataire soutient fièrement le développement open source d'Apprise."
   },
   "tables": {
