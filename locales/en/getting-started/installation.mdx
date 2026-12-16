@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: "Install Apprise with pip or uv on Windows, macOS and Linux, from EPEL on RedHat-based systems, or run the CLI and API server with Docker."
+description: "Install Apprise with pip or uv on Windows, macOS and Linux, from EPEL on RedHat-based systems, or run the CLI and Apprise Server with Docker."
 sidebar:
   order: 2
 ---
@@ -77,7 +77,7 @@ sudo dnf install apprise
 
 <TabItem label="Docker">
 
-Apprise is available as a lightweight Docker image. This is ideal if you want to run the Apprise API or keep the CLI isolated from your host system.
+Apprise is available as a lightweight Docker image. This is ideal if you want to run Apprise Server or keep the CLI isolated from your host system.
 
 ### Pull the Image
 
@@ -96,9 +96,9 @@ docker run --rm -it caronc/apprise \
     "discord://webhook_id/webhook_token"
 ```
 
-### Run the API Server
+### Run Apprise Server
 
-Or install the Graphical User Interface API version (Apprise API) from [here](https://github.com/caronc/apprise-api) to centralize your configuration and notifications through a manageable webpage.
+Or install [Apprise Server](https://github.com/caronc/apprise-api) to keep your configuration in one place and send notifications from a web interface or over HTTP.
 
 ```bash
 # /config    is used for a spot to write all of the configuration files
@@ -136,13 +136,13 @@ docker run --name apprise \
    -d caronc/apprise:latest
 ```
 
-You can visit your new self hosted instance of the Apprise API at: [http://docker-host:8000](http://docker-host:8000)
+You can visit your new self-hosted Apprise Server at: [http://docker-host:8000](http://docker-host:8000)
 
 </TabItem>
 
 <TabItem label="Docker Compose">
 
-You can set up the Apprise API via Docker Compose. See [Deployment](/server/deployment/) for full instructions.
+You can set up Apprise Server with Docker Compose. See [Deployment](/server/deployment/) for full instructions.
 
 </TabItem>
 </Tabs>

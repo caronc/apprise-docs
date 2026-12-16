@@ -43,8 +43,7 @@ class NotifyFooBar(NotifyBase):
 `attach` is either:
 
 - `None` or an empty list when no attachments were provided
-- A list of `AttachBase` objects (for example: `AttachFile`, `AttachHTTP`,
-  `AttachMemory`)
+- A list of `AttachBase` objects (for example: `AttachFile`, `AttachHTTP`, `AttachMemory`)
 
 A quick rule of thumb:
 
@@ -52,7 +51,7 @@ A quick rule of thumb:
 - `a.path` triggers a download or validation step when needed.
 - `len(a)` returns the attachment size in bytes, when known.
 
-### `send()` May Be Called More Than Once
+### `send()` May Be Called More than Once
 
 A long message may be split across several `send()` calls. Apprise includes `attach` in only one of those calls, so `if attach:` prevents the same files from being sent with every piece.
 
@@ -221,7 +220,7 @@ The asset's `service_timeout` (60 seconds by default) also limits the download, 
 - A file still arriving after that is stopped and the download fails, even when the server sends data a little at a time.
 - `0` turns this off, and a download can take as long as it needs.
 
-This also covers a server, or a proxy, that sends its response headers a byte at a time. It does not fully apply to an application that passes its own `requests.Session` (Apprise's `HTTPPolicySession`, used by Apprise API, is fully covered). There, the time is only checked between pieces of the file, so a server that trickles its headers or data can take longer.
+This also covers a server, or a proxy, that sends its response headers a byte at a time. It does not fully apply to an application that passes its own `requests.Session` (Apprise's `HTTPPolicySession`, used by Apprise Server, is fully covered). There, the time is only checked between pieces of the file, so a server that trickles its headers or data can take longer.
 
 ### Caching
 

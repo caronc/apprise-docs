@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "What Apprise is and how it works: describe each destination as a URL, hand it a message, and it delivers to every one from the CLI, Python or the API."
+description: "What Apprise is and how it works: describe each destination as a URL, hand it a message, and it delivers to every one from the CLI, Python or Apprise Server."
 sidebar:
   label: What is Apprise?
   order: 1
@@ -153,13 +153,13 @@ Switching services later means changing the URL, not your code or your scripts. 
 
 ## How Apprise Fits Together
 
-<AppriseOverview alt="Sources on the left send through the Apprise API or core library in the middle, which deliver to notification services on the right." />
+<AppriseOverview alt="Sources on the left send through Apprise Server or the core library in the middle, which deliver to notification services on the right." />
 
 - **Something needs to send a message.** A script, a webhook, the command line, the mobile app, or software that already speaks Apprise.
-- **Apprise handles the delivery.** You either import the Python library into your own code, or run the API server as a shared gateway that anything can post to.
+- **Apprise handles the delivery.** You either import the Python library into your own code, or run Apprise Server as a shared gateway that anything can post to.
 - **The message goes out.** A single request can reach one destination or every destination you have configured, in parallel.
 
-Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, in the API server, or on your phone.
+Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, on your Apprise Server, or on your phone.
 
 ## What It Looks Like
 
@@ -196,10 +196,10 @@ Both send the same notification. Point them at a different service and only the 
 
 ## Where to Start
 
-| If you want to...                                    | Use...                                                          |
-| ---------------------------------------------------- | --------------------------------------------------------------- |
-| Notify from cron jobs, scripts or CI                 | [The CLI](/cli/)                                                |
-| Send notifications from your own application         | [The Python Library](/library/)                                 |
-| Give many systems one shared notification gateway    | [The API Server](/server/), stateless or with saved configurations |
-| Send from your phone against your self-hosted server | [Apprise Mobile](/mobile/)                                      |
-| Send a notification later, or on a schedule          | [Reminders](/server/endpoints/#reminders) on the API Server        |
+| If you want to...                                    | Use...                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| Notify from cron jobs, scripts or CI                 | [The CLI](/cli/)                                                   |
+| Send notifications from your own application         | [The Python Library](/library/)                                    |
+| Give many systems one shared notification gateway    | [Apprise Server](/server/), stateless or with saved configurations |
+| Send from your phone against your self-hosted server | [Apprise Mobile](/mobile/)                                         |
+| Send a notification later, or on a schedule          | [Reminders](/server/endpoints/#reminders) on Apprise Server        |

@@ -137,9 +137,9 @@ chmod 0600 ~/apprise.yaml
 ```
 
 </TabItem>
-<TabItem label="Apprise API">
+<TabItem label="Apprise Server">
 
-Gardez vos URL dans [Apprise API](/server/) et chargez-les avec `include` :
+Gardez vos URL dans [Apprise Server](/server/) et chargez-les avec `include` :
 
 ```bash
 cat > ~/apprise.yaml <<'EOF'
@@ -149,15 +149,15 @@ EOF
 chmod 0600 ~/apprise.yaml
 ```
 
-- `user` est la clé sous laquelle votre configuration est enregistrée dans Apprise API.
+- `user` est la clé sous laquelle votre configuration est enregistrée sur votre Apprise Server.
 - Toute personne qui a ce lien peut lire vos URL. Gardez-le dans ce fichier en `0600`, jamais dans `.forward`.
-- Donnez le même tag (`mail`) aux URL que vous gardez dans Apprise API.
-- Si Apprise API est injoignable, l'e-mail attend et est réessayé plus tard.
+- Donnez le même tag (`mail`) aux URL que vous gardez sur votre Apprise Server.
+- Si votre Apprise Server est injoignable, l'e-mail attend et est réessayé plus tard.
 
 </TabItem>
 </Tabs>
 
-- Le `chmod 0600` est important : le fichier contient vos jetons (ou votre lien Apprise API), vous seul devez pouvoir le lire. Faites de même pour chaque fichier de configuration qu'Apprise utilise.
+- Le `chmod 0600` est important : le fichier contient vos jetons (ou votre lien Apprise Server), vous seul devez pouvoir le lire. Faites de même pour chaque fichier de configuration qu'Apprise utilise.
 
 Envoyez une notification de test :
 
@@ -191,7 +191,7 @@ Chaque utilisateur peut faire de même. Les e-mails de chacun vont à ses propre
 Enregistrez plutôt le fichier sous `~/.apprise.yaml` : Apprise le trouve alors tout seul et vous pouvez retirer `--config` partout sur cette page. C'est l'un des [emplacements par défaut](/cli/usage/#emplacements-de-configuration-par-défaut) où Apprise cherche. Apprise ne charge que le premier qu'il trouve, alors vérifiez qu'aucun autre fichier de cette liste ne se trouve dans votre dossier personnel.
 :::
 
-## Envoyer le Courrier de Root vers Vous
+## Envoyer le Courrier de Root Vers Vous
 
 Envoyez le courrier de root à l'utilisateur avec lequel vous vous connectez, pour qu'il passe par le `.forward` de cet utilisateur. Ajoutez cette ligne au fichier des alias. Si une ligne `root:` existe déjà, modifiez-la au lieu d'en ajouter une seconde.
 
@@ -322,7 +322,7 @@ sudo journalctl -t postfix/local -n 20       # Postfix
 sudo tail -n 20 /var/log/exim4/mainlog       # Exim (Debian)
 ```
 
-- **« You must specify at least one service URL »** : Apprise n'a trouvé aucune configuration. Vérifiez que le fichier se trouve dans votre dossier personnel et vous appartient, et qu'Apprise API (si utilisé) est joignable.
+- **« You must specify at least one service URL »** : Apprise n'a trouvé aucune configuration. Vérifiez que le fichier se trouve dans votre dossier personnel et vous appartient, et que votre Apprise Server (si utilisé) est joignable.
 - **`status=bounced (user unknown)`** : aucune URL ne correspond au tag.
 - **L'e-mail arrive seulement dans votre boîte aux lettres** : vérifiez que `.forward` est en `0644` et vous appartient.
 - **« Permission denied » sur Rocky Linux, AlmaLinux ou Fedora** : rétablissez les étiquettes SELinux avec `sudo restorecon -R /home`.
@@ -338,7 +338,7 @@ sudo tail -n 20 /var/log/exim4/mainlog       # Exim (Debian)
 :::caution
 
 - Gardez chaque fichier de configuration d'Apprise en `0600`. Ils contiennent vos jetons.
-- Les fichiers `.forward` sont lisibles par tous les utilisateurs. N'y mettez aucun secret, et utilisez `include` dans votre fichier de configuration pour Apprise API.
+- Les fichiers `.forward` sont lisibles par tous les utilisateurs. N'y mettez aucun secret, et utilisez `include` dans votre fichier de configuration pour Apprise Server.
 - Toute personne capable d'envoyer un e-mail à une adresse de ce serveur peut vous envoyer une notification. Configuré comme ci-dessus, Postfix n'accepte que le courrier envoyé depuis ce serveur.
 - Ne faites jamais pointer une URL e-mail d'Apprise (`mailto://`) vers une adresse de ce même serveur. Chaque notification arriverait comme un nouveau courrier et lancerait une boucle sans fin.
 - Le courrier système peut contenir des journaux, des noms d'hôtes et d'autres détails sur votre serveur. Il est partagé avec chaque service que vous configurez.

@@ -1,6 +1,6 @@
 ---
 title: Fail2Ban
-description: "Configurez Fail2ban pour envoyer ses alertes de bannissement via Apprise, puis servez-vous de ses filtres et jails pour protéger votre serveur Apprise API."
+description: "Configurez Fail2ban pour envoyer ses alertes de bannissement via Apprise, puis servez-vous de ses filtres et jails pour protéger votre Apprise Server."
 ---
 
 import MyIPAddr from "~/components/MyIPAddr.astro";
@@ -24,7 +24,7 @@ Avant de commencer, assurez-vous que les éléments suivants sont installés :
 
 - Fail2ban
 - Apprise (CLI)
-- API Apprise est facultative (si la configuration est centralisée)
+- Apprise Server est facultatif (si la configuration est centralisée)
 
 Vérifiez que les deux sont disponibles :
 
@@ -127,16 +127,13 @@ action = apprise[config="/etc/fail2ban/apprise.conf", args="--tag fail2ban"]
 ```
 
 :::tip
-Vous pouvez facilement utiliser une instance API Apprise en définissant :
+Vous pouvez aussi charger la configuration depuis votre Apprise Server :
 
 ```ini
 action = apprise[config="http://api.example.ca:8000/cfg/apprise-key", args="--tag fail2ban"]
 ```
 
-Cette forme suppose que l'authentification de l'API Apprise est désactivée. Si
-l'authentification est activée, utilisez une URL de configuration HTTPS avec
-des identifiants adaptés et limitez la lecture du fichier qui la contient au
-compte exécutant Fail2ban.
+Cette forme suppose que l'authentification est désactivée sur votre Apprise Server. Si l'authentification est activée, utilisez une URL de configuration HTTPS avec des identifiants adaptés et limitez la lecture du fichier qui la contient au compte exécutant Fail2ban.
 
 :::
 
@@ -162,11 +159,11 @@ sudo fail2ban-client set sshd banip 203.0.113.10
 
 Vous devriez recevoir une notification Apprise immédiatement.
 
-## Protéger l'API Apprise
+## Protéger Apprise Server
 
-Fail2ban peut également surveiller le journal d'accès nginx placé devant l'API Apprise et bloquer les clients qui échouent plusieurs fois à s'authentifier, ignorent les limites de débit ou testent des routes non prises en charge.
+Fail2ban peut également surveiller le journal d'accès nginx placé devant votre Apprise Server et bloquer les clients qui échouent plusieurs fois à s'authentifier, ignorent les limites de débit ou testent des routes non prises en charge.
 
-L'API Apprise utilise des lignes de journal nginx ordinaires en mode normal comme en mode strict. Le mode strict limite aussi le trafic d'authentification et n'accepte que les routes connues. Il renvoie des états HTTP standards qu'un proxy inverse peut transmettre et journaliser :
+Apprise Server utilise des lignes de journal nginx ordinaires en mode normal comme en mode strict. Le mode strict limite aussi le trafic d'authentification et n'accepte que les routes connues. Il renvoie des états HTTP standards qu'un proxy inverse peut transmettre et journaliser :
 
 - `401` indique que les identifiants sont absents ou incorrects.
 - `404` indique que la route n'existe pas.

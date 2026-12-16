@@ -1,6 +1,6 @@
 ---
 title: "Rappels"
-description: "Faites envoyer un message plus tard par votre serveur Apprise API avec Apprise Mobile : une fois, de façon répétée ou lors d'un jour férié."
+description: "Faites envoyer un message plus tard par votre Apprise Server avec Apprise Mobile : une fois, de façon répétée ou lors d'un jour férié."
 sidebar:
   label: "Rappels"
   order: 5
@@ -9,7 +9,7 @@ sidebar:
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import MobileGuideShot from "~/components/MobileGuideShot.astro";
 
-Un rappel est un message que votre serveur Apprise API envoie plus tard : une fois, de façon répétée (chaque jour, un mardi sur deux, le premier de chaque mois) ou lors d'un jour férié, chaque année.
+Un rappel est un message que votre Apprise Server envoie plus tard : une fois, de façon répétée (chaque jour, un mardi sur deux, le premier de chaque mois) ou lors d'un jour férié, chaque année.
 
 - Les rappels sont conservés sur votre serveur : ils partent à l'heure même si votre téléphone est éteint.
 - Pas disponibles ? Consultez [Ce Dont Votre Serveur a Besoin](#ce-dont-votre-serveur-a-besoin).
@@ -248,11 +248,11 @@ Un rappel appartient à un identifiant de configuration : un message adressé à
 
 ## Ce Dont Votre Serveur a Besoin
 
-- Une version d'Apprise API avec les rappels activés (`APPRISE_REMINDER_ENABLED`, activé par défaut) et le mode avec état disponible.
+- Une version d'Apprise Server avec les rappels activés (`APPRISE_REMINDER_ENABLED`, activé par défaut) et le mode avec état disponible.
 - Le planificateur de rappels en marche. S'il est arrêté, les rappels sont enregistrés mais pas envoyés, et l'application vous avertit.
 - Si l'authentification est activée, un identifiant administrateur ou l'identifiant d'une configuration avec l'accès **user**.
 - Chaque identifiant de configuration est vérifié séparément ; celui qui ne peut pas recevoir de rappels est laissé de côté.
-- Consultez [Rappels](/server/endpoints/#rappels) dans la documentation d'Apprise API pour le côté serveur.
+- Consultez [Rappels](/server/endpoints/#rappels) dans la documentation d'Apprise Server pour le côté serveur.
 
 ## Dépannage
 

@@ -61,18 +61,11 @@ apprise -t "Status" -b "Quick check" --service-limit 5 \
 :::
 
 :::caution
-A time limit can stop Apprise from _waiting_ on a service, but it cannot forcibly
-stop a service call that is already running. Python cannot neatly interrupt a
-network request that is stuck halfway through.
+A time limit can stop Apprise from _waiting_ on a service, but it cannot forcibly stop a service call that is already running. Python cannot neatly interrupt a network request that is stuck halfway through.
 
-With the CLI, if the overall result is `TIMEOUT`, Apprise waits about 5 extra
-seconds to let the abandoned call finish on its own. If it is still running, the
-command exits anyway by stopping the process. In practice, a CLI command usually
-finishes within about `--limit`/`--service-limit` + 5 seconds. That is useful for
-cron jobs or automations that must not hang forever.
+With the CLI, if the overall result is `TIMEOUT`, Apprise waits about 5 extra seconds to let the abandoned call finish on its own. If it is still running, the command exits anyway by stopping the process. In practice, a CLI command usually finishes within about `--limit`/`--service-limit` + 5 seconds. That is useful for cron jobs or automations that must not hang forever.
 
-This guarantee is specific to the CLI. A Python app using Apprise as a library
-cannot stop its whole process just to halt one notification.
+This guarantee is specific to the CLI. A Python app using Apprise as a library cannot stop its whole process just to halt one notification.
 :::
 
 ### Attachments
@@ -155,9 +148,7 @@ apprise --config apprise.yml \
   --body "Backup complete"
 ```
 
-Only names declared under `template:` are replaced. See
-[Template Variables](../getting-started/template/) for defaults, environment
-values, placement rules, and more examples.
+Only names declared under `template:` are replaced. See [Template Variables](../getting-started/template/) for defaults, environment values, placement rules, and more examples.
 
 ## Environment Variables
 
@@ -408,11 +399,11 @@ apprise \
   "discord://..."
 ```
 
-## Using Apprise API
+## Using Apprise Server
 
-If you are running a self-hosted [Apprise API](/server/) instance, you can use the CLI to trigger it using the `apprise://` schema. This allows you to centralize your configuration on the server and keep your local clients simple.
+If you are running a self-hosted [Apprise Server](/server/), you can use the CLI to trigger it using the `apprise://` schema. This allows you to centralize your configuration on the server and keep your local clients simple.
 
-The plugin uses version 2 by default. It sends the configuration key in `X-Apprise-Config-ID`, keeping it out of the HTTP request path. Add `?v=1` when connecting to an older Apprise API server that requires `/notify/{KEY}`.
+The plugin uses version 2 by default. It sends the configuration key in `X-Apprise-Config-ID`, keeping it out of the HTTP request path. Add `?v=1` when connecting to an older Apprise Server that requires `/notify/{KEY}`.
 
 ### Syntax
 
@@ -498,8 +489,7 @@ Persistent storage writes to the following location by default, unless `APPRISE_
 
 - `~/.local/share/apprise/cache`
 
-Apprise can cache certain lookups and authentication details on disk to reduce
-repeated API calls. This is enabled by default for the CLI (mode `auto`).
+Apprise can cache certain lookups and authentication details on disk to reduce repeated API calls. This is enabled by default for the CLI (mode `auto`).
 
 To interact with storage, use the `storage` subcommand:
 
@@ -507,8 +497,7 @@ To interact with storage, use the `storage` subcommand:
 apprise storage
 ```
 
-For the full explanation (UIDs, cache locations, screenshots, and cleanup workflows),
-see [Persistent Storage](/cli/persistent-storage/).
+For the full explanation (UIDs, cache locations, screenshots, and cleanup workflows), see [Persistent Storage](/cli/persistent-storage/).
 
 ## Exit Status
 

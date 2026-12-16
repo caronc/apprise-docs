@@ -9,14 +9,14 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Configuration keeps your notification services, tags, and groups in one file. It also keeps credentials out of your shell history.
 
-Apprise configuration is **portable**. The same configuration file can be used by the CLI, the API server, and the Python library without modification.
+Apprise configuration is **portable**. The same configuration file can be used by the CLI, Apprise Server, and the Python library without modification.
 
 Consider using configuration files when:
 
 - You want to reuse the same notification setup across scripts or systems
 - You want to keep credentials out of your shell history
 - You want to group services or simplify references to your Apprise URLs with tags
-- You want the same configuration to work with the CLI, API, and Python library
+- You want the same configuration to work with the CLI, Apprise Server, and Python library
 
 If you only need a one-off notification, inline URLs are sufficient. For anything beyond that, configuration files are recommended.
 
@@ -110,7 +110,7 @@ include https://my-config-server.com/get/my-key/
 ```
 
 :::note
-The Apprise API Server will not `include` files identified as being stored local to the server for security reasons.
+Apprise Server will not `include` files identified as being stored local to the server for security reasons.
 :::
 
 </TabItem>
@@ -505,7 +505,7 @@ include:
 ```
 
 :::note
-You cannot configure Apprise API to include local files.
+You cannot configure Apprise Server to include local files.
 :::
 
 ### Template Variables
@@ -521,10 +521,7 @@ urls:
       - to: ${RECIPIENT}
 ```
 
-Only names declared under `template:` are replaced. Templates cannot set
-`tag:`, `tags:`, or the service name before `://`. See
-[Template Variables](./template/) for rules and CLI, API, and environment
-examples.
+Only names declared under `template:` are replaced. Templates cannot set `tag:`, `tags:`, or the service name before `://`. See [Template Variables](./template/) for rules and CLI, API, and environment examples.
 
 </TabItem>
 </Tabs>
@@ -674,5 +671,5 @@ If you are hosting your configuration on a private web server, Apprise detects t
 | **TEXT** | `text/plain`                      | `http://...?format=text` |
 
 :::note
-If you're using a hosting of the Apprise API, your `include` URLs look like: `http://apprise-host/get/<key>`
+If you host your configuration on an Apprise Server, your `include` URLs look like: `http://apprise-host/get/<key>`
 :::

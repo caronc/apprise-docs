@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: "Installez Apprise avec pip ou uv sous Windows, macOS et Linux, depuis EPEL sur les systèmes de type RedHat, ou lancez la CLI et le serveur API avec Docker."
+description: "Installez Apprise avec pip ou uv sous Windows, macOS et Linux, depuis EPEL sur les systèmes de type RedHat, ou lancez la CLI et Apprise Server avec Docker."
 sidebar:
   order: 2
 ---
@@ -77,7 +77,7 @@ sudo dnf install apprise
 
 <TabItem label="Docker">
 
-Apprise est disponible sous la forme d'une image Docker légère. C'est idéal si vous voulez exécuter l'API Apprise ou isoler le CLI de votre système hôte.
+Apprise est disponible sous la forme d'une image Docker légère. C'est idéal si vous voulez exécuter Apprise Server ou isoler le CLI de votre système hôte.
 
 ### Récupérer l'Image
 
@@ -96,9 +96,9 @@ docker run --rm -it caronc/apprise \
     "discord://webhook_id/webhook_token"
 ```
 
-### Exécuter le Serveur API
+### Exécuter Apprise Server
 
-Vous pouvez aussi installer la version API avec interface graphique (API Apprise) depuis [ce dépôt](https://github.com/caronc/apprise-api) afin de centraliser votre configuration et vos notifications dans une interface web plus pratique.
+Vous pouvez aussi installer [Apprise Server](https://github.com/caronc/apprise-api) pour garder votre configuration en un seul endroit et envoyer des notifications depuis une interface web ou par HTTP.
 
 ```bash
 # /config    sert à stocker tous les fichiers de configuration
@@ -137,13 +137,13 @@ docker run --name apprise \
    -d caronc/apprise:latest
 ```
 
-Vous pouvez accéder à votre nouvelle instance auto-hébergée de l'API Apprise à l'adresse : [http://docker-host:8000](http://docker-host:8000)
+Vous pouvez accéder à votre nouvel Apprise Server auto-hébergé à l'adresse : [http://docker-host:8000](http://docker-host:8000)
 
 </TabItem>
 
 <TabItem label="Docker Compose">
 
-Vous pouvez configurer l'API Apprise via Docker Compose. Consultez [Déploiement](/fr/server/deployment/) pour les instructions complètes.
+Vous pouvez configurer Apprise Server avec Docker Compose. Consultez [Déploiement](/fr/server/deployment/) pour les instructions complètes.
 
 </TabItem>
 </Tabs>

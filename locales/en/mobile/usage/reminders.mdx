@@ -1,6 +1,6 @@
 ---
 title: "Reminders"
-description: "Have your Apprise API server send a message later with Apprise Mobile: once, on a repeat, or on a public holiday."
+description: "Have your Apprise Server send a message later with Apprise Mobile: once, on a repeat, or on a public holiday."
 sidebar:
   label: "Reminders"
   order: 5
@@ -9,7 +9,7 @@ sidebar:
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import MobileGuideShot from "~/components/MobileGuideShot.astro";
 
-A reminder is a message your Apprise API server sends later: once, on a repeat (every day, every second Tuesday, the first of each month), or on a public holiday each year.
+A reminder is a message your Apprise Server sends later: once, on a repeat (every day, every second Tuesday, the first of each month), or on a public holiday each year.
 
 - Reminders live on your server, so they are sent on time even with your phone switched off.
 - Not available? See [What Your Server Needs](#what-your-server-needs).
@@ -248,11 +248,11 @@ A reminder belongs to one Configuration ID, so a message to several saves a remi
 
 ## What Your Server Needs
 
-- An Apprise API version with reminders turned on (`APPRISE_REMINDER_ENABLED`, on by default) and stateful mode available.
+- An Apprise Server version with reminders turned on (`APPRISE_REMINDER_ENABLED`, on by default) and stateful mode available.
 - The reminder scheduler running. If it is stopped, reminders still save but are not sent, and the app warns you.
 - With authentication on, an administrator login or a configuration login with **user** access.
 - Each Configuration ID is checked on its own; one that can't take reminders is left out.
-- See [Reminders](/server/endpoints/#reminders) in the Apprise API documentation for the server side.
+- See [Reminders](/server/endpoints/#reminders) in the Apprise Server documentation for the server side.
 
 ## Troubleshooting
 

@@ -5,9 +5,7 @@ sidebar:
   order: 4.5
 ---
 
-`notify()` et `async_notify()` retournent un objet résultat plutôt qu'un simple
-`True`/`False`. Pour vérifier seulement la réussite ou l'échec, traitez-le comme
-un booléen comme avant.
+`notify()` et `async_notify()` retournent un objet résultat plutôt qu'un simple `True`/`False`. Pour vérifier seulement la réussite ou l'échec, traitez-le comme un booléen comme avant.
 
 ```python
 import apprise
@@ -24,15 +22,10 @@ if result:
     print("Notification envoyée")
 ```
 
-Le reste de cette page montre comment savoir quel service a échoué, pourquoi il a
-échoué, et combien de temps cela a pris.
+Le reste de cette page montre comment savoir quel service a échoué, pourquoi il a échoué, et combien de temps cela a pris.
 
 :::note[Migration depuis une version antérieure]
-`notify()` retournait auparavant simplement `True`, `False` ou `None`. Le code qui
-traite le résultat comme un booléen (`if result:`) continue de fonctionner sans
-changement. Le code qui compare par identité, non -- `result is True`, `result is
-False` et `result is None` valent désormais tous `False`, puisque `result` est
-toujours un objet `AppriseResult`. Remplacez ces vérifications par `result.status` :
+`notify()` retournait auparavant simplement `True`, `False` ou `None`. Le code qui traite le résultat comme un booléen (`if result:`) continue de fonctionner sans changement. Le code qui compare par identité, non -- `result is True`, `result is False` et `result is None` valent désormais tous `False`, puisque `result` est toujours un objet `AppriseResult`. Remplacez ces vérifications par `result.status` :
 
 ```python
 from apprise import AppriseResultStatus
@@ -60,16 +53,11 @@ print(result.success_count)       # combien d'entre eux ont réussi
 print(result.failed_count)        # combien n'ont pas réussi
 ```
 
-`result.status` est un `AppriseResultStatus` (un `IntEnum`) -- l'afficher directement
-affiche sa valeur entière (par ex. `0`), pas son nom. Utilisez `.name`, ou comparez-le
-directement à des valeurs comme `AppriseResultStatus.SUCCESS`, pour obtenir la forme
-lisible.
+`result.status` est un `AppriseResultStatus` (un `IntEnum`) -- l'afficher directement affiche sa valeur entière (par ex. `0`), pas son nom. Utilisez `.name`, ou comparez-le directement à des valeurs comme `AppriseResultStatus.SUCCESS`, pour obtenir la forme lisible.
 
 ## Le Résultat Global (`status`)
 
-`result.status` peut prendre cinq valeurs. Les nombres correspondent aux codes de
-sortie de la CLI Apprise, donc les scripts qui vérifient `$?` peuvent garder les
-mêmes significations :
+`result.status` peut prendre cinq valeurs. Les nombres correspondent aux codes de sortie de la CLI Apprise, donc les scripts qui vérifient `$?` peuvent garder les mêmes significations :
 
 | Statut    | Code de sortie | Signification                                                                                                                                |
 | :-------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -93,18 +81,12 @@ if result.status == AppriseResultStatus.NOMATCH:
 
 ### Résultats Mixtes par Service
 
-`result.status` est une seule valeur pour tout l'appel, mais un même appel peut
-notifier plusieurs services avec des résultats différents. Apprise résume ces
-résultats en un seul statut de la façon suivante :
+`result.status` est une seule valeur pour tout l'appel, mais un même appel peut notifier plusieurs services avec des résultats différents. Apprise résume ces résultats en un seul statut de la façon suivante :
 
 1. **Tout le monde a réussi ?** `SUCCESS`.
-2. **Sinon, au moins un service a-t-il vraiment envoyé la notification ?**
-   `PARTIAL` -- certains sont passés, d'autres non.
-3. **Sinon (rien n'a été envoyé), au moins un service a-t-il échoué ?**
-   `FAILURE` -- un échec clair est plus utile que de résumer tout l'appel comme
-   un simple dépassement de délai.
-4. **Sinon**, rien n'a été envoyé, mais le seul problème était le temps :
-   `TIMEOUT`.
+2. **Sinon, au moins un service a-t-il vraiment envoyé la notification ?** `PARTIAL` -- certains sont passés, d'autres non.
+3. **Sinon (rien n'a été envoyé), au moins un service a-t-il échoué ?** `FAILURE` -- un échec clair est plus utile que de résumer tout l'appel comme un simple dépassement de délai.
+4. **Sinon**, rien n'a été envoyé, mais le seul problème était le temps : `TIMEOUT`.
 
 ```python
 result = apobj.notify(body="Diffusion vers trois régions", tag="all")
@@ -116,30 +98,14 @@ if result.status == AppriseResultStatus.PARTIAL:
 ```
 
 :::note
-Un service `optional=yes` qui n'a en réalité jamais envoyé la notification ne
-compte pas comme une vraie réussite pour l'étape 2 ci-dessus, même si son propre
-`service.status` (voir [Détail par Service](#détail-par-service) ci-dessous)
-affiche `SUCCESS`. C'est le comportement attendu de `optional`. Si un
-service requis échoue et qu'un service optionnel n'est pas compté comme un
-échec global, l'appel entier reste `FAILURE`, pas `PARTIAL`.
+Un service `optional=yes` qui n'a en réalité jamais envoyé la notification ne compte pas comme une vraie réussite pour l'étape 2 ci-dessus, même si son propre `service.status` (voir [Détail par Service](#détail-par-service) ci-dessous) affiche `SUCCESS`. C'est le comportement attendu de `optional`. Si un service requis échoue et qu'un service optionnel n'est pas compté comme un échec global, l'appel entier reste `FAILURE`, pas `PARTIAL`.
 :::
 
-La même règle « un échec confirmé l'emporte sur un délai dépassé » s'applique
-_au sein_ des tentatives d'un même service : si un service échoue
-lors d'une tentative puis manque de temps avant qu'une nouvelle tentative
-puisse démarrer, le `status` de ce service (ci-dessous) est `FAILURE`, pas
-`TIMEOUT` -- l'échec confirmé est plus informatif que « a manqué de temps »,
-donc il l'emporte. `TIMEOUT` n'apparaît que pour un service qui n'a jamais eu
-d'échec confirmé du tout (par ex. sa toute première tentative était encore en
-cours quand le délai a expiré). Si `retry` vaut `0` (par défaut), il n'y a
-jamais qu'une seule tentative, donc cette question ne se pose pas --
-l'ambiguïté ne concerne que les services configurés avec des tentatives.
+La même règle « un échec confirmé l'emporte sur un délai dépassé » s'applique _au sein_ des tentatives d'un même service : si un service échoue lors d'une tentative puis manque de temps avant qu'une nouvelle tentative puisse démarrer, le `status` de ce service (ci-dessous) est `FAILURE`, pas `TIMEOUT` -- l'échec confirmé est plus informatif que « a manqué de temps », donc il l'emporte. `TIMEOUT` n'apparaît que pour un service qui n'a jamais eu d'échec confirmé du tout (par ex. sa toute première tentative était encore en cours quand le délai a expiré). Si `retry` vaut `0` (par défaut), il n'y a jamais qu'une seule tentative, donc cette question ne se pose pas -- l'ambiguïté ne concerne que les services configurés avec des tentatives.
 
 ## Détail par Service
 
-Parcourez le résultat pour voir exactement ce que chaque service a fait -- « par
-service » signifie simplement une entrée pour chaque service contacté, comme Slack
-ou Discord. Chaque entrée est un `NotifyResult` :
+Parcourez le résultat pour voir exactement ce que chaque service a fait -- « par service » signifie simplement une entrée pour chaque service contacté, comme Slack ou Discord. Chaque entrée est un `NotifyResult` :
 
 ```python
 result = apobj.notify(body="Rapport hebdomadaire en pièce jointe")
@@ -165,19 +131,12 @@ Champs utiles sur chaque `NotifyResult` :
 | `elapsed`      | Secondes entre la première et la dernière tentative de ce service (`start_time` et `end_time` sont les horodatages sous-jacents).                                                                                                                         |
 
 :::note
-Si un service est `optional=yes`, son `status` se lit comme `SUCCESS` même si la
-livraison réelle a échoué ou dépassé le délai -- c'est le comportement prévu de
-`optional`. Cela signifie aussi qu'il est compté dans `result.success_count` (et exclu de
-`result.timeout_count`, même si la tentative sous-jacente a effectivement expiré).
-Regardez les tentatives brutes (ci-dessous) si vous voulez savoir ce qui s'est
-_réellement_ passé.
+Si un service est `optional=yes`, son `status` se lit comme `SUCCESS` même si la livraison réelle a échoué ou dépassé le délai -- c'est le comportement prévu de `optional`. Cela signifie aussi qu'il est compté dans `result.success_count` (et exclu de `result.timeout_count`, même si la tentative sous-jacente a effectivement expiré). Regardez les tentatives brutes (ci-dessous) si vous voulez savoir ce qui s'est _réellement_ passé.
 :::
 
 ## Détail par Tentative
 
-Chaque nouvelle tentative (et chaque appel individuel qu'Apprise a effectué pour ce
-service) est également enregistrée. Parcourez un `NotifyResult` lui-même pour voir
-chaque `NotifyAttempt` :
+Chaque nouvelle tentative (et chaque appel individuel qu'Apprise a effectué pour ce service) est également enregistrée. Parcourez un `NotifyResult` lui-même pour voir chaque `NotifyAttempt` :
 
 ```python
 result = apobj.notify(body="Sauvegarde nocturne terminée")
@@ -192,25 +151,15 @@ for service in result:
         print(" ", attempt.status.name, f"{attempt.elapsed:.2f}s")
 ```
 
-Contrairement à `service.status`, le `status` d'une tentative est toujours le résultat
-d'origine -- `SUCCESS`, `FAILURE` ou `TIMEOUT` -- jamais ajusté pour `optional`. Chaque
-tentative a aussi son propre `start_time` et `end_time`.
+Contrairement à `service.status`, le `status` d'une tentative est toujours le résultat d'origine -- `SUCCESS`, `FAILURE` ou `TIMEOUT` -- jamais ajusté pour `optional`. Chaque tentative a aussi son propre `start_time` et `end_time`.
 
 :::note
-Une tentative `TIMEOUT` ne représente pas forcément un appel réellement effectué.
-Quand le délai global expire avant qu'une nouvelle tentative n'ait pu démarrer,
-Apprise enregistre une tentative `TIMEOUT` à durée nulle pour marquer cette
-décision, plutôt que de la faire disparaître silencieusement -- donc « chaque
-tentative est enregistrée » inclut des tentatives qui ont été sautées, pas
-seulement celles qui ont réellement atteint le service.
+Une tentative `TIMEOUT` ne représente pas forcément un appel réellement effectué. Quand le délai global expire avant qu'une nouvelle tentative n'ait pu démarrer, Apprise enregistre une tentative `TIMEOUT` à durée nulle pour marquer cette décision, plutôt que de la faire disparaître silencieusement -- donc « chaque tentative est enregistrée » inclut des tentatives qui ont été sautées, pas seulement celles qui ont réellement atteint le service.
 :::
 
 ## Lire les Journaux
 
-Tout avertissement ou erreur qu'un service a journalisé pendant sa notification est
-capturé et attribué à ce service précis. Cela aide quand plusieurs services sont
-notifiés en même temps et qu'il faut savoir quel service a produit chaque ligne de
-journal.
+Tout avertissement ou erreur qu'un service a journalisé pendant sa notification est capturé et attribué à ce service précis. Cela aide quand plusieurs services sont notifiés en même temps et qu'il faut savoir quel service a produit chaque ligne de journal.
 
 ```python
 result = apobj.notify(body="Déploiement de la nouvelle version")
@@ -223,20 +172,9 @@ for service in result:
         print(f"[{service.name}] {line}")
 ```
 
-`service.logs()` est un raccourci qui parcourt toutes les tentatives pour vous. Si
-vous devez savoir quelle tentative précise a produit quel message, lisez plutôt
-`attempt.logs` directement -- un itérable de `NotifyLogEntry` pour cette seule
-tentative. Chaque `NotifyLogEntry` a trois champs : `level` (par ex. `"WARNING"`),
-`message`, et `time` ; l'afficher avec `print()` le formate comme une ligne de
-journal normale (`str()` reprend le format par défaut du module `logging` de
-Python).
+`service.logs()` est un raccourci qui parcourt toutes les tentatives pour vous. Si vous devez savoir quelle tentative précise a produit quel message, lisez plutôt `attempt.logs` directement -- un itérable de `NotifyLogEntry` pour cette seule tentative. Chaque `NotifyLogEntry` a trois champs : `level` (par ex. `"WARNING"`), `message`, et `time` ; l'afficher avec `print()` le formate comme une ligne de journal normale (`str()` reprend le format par défaut du module `logging` de Python).
 
-`NotifyLogEntry` prend aussi en charge l'égalité, le hachage et le tri, tous
-basés sur `time` (l'égalité/le hachage tiennent aussi compte de `level` et
-`message`). `result.logs()` -- sur l'`AppriseResult` global, pas
-`service.logs()` -- s'appuie exactement là-dessus pour vous donner chaque
-entrée de chaque service déjà fusionnée en une seule chronologie, plutôt
-qu'un bloc d'entrées par service à la fois :
+`NotifyLogEntry` prend aussi en charge l'égalité, le hachage et le tri, tous basés sur `time` (l'égalité/le hachage tiennent aussi compte de `level` et `message`). `result.logs()` -- sur l'`AppriseResult` global, pas `service.logs()` -- s'appuie exactement là-dessus pour vous donner chaque entrée de chaque service déjà fusionnée en une seule chronologie, plutôt qu'un bloc d'entrées par service à la fois :
 
 ```python
 result = apobj.notify(body="Déploiement de la nouvelle version")
@@ -249,10 +187,7 @@ for entry in result.logs():
 
 ## Messages Non Rattachés à un Service (`call_logs`)
 
-Apprise journalise aussi les opérations qui ne concernent pas un service précis,
-comme les tentatives supplémentaires, l'escalade, une notification qu'il n'a pas
-pu préparer ou l'absence de service correspondant. Ces entrées sont fournies par
-`result.call_logs()` :
+Apprise journalise aussi les opérations qui ne concernent pas un service précis, comme les tentatives supplémentaires, l'escalade, une notification qu'il n'a pas pu préparer ou l'absence de service correspondant. Ces entrées sont fournies par `result.call_logs()` :
 
 ```python
 result = apobj.notify(body="Déploiement de la nouvelle version")
@@ -262,14 +197,10 @@ for entry in result.call_logs():
 ```
 
 :::note
-Un service qui dépasse son délai est enregistré sur sa propre tentative plutôt
-qu'ici, si bien que `result.logs()` ne liste ce dépassement qu'une seule fois.
-Un `log_callback` le reçoit malgré tout au moment où il se produit.
+Un service qui dépasse son délai est enregistré sur sa propre tentative plutôt qu'ici, si bien que `result.logs()` ne liste ce dépassement qu'une seule fois. Un `log_callback` le reçoit malgré tout au moment où il se produit.
 :::
 
-`result.logs()` combine déjà ces entrées avec les journaux des services dans
-l'ordre chronologique. Utilisez directement `call_logs` pour consulter
-uniquement les messages propres à Apprise :
+`result.logs()` combine déjà ces entrées avec les journaux des services dans l'ordre chronologique. Utilisez directement `call_logs` pour consulter uniquement les messages propres à Apprise :
 
 ```python
 from apprise import AppriseResultStatus
@@ -281,12 +212,9 @@ if result.status == AppriseResultStatus.NOMATCH:
         print(entry)  # ex. « There are no service(s) to notify »
 ```
 
-## Capturer Plus que les Avertissements (`log_level`)
+## Capturer Plus Que les Avertissements (`log_level`)
 
-Sans callback en direct, Apprise capture par défaut le niveau `WARNING` et les
-niveaux supérieurs. Avec `log_callback`, le niveau par défaut devient `INFO`
-afin d'inclure les envois réussis. Définissez `log_level` pour choisir un autre
-niveau :
+Sans callback en direct, Apprise capture par défaut le niveau `WARNING` et les niveaux supérieurs. Avec `log_callback`, le niveau par défaut devient `INFO` afin d'inclure les envois réussis. Définissez `log_level` pour choisir un autre niveau :
 
 ```python
 import logging
@@ -311,11 +239,7 @@ apobj = apprise.Apprise(log_level=logging.INFO)
 apobj.notify(body="Vérification silencieuse", log_level=logging.WARNING)
 ```
 
-Par défaut, Apprise conserve toutes les entrées capturées en mémoire. Les
-applications qui produisent beaucoup de journaux peuvent définir
-`result_log_memory_size` et `result_log_disk_size` dans `AppriseAsset` afin de
-transférer les journaux vers un stockage temporaire sur disque. Ces limites
-couvrent toute la notification, avec tous ses services et ses tentatives.
+Par défaut, Apprise conserve toutes les entrées capturées en mémoire. Les applications qui produisent beaucoup de journaux peuvent définir `result_log_memory_size` et `result_log_disk_size` dans `AppriseAsset` afin de transférer les journaux vers un stockage temporaire sur disque. Ces limites couvrent toute la notification, avec tous ses services et ses tentatives.
 
 ```python
 asset = apprise.AppriseAsset(
@@ -325,9 +249,7 @@ asset = apprise.AppriseAsset(
 apobj = apprise.Apprise(asset=asset)
 ```
 
-Les fichiers temporaires sont fermés automatiquement lorsque le résultat est
-libéré. Appelez `result.close()` si vous conservez longtemps l'objet, ou
-utilisez-le comme gestionnaire de contexte :
+Les fichiers temporaires sont fermés automatiquement lorsque le résultat est libéré. Appelez `result.close()` si vous conservez longtemps l'objet, ou utilisez-le comme gestionnaire de contexte :
 
 ```python
 with apobj.notify(body="Déploiement terminé") as result:
@@ -336,8 +258,7 @@ with apobj.notify(body="Déploiement terminé") as result:
 ```
 
 :::caution
-Le logger Python `apprise` doit aussi autoriser le niveau demandé. Si les
-entrées INFO ou DEBUG manquent, vérifiez sa configuration :
+Le logger Python `apprise` doit aussi autoriser le niveau demandé. Si les entrées INFO ou DEBUG manquent, vérifiez sa configuration :
 
 ```python
 import logging
@@ -346,20 +267,14 @@ import logging
 logging.getLogger("apprise").setLevel(logging.INFO)
 ```
 
-Les applications qui acceptent un niveau par requête doivent configurer le
-logger une seule fois, puis utiliser `log_level` pour chaque appel. Modifier le
-logger partagé pendant une requête peut perturber d'autres notifications.
+Les applications qui acceptent un niveau par requête doivent configurer le logger une seule fois, puis utiliser `log_level` pour chaque appel. Modifier le logger partagé pendant une requête peut perturber d'autres notifications.
 :::
 
 ## Suivre les Journaux en Direct
 
-Tout ce qui précède lit les journaux _après_ la fin de `notify()`. Pour une console
-ou un panneau de progression en direct, vous pouvez recevoir chaque entrée pendant
-l'envoi des notifications.
+Tout ce qui précède lit les journaux _après_ la fin de `notify()`. Pour une console ou un panneau de progression en direct, vous pouvez recevoir chaque entrée pendant l'envoi des notifications.
 
-Utilisez `log_callback` pour cela. Donnez-lui une fonction, et Apprise
-l'appelle avec `(entry, service)` pour chaque `NotifyLogEntry` au moment où elle
-est capturée, en direct :
+Utilisez `log_callback` pour cela. Donnez-lui une fonction, et Apprise l'appelle avec `(entry, service)` pour chaque `NotifyLogEntry` au moment où elle est capturée, en direct :
 
 ```python
 def on_log(entry, service):
@@ -373,11 +288,7 @@ apobj.add("discord://webhook_id/webhook_token")
 apobj.notify(body="Déploiement de la nouvelle version")
 ```
 
-Le callback peut être n'importe quel objet appelable qui accepte ces deux
-arguments : une fonction, une lambda, ou un objet avec une méthode `__call__()`.
-Une fonction classique suffit souvent. Utilisez `Apprise(log_callback=...)` comme
-valeur par défaut pour tout l'objet, ou `notify(log_callback=...)` pour un seul
-envoi :
+Le callback peut être n'importe quel objet appelable qui accepte ces deux arguments : une fonction, une lambda, ou un objet avec une méthode `__call__()`. Une fonction classique suffit souvent. Utilisez `Apprise(log_callback=...)` comme valeur par défaut pour tout l'objet, ou `notify(log_callback=...)` pour un seul envoi :
 
 ```python
 recent_logs = []
@@ -402,10 +313,7 @@ result = apobj.notify(
 )
 ```
 
-`log_callback` doit être synchrone. S'il renvoie une coroutine, Apprise la ferme
-sans l'exécuter et journalise un avertissement. Pour publier de façon asynchrone,
-planifiez le travail sur la boucle d'événements de votre application depuis un
-callback synchrone :
+`log_callback` doit être synchrone. S'il renvoie une coroutine, Apprise la ferme sans l'exécuter et journalise un avertissement. Pour publier de façon asynchrone, planifiez le travail sur la boucle d'événements de votre application depuis un callback synchrone :
 
 ```python
 import asyncio
@@ -432,37 +340,18 @@ result = await apobj.async_notify(body="Déploiement démarré")
 
 Quelques points à connaître :
 
-- **C'est entièrement optionnel.** Omettez-le (le comportement par défaut) et
-  tout fonctionne exactement comme avant -- `log_callback` ne change rien à la
-  valeur de retour de `notify()` ni aux journaux que vous pouvez déjà lire dans
-  le résultat après coup.
-- **Il ne se déclenche que pour ce qui est réellement capturé.**
-  `log_callback` reçoit les entrées autorisées par `log_level`. Avec un
-  callback, le niveau par défaut est `INFO`; définissez-le pour utiliser
-  DEBUG, TRACE ou WARNING.
-- **`service` vaut `None` pour une entrée de `call_logs`.** Gérez ce cas, par
-  exemple : `service.service_name if service else "apprise"`.
-- **Définissez-le une fois, ou juste pour un appel.** `Apprise(log_callback=...)`
-  s'applique à chaque appel `notify()`/`async_notify()` effectué avec cet objet.
-  Passer `log_callback=` directement à `notify()` remplace cette valeur par
-  défaut pour ce seul appel :
+- **C'est entièrement optionnel.** Omettez-le (le comportement par défaut) et tout fonctionne exactement comme avant -- `log_callback` ne change rien à la valeur de retour de `notify()` ni aux journaux que vous pouvez déjà lire dans le résultat après coup.
+- **Il ne se déclenche que pour ce qui est réellement capturé.** `log_callback` reçoit les entrées autorisées par `log_level`. Avec un callback, le niveau par défaut est `INFO`; définissez-le pour utiliser DEBUG, TRACE ou WARNING.
+- **`service` vaut `None` pour une entrée de `call_logs`.** Gérez ce cas, par exemple : `service.service_name if service else "apprise"`.
+- **Définissez-le une fois, ou juste pour un appel.** `Apprise(log_callback=...)` s'applique à chaque appel `notify()`/`async_notify()` effectué avec cet objet. Passer `log_callback=` directement à `notify()` remplace cette valeur par défaut pour ce seul appel :
 
   ```python
   apobj.notify(body="Alerte ponctuelle", log_callback=on_log)
   ```
 
-- **Il peut être appelé depuis plusieurs threads à la fois.** Apprise peut
-  notifier plusieurs services en parallèle, donc si deux services journalisent
-  un avertissement au même moment, `on_log()` peut réellement s'exécuter deux
-  fois en même temps, sur deux threads différents. Gardez le callback court et
-  évitez de toucher un état partagé à moins qu'il ne soit thread-safe (une `queue.Queue`
-  l'est ; une simple liste sur laquelle vous faites `append()` sans verrou ne
-  l'est pas).
-- **Il doit être synchrone.** Apprise n'exécute pas les callbacks asynchrones.
-  Planifiez le travail asynchrone depuis un callback synchrone, comme ci-dessus.
-- **Si votre callback lève une exception, notify() continue quand même.**
-  L'erreur est journalisée, pas relancée vers vous -- un bug dans `on_log()` ne
-  devrait jamais pouvoir casser une notification réelle.
+- **Il peut être appelé depuis plusieurs threads à la fois.** Apprise peut notifier plusieurs services en parallèle, donc si deux services journalisent un avertissement au même moment, `on_log()` peut réellement s'exécuter deux fois en même temps, sur deux threads différents. Gardez le callback court et évitez de toucher un état partagé à moins qu'il ne soit thread-safe (une `queue.Queue` l'est ; une simple liste sur laquelle vous faites `append()` sans verrou ne l'est pas).
+- **Il doit être synchrone.** Apprise n'exécute pas les callbacks asynchrones. Planifiez le travail asynchrone depuis un callback synchrone, comme ci-dessus.
+- **Si votre callback lève une exception, notify() continue quand même.** L'erreur est journalisée, pas relancée vers vous -- un bug dans `on_log()` ne devrait jamais pouvoir casser une notification réelle.
 
 ## Compter les Choses
 
@@ -477,9 +366,7 @@ print(result.timeout_count)   # combien ont spécifiquement expiré
 
 ## Export en JSON
 
-Le résultat complet, un service ou une tentative peut être écrit en JSON sans
-recharger tous les journaux capturés en mémoire. Utilisez `write_json()` pour
-écrire dans un fichier texte ou un autre objet doté d'une méthode `write()` :
+Le résultat complet, un service ou une tentative peut être écrit en JSON sans recharger tous les journaux capturés en mémoire. Utilisez `write_json()` pour écrire dans un fichier texte ou un autre objet doté d'une méthode `write()` :
 
 ```python
 result = apobj.notify(body="Sauvegarde nocturne terminée")
@@ -501,22 +388,13 @@ for chunk in result.iter_json():
     envoyer_au_client(chunk)
 ```
 
-L'itérateur garde les journaux stockés sur disque en lecture progressive et
-produit un document JSON valide du début à la fin. Gardez le résultat ouvert
-jusqu'à la fin de l'itération. Il est possible de réunir les blocs avec
-`"".join(result.iter_json())` pour un petit résultat, mais cela charge le
-document JSON complet en mémoire.
+L'itérateur garde les journaux stockés sur disque en lecture progressive et produit un document JSON valide du début à la fin. Gardez le résultat ouvert jusqu'à la fin de l'itération. Il est possible de réunir les blocs avec `"".join(result.iter_json())` pour un petit résultat, mais cela charge le document JSON complet en mémoire.
 
-Les résultats conteneurs ne proposent volontairement pas `asdict()` ni une
-méthode `json()` qui retourne une chaîne, car ces deux formes doivent charger
-tous les journaux imbriqués. Les objets `NotifyLogEntry`, qui restent petits,
-prennent toujours en charge ces deux méthodes.
+Les résultats conteneurs ne proposent volontairement pas `asdict()` ni une méthode `json()` qui retourne une chaîne, car ces deux formes doivent charger tous les journaux imbriqués. Les objets `NotifyLogEntry`, qui restent petits, prennent toujours en charge ces deux méthodes.
 
 ## À Propos de `async_notify()`
 
-`async_notify()` retourne exactement le même type d'`AppriseResult` que `notify()` --
-pensez à bien récupérer (et, si le résultat vous importe, vérifier) sa valeur de
-retour :
+`async_notify()` retourne exactement le même type d'`AppriseResult` que `notify()` -- pensez à bien récupérer (et, si le résultat vous importe, vérifier) sa valeur de retour :
 
 ```python
 result = await apobj.async_notify(body="Sauvegarde nocturne terminée")
@@ -545,10 +423,6 @@ if not result:
 
 ## Voir Aussi
 
-- [Routage par Tags & Tentatives](/library/tag-routing/) -- escalade par priorité,
-  tentatives/attente par service, services optionnels, et les réglages de délai qui
-  produisent un statut `TIMEOUT`.
-- [Assets & Branding](/library/assets/) -- où `service_timeout` et les autres valeurs
-  par défaut de session sont configurés.
-- [Diffusion en direct de la progression](/server/usage/#diffusion-en-direct-de-la-progression) --
-  utilisez `log_callback` via l'API Apprise sur HTTP.
+- [Routage par Tags & Tentatives](/library/tag-routing/) -- escalade par priorité, tentatives/attente par service, services optionnels, et les réglages de délai qui produisent un statut `TIMEOUT`.
+- [Assets & Branding](/library/assets/) -- où `service_timeout` et les autres valeurs par défaut de session sont configurés.
+- [Diffusion en direct de la progression](/server/usage/#diffusion-en-direct-de-la-progression) -- utilisez `log_callback` via Apprise Server sur HTTP.

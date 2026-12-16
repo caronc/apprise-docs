@@ -12,11 +12,11 @@ These Terms are an agreement between you and Chris Caron, the independent develo
 
 ## 1. What the App Does
 
-The app is a companion for Apprise API Servers that you or a third party operate. It stores app data on your device and sends requests directly to the servers you configure so you can manage them and send notifications.
+The app is a companion for Apprise Servers that you or a third party operate. It stores app data on your device and sends requests directly to the servers you configure so you can manage them and send notifications.
 
-Scheduled reminders are stored on, and sent by, the Apprise API Server you configure. The app only creates, edits, and removes them.
+Scheduled reminders are stored on, and sent by, the Apprise Server you configure. The app only creates, edits, and removes them.
 
-Apprise API is separate, open-source server software. We do not operate your server, receive its traffic, or control the notification services it contacts. We have no access to your device, servers, credentials, or notification URLs, and we cannot secure them for you.
+Apprise Server is separate, open-source server software. We do not operate your server, receive its traffic, or control the notification services it contacts. We have no access to your device, servers, credentials, or notification URLs, and we cannot secure them for you.
 
 ## 2. Your Responsibilities
 
@@ -33,7 +33,7 @@ Do not use the app to send spam, harass others, distribute illegal or harmful co
 
 ## 3. Self-Hosted and Third-Party Services
 
-The app depends on your device, configured Apprise API Servers, networks, and notification services. Their availability, security, data handling, and delivery results are outside the app's control and may be governed by separate terms and privacy policies.
+The app depends on your device, configured Apprise Servers, networks, and notification services. Their availability, security, data handling, and delivery results are outside the app's control and may be governed by separate terms and privacy policies.
 
 ## 4. Full Version Purchase
 

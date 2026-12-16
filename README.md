@@ -1,7 +1,7 @@
 # Apprise Documentation
 
 This repository contains the **community-maintained documentation** for  
-[Apprise](https://github.com/caronc/apprise) and [Apprise-API](https://github.com/caronc/apprise-api)
+[Apprise](https://github.com/caronc/apprise) and [Apprise Server](https://github.com/caronc/apprise-api).
 
 All content here is validated and synced into the [official site](https://appriseit.com/) automatically.
 
@@ -17,7 +17,7 @@ In addition to this, a **development hosting of the same site** (live copy of th
 
 This repository exists so that **anyone who can write Markdown** can help improve Apprise's
 documentation, while providing a **single, authoritative source** for all
-Apprise and Apprise-API documentation.
+Apprise and Apprise Server documentation.
 
 ## Repository Layout
 
@@ -66,8 +66,8 @@ instead of falling back to the default English route.
 - **Troubleshooting** (`qa/`)
   Troubleshooting, diagnostics, and FAQs
 
-- **Apprise API** (`api/`)
-  Documentation for the web-based API (Sidecar) wrapper for Apprise
+- **Apprise Server** (`server/`)
+  Documentation for Apprise Server, the self-hosted notification hub built on Apprise
 
 - **Apprise CLI** (`cli/`)
   Command-line interface documentation

@@ -9,14 +9,14 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 La configuration rassemble vos services de notification, tags et groupes dans un seul fichier. Elle évite aussi d'inscrire vos identifiants dans l'historique du shell.
 
-La configuration Apprise est **portable**. Le même fichier de configuration peut être utilisé sans modification avec le CLI, le serveur API et la bibliothèque Python.
+La configuration Apprise est **portable**. Le même fichier de configuration peut être utilisé sans modification avec le CLI, Apprise Server et la bibliothèque Python.
 
 Envisagez d'utiliser des fichiers de configuration si :
 
 - vous souhaitez réutiliser la même configuration de notification sur plusieurs scripts ou systèmes ;
 - vous voulez garder les identifiants hors de l'historique de votre shell ;
 - vous voulez regrouper des services ou simplifier les références à vos URL Apprise à l'aide de tags ;
-- vous voulez que la même configuration fonctionne avec le CLI, l'API et Python.
+- vous voulez que la même configuration fonctionne avec le CLI, Apprise Server et Python.
 
 Si vous n'avez besoin que d'une notification ponctuelle, des URL en ligne suffisent. Pour tout ce qui va au-delà, les fichiers de configuration sont recommandés.
 
@@ -110,7 +110,7 @@ include https://my-config-server.com/get/my-key/
 ```
 
 :::note
-Le serveur API Apprise n'autorisera pas l'utilisation de `include` pour des fichiers stockés localement sur le serveur pour des raisons de sécurité.
+Apprise Server n'autorisera pas l'utilisation de `include` pour des fichiers stockés localement sur le serveur pour des raisons de sécurité.
 :::
 
 </TabItem>
@@ -505,7 +505,7 @@ include:
 ```
 
 :::note
-Vous ne pouvez pas configurer le serveur API Apprise pour inclure un fichier local.
+Vous ne pouvez pas configurer Apprise Server pour inclure un fichier local.
 :::
 
 ### Variables de Substitution
@@ -521,10 +521,7 @@ urls:
       - to: ${RECIPIENT}
 ```
 
-Seuls les noms déclarés sous `template:` sont remplacés. Une variable ne peut
-définir ni `tag:`, ni `tags:`, ni le nom du service avant `://`. Consultez
-[Variables de substitution](./template/) pour les règles et les exemples de la
-CLI, de l'API et de l'environnement.
+Seuls les noms déclarés sous `template:` sont remplacés. Une variable ne peut définir ni `tag:`, ni `tags:`, ni le nom du service avant `://`. Consultez [Variables de substitution](./template/) pour les règles et les exemples de la CLI, de l'API et de l'environnement.
 
 </TabItem>
 </Tabs>
@@ -674,5 +671,5 @@ Si vous hébergez votre configuration sur un serveur web privé, Apprise détect
 | **TEXT** | `text/plain`                      | `http://...?format=text` |
 
 :::note
-Si vous utilisez une instance de l'API Apprise, vos URL `include` ressemblent à ceci : `http://apprise-host/get/<key>`
+Si votre configuration est hébergée sur un Apprise Server, vos URL `include` ressemblent à ceci : `http://apprise-host/get/<key>`
 :::

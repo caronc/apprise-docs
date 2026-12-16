@@ -60,20 +60,11 @@ apprise -t "Statut" -b "Vérification rapide" --service-limit 5 \
 :::
 
 :::caution
-Une limite de temps peut empêcher Apprise de continuer à _attendre_ un service, mais
-elle ne peut pas couper de force un appel déjà en cours. Python ne sait pas arrêter
-proprement une requête réseau bloquée en plein milieu.
+Une limite de temps peut empêcher Apprise de continuer à _attendre_ un service, mais elle ne peut pas couper de force un appel déjà en cours. Python ne sait pas arrêter proprement une requête réseau bloquée en plein milieu.
 
-Avec la CLI, si le résultat global est `TIMEOUT`, Apprise attend encore environ
-5 secondes pour laisser l'appel abandonné se terminer tout seul. S'il tourne
-toujours, la commande se termine quand même en arrêtant le processus. En pratique,
-cela veut dire qu'une commande CLI finit en général dans environ
-`--limit`/`--service-limit` + 5 secondes. C'est utile pour un script cron ou une
-automatisation qui ne doit pas rester bloquée indéfiniment.
+Avec la CLI, si le résultat global est `TIMEOUT`, Apprise attend encore environ 5 secondes pour laisser l'appel abandonné se terminer tout seul. S'il tourne toujours, la commande se termine quand même en arrêtant le processus. En pratique, cela veut dire qu'une commande CLI finit en général dans environ `--limit`/`--service-limit` + 5 secondes. C'est utile pour un script cron ou une automatisation qui ne doit pas rester bloquée indéfiniment.
 
-Cette garantie concerne la CLI uniquement. Une application Python qui utilise
-Apprise comme bibliothèque ne peut pas arrêter tout son propre processus juste
-pour stopper une seule notification.
+Cette garantie concerne la CLI uniquement. Une application Python qui utilise Apprise comme bibliothèque ne peut pas arrêter tout son propre processus juste pour stopper une seule notification.
 :::
 
 ### Pièces Jointes
@@ -156,9 +147,7 @@ apprise --config apprise.yml \
   --body "Sauvegarde terminée"
 ```
 
-Seuls les noms déclarés sous `template:` sont remplacés. Consultez
-[Variables de substitution](../getting-started/template/) pour les valeurs par
-défaut, l'environnement, les règles de placement et d'autres exemples.
+Seuls les noms déclarés sous `template:` sont remplacés. Consultez [Variables de substitution](../getting-started/template/) pour les valeurs par défaut, l'environnement, les règles de placement et d'autres exemples.
 
 ## Variables d'Environnement
 
@@ -409,11 +398,11 @@ apprise \
   "discord://..."
 ```
 
-## Utiliser Apprise API
+## Utiliser Apprise Server
 
-Si vous exécutez une instance auto-hébergée de [Apprise API](../server/), vous pouvez utiliser la CLI pour la déclencher avec le schéma `apprise://`. Cela vous permet de centraliser votre configuration côté serveur et de garder vos clients locaux très simples.
+Si vous exécutez un [Apprise Server](../server/) auto-hébergé, vous pouvez utiliser la CLI pour le déclencher avec le schéma `apprise://`. Cela vous permet de centraliser votre configuration côté serveur et de garder vos clients locaux très simples.
 
-Le plugin utilise la version 2 par défaut. Il envoie la clé de configuration dans `X-Apprise-Config-ID`, ce qui la retire du chemin de la requête HTTP. Ajoutez `?v=1` pour un ancien serveur Apprise API qui exige `/notify/{KEY}`.
+Le plugin utilise la version 2 par défaut. Il envoie la clé de configuration dans `X-Apprise-Config-ID`, ce qui la retire du chemin de la requête HTTP. Ajoutez `?v=1` pour un ancien Apprise Server qui exige `/notify/{KEY}`.
 
 ### Syntaxe
 
@@ -469,7 +458,7 @@ Status: SUCCESS
 _EOF
 ```
 
-### Piping depuis des Fichiers
+### Piping Depuis des Fichiers
 
 Rediriger directement le contenu d'un fichier dans le corps du message.
 

@@ -12,7 +12,7 @@ La présente politique de confidentialité s'applique à Apprise Mobile, publié
 
 ## Aperçu
 
-L'application privilégie le stockage local. Nous n'exploitons aucun serveur central pour l'application, n'exigeons aucun compte et n'intégrons aucun outil de publicité, d'analyse, de suivi ou de rapport de plantage. L'application se connecte directement aux serveurs Apprise API que vous choisissez de configurer.
+L'application privilégie le stockage local. Nous n'exploitons aucun serveur central pour l'application, n'exigeons aucun compte et n'intégrons aucun outil de publicité, d'analyse, de suivi ou de rapport de plantage. L'application se connecte directement aux Apprise Server que vous choisissez de configurer.
 
 ## Informations Stockées sur Votre Appareil
 
@@ -32,15 +32,15 @@ Les identifiants de connexion et de configuration ainsi que les URL de notificat
 
 Apprise Mobile n'envoie ni vos données personnelles, ni vos identifiants de connexion, ni le contenu de vos notifications, ni vos pièces jointes, ni les détails de vos serveurs, ni votre activité dans l'application à notre équipe, à des annonceurs, à des services d'analyse ou à un service tiers que nous aurions choisi.
 
-Les détails des serveurs, identifiants de connexion, URL de notification, modèles, messages et autres paramètres de l'application sont stockés localement sur votre appareil. Les configurations distantes restent sur les serveurs Apprise API que vous configurez, et l'application peut en conserver des copies en cache localement.
+Les détails des serveurs, identifiants de connexion, URL de notification, modèles, messages et autres paramètres de l'application sont stockés localement sur votre appareil. Les configurations distantes restent sur les Apprise Server que vous configurez, et l'application peut en conserver des copies en cache localement.
 
-Lorsque vous utilisez une fonction de notification ou de gestion de serveur, Apprise Mobile communique directement et uniquement avec les serveurs Apprise API que vous configurez explicitement. Une requête peut contenir des identifiants de connexion, un identifiant de configuration, le contenu d'une notification, des destinataires, des étiquettes ou des pièces jointes. Lorsque vous ajoutez une pièce jointe au moyen d'une URL, l'application peut envoyer une requête unique directement à cette URL uniquement pour vérifier qu'elle est accessible.
+Lorsque vous utilisez une fonction de notification ou de gestion de serveur, Apprise Mobile communique directement et uniquement avec les Apprise Server que vous configurez explicitement. Une requête peut contenir des identifiants de connexion, un identifiant de configuration, le contenu d'une notification, des destinataires, des étiquettes ou des pièces jointes. Lorsque vous ajoutez une pièce jointe au moyen d'une URL, l'application peut envoyer une requête unique directement à cette URL uniquement pour vérifier qu'elle est accessible.
 
 Tout acheminement ultérieur vers des services de notification est effectué exclusivement par votre serveur configuré. Nous ne servons pas d'intermédiaire, ne surveillons pas et ne recevons pas ces échanges. L'exploitant de votre serveur et les services de notification qu'il contacte peuvent traiter ou conserver les informations selon leurs propres politiques. Consultez ces politiques et la configuration de votre serveur avant d'envoyer du contenu sensible.
 
 Utilisez HTTPS lorsque cela est possible. Avec HTTP, les données échangées entre l'application et votre serveur ne sont pas protégées par le chiffrement du transport.
 
-## Informations que Nous ne Recevons ni n'Utilisons
+## Informations Que Nous ne Recevons ni n'Utilisons
 
 Nous ne recevons ni activité dans l'application, ni contenu des notifications, ni détails des serveurs, ni identifiants de connexion, ni identifiants publicitaires, ni diagnostics, ni rapports de plantage. Nous ne vendons ni ne louons vos informations et ne les utilisons pas à des fins publicitaires ou de suivi.
 

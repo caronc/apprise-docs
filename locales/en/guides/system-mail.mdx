@@ -137,9 +137,9 @@ chmod 0600 ~/apprise.yaml
 ```
 
 </TabItem>
-<TabItem label="Apprise API">
+<TabItem label="Apprise Server">
 
-Keep your URLs in [Apprise API](/server/) and load them with `include`:
+Keep your URLs in [Apprise Server](/server/) and load them with `include`:
 
 ```bash
 cat > ~/apprise.yaml <<'EOF'
@@ -149,15 +149,15 @@ EOF
 chmod 0600 ~/apprise.yaml
 ```
 
-- `user` is the key your configuration is saved under in Apprise API.
+- `user` is the key your configuration is saved under on your Apprise Server.
 - Anyone with this link can read your URLs. Keep it in this `0600` file, never in `.forward`.
-- Tag the URLs you keep in Apprise API (`mail`) the same way.
-- If Apprise API can't be reached, the email waits and is tried again later.
+- Tag the URLs you keep on your Apprise Server (`mail`) the same way.
+- If your Apprise Server can't be reached, the email waits and is tried again later.
 
 </TabItem>
 </Tabs>
 
-- The `chmod 0600` matters: the file holds your tokens (or your Apprise API link), so only you should read it. Do the same for every configuration file Apprise uses.
+- The `chmod 0600` matters: the file holds your tokens (or your Apprise Server link), so only you should read it. Do the same for every configuration file Apprise uses.
 
 Send a test notification:
 
@@ -322,7 +322,7 @@ sudo journalctl -t postfix/local -n 20       # Postfix
 sudo tail -n 20 /var/log/exim4/mainlog       # Exim (Debian)
 ```
 
-- **"You must specify at least one service URL"**: Apprise found no configuration. Check the file is in your home folder and owned by you, and that Apprise API (if used) is reachable.
+- **"You must specify at least one service URL"**: Apprise found no configuration. Check the file is in your home folder and owned by you, and that your Apprise Server (if used) is reachable.
 - **`status=bounced (user unknown)`**: no URL matched the tag.
 - **The email lands in your mailbox only**: check that `.forward` is `0644` and owned by you.
 - **"Permission denied" on Rocky Linux, AlmaLinux or Fedora**: restore the SELinux labels with `sudo restorecon -R /home`.
@@ -338,7 +338,7 @@ sudo tail -n 20 /var/log/exim4/mainlog       # Exim (Debian)
 :::caution
 
 - Keep every Apprise configuration file `0600`. They hold your tokens.
-- `.forward` files are readable by every user. Keep secrets out of them, and use `include` in your configuration file for Apprise API.
+- `.forward` files are readable by every user. Keep secrets out of them, and use `include` in your configuration file for Apprise Server.
 - Anyone who can send email to an address here can send you a notification. Set up as above, Postfix only accepts mail sent from this server.
 - Never point an Apprise email URL (`mailto://`) at an address on this same server. Each notification would arrive as new mail and start an endless loop.
 - System mail can hold log output, hostnames and other details about your server. It is shared with every service you configure.

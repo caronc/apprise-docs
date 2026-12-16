@@ -20,7 +20,7 @@ Du point de vue de l'auteur d'un plugin, une pièce jointe est une petite API un
 - la convertir en base64 (`attachment.base64()`), pour les API qui exigent une charge utile inline ;
 - préserver la confidentialité dans les logs (`attachment.url(privacy=True)`).
 
-## Ce que Reçoivent les Plugins
+## Ce Que Reçoivent les Plugins
 
 Lorsqu'un plugin déclare la prise en charge des pièces jointes :
 
@@ -43,8 +43,7 @@ class NotifyFooBar(NotifyBase):
 `attach` vaut soit :
 
 - `None` ou une liste vide lorsqu'aucune pièce jointe n'a été fournie ;
-- une liste d'objets `AttachBase` (par exemple : `AttachFile`, `AttachHTTP`,
-  `AttachMemory`).
+- une liste d'objets `AttachBase` (par exemple : `AttachFile`, `AttachHTTP`, `AttachMemory`).
 
 Raccourci pratique :
 
@@ -221,7 +220,7 @@ Le délai `service_timeout` de l'objet `AppriseAsset` (60 secondes par défaut) 
 - Un fichier encore en cours de réception après ce délai est arrêté et le téléchargement échoue, même si le serveur envoie ses données petit à petit.
 - `0` désactive cette limite, et un téléchargement peut alors prendre le temps qu'il lui faut.
 
-Cela couvre aussi un serveur, ou un proxy, qui envoie ses en-têtes de réponse octet par octet. Cette limite ne s'applique pas entièrement à une application qui fournit sa propre `requests.Session` (la `HTTPPolicySession` d'Apprise, utilisée par Apprise API, est entièrement couverte). Dans ce cas, le délai n'est vérifié qu'entre deux morceaux du fichier, donc un serveur qui envoie ses en-têtes ou ses données au compte-gouttes peut prendre plus de temps.
+Cela couvre aussi un serveur, ou un proxy, qui envoie ses en-têtes de réponse octet par octet. Cette limite ne s'applique pas entièrement à une application qui fournit sa propre `requests.Session` (la `HTTPPolicySession` d'Apprise, utilisée par Apprise Server, est entièrement couverte). Dans ce cas, le délai n'est vérifié qu'entre deux morceaux du fichier, donc un serveur qui envoie ses en-têtes ou ses données au compte-gouttes peut prendre plus de temps.
 
 ### Cache
 
@@ -447,7 +446,7 @@ Si la pièce jointe ne peut pas être lue, `base64()` lève une exception Appris
 
 Cela est fréquemment utilisé par les API qui ne prennent pas en charge les uploads multipart.
 
-### Lire par Blocs si Nécessaire
+### Lire par Blocs Si Nécessaire
 
 Si vous devez éviter de charger un fichier entier en mémoire, utilisez `attachment.chunk()` :
 

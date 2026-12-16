@@ -1,6 +1,6 @@
 ---
 title: "Resource Usage"
-description: "Troubleshoot high memory and CPU usage in Apprise API Docker containers, and reduce it for low-traffic deployments."
+description: "Troubleshoot high memory and CPU usage in Apprise Server Docker containers, and reduce it for low-traffic deployments."
 sidebar:
   label: "Resource Usage"
   order: 7
@@ -8,8 +8,7 @@ sidebar:
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-**Is the Apprise API Docker container using more RAM or memory than you expect?**
-The table below maps your usage level to the right settings. For most personal and hobbyist deployments, a few environment variables are all it takes.
+**Is the Apprise Server Docker container using more RAM or memory than you expect?** The table below maps your usage level to the right settings. For most personal and hobbyist deployments, a few environment variables are all it takes.
 
 ## Quick Reference
 
@@ -70,7 +69,7 @@ If the container hits its memory limit, Docker terminates it with an out-of-memo
   </TabItem>
 </Tabs>
 
-## Why Is ~150 MB the Minimum?
+## The ~150 MB Minimum
 
 The container runs these processes:
 
@@ -85,7 +84,7 @@ The worker is the main driver. Apprise loads **all {/_ SERVICES:COUNT _/} notifi
 
 The default worker count is `(2 × CPU cores) + 1`. On a 2-core host that is **5 workers**, which can push usage to 700 MB or more before a single notification is sent. Reducing to `APPRISE_WORKER_COUNT=1` has the most effect on memory use.
 
-## Why Does Memory Grow Over Time?
+## Memory Growth over Time
 
 Python's internal allocator retains freed memory rather than returning it to the OS immediately. This is normal, not a leak. Memory is only fully released when a worker **restarts**.
 
@@ -102,7 +101,7 @@ Python's internal allocator retains freed memory rather than returning it to the
 | Turned off (`APPRISE_REMINDER_ENABLED=no`) |     None      | The scheduler exits at startup.                                  |
 
 - After a minute with no reminder waiting to be sent, the scheduler rests. Paused and finished reminders are not waiting to be sent.
-- A reminder saved through the same Apprise API instance wakes it right away.
+- A reminder saved through the same Apprise Server wakes it right away.
 - A reminder saved by another instance sharing the configuration directory (another container or host) is found at its next check, within a minute.
 
 ## Advanced: Jitter
@@ -128,7 +127,7 @@ See the [Environment Variables reference](../../server/reference/environment/) f
 
 ## Advanced: Reducing Memory Further with Service Filtering
 
-If you only use a small set of notification services, you can reclaim additional memory by telling the API which services you actually need. The Apprise API will evict the optional libraries used exclusively by the disabled plugins from memory at startup.
+If you only use a small set of notification services, you can reclaim additional memory by telling the API which services you actually need. Apprise Server will evict the optional libraries used exclusively by the disabled plugins from memory at startup.
 
 ```bash
 APPRISE_ALLOW_SERVICES=tgram,ntfy

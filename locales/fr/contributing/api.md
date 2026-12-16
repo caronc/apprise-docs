@@ -1,20 +1,20 @@
 ---
-title: "API Apprise"
-description: "Contribuer à Apprise API : cloner le dépôt, le lancer en local avec tox ou Docker Compose, lancer tests et lint, puis tout vérifier avant une pull request."
+title: "Apprise Server"
+description: "Contribuer à Apprise Server : cloner le dépôt, le lancer en local avec tox ou Docker Compose, lancer tests et lint, puis tout vérifier avant une pull request."
 sidebar:
   order: 3
 head:
   - tag: title
-    content: "Contribuer : API Apprise | Apprise Documentation"
+    content: "Contribuer : Apprise Server | Apprise Documentation"
 ---
 
-## Contribuer à l'API Apprise
+## Contribuer à Apprise Server
 
-Merci pour votre intérêt à contribuer à l'API Apprise.
+Merci pour votre intérêt à contribuer à Apprise Server.
 
 Ce dépôt correspond à l'application web et à la couche API qui encapsulent la bibliothèque principale d'Apprise. Les contributions sont bienvenues pour le code, les corrections de bugs, les améliorations d'interface, la documentation et l'outillage de déploiement.
 
-## Récupérer depuis GitHub
+## Récupérer Depuis GitHub
 
 ```bash
 git clone git@github.com:caronc/apprise-api.git
@@ -23,7 +23,7 @@ cd apprise-api
 
 ## Environnement de Développement
 
-L'API Apprise prend en charge à la fois un workflow local (bare metal) et un workflow Docker Compose.
+Apprise Server prend en charge à la fois un workflow local (bare metal) et un workflow Docker Compose.
 
 ### Installation Directe
 
@@ -41,17 +41,13 @@ tox -e runserver -- "localhost:8080"
 tox -e runserver -- "0.0.0.0:8080"
 ```
 
-Pour lancer l'API Apprise avec une branche specifique du coeur Apprise :
+Pour lancer Apprise Server avec une branche specifique du coeur Apprise :
 
 ```bash
 tox -e runserver -- --branch=1341-retries-and-priorities
 ```
 
-Lorsque `--branch` est fourni, l'environnement runserver reinstalle Apprise
-depuis cette branche GitHub avec le cache pip desactive, afin que relancer la
-commande recupere les changements de la branche. Lancer `tox -e runserver` sans
-`--branch` restaure le paquet Apprise de PyPI si l'environnement utilisait
-auparavant une branche.
+Lorsque `--branch` est fourni, l'environnement runserver reinstalle Apprise depuis cette branche GitHub avec le cache pip desactive, afin que relancer la commande recupere les changements de la branche. Lancer `tox -e runserver` sans `--branch` restaure le paquet Apprise de PyPI si l'environnement utilisait auparavant une branche.
 
 ### Docker Compose pour le Développement
 
@@ -96,18 +92,7 @@ Quelques tests pilotent l'interface Web dans un vrai navigateur. Ils utilisent G
 
 ## Traductions de l'Interface
 
-Les langues prises en charge par l'interface sont définies dans
-`apprise_api/core/settings/__init__.py`. La mise à jour et la compilation des
-catalogues nécessitent les outils GNU gettext (`xgettext`, `msgmerge` et
-`msgfmt`) dans votre PATH ; les dépendances de développement Python ne
-suffisent pas. Lorsque vous ajoutez un texte Python
-destiné aux utilisateurs, enveloppez-le avec les fonctions `gettext` de Django.
-Dans les templates, utilisez `{% trans %}` pour une chaîne courte ou
-`{% blocktrans %}` pour un passage plus long. Ne traduisez pas les clés JSON,
-les valeurs d'énumération, les codes d'état ni les autres valeurs que les
-logiciels clients doivent interpréter de manière stable. Une valeur analysée
-par l'API, comme `success` ou `text`, reste en anglais même si les mots qui
-l'entourent sont traduits. Dans les traductions, écrivez les apostrophes `’` et jamais `'` : de nombreuses traductions se trouvent dans des chaînes JavaScript, où une apostrophe droite casse la page, et le rapport de traduction le signale.
+Les langues prises en charge par l'interface sont définies dans `apprise_api/core/settings/__init__.py`. La mise à jour et la compilation des catalogues nécessitent les outils GNU gettext (`xgettext`, `msgmerge` et `msgfmt`) dans votre PATH ; les dépendances de développement Python ne suffisent pas. Lorsque vous ajoutez un texte Python destiné aux utilisateurs, enveloppez-le avec les fonctions `gettext` de Django. Dans les templates, utilisez `{% trans %}` pour une chaîne courte ou `{% blocktrans %}` pour un passage plus long. Ne traduisez pas les clés JSON, les valeurs d'énumération, les codes d'état ni les autres valeurs que les logiciels clients doivent interpréter de manière stable. Une valeur analysée par l'API, comme `success` ou `text`, reste en anglais même si les mots qui l'entourent sont traduits. Dans les traductions, écrivez les apostrophes `’` et jamais `'` : de nombreuses traductions se trouvent dans des chaînes JavaScript, où une apostrophe droite casse la page, et le rapport de traduction le signale.
 
 Après avoir modifié un texte source, mettez à jour tous les catalogues :
 
@@ -115,11 +100,7 @@ Après avoir modifié un texte source, mettez à jour tous les catalogues :
 tox -e translations -- --update
 ```
 
-La commande affiche chaque langue prise en charge et une puce pour chaque
-traduction manquante ou approximative (« fuzzy »). Modifiez le fichier
-correspondant sous
-`apprise_api/locale/<langue>/LC_MESSAGES/django.po`, puis relancez le rapport en
-lecture seule jusqu'à ce qu'il soit propre :
+La commande affiche chaque langue prise en charge et une puce pour chaque traduction manquante ou approximative (« fuzzy »). Modifiez le fichier correspondant sous `apprise_api/locale/<langue>/LC_MESSAGES/django.po`, puis relancez le rapport en lecture seule jusqu'à ce qu'il soit propre :
 
 ```bash
 tox -e translations
@@ -133,10 +114,7 @@ tox -e translations -- --compile
 
 Ne validez que les fichiers `.po`. Les fichiers `.mo` compilés sont ignorés par git et sont reconstruits automatiquement par `tox -e runserver`, par la suite de tests et à chaque construction de l'image Docker, si bien que chaque image publiée contient toutes les langues. Avec `docker compose up` en développement, votre dossier local `apprise_api/` est monté par-dessus l'image : lancez donc d'abord la commande de compilation ci-dessus une fois, sinon toutes les pages s'affichent en anglais.
 
-Lorsque vous modifiez la mise en page commune, testez une langue écrite de
-gauche à droite et l'arabe sur ordinateur ainsi que sur un téléphone étroit.
-La direction du texte peut changer, mais la marque et les contrôles associés
-dans l'en-tête doivent rester réunis.
+Lorsque vous modifiez la mise en page commune, testez une langue écrite de gauche à droite et l'arabe sur ordinateur ainsi que sur un téléphone étroit. La direction du texte peut changer, mais la marque et les contrôles associés dans l'en-tête doivent rester réunis.
 
 ## Checklist Rapide Avant Soumission
 
@@ -154,6 +132,6 @@ dans l'en-tête doivent rester réunis.
 
 ## Licence et Attribution
 
-L'API Apprise est publiée sous licence MIT.
+Apprise Server est publié sous licence MIT.
 
 Toutes les contributions doivent être compatibles avec cette licence, et les nouveaux fichiers doivent inclure les en-têtes appropriés lorsque cela est requis.

@@ -1,6 +1,6 @@
 ---
 title: Fail2Ban
-description: "Set up Fail2ban to send ban alerts through Apprise, then use Fail2ban filters and jails to protect your Apprise API server from abuse."
+description: "Set up Fail2ban to send ban alerts through Apprise, then use Fail2ban filters and jails to protect your Apprise Server from abuse."
 ---
 
 import MyIPAddr from "~/components/MyIPAddr.astro";
@@ -24,7 +24,7 @@ Before you begin, ensure the following are installed:
 
 - Fail2ban
 - Apprise (CLI)
-- Apprise API is optional (if configuration is centralized)
+- Apprise Server is optional (if configuration is centralized)
 
 Verify both are available:
 
@@ -126,15 +126,13 @@ action = apprise[config="/etc/fail2ban/apprise.conf", args="--tag fail2ban"]
 ```
 
 :::tip
-You can easily leverage an Apprise API instance by setting:
+You can also load the configuration from your Apprise Server:
 
 ```ini
 action = apprise[config="http://api.example.ca:8000/cfg/apprise-key", args="--tag fail2ban"]
 ```
 
-This form assumes Apprise API authentication is disabled. If authentication
-is enabled, use an HTTPS configuration URL with suitable credentials and keep
-the file containing it readable only by the account running Fail2ban.
+This form assumes authentication is disabled on your Apprise Server. If authentication is enabled, use an HTTPS configuration URL with suitable credentials and keep the file containing it readable only by the account running Fail2ban.
 
 :::
 
@@ -160,11 +158,11 @@ sudo fail2ban-client set sshd banip 203.0.113.10
 
 You should receive an Apprise notification immediately.
 
-## Protecting Apprise API
+## Protecting Apprise Server
 
-Fail2ban can also monitor the nginx access log in front of Apprise API and ban clients that repeatedly fail authentication, ignore rate limits, or probe unsupported routes.
+Fail2ban can also monitor the nginx access log in front of your Apprise Server and ban clients that repeatedly fail authentication, ignore rate limits, or probe unsupported routes.
 
-Apprise API uses ordinary nginx access-log lines in both regular and strict mode. Strict mode additionally limits authentication traffic and accepts only known routes. It returns standard statuses that a reverse proxy can relay and log:
+Apprise Server uses ordinary nginx access-log lines in both regular and strict mode. Strict mode additionally limits authentication traffic and accepts only known routes. It returns standard statuses that a reverse proxy can relay and log:
 
 - `401` means credentials were missing or invalid.
 - `404` means the route does not exist.

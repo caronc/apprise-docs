@@ -1,13 +1,13 @@
 ---
 title: "Codes QR Apprise Mobile et Mots de Passe"
-description: "Pourquoi le code QR de l'API Apprise n'inclut pas votre mot de passe, et le seul code QR qui l'inclut."
+description: "Pourquoi le code QR d'Apprise Server n'inclut pas votre mot de passe, et le seul code QR qui l'inclut."
 sidebar:
   order: 10
 ---
 
-## Pourquoi Mon Mot de Passe N'est-il Pas dans le Code QR ?
+## Mot de Passe Absent du Code QR
 
-L'API Apprise ne conserve jamais votre mot de passe sous une forme lisible. Elle n'en garde qu'une empreinte à sens unique (un hash) qui permet de vérifier un mot de passe mais pas de le retrouver : il n'y a donc rien qu'elle puisse mettre dans le code QR.
+Apprise Server ne conserve jamais votre mot de passe sous une forme lisible. Il n'en garde qu'une empreinte à sens unique (un hash) qui permet de vérifier un mot de passe mais pas de le retrouver : il n'y a donc rien qu'il puisse mettre dans le code QR.
 
 Lorsque vous scannez le code QR, Apprise Mobile remplit l'adresse du serveur, votre ID de configuration et votre nom d'utilisateur. Une note sous le champ du mot de passe, resté vide, indique qu'il faut encore le saisir. Saisissez votre mot de passe une seule fois ; l'application l'enregistre de façon sécurisée sur votre téléphone. Scanner de nouveau le même code QR plus tard conserve ce mot de passe enregistré, tant que le nom d'utilisateur n'a pas changé.
 
@@ -32,6 +32,6 @@ Juste après avoir défini ou modifié un mot de passe sur la page **Authentific
 
 Enregistrez-le ou partagez-le de façon sécurisée avant de quitter la page. Ensuite, le mot de passe ne pourra plus être affiché.
 
-## Mot de Passe Oublié ?
+## Mot de Passe Oublié
 
 Définissez-en un nouveau sur la page **Authentification**, ou demandez à votre administrateur de le faire, puis enregistrez ou partagez de façon sécurisée le code QR portant le badge en forme de clé.

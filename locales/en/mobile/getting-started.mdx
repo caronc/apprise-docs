@@ -1,6 +1,6 @@
 ---
 title: Set Up Apprise Mobile
-description: Connect Apprise Mobile on Android, iPhone, or iPad to your self-hosted Apprise API server.
+description: Connect Apprise Mobile on Android, iPhone, or iPad to your self-hosted Apprise Server.
 sidebar:
   label: Getting Started
   order: 2
@@ -17,8 +17,8 @@ import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
     <h2>From Install to First Message</h2>
     <p>
       Apprise Mobile works the same way on Android, iPhone, and iPad. It
-      connects to your own Apprise API server, which delivers your notifications
-      to the services you set up there.
+      connects to your own Apprise Server, which delivers your notifications to
+      the services you set up there.
     </p>
     <nav class="mobile-setup-path" aria-label="Setup steps">
       <a href="#install-the-app">
@@ -58,7 +58,7 @@ Get Apprise Mobile from your device's store. Updates come through the same store
 
 Apprise Mobile is a client for a server you run. It does not deliver anything on its own.
 
-- [Deploy Apprise API](/server/deployment/) if you do not run it already.
+- [Deploy Apprise Server](/server/deployment/) if you do not run it already.
 - Open its web page and add a configuration with at least one notification service.
 - Make sure your phone can reach the server. One on your home network may need Wi-Fi or a VPN while you are away.
 - Use HTTPS when connecting across a network you do not trust.
@@ -88,11 +88,11 @@ Apprise Mobile is a client for a server you run. It does not deliver anything on
 
 ## Connect Apprise Mobile
 
-Add a server in the app. Scan the QR code from your Apprise API web page, or type the server address and Configuration ID yourself.
+Add a server in the app. Scan the QR code from your Apprise Server web page, or type the server address and Configuration ID yourself.
 
 - Allow camera access when scanning.
 - If your server has a password, you may need to type it after scanning. See [why a QR code may leave out the password](/qa/mobile-qr-password/).
-- Use an address your phone can reach. `localhost` on your phone means the phone itself, not the computer running Apprise API.
+- Use an address your phone can reach. `localhost` on your phone means the phone itself, not the computer running Apprise Server.
 - Keep your login details and QR codes private.
 
 Once connected, your services fill the [Dashboard](/mobile/usage/dashboard/).
@@ -164,7 +164,7 @@ Android and iOS handle background work differently.
 
 ### Manage Multiple Configurations
 
-Bring all your Apprise API servers and Configuration IDs into one app.
+Bring all your Apprise Servers and Configuration IDs into one app.
 
 - Add multiple servers, each with one or more Configuration IDs.
 - See services and tags from every configuration together on the Dashboard.

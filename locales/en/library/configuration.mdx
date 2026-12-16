@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: "How AppriseConfig loads config from files, URLs or Apprise API, and handles includes, layering, template variables, tags and its security rules."
+description: "How AppriseConfig loads config from files, URLs or Apprise Server, and handles includes, layering, template variables, tags and its security rules."
 sidebar:
   order: 3
 head:
@@ -12,7 +12,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Apprise configuration is built around a single core abstraction: **`AppriseConfig`**.
 
-This object is responsible for loading, resolving, and producing notification service definitions that can be consumed by the Apprise CLI, the Apprise-API, or embedded Python applications.
+This object is responsible for loading, resolving, and producing notification service definitions that can be consumed by the Apprise CLI, Apprise Server, or embedded Python applications.
 
 Unlike notification services, configuration does **not** send messages. It defines _what_ can send messages, _how_ they are grouped, and _how_ they are discovered.
 
@@ -160,13 +160,9 @@ This loads two email services with shared credentials and different targets.
 
 ## Template Variables
 
-A YAML configuration may include a `template:` section and reference those
-names as `${NAME}` in its URLs or settings. See
-[Template Variables](../getting-started/template/) for
-the YAML syntax and placement guidance.
+A YAML configuration may include a `template:` section and reference those names as `${NAME}` in its URLs or settings. See [Template Variables](../getting-started/template/) for the YAML syntax and placement guidance.
 
-An entry that still needs a value is kept as an `apprise.NotifyTemplate`.
-It retains its tags for filtering, and `url()` shows its `${NAME}` markers.
+An entry that still needs a value is kept as an `apprise.NotifyTemplate`. It retains its tags for filtering, and `url()` shows its `${NAME}` markers.
 
 ```python
 import apprise
@@ -192,9 +188,7 @@ apobj.template_vars()
 apobj.notify(body="Hello", template={"api_key": "your-secret-key"})
 ```
 
-`template_vars()` reports the default itself; a `None` means the
-configuration gave the variable no default, so a value must come from the
-call or environment. Treat returned defaults as configuration content.
+`template_vars()` reports the default itself; a `None` means the configuration gave the variable no default, so a value must come from the call or environment. Treat returned defaults as configuration content.
 
 Values are resolved per call, in this order:
 
@@ -202,24 +196,15 @@ Values are resolved per call, in this order:
 2. the default declared in the configuration
 3. the `APPRISE_TEMPLATE_<NAME>` environment variable
 
-Blank or whitespace-only call and environment values are ignored. An explicit
-empty-string default (`api_key: ""`) is still a value, so it takes priority over
-`APPRISE_TEMPLATE_API_KEY`.
+Blank or whitespace-only call and environment values are ignored. An explicit empty-string default (`api_key: ""`) is still a value, so it takes priority over `APPRISE_TEMPLATE_API_KEY`.
 
-`template` must be a mapping, and each key a valid variable name used only
-once. Any `collections.abc.Mapping` works, so a `MappingProxyType` or a
-`UserDict` works alongside a plain `dict`. Invalid input raises
-`apprise.exception.AppriseTemplateError` from `find()`; `notify()` returns
-`FAILURE`.
+`template` must be a mapping, and each key a valid variable name used only once. Any `collections.abc.Mapping` works, so a `MappingProxyType` or a `UserDict` works alongside a plain `dict`. Invalid input raises `apprise.exception.AppriseTemplateError` from `find()`; `notify()` returns `FAILURE`.
 
-An entry with no available value is skipped. The result is `PARTIAL` when
-another matching entry sends, or `FAILURE` when every matching entry is skipped.
+An entry with no available value is skipped. The result is `PARTIAL` when another matching entry sends, or `FAILURE` when every matching entry is skipped.
 
-`find(..., resolve=False)` returns pending entries without filling them in.
-`urls()` and iteration do the same.
+`find(..., resolve=False)` returns pending entries without filling them in. `urls()` and iteration do the same.
 
-One case-insensitive set of values covers everything in an `Apprise` object.
-Extra valid names are ignored and recorded by name in the local debug log.
+One case-insensitive set of values covers everything in an `Apprise` object. Extra valid names are ignored and recorded by name in the local debug log.
 
 Templates can be switched off entirely through the asset:
 
@@ -227,14 +212,11 @@ Templates can be switched off entirely through the asset:
 asset = apprise.AppriseAsset(allow_templates=False)
 ```
 
-This ignores `template:` sections and environment values, and treats `${NAME}`
-as ordinary text. Only the application can change this setting.
+This ignores `template:` sections and environment values, and treats `${NAME}` as ordinary text. Only the application can change this setting.
 
-Per-call values do not change the cached configuration or later calls. Reusing
-the same values also reuses the built service and storage identity.
+Per-call values do not change the cached configuration or later calls. Reusing the same values also reuses the built service and storage identity.
 
-Missing variable names are written to the local log, but not to
-`AppriseResult` or `log_callback` output.
+Missing variable names are written to the local log, but not to `AppriseResult` or `log_callback` output.
 
 ## Includes
 
@@ -310,16 +292,16 @@ It is responsible for loading and resolving configuration, but **trust decisions
 For example:
 
 - The Apprise CLI may allow unrestricted local includes
-- A running Apprise-API server may restrict which configuration sources are permitted
+- A running Apprise Server may restrict which configuration sources are permitted
 - Embedded applications may impose their own security constraints
 
 If a configuration source is rejected due to host policy, it is excluded before being merged into the final configuration.
 
-## Apprise-API Configuration Locking
+## Apprise Server Configuration Locking
 
-When configuration is hosted by an Apprise-API instance, additional security controls may apply.
+When configuration is hosted by an Apprise Server, additional security controls may apply.
 
-An Apprise-API server may enable configuration locking to prevent remote clients from loading server-side configuration.
+An Apprise Server may enable configuration locking to prevent remote clients from loading server-side configuration.
 
 When configuration locking is enabled:
 
@@ -327,7 +309,7 @@ When configuration locking is enabled:
 - Other callers cannot add, retrieve, inspect, list, move, or delete configuration
 - Only locally-defined configuration is available to those callers
 
-This behaviour is enforced **by the Apprise-API server**, not by `AppriseConfig` itself.
+This behaviour is enforced **by Apprise Server**, not by `AppriseConfig` itself.
 
 Configuration locking exists to prevent:
 
@@ -341,7 +323,7 @@ Configuration locking does **not** affect:
 - Stateless notifications that provide their own notification URLs
 - Local configuration files
 - In-memory configuration
-- Custom configuration sources hosted outside of Apprise-API
+- Custom configuration sources hosted outside of Apprise Server
 
 ## Tagging and Filtering
 
@@ -367,13 +349,12 @@ When sending through the Python library, `notify(tag=...)` follows these rules:
 | `["TagA,TagC", "TagB"]`      | Has (`TagA` **AND** `TagC`) **OR** `TagB` |
 
 :::note
-Lists are evaluated as **OR** groups. To express **AND** programmatically,
-use a comma-separated string inside the `tag` argument.
+Lists are evaluated as **OR** groups. To express **AND** programmatically, use a comma-separated string inside the `tag` argument.
 :::
 
 ## Next Steps
 
 - **[Use the CLI](../../cli/):** Review command-line usage and available flags.
-- **[Connect to Apprise API](../../server/):** Explore its endpoints and security controls.
+- **[Connect to Apprise Server](../../server/):** Explore its endpoints and security controls.
 - **[Manage Assets](../assets/):** Define notification services for library use.
 - **[Route and Retry](../tag-routing/):** Configure priority-based escalation, per-service timing, and per-call overrides.

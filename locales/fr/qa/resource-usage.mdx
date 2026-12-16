@@ -1,6 +1,6 @@
 ---
 title: "Utilisation des Ressources"
-description: "Dépanner une forte consommation de mémoire et de CPU dans les conteneurs Docker de l'API Apprise, et la réduire pour les déploiements à faible trafic."
+description: "Dépanner une forte consommation de mémoire et de CPU dans les conteneurs Docker d'Apprise Server, et la réduire pour les déploiements à faible trafic."
 sidebar:
   label: "Resource Usage"
   order: 7
@@ -8,8 +8,7 @@ sidebar:
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-**Le conteneur Docker Apprise API utilise-t-il plus de RAM ou de mémoire que prévu ?**
-Le tableau ci-dessous associe votre niveau d'utilisation aux réglages adaptés. Pour la plupart des déploiements personnels et hobbyistes, quelques variables d'environnement suffisent.
+**Le conteneur Docker Apprise Server utilise-t-il plus de RAM ou de mémoire que prévu ?** Le tableau ci-dessous associe votre niveau d'utilisation aux réglages adaptés. Pour la plupart des déploiements personnels et hobbyistes, quelques variables d'environnement suffisent.
 
 ## Référence Rapide
 
@@ -70,7 +69,7 @@ Si le conteneur atteint sa limite mémoire, Docker le termine avec une erreur d'
   </TabItem>
 </Tabs>
 
-## Pourquoi ~150 MB est le Minimum ?
+## Le Minimum de ~150 MB
 
 Le conteneur exécute ces processus :
 
@@ -85,7 +84,7 @@ Le worker est le principal poste de dépense. Apprise charge **les {/_ SERVICES:
 
 Le nombre de workers par défaut vaut `(2 × nombre de cœurs CPU) + 1`. Sur une machine à 2 cœurs, cela fait **5 workers**, ce qui peut pousser l'utilisation mémoire à 700 MB ou plus avant même l'envoi d'une seule notification. Réduire à `APPRISE_WORKER_COUNT=1` est le levier le plus efficace.
 
-## Pourquoi la Mémoire Augmente-t-elle avec le Temps ?
+## Croissance de la Mémoire avec le Temps
 
 L'allocateur interne de Python conserve une partie de la mémoire libérée au lieu de la rendre immédiatement au système d'exploitation. C'est normal, pas forcément une fuite. La mémoire n'est complètement relâchée que lorsqu'un worker **redémarre**.
 
@@ -102,7 +101,7 @@ Les [rappels](../../server/endpoints/#rappels) sont envoyés par un processus de
 | Désactivés (`APPRISE_REMINDER_ENABLED=no`) |        Aucune        | Le planificateur s'arrête au démarrage.                             |
 
 - Après une minute sans rappel en attente d'envoi, le planificateur se met en veille. Les rappels en pause et terminés ne sont pas en attente d'envoi.
-- Un rappel enregistré par la même instance d'Apprise API le réveille aussitôt.
+- Un rappel enregistré par le même Apprise Server le réveille aussitôt.
 - Un rappel enregistré par une autre instance partageant le répertoire de configuration (un autre conteneur ou hôte) est détecté à sa prochaine vérification, en moins d'une minute.
 
 ## Avancé : Jitter
@@ -128,7 +127,7 @@ Consultez la [référence des variables d'environnement](../../server/reference/
 
 ## Avancé : Réduire Davantage la Mémoire avec le Filtrage de Services
 
-Si vous n'utilisez qu'un petit ensemble de services de notification, vous pouvez récupérer encore un peu de mémoire en indiquant à l'API quels services vous utilisez réellement. L'API Apprise évincera alors au démarrage les bibliothèques optionnelles utilisées exclusivement par les plugins désactivés.
+Si vous n'utilisez qu'un petit ensemble de services de notification, vous pouvez récupérer encore un peu de mémoire en indiquant à l'API quels services vous utilisez réellement. Apprise Server évincera alors au démarrage les bibliothèques optionnelles utilisées exclusivement par les plugins désactivés.
 
 ```bash
 APPRISE_ALLOW_SERVICES=tgram,ntfy

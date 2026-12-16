@@ -1,16 +1,16 @@
 ---
-title: "Apprise API"
-description: "Contribute to Apprise API: clone the repository, run it locally with tox or Docker Compose, run tests and linting, and check your work before opening a PR."
+title: "Apprise Server"
+description: "Contribute to Apprise Server: clone the repository, run it locally with tox or Docker Compose, run tests and linting, and check your work before opening a PR."
 sidebar:
   order: 3
 head:
   - tag: title
-    content: "Contributing: Apprise API | Apprise Documentation"
+    content: "Contributing: Apprise Server | Apprise Documentation"
 ---
 
-## Contributing to Apprise API
+## Contributing to Apprise Server
 
-Thank you for your interest in contributing to Apprise API.
+Thank you for your interest in contributing to Apprise Server.
 
 This repository is the web application and API layer that wraps the Apprise core library. Contributions are welcome across code, bug fixes, UI improvements, documentation, and deployment tooling.
 
@@ -23,7 +23,7 @@ cd apprise-api
 
 ## Development Environment
 
-Apprise API supports both a local (bare metal) workflow and a Docker Compose workflow.
+Apprise Server supports both a local (bare metal) workflow and a Docker Compose workflow.
 
 ### Bare Metal
 
@@ -41,16 +41,13 @@ tox -e runserver -- "localhost:8080"
 tox -e runserver -- "0.0.0.0:8080"
 ```
 
-To run Apprise API against a specific Apprise core branch:
+To run Apprise Server against a specific Apprise core branch:
 
 ```bash
 tox -e runserver -- --branch=1341-retries-and-priorities
 ```
 
-When `--branch` is provided, the runserver environment force-reinstalls Apprise
-from that GitHub branch with pip caching disabled, so rerunning the command
-refreshes branch changes. Running `tox -e runserver` without `--branch` restores
-the PyPI Apprise package if the environment was previously switched to a branch.
+When `--branch` is provided, the runserver environment force-reinstalls Apprise from that GitHub branch with pip caching disabled, so rerunning the command refreshes branch changes. Running `tox -e runserver` without `--branch` restores the PyPI Apprise package if the environment was previously switched to a branch.
 
 ### Docker Compose for Development
 
@@ -95,15 +92,7 @@ A few tests drive the web interface in a real browser. They use an installed Goo
 
 ## Interface Translations
 
-The supported interface languages are defined in
-`apprise_api/core/settings/__init__.py`. Updating and compiling catalogs needs
-the GNU gettext tools (`xgettext`, `msgmerge`, and `msgfmt`) on your PATH; the
-Python development dependencies alone are not enough. When adding human-readable Python text,
-wrap it with Django's `gettext` helpers. In templates, use `{% trans %}` for a
-short string or `{% blocktrans %}` for a longer passage. Do not translate JSON
-keys, enum values, status tokens, or other values that client software must
-interpret consistently. A value the API parses, such as `success` or `text`,
-stays English even where the words around it do not. Write apostrophes in translations as `’`, never `'`: many translations sit inside JavaScript strings, where a straight quote breaks the page, and the translation report flags it.
+The supported interface languages are defined in `apprise_api/core/settings/__init__.py`. Updating and compiling catalogs needs the GNU gettext tools (`xgettext`, `msgmerge`, and `msgfmt`) on your PATH; the Python development dependencies alone are not enough. When adding human-readable Python text, wrap it with Django's `gettext` helpers. In templates, use `{% trans %}` for a short string or `{% blocktrans %}` for a longer passage. Do not translate JSON keys, enum values, status tokens, or other values that client software must interpret consistently. A value the API parses, such as `success` or `text`, stays English even where the words around it do not. Write apostrophes in translations as `’`, never `'`: many translations sit inside JavaScript strings, where a straight quote breaks the page, and the translation report flags it.
 
 After changing source text, update every catalog:
 
@@ -111,10 +100,7 @@ After changing source text, update every catalog:
 tox -e translations -- --update
 ```
 
-The command reports each supported language and prints a bullet for every
-missing or fuzzy translation. Edit the matching file under
-`apprise_api/locale/<language>/LC_MESSAGES/django.po`, then run the read-only
-report until it is clean:
+The command reports each supported language and prints a bullet for every missing or fuzzy translation. Edit the matching file under `apprise_api/locale/<language>/LC_MESSAGES/django.po`, then run the read-only report until it is clean:
 
 ```bash
 tox -e translations
@@ -128,9 +114,7 @@ tox -e translations -- --compile
 
 Only commit the `.po` files. The compiled `.mo` files are ignored by git and are rebuilt automatically by `tox -e runserver`, the test suite, and every Docker image build, so each published image includes every language. With `docker compose up` for development, your local `apprise_api/` folder is mounted over the image, so run the compile command above once first or every page shows in English.
 
-When changing the shared layout, test a left-to-right language and Arabic on
-both desktop and a narrow phone. Text direction may change, but branding and
-related header controls should remain together.
+When changing the shared layout, test a left-to-right language and Arabic on both desktop and a narrow phone. Text direction may change, but branding and related header controls should remain together.
 
 ## Quick Checklist Before You Submit
 
@@ -148,6 +132,6 @@ related header controls should remain together.
 
 ## Licensing and Attribution
 
-Apprise API is released under the MIT License
+Apprise Server is released under the MIT License.
 
 All contributions must be compatible with this licence, and new files should include appropriate headers where required.

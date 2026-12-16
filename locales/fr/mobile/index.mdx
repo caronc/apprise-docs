@@ -1,6 +1,6 @@
 ---
 title: Apprise Mobile
-description: "Envoyez des notifications et des pièces jointes où que vous soyez avec votre API Apprise auto-hébergée, et planifiez des rappels envoyés par votre serveur."
+description: "Envoyez des notifications et des pièces jointes où que vous soyez avec votre Apprise Server auto-hébergé, et planifiez des rappels envoyés par votre serveur."
 tableOfContents: false
 sidebar:
   label: Introduction
@@ -31,13 +31,13 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
       <p>
         Envoyez un message ou une photo que vous venez de prendre vers une destination, un groupe
         ou toutes les destinations configurées. Apprise Mobile relie votre téléphone ou votre tablette à
-        <!-- SERVICES:COUNT --> services pris en charge grâce à votre API Apprise auto-hébergée.
+        <!-- SERVICES:COUNT --> services pris en charge grâce à votre Apprise Server auto-hébergé.
       </p>
       <p>
         Pas encore le moment d'envoyer ? Créez un <a href="./usage/reminders/">rappel</a> et votre serveur l'enverra plus tard, une seule fois ou de façon répétée, même si votre téléphone est éteint.
       </p>
       <p>
-        Nécessite un <a href="../api/deployment/">serveur API Apprise</a> en cours d'exécution.
+        Nécessite un <a href="../server/deployment/">Apprise Server</a> en cours d'exécution.
         Apprise Mobile est un client pour votre serveur, pas un service de notification à lui seul.
       </p>
       <MobileStoreLinks lang="fr" />
@@ -48,7 +48,7 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <h2>Où se Place Apprise Mobile</h2>
   <p>
     Apprise Mobile est un client pour un serveur que vous hébergez. Il dialogue
-    avec votre API Apprise, qui se charge de la remise.
+    avec votre Apprise Server, qui se charge de la remise.
   </p>
   <AppriseOverview
     highlight="mobile"
@@ -70,8 +70,8 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
     </li>
     <li>
       <strong>Tous vos serveurs au même endroit.</strong> Retrouvez tous vos
-      serveurs Apprise API et identifiants de configuration sur un seul tableau
-      de bord, chacun avec son voyant d'état.
+      Apprise Server et identifiants de configuration sur un seul tableau de
+      bord, chacun avec son voyant d'état.
     </li>
     <li>
       <strong>Pas de réseau ? Envoyez quand même.</strong> Un message envoyé
@@ -91,7 +91,7 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
     </li>
     <li>
       <strong>Connectez-vous rapidement.</strong> Scannez un code QR depuis
-      l'interface Web de l'API Apprise pour ajouter un serveur et sa
+      l'interface web d'Apprise Server pour ajouter un serveur et sa
       configuration.
     </li>
     <li>
@@ -195,8 +195,8 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <p>
     Disponible pour Android 8.0 ou version ultérieure et pour iPhone ou iPad
     avec iOS 17.2 ou version ultérieure. Installez l'application depuis l'une
-    des boutiques ci-dessus, connectez votre serveur API Apprise et envoyez
-    votre première notification.
+    des boutiques ci-dessus, connectez votre Apprise Server et envoyez votre
+    première notification.
   </p>
   <a class="mobile-get-link mobile-get-link-primary" href="./getting-started/">
     Configurer Apprise Mobile
