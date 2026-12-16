@@ -23,14 +23,14 @@ Lorsqu'un plugin déclare la prise en charge des pièces jointes :
 
 ```python
 class NotifyFooBar(NotifyBase):
-    # Declare awareness to the Apprise library that this service supports
-    # attachments
+    # Indiquer à la bibliothèque Apprise que ce service prend en charge
+    # les pièces jointes
     attachment_support = True
 
     def send(self, body, title="", notify_type=NotifyType.INFO, attach=None, **kwargs):
 
-        # Add 'attach' into your send() call as it will be populated when one
-        # or more attachments exist.
+        # Ajoutez 'attach' à votre appel send() : il est rempli lorsqu'une
+        # ou plusieurs pièces jointes existent.
         if attach:
             for a in attach:
                 # ...
@@ -65,10 +65,10 @@ Apprise prend en charge plusieurs sources de pièces jointes. Elles sont toutes 
 **`AttachFile`** : les fichiers locaux référencent des chemins côté serveur. L'usage le plus simple consiste à passer directement une chaîne de chemin : Apprise la convertit en URL `file://` en interne :
 
 ```python
-# Single path. Apprise wraps it in AttachFile automatically
+# Un seul chemin. Apprise l'enveloppe automatiquement dans AttachFile
 apobj.notify(body="See log", attach="/var/log/syslog")
 
-# Multiple paths
+# Plusieurs chemins
 apobj.notify(
     body="Build artifacts",
     attach=["/var/log/syslog", "/tmp/report.pdf"],
@@ -84,10 +84,10 @@ apobj.notify(
 ```python
 from apprise.attachment import AttachFile
 
-# Override the filename and MIME type the service sees
+# Remplacer le nom de fichier et le type MIME vus par le service
 a = AttachFile(
     "/var/log/app.log",
-    name="2026-03-20-app.log",   # presented name, not a rename
+    name="2026-03-20-app.log",   # nom présenté, pas un renommage
     mimetype="text/plain",
 )
 
@@ -109,13 +109,13 @@ apobj.notify(body="Nightly log", attach=a)
 **`AttachHTTP`** : les URL hébergées sont téléchargées dans un fichier temporaire avant d'être fournies aux plugins. Passez directement une chaîne URL : Apprise crée alors un `AttachHTTP` en interne :
 
 ```python
-# Single URL
+# Une seule URL
 apobj.notify(
     body="Latest report",
     attach="https://example.com/report.pdf",
 )
 
-# Multiple URLs
+# Plusieurs URL
 apobj.notify(
     body="Spec documents",
     attach=(
@@ -128,7 +128,7 @@ apobj.notify(
 **Téléchargement authentifié** : intégrez les identifiants directement dans l'URL :
 
 ```python
-# Apprise authenticates before downloading
+# Apprise s'authentifie avant le téléchargement
 apobj.notify(
     body="Security camera snapshot",
     attach="https://admin:secret@camera.local/snapshot.jpg",
@@ -142,13 +142,13 @@ Traitez les URL de pièces jointes contenant des identifiants comme des secrets.
 **Constructeur direct** : utilisez `AttachHTTP` lorsque vous avez besoin d'un contrôle fin sur le cache, les timeouts ou les en-têtes personnalisés :
 
 ```python
-from apprise.attachment import AttachHTTP
+from apprise.attachment.http import AttachHTTP
 
-# Disable caching so the URL is always re-fetched on each notify() call
+# Désactiver le cache pour que l'URL soit retéléchargée à chaque appel de notify()
 a = AttachHTTP(
-    "https://reports.internal/latest.pdf",
+    **AttachHTTP.parse_url("https://reports.internal/latest.pdf"),
     cache=False,
-    name="latest-report.pdf",   # override filename presented to the service
+    name="latest-report.pdf",   # remplace le nom de fichier présenté au service
 )
 
 apobj.notify(body="Fresh report", attach=a)
@@ -157,7 +157,7 @@ apobj.notify(body="Fresh report", attach=a)
 **En-têtes HTTP personnalisés** : utilisez la syntaxe d'URL `+Clé=Valeur` pour transmettre des en-têtes avec la requête de téléchargement :
 
 ```python
-# Bearer token forwarded when downloading the asset
+# Jeton Bearer transmis lors du téléchargement du fichier
 apobj.notify(
     body="Private asset",
     attach="https://cdn.example.com/asset.zip?+Authorization=Bearer%20TOKEN",
@@ -295,7 +295,7 @@ apobj.notify(
 import io
 
 buf = io.BytesIO()
-buf.write(b"%PDF-1.4 ...")   # write your content into the buffer
+buf.write(b"%PDF-1.4 ...")   # écrivez votre contenu dans le tampon
 buf.seek(0)
 
 apobj.notify(
@@ -327,7 +327,7 @@ import io
 import apprise
 from apprise.attachment import AttachMemory
 
-# --- generate your chart however you like ---
+# --- générez votre graphique comme vous le souhaitez ---
 try:
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots()
@@ -336,9 +336,9 @@ try:
     fig.savefig(buf, format="png")
     chart_bytes = buf.getvalue()
 except ImportError:
-    chart_bytes = b""   # graceful fallback
+    chart_bytes = b""   # repli en douceur
 
-# --- send it ---
+# --- envoyez-le ---
 apobj = apprise.Apprise()
 apobj.add("tgram://bottoken/ChatID")
 
@@ -363,50 +363,69 @@ apobj.notify(
 </TabItem>
 </Tabs>
 
-### Modes d'Emplacement du Contenu
+### Fichiers Nommés en Texte
 
-La gestion des pièces jointes est gouvernée par des règles d'emplacement du contenu :
+Une pièce jointe donnée en texte nomme un fichier à lire, tout comme certaines options d'URL (`template=`, `keyfile=`, `subfile=`, `pgppub=`) et une ligne `include` de configuration. L'asset décide lesquels peuvent être lus :
 
-| Valeur         | Description                                                                                                      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `LOCAL`        | Autorise les fichiers locaux, les pièces jointes en mémoire et le contenu hébergé.                               |
-| `HOSTED`       | Destiné aux services hébergés. Les fichiers locaux et pièces jointes mémoire sont rejetés.                       |
-| `INACCESSIBLE` | Les pièces jointes sont entièrement désactivées. Tous les téléchargements échouent et les objets valent `False`. |
+| Réglage                                         | Contrôle                                                       | Par défaut    |
+| ----------------------------------------------- | -------------------------------------------------------------- | ------------- |
+| `AppriseAsset(allow_path=..., reject_path=...)` | Les dossiers locaux d'où peut venir un fichier nommé en texte. | Tout dossier  |
+| `AppriseAsset(allow_url=..., reject_url=...)`   | Les adresses web qu'un téléchargement peut atteindre.          | Toute adresse |
 
-### Fichiers Nommés dans les URL
+- Une configuration lue depuis une adresse web suit aussi ces règles, et tout fichier local qu'elle nomme est lu sur cet ordinateur. Si vous autorisez tous les dossiers, refusez les noms sensibles comme `.ssh`.
+- Un objet de pièce jointe que votre programme construit lui-même, comme `AttachFile` ou `AttachMemory`, n'est pas vérifié.
 
-Certaines URL nomment un fichier à lire, comme un `template=`, `keyfile=`, `subfile=` ou `pgppub=` :
+### Règles de Dossiers Locaux
 
-| Réglage                                                     | Contrôle                                                                   | Par défaut         |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------ |
-| `AppriseAsset(location=...)`                                | `LOCAL` : partout. `HOSTED` : web uniquement. `INACCESSIBLE` : nulle part. | Aucune restriction |
-| `AppriseAsset(attach_allow_url=..., attach_reject_url=...)` | Les adresses web qu'un téléchargement peut atteindre.                      | Toute adresse      |
+`allow_path` et `reject_path` limitent les fichiers locaux qui peuvent être nommés en texte :
 
-Une configuration lue depuis une adresse web est toujours au moins `HOSTED`.
-
-### Règles d'Adresses Web
-
-`attach_allow_url` et `attach_reject_url` prennent chacun des entrées séparées par des espaces ou des virgules. Une adresse web est refusée si elle correspond à la liste de refus ou ne correspond pas à la liste d'autorisation.
-
-| Entrée                      | Correspond à                                                                                                    |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `example.com`               | Cet hôte sur son port par défaut.                                                                               |
-| `example.com:*`             | Cet hôte avec tout port écrit dans l'adresse.                                                                   |
-| `*.example.com`             | Tout sous-domaine, mais pas `example.com` lui-même.                                                             |
-| `example.com/files`         | `/files` et tout ce qui se trouve dessous, en `http` ou `https`.                                                |
-| `https://example.com/files` | La même chose, en `https` uniquement.                                                                           |
-| `internal`                  | Liste de refus uniquement. Toute adresse privée, de bouclage, de lien local ou interne, ou qui se résout ainsi. |
-
-- `*` correspond à toute suite de caractères. `?` correspond à une lettre, un chiffre, `-` ou `_`. Une entrée peut en utiliser jusqu'à 8.
-- La casse n'a pas d'importance.
-- Une liste d'autorisation non définie autorise toute adresse.
+- Si la liste n'est pas définie, tout dossier est autorisé ; `""` n'en autorise aucun.
+- Séparez les entrées par des virgules, ou passez une liste Python. Les espaces dans les noms de dossiers sont acceptés.
+- La liste de refus l'emporte toujours.
+- `*` autorise tous les dossiers. Les partages réseau Windows doivent être nommés.
+- Les dossiers autorisés doivent être des chemins absolus (`~` est votre dossier personnel). Les entrées inutilisables sont ignorées avec un avertissement.
+- Un dossier couvre tout ce qu'il contient, mais pas les noms semblables : `/home/chris/apprise` ne couvre pas `/home/chris/apprise00`.
+- Jokers : `*` correspond à un nom ou une partie de nom, `?` à un caractère, et `**` à n'importe quel nombre de dossiers, comme dans `/home/*/apprise`, `/home/**/apprise` ou un `*.pem` refusé.
+- Un nom refusé comme `.git` est refusé partout dans un chemin, quelle que soit la casse.
+- Les liens et `..` sont suivis avant la vérification. N'autorisez que des dossiers où des utilisateurs non fiables ne peuvent pas écrire.
 
 ```python
 from apprise import AppriseAsset
 
 asset = AppriseAsset(
-    attach_allow_url="https://files.example.com",
-    attach_reject_url="internal",
+    allow_path=["/srv/apprise/templates", "/srv/apprise/keys"],
+    reject_path="/srv/apprise/keys/old, .git",
+)
+```
+
+### Règles d'Adresses Web
+
+`allow_url` et `reject_url` couvrent tout téléchargement web : les pièces jointes, les fichiers nommés par une URL (comme `template=`) et la configuration web avec ses lignes `include`. Chacun prend des entrées séparées par des espaces ou des virgules, ou une liste Python. Une adresse web est refusée si elle correspond à la liste de refus ou ne correspond pas à la liste d'autorisation.
+
+| Entrée                      | Correspond à                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `example.com`               | Cet hôte, quand l'adresse n'indique pas de port : `https://example.com:443/` ne correspond donc pas.            |
+| `example.com*`              | Cet hôte avec ou sans port, ainsi que des noms plus longs comme `example.community`.                            |
+| `example.com:*`             | Cet hôte avec tout port écrit dans l'adresse.                                                                   |
+| `*.example.com`             | Tout sous-domaine, mais pas `example.com` lui-même.                                                             |
+| `example.com/files`         | `/files` et tout ce qui se trouve dessous, en `http` ou `https`.                                                |
+| `example.com:8080/files`    | `/files` et tout ce qui se trouve dessous, sur le port 8080 uniquement.                                         |
+| `https://example.com/files` | La même chose, en `https` uniquement.                                                                           |
+| `internal`                  | Liste de refus uniquement. Toute adresse privée, de bouclage, de lien local ou interne, ou qui se résout ainsi. |
+
+- `*` correspond à toute suite de caractères, et une entrée peut en utiliser jusqu'à 8. Dans un hôte, `?` correspond à une lettre, un chiffre, `-` ou `_`.
+- Dans une entrée avec un chemin, `?` commence une chaîne de requête à comparer, comme dans `example.com/report?id=*`.
+- Écrivez les adresses IP de la façon habituelle, comme `127.0.0.1`, `127.0.*` ou `[fe80::*]`. Elles correspondent aussi à la même adresse écrite autrement, comme `2130706433` pour `127.0.0.1`.
+- La casse n'a pas d'importance.
+- Une liste d'autorisation non définie autorise toute adresse. Une liste vide (`""`) refuse toute adresse.
+- Dès qu'une des listes est définie, les téléchargements ignorent les réglages de proxy, car un proxy pourrait atteindre des adresses que les listes n'ont jamais vérifiées.
+
+```python
+from apprise import AppriseAsset
+
+asset = AppriseAsset(
+    allow_url="https://files.example.com",
+    reject_url="internal",
 )
 ```
 
@@ -470,7 +489,7 @@ N'appelez **pas** directement `open(attachment.path, "rb")`. `attachment.path` r
 Tous les types de pièces jointes prennent en charge l'export Base64. Certaines API exigent des pièces jointes encodées en base64. Utilisez `attachment.base64()` :
 
 ```python
-encoded = attachment.base64()  # returns a str by default
+encoded = attachment.base64()  # renvoie une str par défaut
 payload["base64_attachments"].append(encoded)
 ```
 
@@ -487,7 +506,7 @@ Si vous devez éviter de charger un fichier entier en mémoire, utilisez `attach
 
 ```python
 for chunk in attachment.chunk(size=5 * 1024 * 1024):
-    # upload / write chunk
+    # envoyer / écrire le bloc
     ...
 ```
 
@@ -507,7 +526,7 @@ Si vous conservez des objets pièces jointes au-delà de `send()`, il vous revie
 
 Les plugins devraient valider tôt la taille et le nombre des pièces jointes, et gérer proprement les pièces jointes inaccessibles.
 
-Dans un plugin, chargez un tel fichier avec `AppriseAttachment(asset=self.asset)` pour qu'il suive ces [règles](#fichiers-nommés-dans-les-url). Un test le vérifie.
+Dans un plugin, chargez un fichier nommé par une URL en passant son chemin en texte à `AppriseAttachment(asset=self.asset)`, pour qu'il suive ces [règles](#fichiers-nommés-en-texte).
 
 ## Exemples Pratiques dans les Plugins Principaux
 

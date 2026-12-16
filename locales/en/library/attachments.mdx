@@ -142,11 +142,11 @@ Treat attachment URLs with embedded credentials as secrets. Never log or commit 
 **Direct constructor**: use `AttachHTTP` when you need fine-grained control over caching, timeouts, or custom headers:
 
 ```python
-from apprise.attachment import AttachHTTP
+from apprise.attachment.http import AttachHTTP
 
 # Disable caching so the URL is always re-fetched on each notify() call
 a = AttachHTTP(
-    "https://reports.internal/latest.pdf",
+    **AttachHTTP.parse_url("https://reports.internal/latest.pdf"),
     cache=False,
     name="latest-report.pdf",   # override filename presented to the service
 )
@@ -363,50 +363,69 @@ apobj.notify(
 </TabItem>
 </Tabs>
 
-### Content Location Modes
+### Files Named as Text
 
-Attachment handling is governed by content location rules:
+An attachment given as text names a file to read, and so do some URL options (`template=`, `keyfile=`, `subfile=`, `pgppub=`) and a configuration `include` line. The asset decides which of them may be read:
 
-| Value          | Description                                                                                |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| `LOCAL`        | Allows local files, memory attachments, and hosted content.                                |
-| `HOSTED`       | Intended for hosted services. Local file and memory attachments are rejected.              |
-| `INACCESSIBLE` | Attachments are disabled entirely. All downloads fail and attachments evaluate to `False`. |
+| Setting                                         | Controls                                                | Default     |
+| ----------------------------------------------- | ------------------------------------------------------- | ----------- |
+| `AppriseAsset(allow_path=..., reject_path=...)` | Which local folders a file named as text may come from. | Any folder  |
+| `AppriseAsset(allow_url=..., reject_url=...)`   | Which web addresses a download may reach.               | Any address |
 
-### Files Named in URLs
+- A configuration read from a web address follows these rules too, and any local file it names is read from this computer. If you allow every folder, reject sensitive names such as `.ssh`.
+- An attachment object your program builds itself, such as `AttachFile` or `AttachMemory`, is not checked.
 
-Some URLs name a file to read, such as a `template=`, `keyfile=`, `subfile=` or `pgppub=`:
+### Local Folder Rules
 
-| Setting                                                     | Controls                                                        | Default        |
-| ----------------------------------------------------------- | --------------------------------------------------------------- | -------------- |
-| `AppriseAsset(location=...)`                                | `LOCAL`: anywhere. `HOSTED`: web only. `INACCESSIBLE`: nowhere. | No restriction |
-| `AppriseAsset(attach_allow_url=..., attach_reject_url=...)` | Which web addresses a download may reach.                       | Any address    |
+`allow_path` and `reject_path` limit which local files may be named as text:
 
-A configuration read from a web address is always at least `HOSTED`.
-
-### Web Address Rules
-
-`attach_allow_url` and `attach_reject_url` each take entries separated by spaces or commas. A web address is refused if it matches the reject list or does not match the allow list.
-
-| Entry                       | Matches                                                                                                     |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `example.com`               | That host on its default port.                                                                              |
-| `example.com:*`             | That host with any port written in the address.                                                             |
-| `*.example.com`             | Any subdomain, but not `example.com` itself.                                                                |
-| `example.com/files`         | `/files` and anything below it, over `http` or `https`.                                                     |
-| `https://example.com/files` | The same, over `https` only.                                                                                |
-| `internal`                  | Reject list only. Any address that is, or resolves to, a private, loopback, link-local or internal address. |
-
-- `*` matches any run of characters. `?` matches one letter, digit, `-` or `_`. An entry may use up to 8 of them.
-- Case does not matter.
-- An unset allow list allows any address.
+- Unset allows any folder; `""` allows none.
+- Separate entries with commas, or pass a Python list. Spaces in folder names are fine.
+- The reject list always wins.
+- `*` allows every folder. Windows network shares must be listed by name.
+- Allowed folders must be absolute paths (`~` is your home folder). Entries that can't be used are skipped with a warning.
+- A folder covers everything inside it, but not similar names: `/home/chris/apprise` does not cover `/home/chris/apprise00`.
+- Wildcards: `*` matches a name or part of one, `?` one character, and `**` any number of folders, as in `/home/*/apprise`, `/home/**/apprise` or a rejected `*.pem`.
+- A rejected name such as `.git` is refused anywhere in a path, in any case.
+- Links and `..` are followed before checking. Only allow folders that untrusted users can't write to.
 
 ```python
 from apprise import AppriseAsset
 
 asset = AppriseAsset(
-    attach_allow_url="https://files.example.com",
-    attach_reject_url="internal",
+    allow_path=["/srv/apprise/templates", "/srv/apprise/keys"],
+    reject_path="/srv/apprise/keys/old, .git",
+)
+```
+
+### Web Address Rules
+
+`allow_url` and `reject_url` cover every web download: attachments, files a URL names (such as `template=`), and web configuration with its `include` lines. Each takes entries separated by spaces or commas, or a Python list. A web address is refused if it matches the reject list or does not match the allow list.
+
+| Entry                       | Matches                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `example.com`               | That host, when the address writes no port, so `https://example.com:443/` does not match.                   |
+| `example.com*`              | That host with or without a port, along with longer names such as `example.community`.                      |
+| `example.com:*`             | That host with any port written in the address.                                                             |
+| `*.example.com`             | Any subdomain, but not `example.com` itself.                                                                |
+| `example.com/files`         | `/files` and anything below it, over `http` or `https`.                                                     |
+| `example.com:8080/files`    | `/files` and anything below it, on port 8080 only.                                                          |
+| `https://example.com/files` | The same, over `https` only.                                                                                |
+| `internal`                  | Reject list only. Any address that is, or resolves to, a private, loopback, link-local or internal address. |
+
+- `*` matches any run of characters, and an entry may use up to 8 of them. In a host, `?` matches one letter, digit, `-` or `_`.
+- In an entry with a path, `?` starts a query string to match, as in `example.com/report?id=*`.
+- Write IP addresses the usual way, such as `127.0.0.1`, `127.0.*` or `[fe80::*]`. They also match the same address written another way, such as `2130706433` for `127.0.0.1`.
+- Case does not matter.
+- An unset allow list allows any address. An empty one (`""`) refuses every address.
+- Once either list is set, downloads ignore proxy settings, since a proxy could reach addresses the lists never checked.
+
+```python
+from apprise import AppriseAsset
+
+asset = AppriseAsset(
+    allow_url="https://files.example.com",
+    reject_url="internal",
 )
 ```
 
@@ -507,7 +526,7 @@ If you hold on to attachment objects beyond `send()`, you are responsible for un
 
 Plugins should validate attachment size and count early and handle inaccessible attachments gracefully.
 
-In a plugin, load such a file with `AppriseAttachment(asset=self.asset)` so it follows these [rules](#files-named-in-urls). A test checks this.
+In a plugin, load a file a URL names by passing its path as text to `AppriseAttachment(asset=self.asset)`, so it follows these [rules](#files-named-as-text).
 
 ## Practical Examples in Core Plugins
 

@@ -528,7 +528,7 @@ Simply locate the ID associated with the Vapid account you wish to update; consi
 For more details on this; see [here](https://github.com/caronc/apprise/wiki/persistent_storage).
 
 :::caution
-Vapid needs persistent storage turned on, a `?subfile=` on the URL, **or** a subscription written into the URL. With none of these, Apprise has nowhere to read subscriptions from and the notification fails with `Vapid could not load subscriptions`.
+Vapid needs persistent storage turned on, a `?subfile=` on the URL, **or** a subscription written into the URL. With none of these, Apprise has nowhere to read subscriptions from and the notification fails with `Vapid could not load subscriptions`. The private key works the same way: with persistent storage turned off, give it with `?key=` or `?keyfile=`.
 :::
 
 ## Moving Your Setup to Another Server

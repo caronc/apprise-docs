@@ -274,9 +274,9 @@ These rules control whether a configuration source may include another source of
 For example:
 
 - A local file may include another local file
-- A remote configuration source may be restricted from including arbitrary local files
 - Recursive include depth is limited to prevent infinite loops
-- `AppriseAsset(location=HOSTED)` allows web includes only, and `INACCESSIBLE` allows none
+- A local file may only be included from a folder `AppriseAsset(allow_path=...)` allows; see [Local Folder Rules](/library/attachments/#local-folder-rules)
+- A configuration read from a web address follows the same rules; any local file it names is read from this computer
 
 These rules are enforced by the configuration engine and may vary depending on the host environment.
 

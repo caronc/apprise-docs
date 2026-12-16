@@ -280,9 +280,9 @@ Ces règles contrôlent si une source de configuration peut en inclure une autre
 Par exemple :
 
 - un fichier local peut inclure un autre fichier local ;
-- une source de configuration distante peut être empêchée d'inclure arbitrairement des fichiers locaux ;
 - la profondeur de récursion est limitée afin d'éviter les boucles infinies ;
-- `AppriseAsset(location=HOSTED)` n'autorise que les inclusions web, et `INACCESSIBLE` aucune.
+- un fichier local ne peut être inclus que depuis un dossier autorisé par `AppriseAsset(allow_path=...)` ; voir [Règles de Dossiers Locaux](/library/attachments/#règles-de-dossiers-locaux) ;
+- une configuration lue depuis une adresse web suit les mêmes règles ; tout fichier local qu'elle nomme est lu sur cet ordinateur.
 
 Ces règles sont appliquées par le moteur de configuration et peuvent varier selon l'environnement hôte.
 

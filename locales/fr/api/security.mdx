@@ -11,7 +11,7 @@ Apprise API démarre ouverte pour être facile à essayer sur un réseau domesti
 
 - **Activez l'authentification.** Définissez `APPRISE_AUTH_REQUIRED=yes` avec `APPRISE_PASSWORD`, et donnez à chaque Config ID son propre identifiant. Voir [Authentification et contrôle d'accès](/api/deployment/#authentification-et-contrôle-daccès).
 - **Utilisez des Config ID difficiles à deviner.** Sans authentification, quiconque connaît un Config ID peut envoyer par son intermédiaire et le modifier. Utilisez **Nouvelle configuration** pour en générer un au hasard.
-- **Bloquez les adresses internes pour les pièces jointes.** Ajoutez `internal` à `APPRISE_ATTACH_REJECT_URL`, sauf si vous avez besoin de pièces jointes provenant de votre propre réseau (voir [Pièces jointes par adresse web](#pièces-jointes-par-adresse-web)).
+- **Bloquez les adresses internes pour les pièces jointes.** Ajoutez `internal` à `APPRISE_REJECT_URLS`, sauf si vous avez besoin de pièces jointes provenant de votre propre réseau (voir [Pièces jointes par adresse web](#pièces-jointes-par-adresse-web)).
 - **Verrouillez la configuration une fois installée.** Définissez `APPRISE_CONFIG_LOCK=yes`.
 - **Facultatif : retirez l'identifiant administrateur après l'installation.** Laissez `APPRISE_PASSWORD` vide ; les identifiants des configurations existantes continuent de fonctionner.
 - **Désactivez ce que vous n'utilisez pas.** Définissez `APPRISE_STATELESS_MODE=no` si chaque notification passe par un Config ID enregistré, `APPRISE_REMINDER_URLS_MAX=0` si les rappels ne doivent envoyer que par leur configuration enregistrée, et `APPRISE_REMINDER_ENABLED=no` si vous n'utilisez pas les rappels.
@@ -24,49 +24,55 @@ Apprise API démarre ouverte pour être facile à essayer sur un réseau domesti
 
 Certains réglages protègent le serveur mais retirent quelque chose. Choisissez ceux qui correspondent à votre usage.
 
-| Réglage                                     | Protège contre                                                                                                                                         | Compromis                                                                                                                                                                       |
-| :------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `APPRISE_ATTACH_REJECT_URL` avec `internal` | L'utilisation du serveur pour télécharger depuis votre réseau privé, sa propre adresse de bouclage ou l'adresse de métadonnées d'un fournisseur cloud. | Les pièces jointes ne peuvent plus provenir d'appareils locaux, comme des captures de caméras de sécurité ou des fichiers d'un serveur domestique.                              |
-| `APPRISE_CONFIG_LOCK=yes`                   | La lecture des URL de notification, et des mots de passe qu'elles contiennent, dans les configurations enregistrées.                                   | Seul l'administrateur peut voir ou modifier les configurations. Les configurations enregistrées continuent d'envoyer.                                                           |
-| Aucun identifiant administrateur            | Un mot de passe administrateur volé ou deviné donnant accès à chaque Config ID.                                                                        | Personne ne peut ajouter d'identifiants, modifier les limites ni ouvrir la liste des configurations et la liste des rappels tant que le mot de passe n'est pas redéfini.        |
-| `APPRISE_STATEFUL_MODE=hash`                | La lecture des Config ID sur le disque ou dans une sauvegarde.                                                                                         | La liste des configurations et la liste des rappels exigent le mode `simple` ; elles ne sont donc pas disponibles.                                                              |
-| `APPRISE_STATELESS_MODE=no`                 | L'envoi vers n'importe quelle URL de notification choisie par l'appelant.                                                                              | Chaque notification doit utiliser un Config ID enregistré. Les rappels envoient toujours aux URL enregistrées avec eux, sauf si `APPRISE_REMINDER_URLS_MAX=0` est aussi défini. |
-| `APPRISE_REMINDER_URLS_MAX=0`               | L'envoi des rappels vers des URL enregistrées avec eux plutôt que dans une configuration.                                                              | Les rappels n'envoient que par la configuration enregistrée de leur Config ID.                                                                                                  |
+| Réglage                               | Protège contre                                                                                                                                         | Compromis                                                                                                                                                                       |
+| :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `APPRISE_REJECT_URLS` avec `internal` | L'utilisation du serveur pour télécharger depuis votre réseau privé, sa propre adresse de bouclage ou l'adresse de métadonnées d'un fournisseur cloud. | Les pièces jointes ne peuvent plus provenir d'appareils locaux, comme des captures de caméras de sécurité ou des fichiers d'un serveur domestique.                              |
+| `APPRISE_CONFIG_LOCK=yes`             | La lecture des URL de notification, et des mots de passe qu'elles contiennent, dans les configurations enregistrées.                                   | Seul l'administrateur peut voir ou modifier les configurations. Les configurations enregistrées continuent d'envoyer.                                                           |
+| Aucun identifiant administrateur      | Un mot de passe administrateur volé ou deviné donnant accès à chaque Config ID.                                                                        | Personne ne peut ajouter d'identifiants, modifier les limites ni ouvrir la liste des configurations et la liste des rappels tant que le mot de passe n'est pas redéfini.        |
+| `APPRISE_STATEFUL_MODE=hash`          | La lecture des Config ID sur le disque ou dans une sauvegarde.                                                                                         | La liste des configurations et la liste des rappels exigent le mode `simple` ; elles ne sont donc pas disponibles.                                                              |
+| `APPRISE_STATELESS_MODE=no`           | L'envoi vers n'importe quelle URL de notification choisie par l'appelant.                                                                              | Chaque notification doit utiliser un Config ID enregistré. Les rappels envoient toujours aux URL enregistrées avec eux, sauf si `APPRISE_REMINDER_URLS_MAX=0` est aussi défini. |
+| `APPRISE_REMINDER_URLS_MAX=0`         | L'envoi des rappels vers des URL enregistrées avec eux plutôt que dans une configuration.                                                              | Les rappels n'envoient que par la configuration enregistrée de leur Config ID.                                                                                                  |
 
 ## Pièces Jointes par Adresse Web
 
-Une notification peut joindre un fichier depuis une adresse web. Le serveur le télécharge ; les règles d'adresse décident donc de ce que le serveur peut atteindre. Les mêmes règles s'appliquent à `/notify`, à l'aperçu `/attach/{KEY}` et aux adresses web enregistrées avec un rappel, téléchargées à chaque envoi.
+Une notification peut joindre un fichier depuis une adresse web. Le serveur le télécharge ; les règles d'adresse décident donc de ce que le serveur peut atteindre. Les mêmes règles s'appliquent à `/notify`, à l'aperçu `/attach/{KEY}` et aux adresses web enregistrées avec un rappel, téléchargées à chaque envoi. La configuration web, y compris ses lignes `include`, suit les mêmes règles.
 
-Une adresse est refusée si elle correspond à `APPRISE_ATTACH_REJECT_URL` ou ne correspond pas à `APPRISE_ATTACH_ALLOW_URL` (par défaut `*`). Ajouter `internal` à la liste de refus refuse toute adresse de réseau privé. Voir [Règles d'adresses web](/library/attachments/#règles-dadresses-web) pour la façon dont les entrées et les jokers correspondent.
+Une adresse est refusée si elle correspond à `APPRISE_REJECT_URLS` ou ne correspond pas à `APPRISE_ALLOW_URLS` (par défaut `*`). Ajouter `internal` à la liste de refus refuse toute adresse de réseau privé. Voir [Règles d'adresses web](/library/attachments/#règles-dadresses-web) pour la façon dont les entrées et les jokers correspondent.
 
 Choisissez l'une de ces options :
 
 - **Rien sur votre réseau n'est nécessaire :** gardez les entrées par défaut et ajoutez `internal` :
 
   ```bash
-  APPRISE_ATTACH_REJECT_URL="127.0.* localhost* internal"
+  APPRISE_REJECT_URLS="127.0.* localhost* internal"
   ```
 
 - **Les pièces jointes viennent seulement de quelques endroits connus :** n'ajoutez pas `internal` et autorisez uniquement ces hôtes. Tout le reste, y compris les autres sites web, est refusé :
 
   ```bash
-  APPRISE_ATTACH_ALLOW_URL="camera.lan 192.168.1.20 https://files.example.com"
+  APPRISE_ALLOW_URLS="camera.lan 192.168.1.20 https://files.example.com"
   ```
 
 - **Les appareils locaux et le web ouvert sont tous deux nécessaires :** n'ajoutez pas `internal` et refusez les adresses internes qui ne doivent jamais être atteintes, comme l'adresse de métadonnées cloud :
 
   ```bash
-  APPRISE_ATTACH_REJECT_URL="127.0.* localhost* 169.254.*"
+  APPRISE_REJECT_URLS="127.0.* localhost* 169.254.*"
   ```
 
 Ces règles couvrent aussi les fichiers nommés dans les URL de notification, comme un `template=` ou un `keyfile=`. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
 
 ## Fichiers Nommés dans les URL de Notification
 
-Certaines URL de notification nomment un fichier à lire, comme un `template=` ou un `keyfile=` :
+Certaines URL de notification nomment un fichier à lire, comme un `template=` ou un `keyfile=`, et une configuration enregistrée peut inclure un autre fichier avec `include`. Par défaut, ces fichiers doivent provenir d'une adresse web.
 
-- Par défaut, ce doit être une adresse web.
-- `APPRISE_ALLOW_LOCAL_FILES=yes` autorise aussi les fichiers de ce serveur et permet aux configurations enregistrées d'utiliser `include` sur des fichiers locaux.
-- Les URL de `APPRISE_STATELESS_URLS` peuvent toujours nommer des fichiers locaux.
+- `APPRISE_ALLOW_PATHS` nomme les dossiers de ce serveur d'où ils peuvent aussi provenir. Séparez les entrées par des virgules. `*` autorise tous les dossiers ; les jokers comme `/home/*/apprise` (un dossier) ou `/home/**/apprise` (toute profondeur) fonctionnent aussi.
+- `APPRISE_REJECT_PATHS` nomme les dossiers, à l'intérieur de ceux-ci, qui restent refusés. Il l'emporte toujours. Un simple nom comme `.git` refuse ce nom partout.
+- Les URL de `APPRISE_STATELESS_URLS` peuvent nommer tout fichier que `APPRISE_REJECT_PATHS` ne refuse pas.
+- Les pièces jointes envoyées avec une notification ne sont pas concernées.
 
-N'activez `APPRISE_ALLOW_LOCAL_FILES` que si toutes les personnes qui peuvent envoyer ou enregistrer des URL sont de confiance. Elles pourraient lire tout fichier accessible au serveur.
+```bash
+APPRISE_ALLOW_PATHS="/srv/apprise/templates, /srv/apprise/keys"
+APPRISE_REJECT_PATHS="/srv/apprise/keys/old, .git"
+```
+
+Toute personne qui peut envoyer ou enregistrer une URL de notification peut lire les fichiers de ces dossiers. N'autorisez que des dossiers destinés à être partagés, et où des utilisateurs non fiables ne peuvent pas écrire.

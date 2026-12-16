@@ -528,7 +528,7 @@ Repérez simplement l'ID associé au compte Vapid que vous souhaitez mettre à j
 Pour plus de détails à ce sujet, voir [ici](https://github.com/caronc/apprise/wiki/persistent_storage).
 
 :::caution
-Vapid nécessite que le stockage persistant soit activé, qu'un `?subfile=` figure sur l'URL, **ou** qu'un abonnement soit écrit dans l'URL. Sans aucun des trois, Apprise n'a aucun endroit d'où lire les abonnements et la notification échoue avec `Vapid could not load subscriptions`.
+Vapid nécessite que le stockage persistant soit activé, qu'un `?subfile=` figure sur l'URL, **ou** qu'un abonnement soit écrit dans l'URL. Sans aucun des trois, Apprise n'a aucun endroit d'où lire les abonnements et la notification échoue avec `Vapid could not load subscriptions`. La clé privée suit la même règle : avec le stockage persistant désactivé, donnez-la avec `?key=` ou `?keyfile=`.
 :::
 
 ## Déplacer Votre Configuration vers un Autre Serveur

@@ -11,7 +11,7 @@ Apprise API starts open so it is easy to try on a home network. Before other peo
 
 - **Turn on logins.** Set `APPRISE_AUTH_REQUIRED=yes` with `APPRISE_PASSWORD`, and give each Config ID its own login. See [Authentication and Access Control](/api/deployment/#authentication-and-access-control).
 - **Use hard-to-guess Config IDs.** Without logins, anyone who knows a Config ID can send through it and change it. Use **New Configuration** to generate a random one.
-- **Block internal addresses for attachments.** Add `internal` to `APPRISE_ATTACH_REJECT_URL`, unless you need attachments from your own network (see [Web Address Attachments](#web-address-attachments)).
+- **Block internal addresses for attachments.** Add `internal` to `APPRISE_REJECT_URLS`, unless you need attachments from your own network (see [Web Address Attachments](#web-address-attachments)).
 - **Lock the configuration once it is set up.** Set `APPRISE_CONFIG_LOCK=yes`.
 - **Optional: remove the administrator login after setup.** Leave `APPRISE_PASSWORD` unset; existing configuration logins keep working.
 - **Turn off what you do not use.** Set `APPRISE_STATELESS_MODE=no` if every notification goes through a saved Config ID, `APPRISE_REMINDER_URLS_MAX=0` if reminders should only send through their saved configuration, and `APPRISE_REMINDER_ENABLED=no` if you do not use reminders.
@@ -24,49 +24,55 @@ Apprise API starts open so it is easy to try on a home network. Before other peo
 
 Some settings protect the server but take something away. Pick the ones that fit how you use it.
 
-| Setting                                     | Protects against                                                                                                                  | Trade-off                                                                                                                                     |
-| :------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APPRISE_ATTACH_REJECT_URL` with `internal` | Callers using the server to download from your private network, its own loopback address, or a cloud provider's metadata address. | Attachments can no longer come from local devices, such as snapshots from security cameras or files from a home server.                       |
-| `APPRISE_CONFIG_LOCK=yes`                   | Anyone reading the notification URLs, and the passwords inside them, from saved configurations.                                   | Only the administrator can view or change configurations. Saved configurations keep sending.                                                  |
-| No administrator login                      | A stolen or guessed administrator password giving access to every Config ID.                                                      | Nobody can add logins, change limits or open the Configuration List and Reminder List until the password is set again.                        |
-| `APPRISE_STATEFUL_MODE=hash`                | Config IDs being read from the disk or a backup.                                                                                  | The Configuration List and Reminder List need `simple` mode, so they are not available.                                                       |
-| `APPRISE_STATELESS_MODE=no`                 | Callers sending to any notification URL they choose.                                                                              | Every notification must use a saved Config ID. Reminders still send to URLs saved with them, unless `APPRISE_REMINDER_URLS_MAX=0` is set too. |
-| `APPRISE_REMINDER_URLS_MAX=0`               | Reminders sending to URLs saved with them rather than in a configuration.                                                         | Reminders only send through their Config ID's saved configuration.                                                                            |
+| Setting                               | Protects against                                                                                                                  | Trade-off                                                                                                                                     |
+| :------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APPRISE_REJECT_URLS` with `internal` | Callers using the server to download from your private network, its own loopback address, or a cloud provider's metadata address. | Attachments can no longer come from local devices, such as snapshots from security cameras or files from a home server.                       |
+| `APPRISE_CONFIG_LOCK=yes`             | Anyone reading the notification URLs, and the passwords inside them, from saved configurations.                                   | Only the administrator can view or change configurations. Saved configurations keep sending.                                                  |
+| No administrator login                | A stolen or guessed administrator password giving access to every Config ID.                                                      | Nobody can add logins, change limits or open the Configuration List and Reminder List until the password is set again.                        |
+| `APPRISE_STATEFUL_MODE=hash`          | Config IDs being read from the disk or a backup.                                                                                  | The Configuration List and Reminder List need `simple` mode, so they are not available.                                                       |
+| `APPRISE_STATELESS_MODE=no`           | Callers sending to any notification URL they choose.                                                                              | Every notification must use a saved Config ID. Reminders still send to URLs saved with them, unless `APPRISE_REMINDER_URLS_MAX=0` is set too. |
+| `APPRISE_REMINDER_URLS_MAX=0`         | Reminders sending to URLs saved with them rather than in a configuration.                                                         | Reminders only send through their Config ID's saved configuration.                                                                            |
 
 ## Web Address Attachments
 
-A notification can attach a file from a web address. The server downloads it, so the address rules decide what the server may reach. The same rules apply to `/notify`, to the `/attach/{KEY}` preview, and to web addresses saved with a reminder, which are downloaded each time it is sent.
+A notification can attach a file from a web address. The server downloads it, so the address rules decide what the server may reach. The same rules apply to `/notify`, to the `/attach/{KEY}` preview, and to web addresses saved with a reminder, which are downloaded each time it is sent. Web configuration, including its `include` lines, follows the same rules.
 
-An address is refused if it matches `APPRISE_ATTACH_REJECT_URL` or does not match `APPRISE_ATTACH_ALLOW_URL` (default `*`). Adding `internal` to the reject list refuses every private network address. See [Web Address Rules](/library/attachments/#web-address-rules) for how entries and wildcards match.
+An address is refused if it matches `APPRISE_REJECT_URLS` or does not match `APPRISE_ALLOW_URLS` (default `*`). Adding `internal` to the reject list refuses every private network address. See [Web Address Rules](/library/attachments/#web-address-rules) for how entries and wildcards match.
 
 Choose one of these:
 
 - **Nothing on your network is needed:** keep the default entries and add `internal`:
 
   ```bash
-  APPRISE_ATTACH_REJECT_URL="127.0.* localhost* internal"
+  APPRISE_REJECT_URLS="127.0.* localhost* internal"
   ```
 
 - **Attachments come only from a few known places:** leave `internal` out and allow only those hosts. Everything else, including other websites, is refused:
 
   ```bash
-  APPRISE_ATTACH_ALLOW_URL="camera.lan 192.168.1.20 https://files.example.com"
+  APPRISE_ALLOW_URLS="camera.lan 192.168.1.20 https://files.example.com"
   ```
 
 - **Local devices and the open web are both needed:** leave `internal` out and deny the internal addresses that must never be reached, such as the cloud metadata address:
 
   ```bash
-  APPRISE_ATTACH_REJECT_URL="127.0.* localhost* 169.254.*"
+  APPRISE_REJECT_URLS="127.0.* localhost* 169.254.*"
   ```
 
 These rules also cover files that notification URLs name, such as a `template=` or `keyfile=`. They do not change which notification services can be sent to.
 
 ## Files Named in Notification URLs
 
-Some notification URLs name a file to read, such as a `template=` or `keyfile=`:
+Some notification URLs name a file to read, such as a `template=` or `keyfile=`, and a saved configuration can `include` another file. By default, these files must come from a web address.
 
-- By default, it must be a web address.
-- `APPRISE_ALLOW_LOCAL_FILES=yes` also allows files on this server, and lets saved configurations `include` local files.
-- URLs in `APPRISE_STATELESS_URLS` may always name local files.
+- `APPRISE_ALLOW_PATHS` names the folders on this server they may also come from. Separate entries with commas. `*` allows every folder; wildcards such as `/home/*/apprise` (one folder) or `/home/**/apprise` (any depth) also work.
+- `APPRISE_REJECT_PATHS` names folders inside them that are still refused. It always wins. A plain name such as `.git` refuses that name anywhere.
+- URLs in `APPRISE_STATELESS_URLS` may name any file that `APPRISE_REJECT_PATHS` does not refuse.
+- Attachments uploaded with a notification are not affected.
 
-Only turn on `APPRISE_ALLOW_LOCAL_FILES` if everyone who can send or save URLs is trusted. They could read any file the server can.
+```bash
+APPRISE_ALLOW_PATHS="/srv/apprise/templates, /srv/apprise/keys"
+APPRISE_REJECT_PATHS="/srv/apprise/keys/old, .git"
+```
+
+Anyone who can send or save a notification URL can read the files in these folders. Only allow folders meant to be shared, and that untrusted users can't write to.
