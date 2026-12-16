@@ -93,7 +93,7 @@ Python's internal allocator retains freed memory rather than returning it to the
 
 ## Reminders
 
-[Reminders](../../api/endpoints/#reminders) are sent by a scheduler process of its own. Its memory depends on whether any reminder is waiting to be sent. Each figure is the scheduler's whole total, not an amount on top of another:
+[Reminders](../../server/endpoints/#reminders) are sent by a scheduler process of its own. Its memory depends on whether any reminder is waiting to be sent. Each figure is the scheduler's whole total, not an amount on top of another:
 
 | Reminders                                  | Scheduler RAM | Notes                                                            |
 | :----------------------------------------- | :-----------: | :--------------------------------------------------------------- |
@@ -124,7 +124,7 @@ Jitter does not affect memory usage. Only `APPRISE_WORKER_COUNT` and `APPRISE_WO
 | `APPRISE_WORKER_TIMEOUT`             |     `300`      | Worker timeout in seconds.                                                         |
 | `APPRISE_REMINDER_ENABLED`           |     `yes`      | Set to `no` to turn off reminders and their scheduler process.                     |
 
-See the [Environment Variables reference](../../api/reference/environment/) for a full list.
+See the [Environment Variables reference](../../server/reference/environment/) for a full list.
 
 ## Advanced: Reducing Memory Further with Service Filtering
 
@@ -138,4 +138,4 @@ Libraries that are no longer needed by any enabled plugin are automatically remo
 
 <!-- TEMPLATE:EVICTION-TABLE -->
 
-For full details on how this works and configuration examples, see [Memory Impact of Service Filtering](../../api/reference/environment/#memory-impact-of-service-filtering).
+For full details on how this works and configuration examples, see [Memory Impact of Service Filtering](../../server/reference/environment/#memory-impact-of-service-filtering).

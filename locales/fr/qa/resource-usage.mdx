@@ -93,7 +93,7 @@ L'allocateur interne de Python conserve une partie de la mémoire libérée au l
 
 ## Rappels
 
-Les [rappels](../../api/endpoints/#rappels) sont envoyés par un processus de planification qui leur est propre. Sa mémoire dépend de la présence de rappels en attente d'envoi. Chaque chiffre est le total du planificateur, et non un montant qui s'ajoute à un autre :
+Les [rappels](../../server/endpoints/#rappels) sont envoyés par un processus de planification qui leur est propre. Sa mémoire dépend de la présence de rappels en attente d'envoi. Chaque chiffre est le total du planificateur, et non un montant qui s'ajoute à un autre :
 
 | Rappels                                    | RAM du planificateur | Notes                                                               |
 | :----------------------------------------- | :------------------: | :------------------------------------------------------------------ |
@@ -124,7 +124,7 @@ Le jitter n'affecte pas l'usage mémoire ; seuls `APPRISE_WORKER_COUNT` et `APPR
 | `APPRISE_WORKER_TIMEOUT`             |     `300`      | Timeout du worker en secondes.                                                                   |
 | `APPRISE_REMINDER_ENABLED`           |     `yes`      | Définissez `no` pour désactiver les rappels et leur processus de planification.                  |
 
-Consultez la [référence des variables d'environnement](../../api/reference/environment/) pour la liste complète.
+Consultez la [référence des variables d'environnement](../../server/reference/environment/) pour la liste complète.
 
 ## Avancé : Réduire Davantage la Mémoire avec le Filtrage de Services
 
@@ -138,4 +138,4 @@ Les bibliothèques dont plus aucun plugin activé n'a besoin sont automatiquemen
 
 <!-- TEMPLATE:EVICTION-TABLE -->
 
-Pour tous les détails sur le fonctionnement et des exemples de configuration, consultez [Impact mémoire du filtrage de services](../../api/reference/environment/#memory-impact-of-service-filtering).
+Pour tous les détails sur le fonctionnement et des exemples de configuration, consultez [Impact mémoire du filtrage de services](../../server/reference/environment/#memory-impact-of-service-filtering).

@@ -462,7 +462,7 @@ Each connection keeps up to 2 MB of waiting logs in memory. If the client falls 
 
 If the storage limit is reached or temporary storage fails, notification delivery continues. The stream sends an `ERROR` log asking the caller to contact the server administrator. New entries resume after the stored backlog drains.
 
-Operators can change these limits with `APPRISE_STREAM_MEMORY_SIZE` and `APPRISE_STREAM_DISK_SIZE`. The same limits also keep the completed result's logs from growing without bound in memory. See [Environment Variables](/api/reference/environment/#storage--limits) for the zero-value modes.
+Operators can change these limits with `APPRISE_STREAM_MEMORY_SIZE` and `APPRISE_STREAM_DISK_SIZE`. The same limits also keep the completed result's logs from growing without bound in memory. See [Environment Variables](/server/reference/environment/#storage--limits) for the zero-value modes.
 
 At most `APPRISE_STREAM_WORKER_COUNT` streamed notifications run concurrently in each Gunicorn worker process. The default is `4`, so the effective server-wide default is `APPRISE_WORKER_COUNT * 4`.
 

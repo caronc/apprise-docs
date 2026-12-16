@@ -9,7 +9,7 @@ Apprise API starts open so it is easy to try on a home network. Before other peo
 
 ## Checklist
 
-- **Turn on logins.** Set `APPRISE_AUTH_REQUIRED=yes` with `APPRISE_PASSWORD`, and give each Config ID its own login. See [Authentication and Access Control](/api/deployment/#authentication-and-access-control).
+- **Turn on logins.** Set `APPRISE_AUTH_REQUIRED=yes` with `APPRISE_PASSWORD`, and give each Config ID its own login. See [Authentication and Access Control](/server/deployment/#authentication-and-access-control).
 - **Use hard-to-guess Config IDs.** Without logins, anyone who knows a Config ID can send through it and change it. Use **New Configuration** to generate a random one.
 - **Block internal addresses for attachments.** Add `internal` to `APPRISE_ATTACH_REJECT_URL`, unless you need attachments from your own network (see [Web Address Attachments](#web-address-attachments)).
 - **Lock the configuration once it is set up.** Set `APPRISE_CONFIG_LOCK=yes`.
@@ -17,7 +17,7 @@ Apprise API starts open so it is easy to try on a home network. Before other peo
 - **Turn off what you do not use.** Set `APPRISE_STATELESS_MODE=no` if every notification goes through a saved Config ID, `APPRISE_REMINDER_URLS_MAX=0` if reminders should only send through their saved configuration, and `APPRISE_REMINDER_ENABLED=no` if you do not use reminders.
 - **Limit the services.** `APPRISE_DENY_SERVICES` and `APPRISE_ALLOW_SERVICES` control which notification services may be used.
 - **Limit reminders.** Review `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` and `APPRISE_REMINDER_ATTACH_QUOTA`, and set `APPRISE_REMINDER_STORE_MAX` to cap the disk space stored reminder attachments may take together. It applies to configuration logins and callers without a login; files the administrator uploads are not held to it. Web addresses are downloaded each time a reminder is sent and do not count.
-- **Use HTTPS and strict routing.** Put the server behind a reverse proxy with HTTPS, and use `STRICT_MODE=yes` (see the **Deployment Behind a Proxy** tab in [Deployment](/api/deployment/#quick-start)).
+- **Use HTTPS and strict routing.** Put the server behind a reverse proxy with HTTPS, and use `STRICT_MODE=yes` (see the **Deployment Behind a Proxy** tab in [Deployment](/server/deployment/#quick-start)).
 - **Ban repeat offenders.** Use Fail2ban to block clients that keep failing to log in or probing for routes. See [Protecting Apprise API with Fail2ban](/guides/fail2ban/#protecting-apprise-api).
 
 ## Trade-offs

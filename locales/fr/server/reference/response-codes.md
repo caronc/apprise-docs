@@ -33,4 +33,4 @@ L'API Apprise utilise les codes d'état HTTP standard. De nombreuses réponses d
 
 Les contrôles d'état et de métriques réussis sont omis du journal d'accès nginx fourni. Leurs échecs, notamment les codes `417` et `429`, restent journalisés afin de préserver la surveillance et la détection des abus.
 
-Un [flux de progression en direct](/api/usage/#diffusion-en-direct-de-la-progression) commence avec le code HTTP `200`. Consultez le statut de son événement `result` final au lieu d'attendre un code HTTP `424` ultérieur.
+Un [flux de progression en direct](/server/usage/#diffusion-en-direct-de-la-progression) commence avec le code HTTP `200`. Consultez le statut de son événement `result` final au lieu d'attendre un code HTTP `424` ultérieur.

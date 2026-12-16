@@ -24,7 +24,7 @@ The input format depends on how the notification was sent:
 | ------------------------- | ----------------------------------------------------------------------------------------- |
 | [CLI](../../cli/)         | `text`: the CLI always sets an input format; override with `--input-format`               |
 | [Python Library](../)     | `none`: unless `body_format` is passed to `notify()` or preset in `AppriseAsset`          |
-| [Apprise API](../../api/) | `none`: formatting is entirely opt-in; set `format` in the request payload to change this |
+| [Apprise API](../../server/) | `none`: formatting is entirely opt-in; set `format` in the request payload to change this |
 
 See [Formatting](../../getting-started/formatting/) for the user-facing behavior.
 

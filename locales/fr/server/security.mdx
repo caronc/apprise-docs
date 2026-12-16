@@ -9,7 +9,7 @@ Apprise API démarre ouverte pour être facile à essayer sur un réseau domesti
 
 ## Liste de Contrôle
 
-- **Activez l'authentification.** Définissez `APPRISE_AUTH_REQUIRED=yes` avec `APPRISE_PASSWORD`, et donnez à chaque Config ID son propre identifiant. Voir [Authentification et contrôle d'accès](/api/deployment/#authentification-et-contrôle-daccès).
+- **Activez l'authentification.** Définissez `APPRISE_AUTH_REQUIRED=yes` avec `APPRISE_PASSWORD`, et donnez à chaque Config ID son propre identifiant. Voir [Authentification et contrôle d'accès](/server/deployment/#authentification-et-contrôle-daccès).
 - **Utilisez des Config ID difficiles à deviner.** Sans authentification, quiconque connaît un Config ID peut envoyer par son intermédiaire et le modifier. Utilisez **Nouvelle configuration** pour en générer un au hasard.
 - **Bloquez les adresses internes pour les pièces jointes.** Ajoutez `internal` à `APPRISE_ATTACH_REJECT_URL`, sauf si vous avez besoin de pièces jointes provenant de votre propre réseau (voir [Pièces jointes par adresse web](#pièces-jointes-par-adresse-web)).
 - **Verrouillez la configuration une fois installée.** Définissez `APPRISE_CONFIG_LOCK=yes`.
@@ -17,7 +17,7 @@ Apprise API démarre ouverte pour être facile à essayer sur un réseau domesti
 - **Désactivez ce que vous n'utilisez pas.** Définissez `APPRISE_STATELESS_MODE=no` si chaque notification passe par un Config ID enregistré, `APPRISE_REMINDER_URLS_MAX=0` si les rappels ne doivent envoyer que par leur configuration enregistrée, et `APPRISE_REMINDER_ENABLED=no` si vous n'utilisez pas les rappels.
 - **Limitez les services.** `APPRISE_DENY_SERVICES` et `APPRISE_ALLOW_SERVICES` déterminent quels services de notification peuvent être utilisés.
 - **Limitez les rappels.** Vérifiez `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` et `APPRISE_REMINDER_ATTACH_QUOTA`, et définissez `APPRISE_REMINDER_STORE_MAX` pour plafonner l'espace disque que les pièces jointes stockées des rappels peuvent occuper ensemble. Il s'applique aux identifiants des configurations et aux appelants sans identifiant ; les fichiers envoyés par l'administrateur n'y sont pas soumis. Les adresses web sont téléchargées à chaque envoi d'un rappel et ne comptent pas.
-- **Utilisez HTTPS et un routage strict.** Placez le serveur derrière un proxy inverse avec HTTPS, et utilisez `STRICT_MODE=yes` (voir l'onglet de déploiement derrière un proxy dans [Déploiement](/api/deployment/#démarrage-rapide)).
+- **Utilisez HTTPS et un routage strict.** Placez le serveur derrière un proxy inverse avec HTTPS, et utilisez `STRICT_MODE=yes` (voir l'onglet de déploiement derrière un proxy dans [Déploiement](/server/deployment/#démarrage-rapide)).
 - **Bannissez les récidivistes.** Utilisez Fail2ban pour bloquer les clients qui échouent sans cesse à se connecter ou qui sondent les routes. Voir [Protéger l'API Apprise avec Fail2ban](/guides/fail2ban/#protéger-lapi-apprise).
 
 ## Compromis

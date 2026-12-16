@@ -33,4 +33,4 @@ Apprise API uses standard HTTP status codes. Many error responses return a short
 
 Successful health and metrics probes are omitted from the packaged nginx access log. Their failures, including `417` and `429`, remain logged so monitoring and abuse detection still work.
 
-A [live progress stream](/api/usage/#live-progress-streaming) starts with HTTP `200`. Check its final `result` status instead of expecting a later HTTP `424`.
+A [live progress stream](/server/usage/#live-progress-streaming) starts with HTTP `200`. Check its final `result` status instead of expecting a later HTTP `424`.

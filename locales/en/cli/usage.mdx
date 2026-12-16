@@ -410,7 +410,7 @@ apprise \
 
 ## Using Apprise API
 
-If you are running a self-hosted [Apprise API](/api/) instance, you can use the CLI to trigger it using the `apprise://` schema. This allows you to centralize your configuration on the server and keep your local clients simple.
+If you are running a self-hosted [Apprise API](/server/) instance, you can use the CLI to trigger it using the `apprise://` schema. This allows you to centralize your configuration on the server and keep your local clients simple.
 
 The plugin uses version 2 by default. It sends the configuration key in `X-Apprise-Config-ID`, keeping it out of the HTTP request path. Add `?v=1` when connecting to an older Apprise API server that requires `/notify/{KEY}`.
 

@@ -462,7 +462,7 @@ Chaque connexion conserve jusqu'à 2 Mo de journaux en attente en mémoire. Si l
 
 Si la limite est atteinte ou si le stockage temporaire échoue, l'envoi des notifications continue. Le flux émet un journal `ERROR` demandant de contacter l'administrateur du serveur. Le flux reprend les nouvelles entrées une fois les événements stockés envoyés.
 
-Les opérateurs peuvent modifier ces limites avec `APPRISE_STREAM_MEMORY_SIZE` et `APPRISE_STREAM_DISK_SIZE`. Les mêmes limites empêchent aussi les journaux du résultat final de croître sans limite en mémoire. Consultez [Variables d'environnement](/api/reference/environment/#stockage-et-limites) pour connaître les modes utilisant la valeur zéro.
+Les opérateurs peuvent modifier ces limites avec `APPRISE_STREAM_MEMORY_SIZE` et `APPRISE_STREAM_DISK_SIZE`. Les mêmes limites empêchent aussi les journaux du résultat final de croître sans limite en mémoire. Consultez [Variables d'environnement](/server/reference/environment/#stockage-et-limites) pour connaître les modes utilisant la valeur zéro.
 
 Au maximum, `APPRISE_STREAM_WORKER_COUNT` notifications diffusées s'exécutent simultanément dans chaque processus worker Gunicorn. La valeur par défaut est `4` ; la valeur effective par défaut pour tout le serveur est donc `APPRISE_WORKER_COUNT * 4`.
 

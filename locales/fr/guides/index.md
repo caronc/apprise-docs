@@ -8,7 +8,7 @@ sidebar:
 
 Les guides proposent une **documentation pratique, orientee scenarios**, pour utiliser Apprise dans des systemes reels.
 
-Si vous cherchez des references, des API ou la syntaxe de configuration, consultez plutot les sections [Bibliotheque](../library/), [CLI](../cli/) ou [API](../api/).
+Si vous cherchez des references, des API ou la syntaxe de configuration, consultez plutot les sections [Bibliotheque](../library/), [CLI](../cli/) ou [API](../server/).
 
 ## Guides
 

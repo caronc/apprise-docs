@@ -411,7 +411,7 @@ apprise \
 
 ## Utiliser Apprise API
 
-Si vous exécutez une instance auto-hébergée de [Apprise API](../api/), vous pouvez utiliser la CLI pour la déclencher avec le schéma `apprise://`. Cela vous permet de centraliser votre configuration côté serveur et de garder vos clients locaux très simples.
+Si vous exécutez une instance auto-hébergée de [Apprise API](../server/), vous pouvez utiliser la CLI pour la déclencher avec le schéma `apprise://`. Cela vous permet de centraliser votre configuration côté serveur et de garder vos clients locaux très simples.
 
 Le plugin utilise la version 2 par défaut. Il envoie la clé de configuration dans `X-Apprise-Config-ID`, ce qui la retire du chemin de la requête HTTP. Ajoutez `?v=1` pour un ancien serveur Apprise API qui exige `/notify/{KEY}`.
 

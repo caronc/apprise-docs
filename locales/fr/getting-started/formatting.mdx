@@ -59,9 +59,9 @@ Si vous ne précisez **pas** de format, Apprise suppose des états légèrement 
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | [CLI](../../cli/)            | `text` - sauf si une configuration YAML définit `body_format` sous `asset:`                                                               |
 | [Python API](../../library/) | `none` - aucune conversion automatique sauf si `body_format` est fourni dans `notify()` ou défini dans `AppriseAsset()`                   |
-| [Apprise-API](../../api/)    | `none` - aucune conversion automatique sauf si la requête fournit `format`, ou si l'opérateur du serveur définit `APPRISE_DEFAULT_FORMAT` |
+| [Apprise-API](../../server/)    | `none` - aucune conversion automatique sauf si la requête fournit `format`, ou si l'opérateur du serveur définit `APPRISE_DEFAULT_FORMAT` |
 
-Le formatage sur l'Apprise-API est entièrement optionnel, requête par requête. Si vous gérez votre propre serveur Apprise-API et souhaitez que chaque requête omettant `format` en suppose un automatiquement, définissez la variable d'environnement `APPRISE_DEFAULT_FORMAT` (par exemple `APPRISE_DEFAULT_FORMAT=text`) -- consultez la [référence des variables d'environnement](../../api/reference/environment/) pour plus de détails. Les appelants peuvent toujours passer outre requête par requête : fournir une vraie valeur `format` l'emporte toujours, tout comme le fait de l'envoyer volontairement vide ou `null` -- ce qui est interprété comme une demande explicite de ne rien formater, même si vous avez défini une valeur par défaut à l'échelle du serveur.
+Le formatage sur l'Apprise-API est entièrement optionnel, requête par requête. Si vous gérez votre propre serveur Apprise-API et souhaitez que chaque requête omettant `format` en suppose un automatiquement, définissez la variable d'environnement `APPRISE_DEFAULT_FORMAT` (par exemple `APPRISE_DEFAULT_FORMAT=text`) -- consultez la [référence des variables d'environnement](../../server/reference/environment/) pour plus de détails. Les appelants peuvent toujours passer outre requête par requête : fournir une vraie valeur `format` l'emporte toujours, tout comme le fait de l'envoyer volontairement vide ou `null` -- ce qui est interprété comme une demande explicite de ne rien formater, même si vous avez défini une valeur par défaut à l'échelle du serveur.
 
 À l'exception du CLI, si aucun format d'entrée n'est précisé, Apprise ignore la conversion automatique et la réparation du balisage. La destination décide encore comment afficher le contenu. Par exemple, `?format=html` indique à un service compatible HTML que le corps est déjà prêt à l'emploi.
 
@@ -156,7 +156,7 @@ apprise --config=http://localhost:8000/cfg/team-alerts/ \
 ```
 
 :::tip[Pour les Développeurs]
-Si vous utilisez déjà l'API de manière intensive (en particulier pour les exemples multilingues et les envois multipart), la page [Intégrations API](../../api/integrations/) reste la référence canonique.
+Si vous utilisez déjà l'API de manière intensive (en particulier pour les exemples multilingues et les envois multipart), la page [Intégrations API](../../server/integrations/) reste la référence canonique.
 :::
 
 :::tip[Pour les Administrateurs]

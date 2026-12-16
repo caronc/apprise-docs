@@ -8,7 +8,7 @@ sidebar:
 
 Guides provide **hands-on, scenario-driven documentation** for using Apprise in real systems.
 
-If you are looking for reference material, APIs, or configuration syntax, see the [Library](../library/), [CLI](../cli/), or [API](../api/) sections instead.
+If you are looking for reference material, APIs, or configuration syntax, see the [Library](../library/), [CLI](../cli/), or [API](../server/) sections instead.
 
 ## Guides
 

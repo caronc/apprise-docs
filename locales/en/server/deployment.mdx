@@ -1437,7 +1437,7 @@ Apprise API does not require authentication by default. Set `APPRISE_AUTH_REQUIR
 | Administrator enabled  | `APPRISE_AUTH_REQUIRED=yes` with `APPRISE_PASSWORD`    | The administrator can access every key and manage configuration logins. `APPRISE_USER` is optional.                                      |
 | Administrator disabled | `APPRISE_AUTH_REQUIRED=yes` without `APPRISE_PASSWORD` | Existing configuration users can access only their own keys. New logins cannot be created until an administrator password is configured. |
 
-`APPRISE_USER` without `APPRISE_PASSWORD` produces a startup warning and leaves the administrator account disabled. See [Environment Variables](/api/reference/environment/).
+`APPRISE_USER` without `APPRISE_PASSWORD` produces a startup warning and leaves the administrator account disabled. See [Environment Variables](/server/reference/environment/).
 
 `APPRISE_BASIC_AUTH_REALM` names the server in login prompts. It does not change any credentials. The default is `Apprise API`; use a different name for each hosted instance.
 
@@ -1476,7 +1476,7 @@ To set access, open a configuration and select its lock icon or **Authentication
 
 The Config ID and credentials are separate values. Share the Config ID and configured credentials with the user. A username is optional; saved passwords are not displayed again.
 
-API clients manage access with `POST /auth/{KEY}`. The `access` field accepts `user`, `locked`, `public`, or `disabled`. A new record defaults to `user`, or to `locked` while `APPRISE_CONFIG_LOCK=yes`. Saved `user` access then behaves as `locked` without being rewritten. Saved `public` access remains public because it already hides configuration content. A configuration user may change only their password and must repeat their username. See [API Endpoints](/api/endpoints/).
+API clients manage access with `POST /auth/{KEY}`. The `access` field accepts `user`, `locked`, `public`, or `disabled`. A new record defaults to `user`, or to `locked` while `APPRISE_CONFIG_LOCK=yes`. Saved `user` access then behaves as `locked` without being rewritten. Saved `public` access remains public because it already hides configuration content. A configuration user may change only their password and must repeat their username. See [API Endpoints](/server/endpoints/).
 
 Per-key locks are ignored while `APPRISE_AUTH_REQUIRED` is disabled, restoring the original open behavior. Their files remain and take effect again when authentication is enabled.
 
@@ -1574,11 +1574,11 @@ services:
       APPRISE_ATTACH_PREVIEW_INTERNAL: "yes"
 ```
 
-Only turn this on when everyone who can reach the server is trusted, since a preview returns the downloaded file to the caller. See [`APPRISE_ATTACH_PREVIEW_INTERNAL`](/api/reference/environment/) for the full list of attachment settings.
+Only turn this on when everyone who can reach the server is trusted, since a preview returns the downloaded file to the caller. See [`APPRISE_ATTACH_PREVIEW_INTERNAL`](/server/reference/environment/) for the full list of attachment settings.
 
 ## Next Steps
 
-- **[Address Destinations](/api/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.
-- **[Send Notifications](/api/endpoints/):** Use `/notify` or `/notify/{KEY}` from any HTTP client.
-- **[Connect Other Systems](/api/integrations/):** Integrate applications and automation tools with the Apprise API.
-- **[Secure the Server](/api/security/):** Harden your instance with the security checklist.
+- **[Address Destinations](/server/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.
+- **[Send Notifications](/server/endpoints/):** Use `/notify` or `/notify/{KEY}` from any HTTP client.
+- **[Connect Other Systems](/server/integrations/):** Integrate applications and automation tools with the Apprise API.
+- **[Secure the Server](/server/security/):** Harden your instance with the security checklist.
