@@ -71,6 +71,7 @@ sidebar:
 - [Bitcart](https://bitcart.ai) : processeur de paiement auto-hébergé pour les cryptomonnaies.
 - [Nemesis](https://github.com/SpecterOps/Nemesis) : pipeline d'enrichissement de données pour la sécurité offensive (red team), développé par SpecterOps.
 - [Saltbox](https://docs.saltbox.dev) : déploiement basé sur Ansible d'un serveur multimédia Docker.
+- [Notify](https://pkg.greelan.net/#os-notify-greelan) : plugin communautaire [OPNsense](https://opnsense.org/) qui envoie via Apprise des notifications push sur les événements du pare-feu.
 
 ## Couverture
 
