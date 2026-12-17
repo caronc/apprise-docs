@@ -248,8 +248,8 @@ From the perspective of `AppriseConfig`, an include is simply another configurat
 
 Includes may reference:
 
-- Local files
-- Remote URLs
+- Local files, by path or `file://`, from folders `AppriseAsset(allow_path=...)` allows
+- `http://` and `https://` addresses
 
 Includes are resolved in the order they are encountered.
 
@@ -265,20 +265,13 @@ Later sources may:
 
 Apprise does not impose a fixed base-or-override model. All configuration entries are additive unless explicitly filtered or constrained by tags.
 
-## Cross-Include Safety Rules
+## Include Safety Rules
 
-To prevent unsafe or unintended configuration behaviour, Apprise applies safety rules when resolving includes.
+Apprise applies these rules when it follows `include` lines:
 
-These rules control whether a configuration source may include another source of a different type.
-
-For example:
-
-- A local file may include another local file
-- Recursive include depth is limited to prevent infinite loops
+- The `recursion` value limits how deep includes go, so a file that includes itself can't loop forever
 - A local file may only be included from a folder `AppriseAsset(allow_path=...)` allows; see [Local Folder Rules](/library/attachments/#local-folder-rules)
 - A configuration read from a web address follows the same rules; any local file it names is read from this computer
-
-These rules are enforced by the configuration engine and may vary depending on the host environment.
 
 ## Authenticated Remote Configuration Sources
 

@@ -254,8 +254,8 @@ Du point de vue de `AppriseConfig`, une inclusion n'est qu'une autre source de c
 
 Les inclusions peuvent référencer :
 
-- des fichiers locaux ;
-- des URL distantes.
+- des fichiers locaux, par leur chemin ou avec `file://`, situés dans un dossier autorisé par `AppriseAsset(allow_path=...)` ;
+- des adresses `http://` et `https://`.
 
 Les inclusions sont résolues dans l'ordre où elles sont rencontrées.
 
@@ -271,20 +271,13 @@ Les sources ajoutées plus tard peuvent :
 
 Apprise n'impose pas de modèle fixe base/surcharge. Toutes les entrées sont additives, sauf si elles sont explicitement filtrées ou contraintes par des tags.
 
-## Règles de Sécurité entre Inclusions
+## Règles de Sécurité des Inclusions
 
-Pour éviter des comportements de configuration dangereux ou non souhaités, Apprise applique des règles de sécurité lors de la résolution des inclusions.
+Apprise applique ces règles lorsqu'il suit les lignes `include` :
 
-Ces règles contrôlent si une source de configuration peut en inclure une autre d'un type différent.
-
-Par exemple :
-
-- un fichier local peut inclure un autre fichier local ;
-- la profondeur de récursion est limitée afin d'éviter les boucles infinies ;
+- la valeur `recursion` limite la profondeur des inclusions, si bien qu'un fichier qui s'inclut lui-même ne peut pas boucler sans fin ;
 - un fichier local ne peut être inclus que depuis un dossier autorisé par `AppriseAsset(allow_path=...)` ; voir [Règles de Dossiers Locaux](/library/attachments/#règles-de-dossiers-locaux) ;
 - une configuration lue depuis une adresse web suit les mêmes règles ; tout fichier local qu'elle nomme est lu sur cet ordinateur.
-
-Ces règles sont appliquées par le moteur de configuration et peuvent varier selon l'environnement hôte.
 
 ## Sources de Configuration Distantes Authentifiées
 

@@ -1560,7 +1560,7 @@ Ce mode est destiné uniquement au développement et **n'est pas recommandé en 
 
 ### Adresses de Pièces Jointes Bloquées
 
-Un aperçu ou un envoi de pièce jointe peut être refusé selon l'endroit vers lequel pointe son adresse web. L'aperçu de l'interface web indique le réglage concerné.
+Un aperçu ou un envoi de pièce jointe peut être refusé selon l'endroit vers lequel pointe son adresse web. Pour une adresse du réseau local, l'aperçu de l'interface web indique le réglage concerné.
 
 - **Aperçus :** `/attach` ne télécharge pas depuis les adresses du réseau local (loopback, privées, link-local et autres adresses non publiques) sauf si `APPRISE_ATTACH_PREVIEW_INTERNAL` vaut `yes`. Ce réglage ne change rien aux envois.
 - **Aperçus et envois :** les deux suivent `APPRISE_REJECT_URLS` et `APPRISE_ALLOW_URLS`. Par défaut, `127.0.*` et `localhost*` sont refusés. Ajouter `internal` à `APPRISE_REJECT_URLS` refuse toutes les adresses du réseau local, aperçus compris.

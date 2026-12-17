@@ -67,6 +67,7 @@ Certaines URL de notification nomment un fichier à lire, comme un `template=` o
 
 - `APPRISE_ALLOW_PATHS` nomme les dossiers de ce serveur d'où ils peuvent aussi provenir. Séparez les entrées par des virgules. `*` autorise tous les dossiers ; les jokers comme `/home/*/apprise` (un dossier) ou `/home/**/apprise` (toute profondeur) fonctionnent aussi.
 - `APPRISE_REJECT_PATHS` nomme les dossiers, à l'intérieur de ceux-ci, qui restent refusés. Il l'emporte toujours. Un simple nom comme `.git` refuse ce nom partout.
+- Les dossiers propres à ce serveur (`APPRISE_CONFIG_DIR`, `APPRISE_STORAGE_DIR` et `APPRISE_ATTACH_DIR`) sont toujours refusés : un Config ID ne peut donc pas lire la configuration enregistrée, les clés stockées ni les fichiers envoyés d'un autre.
 - Les URL de `APPRISE_STATELESS_URLS` peuvent nommer tout fichier que `APPRISE_REJECT_PATHS` ne refuse pas.
 - Les pièces jointes envoyées avec une notification ne sont pas concernées.
 

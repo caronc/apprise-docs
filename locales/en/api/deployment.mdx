@@ -1560,7 +1560,7 @@ This mode is intended for development only and is **not recommended for producti
 
 ### Blocked Attachment Addresses
 
-An attachment preview or send can be refused because of where its web address points. The preview in the web interface names the setting involved.
+An attachment preview or send can be refused because of where its web address points. For a local network address, the preview in the web interface names the setting involved.
 
 - **Previews:** `/attach` does not download from local network addresses (loopback, private, link-local and other non-public addresses) unless `APPRISE_ATTACH_PREVIEW_INTERNAL` is set to `yes`. Sends are not affected by this setting.
 - **Previews and sends:** both follow `APPRISE_REJECT_URLS` and `APPRISE_ALLOW_URLS`. By default `127.0.*` and `localhost*` are refused. Adding `internal` to `APPRISE_REJECT_URLS` refuses every local network address, previews included.

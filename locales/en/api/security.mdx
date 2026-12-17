@@ -67,6 +67,7 @@ Some notification URLs name a file to read, such as a `template=` or `keyfile=`,
 
 - `APPRISE_ALLOW_PATHS` names the folders on this server they may also come from. Separate entries with commas. `*` allows every folder; wildcards such as `/home/*/apprise` (one folder) or `/home/**/apprise` (any depth) also work.
 - `APPRISE_REJECT_PATHS` names folders inside them that are still refused. It always wins. A plain name such as `.git` refuses that name anywhere.
+- This server's own folders (`APPRISE_CONFIG_DIR`, `APPRISE_STORAGE_DIR` and `APPRISE_ATTACH_DIR`) are always refused, so one Config ID can't read another's saved configuration, stored keys or uploads.
 - URLs in `APPRISE_STATELESS_URLS` may name any file that `APPRISE_REJECT_PATHS` does not refuse.
 - Attachments uploaded with a notification are not affected.
 
