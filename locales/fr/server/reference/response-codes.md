@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Apprise Server utilise les codes d'état HTTP standard. De nombreuses réponses d'erreur renvoient un court message en `text/plain`. Si vous demandez du JSON (en envoyant `Accept: application/json`), les réponses d'erreur incluent un champ `error`.
+Le serveur utilise les codes d'état HTTP standard. De nombreuses réponses d'erreur renvoient un court message en `text/plain`. Si vous demandez du JSON (en envoyant `Accept: application/json`), les réponses d'erreur incluent un champ `error`.
 
 | Code  | Signification                   | Où vous le verrez                                                                                                                                                                                                                                                                                                                             |
 | :---- | :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

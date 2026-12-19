@@ -137,7 +137,7 @@ apprise -vv --body="Test Message" \
 
 ### Message Formats
 
-This service hands your message to another Apprise server, which then formats it for its own services. To avoid changing your message twice, the title and body are always forwarded exactly as you wrote them. Nothing is converted along the way.
+This service hands your message to another Apprise Server, which then formats it for its own services. To avoid changing your message twice, the title and body are always forwarded exactly as you wrote them. Nothing is converted along the way.
 
 - When you tell Apprise what your message is written in, that format is passed along to the server with the message. The `apprise` command line tool always does this: it uses `text` unless you pick another one with `--input-format` (or `-i`).
 - When the message has no format of its own (for example a Python `notify()` call without `body_format`), you can add `?format=` to the URL (`text`, `html` or `markdown`) to tell the server what your message is written in. The message itself is still sent unchanged.

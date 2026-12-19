@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import { Icon, TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 import WebGuideShot from "~/components/WebGuideShot.astro";
 
@@ -219,6 +220,51 @@ It is the middle box in the picture below: everything on the left hands it a mes
   alt="Sources on the left send to Apprise Server in the middle, which delivers to notification services on the right."
 />
 
+## How People Use It
+
+<Tabs>
+<TabItem label="One Message">
+
+Send once to a tag. The server knows who is in it and how to reach them.
+
+<AppriseDiagram
+  name="server-family"
+  alt="A person sends Dinner's ready! to the family tag on their Apprise Server, which keeps the configuration and passes the message on to Discord, email, Home Assistant and Signal."
+/>
+
+</TabItem>
+<TabItem label="Your Home">
+
+Everything you run sends to the same server, each naming a tag. Every address and password stays in one saved configuration.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, the Apprise CLI and your own scripts all send to one Apprise Server, which delivers to Discord, email, Home Assistant, ntfy and Telegram."
+/>
+
+</TabItem>
+<TabItem label="Apps With Apprise">
+
+[Apps that already use Apprise](/contributing/showcase/), such as Immich and Home Assistant, only need one [`apprise://` URL](/services/apprise_api/) that points at your server. The same goes for the Apprise CLI and your own scripts. The server does the sending.
+
+<AppriseDiagram
+  name="server-apps"
+  alt="Immich, Home Assistant, the Apprise CLI and your own scripts each keep one apprise:// URL that points at a central Apprise Server, which delivers to Discord, email, ntfy and Telegram."
+/>
+
+</TabItem>
+<TabItem label="Shared Configuration">
+
+Machines that run Apprise themselves can read the server's configuration with one [`include`](/getting-started/configuration/#text-includes) line, then send on their own. Change an address once on the server and every machine uses it.
+
+<AppriseDiagram
+  name="server-shared"
+  alt="A web server, a backup server and a Raspberry Pi each read their configuration from one Apprise Server with an include line, then send their own messages to email and Telegram."
+/>
+
+</TabItem>
+</Tabs>
+
 ## Use Cases
 
 - **One endpoint for everything.** Your scripts, containers, and applications all post to the same place instead of each carrying their own credentials.
@@ -240,7 +286,7 @@ Everything above works through plain HTTP requests, and that is what most people
 
 Pick a Config ID, enter your URLs in TEXT or YAML format, and save.
 
-<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1365} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
+<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1363} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
 
 1. **Pick a Config ID**: the name your settings are saved under, such as `my-alerts`.
 2. **Open the Configuration tab**: this is where you write and save your URLs.
@@ -255,7 +301,7 @@ Pick a Config ID, enter your URLs in TEXT or YAML format, and save.
 
 See every URL the server loaded, with its tags. Pick the tags to notify, or send one URL a quick test.
 
-<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={990} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
+<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={988} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
 
 1. **Open the Review tab**: every URL the server loaded, with its tags. Passwords stay hidden.
 2. **Click a tag to include that service**: every service with that tag is picked. Here `alerts` picks the first two.
@@ -269,7 +315,7 @@ See every URL the server loaded, with its tags. Pick the tags to notify, or send
 
 Write a message and send it to the tags you picked, or turn it into a reminder that goes out later.
 
-<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1806} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
+<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1804} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
 
 1. **Open the Notifications tab**: the number shows how many services are picked.
 2. **Tags pick who gets the message**: the tags you picked on Review are already here. Type to add more.
@@ -343,7 +389,7 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
 
 ## Next Steps
 
-- **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your Apprise Server.
+- **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your server.
 - **[Address Destinations](/server/usage/):** Use a saved configuration key, provide notification URLs with each request, or combine the two approaches.
 - **[Send Your First Notification](/server/endpoints/):** Pick the endpoint that fits your application and make a standard HTTP request.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

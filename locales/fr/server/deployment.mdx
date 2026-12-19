@@ -17,7 +17,7 @@ Si vous cherchez à :
 
 ## Démarrage Rapide
 
-Choisissez ci-dessous une méthode de déploiement pour démarrer rapidement votre Apprise Server.
+Choisissez ci-dessous une méthode de déploiement pour démarrer rapidement votre serveur.
 
 Les exemples auto-hébergés publient normalement le port `8000` afin que les appareils de confiance de votre réseau domestique ou interne puissent se connecter sans proxy supplémentaire. Ils utilisent le mode normal. Ne les exposez pas directement à Internet. Utilisez l'onglet **Déploiement derrière un proxy** pour un serveur public avec HTTPS, authentification, routage strict et port de conteneur limité à l'adresse locale.
 
@@ -422,7 +422,7 @@ metadata:
   namespace: apprise
 data:
   location-override.conf: |
-    auth_basic            "Apprise Server Restricted Area";
+    auth_basic            "Apprise Restricted Area";
     auth_basic_user_file  /etc/nginx/.htpasswd;
 ---
 apiVersion: v1
@@ -629,7 +629,7 @@ spec:
 </TabItem>
 
 <TabItem label="Durci (Rootless + Lecture Seule)">
-Pour une configuration davantage orientée sécurité, vous pouvez exécuter Apprise Server comme utilisateur non-root avec un système de fichiers racine en lecture seule et des volumes éphémères explicites.
+Pour une configuration davantage orientée sécurité, vous pouvez exécuter le serveur comme utilisateur non-root avec un système de fichiers racine en lecture seule et des volumes éphémères explicites.
 
 L'exemple suivant suppose que vous avez déjà créé des persistent volume claims pour `/config`, `/plugin` et `/attach`.
 
@@ -937,7 +937,7 @@ sudo nginx -t
 sudo systemctl enable --now nginx
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). La page web d'Apprise devrait se charger.
 
 **Journaux et fichiers**
 
@@ -1104,7 +1104,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). La page web d'Apprise devrait se charger.
 
 **Journaux et fichiers**
 
@@ -1263,7 +1263,7 @@ sudo nginx -t
 sudo service nginx start
 ```
 
-Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). Votre Apprise Server devrait se charger.
+Visitez `http://your-server-ip/` (ou `http://127.0.0.1/` en local). La page web d'Apprise devrait se charger.
 
 **Journaux et fichiers**
 
@@ -1296,7 +1296,7 @@ http://localhost:8000/
 
 ## Stockage Persistant
 
-Apprise Server prend en charge le stockage persistant pour :
+Le serveur prend en charge le stockage persistant pour :
 
 - les configurations enregistrées ;
 - les métadonnées d'authentification mises en cache ;
@@ -1335,7 +1335,7 @@ Les modes globaux sont toujours prioritaires. Même un administrateur ne peut pa
 
 ## Déploiements Durcis
 
-Apprise Server permet également de durcir les processus et le système de fichiers. Ces mesures protègent le conteneur, mais n'ajoutent ni HTTPS, ni authentification, ni routage strict. Pour un serveur public ou multi-tenant, combinez-les avec le **Déploiement derrière un proxy** présenté ci-dessus.
+Le serveur permet également de durcir les processus et le système de fichiers. Ces mesures protègent le conteneur, mais n'ajoutent ni HTTPS, ni authentification, ni routage strict. Pour un serveur public ou multi-tenant, combinez-les avec le **Déploiement derrière un proxy** présenté ci-dessus.
 
 Exemple de configuration conteneur durci :
 
@@ -1387,7 +1387,7 @@ Si vous déployez dans Kubernetes, consultez **Démarrage Rapide -> Kubernetes -
 
 ## Vérifications d'État
 
-Apprise Server expose un endpoint de santé :
+Le serveur expose un endpoint de santé :
 
 ```text
 GET /status
@@ -1410,7 +1410,7 @@ Cet endpoint convient pour :
 
 ## Reverse Proxies et Chemins de Base
 
-Si votre Apprise Server est hébergé derrière un proxy inverse ou servi sous un sous-chemin, définissez `APPRISE_BASE_URL` en conséquence.
+Si votre serveur est hébergé derrière un proxy inverse ou servi sous un sous-chemin, définissez `APPRISE_BASE_URL` en conséquence.
 
 Pour un exemple complet de proxy HTTPS avec un accès au conteneur limité à l'adresse locale, consultez **Démarrage Rapide -> Docker + Nginx externe** ci-dessus.
 
@@ -1428,7 +1428,7 @@ Cela garantit :
 
 ## Authentification et Contrôle d'Accès
 
-Apprise Server ne requiert aucune authentification par défaut. Définissez `APPRISE_AUTH_REQUIRED=yes` pour protéger ses points de terminaison avec HTTP Basic. Seuls les ID de configuration rendus publics peuvent la contourner, uniquement pour les notifications avec tag.
+Le serveur ne requiert aucune authentification par défaut. Définissez `APPRISE_AUTH_REQUIRED=yes` pour protéger ses points de terminaison avec HTTP Basic. Seuls les ID de configuration rendus publics peuvent la contourner, uniquement pour les notifications avec tag.
 
 | Mode                     | Paramètres                                          | Résultat                                                                                                                                                                      |
 | :----------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1438,7 +1438,7 @@ Apprise Server ne requiert aucune authentification par défaut. Définissez `APP
 
 `APPRISE_USER` sans `APPRISE_PASSWORD` produit un avertissement au démarrage et laisse le compte administrateur désactivé. Consultez les [Variables d'environnement](../reference/environment/).
 
-`APPRISE_BASIC_AUTH_REALM` nomme le serveur dans les invites de connexion. Il ne modifie aucun identifiant. La valeur par défaut est `Apprise API` ; utilisez un nom différent pour chaque instance.
+`APPRISE_BASIC_AUTH_REALM` nomme le serveur dans les invites de connexion. Il ne modifie aucun identifiant. La valeur par défaut est `Apprise` ; utilisez un nom différent pour chaque instance.
 
 **Utilisez HTTPS/TLS.** L'authentification Basic ne chiffre pas les identifiants. HTTPS est indispensable en dehors de `localhost` ou d'un réseau de confiance.
 
@@ -1485,9 +1485,9 @@ Les anciens verrous sans configuration sont supprimés après `APPRISE_AUTH_PRUN
 
 ### Vérification de l'Origine du Navigateur
 
-Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. Apprise Server vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
+Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. Le serveur vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
 
-Apprise Server n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
+Le serveur n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
 
 Pour un site HTTPS derrière un proxy inverse, définissez `APPRISE_TRUSTED_ORIGINS` avec l'adresse publique complète, par exemple `https://apprise.example.com`. Séparez plusieurs adresses par des virgules.
 
@@ -1579,5 +1579,5 @@ N'activez ce réglage que si toutes les personnes qui peuvent joindre le serveur
 
 - **[Ciblez les Destinations](../usage/) :** enregistrez des clés de configuration via l'interface web ou fournissez les URL de notification avec chaque requête.
 - **[Envoyez des Notifications](../endpoints/) :** utilisez `/notify` ou `/notify/{KEY}` depuis n'importe quel client HTTP.
-- **[Connectez d'Autres Systèmes](../integrations/) :** intégrez des applications et des outils d'automatisation à l'API d'Apprise Server.
+- **[Connectez d'Autres Systèmes](../integrations/) :** intégrez des applications et des outils d'automatisation à l'API REST d'Apprise.
 - **[Sécurisez le Serveur](../security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import { Icon, TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 import WebGuideShot from "~/components/WebGuideShot.astro";
 
@@ -219,6 +220,51 @@ C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauche
   alt="Les sources à gauche envoient vers Apprise Server au centre, qui distribue vers les services de notification à droite."
 />
 
+## Exemples d'Utilisation
+
+<Tabs>
+<TabItem label="Un Message">
+
+Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et comment les joindre.
+
+<AppriseDiagram
+  name="server-family"
+  alt="Une personne envoie « Le dîner est prêt ! » à l'étiquette famille sur son Apprise Server, qui garde la configuration et transmet le message à Discord, l'e-mail, Home Assistant et Signal."
+/>
+
+</TabItem>
+<TabItem label="Chez Vous">
+
+Tout ce qui tourne chez vous envoie au même serveur, chacun en nommant une étiquette. Toutes les adresses et tous les mots de passe restent dans une seule configuration.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, la CLI Apprise et vos scripts envoient tous au même Apprise Server, qui livre à Discord, l'e-mail, Home Assistant, ntfy et Telegram."
+/>
+
+</TabItem>
+<TabItem label="Applications avec Apprise">
+
+[Les applications qui utilisent déjà Apprise](/contributing/showcase/), comme Immich et Home Assistant, n'ont besoin que d'une [URL `apprise://`](/services/apprise_api/) qui pointe vers votre serveur. Il en va de même pour la CLI Apprise et vos scripts. Le serveur se charge de l'envoi.
+
+<AppriseDiagram
+  name="server-apps"
+  alt="Immich, Home Assistant, la CLI Apprise et vos scripts gardent chacun une URL apprise:// qui pointe vers un Apprise Server central, qui livre à Discord, l'e-mail, ntfy et Telegram."
+/>
+
+</TabItem>
+<TabItem label="Configuration Partagée">
+
+Les machines qui font tourner Apprise elles-mêmes peuvent lire la configuration du serveur avec une seule ligne [`include`](/getting-started/configuration/#includes-text), puis envoyer elles-mêmes. Changez une adresse une fois sur le serveur et chaque machine l'utilise.
+
+<AppriseDiagram
+  name="server-shared"
+  alt="Un serveur web, un serveur de sauvegarde et un Raspberry Pi lisent leur configuration sur un Apprise Server avec une ligne include, puis envoient eux-mêmes leurs messages par e-mail et Telegram."
+/>
+
+</TabItem>
+</Tabs>
+
 ## Cas d'Usage
 
 - **Un seul point d'entrée.** Vos scripts, conteneurs et applications envoient tous au même endroit, au lieu de transporter chacun ses propres identifiants.
@@ -240,7 +286,7 @@ Tout ce qui précède fonctionne avec de simples requêtes HTTP, et c'est l'usag
 
 Choisissez un ID de configuration, saisissez vos URL au format TEXT ou YAML, puis enregistrez. Le bouton Générateur d'URL vous aide si vous ne savez pas comment en écrire une.
 
-<WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1365} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
+<WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1363} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
 
 1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
 2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
@@ -269,7 +315,7 @@ Consultez chaque URL chargée par le serveur, avec ses tags. Choisissez les tags
 
 Rédigez un message et envoyez-le aux tags choisis, ou transformez-le en rappel qui partira plus tard.
 
-<WebGuideShot name="notify" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1833} alt="L'onglet Notifications avec cinq repères numérotés, avec le tag alertes sélectionné et un message prêt à partir.">
+<WebGuideShot name="notify" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1832} alt="L'onglet Notifications avec cinq repères numérotés, avec le tag alertes sélectionné et un message prêt à partir.">
 
 1. **Ouvrez l'onglet Notifications** : le nombre indique combien de services sont sélectionnés.
 2. **Les tags choisissent qui reçoit le message** : les tags choisis dans Vérification sont déjà là. Tapez-en d'autres pour les ajouter.
@@ -347,7 +393,7 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
 
 ## Étapes Suivantes
 
-- **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre Apprise Server.
+- **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre serveur.
 - **[Ciblez les Destinations](./usage/) :** utilisez une clé de configuration enregistrée, fournissez les URL de notification avec chaque requête ou combinez les deux approches.
 - **[Envoyez Votre Première Notification](./endpoints/) :** choisissez l'endpoint adapté à votre application et effectuez une requête HTTP standard.
 - **[Sécurisez le Serveur](./security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

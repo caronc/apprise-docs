@@ -32,13 +32,13 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-Apprise Server is meant to be a single notification gateway. Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to your Apprise Server and let it route the message.
+Apprise Server is meant to be a single notification gateway. Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to your server and let it route the message.
 
 ## Endpoints
 
 :::note
 **Apprise does not require you to add Python in your application.**  
-Apprise itself is written in Python, but most integrations interact with it purely over HTTP using the Apprise Server API. Applications in any language can send notifications without embedding Python or managing notification logic locally.
+Apprise itself is written in Python, but most integrations interact with it purely over HTTP using the Apprise REST API. Applications in any language can send notifications without embedding Python or managing notification logic locally.
 :::
 
 | If you want to...                                   | Recommended Approach                                                                                  |
@@ -88,14 +88,14 @@ For stateful notifications (recommended for most integrations), you call one end
 
 - `POST /notify/{KEY}`
 
-Where `{KEY}` identifies a configuration saved on the server. Your client code stays small and stable, while your Apprise Server holds the actual notification URLs and any routing tags.
+Where `{KEY}` identifies a configuration saved on the server. Your client code stays small and stable, while your server holds the actual notification URLs and any routing tags.
 
 ## Build the Request URL
 
 Given:
 
 - `scheme`: `http` or `https`
-- `host`: your Apprise Server hostname or IP
+- `host`: your server's hostname or IP
 - `port`: optional, omit for 80 (http) or 443 (https)
 - `key`: your saved configuration key
 
@@ -106,12 +106,12 @@ Construct:
 - `NOTIFY = {BASE}/notify/{key}`
 
 :::note
-If your Apprise Server is hosted behind a reverse proxy under a subpath, you may need to prefix your base URL with that path (for example, `https://example.com/apprise`).
+If your server is hosted behind a reverse proxy under a subpath, you may need to prefix your base URL with that path (for example, `https://example.com/apprise`).
 :::
 
 ## Common Payload Fields
 
-Apprise Server accepts both form and JSON payloads in many cases. For integrations, JSON is usually easiest.
+The server accepts both form and JSON payloads in many cases. For integrations, JSON is usually easiest.
 
 - `body` (required): message content
 - `title` (optional): message title
@@ -142,12 +142,12 @@ To send attachments, use `multipart/form-data`.
 - Use `attach` as the recommended field name. The aliases `attachment` and `attachments` are also accepted.
 - The attachment value can be:
   - a local file upload
-  - a remote URL that Apprise Server downloads and forwards
+  - a remote URL that the server downloads and forwards
 - JSON payloads that supply remote or encoded attachment values use the same field names.
 
 ## Payload Mapping Hooks
 
-If a third-party tool cannot change its JSON keys, Apprise Server can map incoming fields to Apprise fields using query parameters prefixed with a colon (`:`).
+If a third-party tool cannot change its JSON keys, the server can map incoming fields to Apprise fields using query parameters prefixed with a colon (`:`).
 
 ### Mapping Rules
 
@@ -165,7 +165,7 @@ POST /notify/{KEY}?:message=body
 
 ### Nested / Subfield Mapping
 
-When a third-party payload contains nested objects or arrays, Apprise Server can reach into them using **dot-notation** for nested objects and **bracket-notation** for array elements. Both syntaxes can be freely mixed on the source side of the mapping rule.
+When a third-party payload contains nested objects or arrays, the server can reach into them using **dot-notation** for nested objects and **bracket-notation** for array elements. Both syntaxes can be freely mixed on the source side of the mapping rule.
 
 #### Nested Objects (Dot-Notation)
 

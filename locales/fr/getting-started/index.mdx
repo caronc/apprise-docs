@@ -6,6 +6,8 @@ sidebar:
   order: 1
 ---
 
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 
 <style>{`
@@ -160,6 +162,31 @@ Changer de service plus tard revient à modifier l'URL, pas votre code ni vos sc
 - **Le message part.** Une seule requête peut atteindre une destination ou toutes celles que vous avez configurées, en parallèle.
 
 Comme le format d'URL est le même partout, une URL testée en ligne de commande fonctionne telle quelle dans un script, sur votre Apprise Server ou sur votre téléphone.
+
+### Un Exemple Simple
+
+<Tabs>
+<TabItem label="Apprise">
+
+Un seul message part vers l'étiquette `famille`. Apprise le transmet à toute la famille, sur le service que chacun utilise déjà.
+
+<AppriseDiagram
+  name="family"
+  alt="Une personne envoie « Le dîner est prêt ! » à l'étiquette famille. Apprise le transmet au salon Discord des enfants, à l'e-mail du conjoint, à l'enceinte du salon dans Home Assistant et au Signal de mamie."
+/>
+
+</TabItem>
+<TabItem label="Apprise Server">
+
+Le même message, envoyé via votre propre Apprise Server. Le serveur garde toutes les adresses et tous les mots de passe : il vous suffit de nommer l'étiquette.
+
+<AppriseDiagram
+  name="server-family"
+  alt="Une personne envoie « Le dîner est prêt ! » à l'étiquette famille sur son Apprise Server, qui garde la configuration et transmet le message à Discord, l'e-mail, Home Assistant et Signal."
+/>
+
+</TabItem>
+</Tabs>
 
 ## À Quoi Ça Ressemble
 

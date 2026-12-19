@@ -32,7 +32,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-This guide covers the core job of Apprise Server: sending notifications. You can send notifications in two ways:
+This guide covers the core job of the server: sending notifications. You can send notifications in two ways:
 
 1. **Stateless:** You provide the configuration URLs in the request payload.
 1. **Stateful:** You reference a pre-saved configuration Key.
@@ -468,7 +468,7 @@ At most `APPRISE_STREAM_WORKER_COUNT` streamed notifications run concurrently in
 
 `APPRISE_STREAM_QUEUE_SIZE` allows up to `8` additional streams to remain connected in each worker process while waiting for an active slot or finishing their responses. When both the active and queued slots are full, a new stream receives HTTP `503` with a `Retry-After` header. Non-streaming notifications are unaffected.
 
-Work still occupies its slot if the client disconnects during delivery. A reverse proxy may also enforce its own limits before a request reaches your Apprise Server.
+Work still occupies its slot if the client disconnects during delivery. A reverse proxy may also enforce its own limits before a request reaches your server.
 
 In the packaged container, `APPRISE_CONNECTION_TIMEOUT` controls how long a proxy waits for live-stream activity and defaults to 10 minutes.
 
@@ -737,7 +737,7 @@ See [Reminders](../endpoints/#reminders) for the API.
 
 ## Payload Mapping (Hooks)
 
-Sometimes you cannot change the payload format sent by a third-party tool (e.g., Grafana, Prometheus). Apprise Server lets you map incoming fields to Apprise-compatible fields using query parameters prefixed with a colon (`:`).
+Sometimes you cannot change the payload format sent by a third-party tool (e.g., Grafana, Prometheus). The server lets you map incoming fields to Apprise-compatible fields using query parameters prefixed with a colon (`:`).
 
 :::note
 Mapping keys are passed in the query string and must be URL encoded if they contain special characters.
@@ -832,7 +832,7 @@ Accept-Language: en-US,en;q=0.9,de;q=0.5
 
 Every response tells you which language it used through a `Content-Language` header. Human-readable text follows it, so the service names and field descriptions returned by `/details` arrive in that language.
 
-Apprise Server is translated into Arabic, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Polish, Portuguese, Russian, Spanish, Tagalog, Thai, Turkish, and Vietnamese.
+The web interface is translated into Arabic, Chinese, Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Polish, Portuguese, Russian, Spanish, Tagalog, Thai, Turkish, and Vietnamese.
 
 :::note
 Only text that people read is translated. Values the API accepts, such as `type=success` or `format=text`, are always English, and so are the JSON keys and status words your own code reads.

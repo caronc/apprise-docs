@@ -5,11 +5,11 @@ sidebar:
   order: 3
 ---
 
-Apprise Server inclut une spécification OpenAPI 3 dans le fichier `swagger.yaml` à la racine du dépôt, [ici](https://github.com/caronc/apprise-api/blob/master/swagger.yaml).
+Le dépôt du serveur inclut une spécification OpenAPI 3 dans le fichier `swagger.yaml` à la racine du dépôt, [ici](https://github.com/caronc/apprise-api/blob/master/swagger.yaml).
 
 ## Exécuter Swagger UI
 
-Pour le développement local ou l'exploration de l'API, vous pouvez lancer une instance autonome de Swagger UI qui lit le fichier de spécification sans modifier le fonctionnement de votre Apprise Server principal.
+Pour le développement local ou l'exploration de l'API, vous pouvez lancer une instance autonome de Swagger UI qui lit le fichier de spécification sans modifier le fonctionnement de votre serveur principal.
 
 ### Via Docker Compose
 

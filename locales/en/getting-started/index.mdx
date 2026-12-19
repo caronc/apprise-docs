@@ -6,6 +6,8 @@ sidebar:
   order: 1
 ---
 
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 
 <style>{`
@@ -160,6 +162,31 @@ Switching services later means changing the URL, not your code or your scripts. 
 - **The message goes out.** A single request can reach one destination or every destination you have configured, in parallel.
 
 Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, on your Apprise Server, or on your phone.
+
+### A Simple Example
+
+<Tabs>
+<TabItem label="Apprise">
+
+One message goes to the `family` tag. Apprise passes it on to everyone in the family, on the service each one already uses.
+
+<AppriseDiagram
+  name="family"
+  alt="A person sends Dinner's ready! to the family tag. Apprise passes it on to the kids' Discord channel, a partner's email, the living room speaker in Home Assistant and Grandma's Signal."
+/>
+
+</TabItem>
+<TabItem label="Apprise Server">
+
+The same message, sent through your own Apprise Server. The server keeps every address and password, so you only name the tag.
+
+<AppriseDiagram
+  name="server-family"
+  alt="A person sends Dinner's ready! to the family tag on their Apprise Server, which keeps the configuration and passes the message on to Discord, email, Home Assistant and Signal."
+/>
+
+</TabItem>
+</Tabs>
 
 ## What It Looks Like
 

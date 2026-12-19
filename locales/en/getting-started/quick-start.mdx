@@ -68,7 +68,7 @@ The API includes a built-in Configuration Manager at `http://localhost:8000`.
 
 Pick a **Config ID**, a name such as `my-alerts` that your settings are saved under. Open the **Configuration** tab, enter your Apprise URLs (TEXT or YAML format), and press **Save Configuration**. Not sure how to write a URL? The **Apprise URL Builder** button builds one for you.
 
-<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1365} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
+<WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1363} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
 
 1. **Pick a Config ID**: the name your settings are saved under, such as `my-alerts`.
 2. **Open the Configuration tab**: this is where you write and save your URLs.
@@ -82,7 +82,7 @@ Pick a **Config ID**, a name such as `my-alerts` that your settings are saved un
 
 The **Review** tab lists every URL Apprise loaded from your configuration, along with its **tags**. Click a tag to include that service in your next notification, or press the arrow beside a URL to send it a quick test.
 
-<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={990} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
+<WebGuideShot name="review" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={988} alt="The Review tab with four numbered marks, with the alerts tag picked on two services.">
 
 1. **Open the Review tab**: every URL the server loaded, with its tags. Passwords stay hidden.
 2. **Click a tag to include that service**: every service with that tag is picked. Here `alerts` picks the first two.
@@ -95,7 +95,7 @@ The **Review** tab lists every URL Apprise loaded from your configuration, along
 
 Switch to the **Notifications** tab. The tags you picked are already filled in, and you can add more. The body is the only required field. Press **Send Notification**, or **Add Reminder** to have it sent later.
 
-<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1806} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
+<WebGuideShot name="notify" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1804} alt="The Notifications tab with five numbered marks, with the alerts tag picked and a message ready to send.">
 
 1. **Open the Notifications tab**: the number shows how many services are picked.
 2. **Tags pick who gets the message**: the tags you picked on Review are already here. Type to add more.
@@ -107,7 +107,7 @@ Switch to the **Notifications** tab. The tags you picked are already filled in, 
 
 ### Developer API (Swagger)
 
-The Apprise Server API follows the OpenAPI 3.0 specification. You can find the `swagger.yaml` spec [in the root of the repository](https://github.com/caronc/apprise-api/blob/master/swagger.yaml). The [OpenAPI Specification](/server/reference/openapi/) page shows how to browse it in Swagger UI.
+The Apprise REST API follows the OpenAPI 3.0 specification. You can find the `swagger.yaml` spec [in the root of the repository](https://github.com/caronc/apprise-api/blob/master/swagger.yaml). The [OpenAPI Specification](/server/reference/openapi/) page shows how to browse it in Swagger UI.
 
 </TabItem>
 </Tabs>

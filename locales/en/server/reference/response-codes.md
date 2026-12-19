@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Apprise Server uses standard HTTP status codes. Many error responses return a short message as `text/plain`. If you request JSON (send `Accept: application/json`), error responses include an `error` field.
+The server uses standard HTTP status codes. Many error responses return a short message as `text/plain`. If you request JSON (send `Accept: application/json`), error responses include an `error` field.
 
 | Code  | Meaning                         | Where you will see it                                                                                                                                                                                                                                                                  |
 | :---- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

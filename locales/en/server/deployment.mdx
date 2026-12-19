@@ -17,7 +17,7 @@ If you are looking to:
 
 ## Quick Start
 
-Choose one deployment method below to get your Apprise Server running quickly.
+Choose one deployment method below to get your server running quickly.
 
 The self-hosted examples publish port `8000` normally so trusted devices on your home or internal network can connect without extra proxy configuration. They use normal mode. Do not expose them directly to the Internet. Use the **Deployment Behind a Proxy** tab for a public server with HTTPS, authentication, strict routing, and a loopback-only container port.
 
@@ -422,7 +422,7 @@ metadata:
   namespace: apprise
 data:
   location-override.conf: |
-    auth_basic            "Apprise Server Restricted Area";
+    auth_basic            "Apprise Restricted Area";
     auth_basic_user_file  /etc/nginx/.htpasswd;
 ---
 apiVersion: v1
@@ -629,7 +629,7 @@ spec:
 </TabItem>
 
 <TabItem label="Hardened (Rootless + Read-only)">
-For a more security conscious setup, you can run Apprise Server as a non-root user with a read only root filesystem and explicit ephemeral volumes.
+For a more security conscious setup, you can run the server as a non-root user with a read only root filesystem and explicit ephemeral volumes.
 
 The following example assumes you already created persistent volume claims for `/config`, `/plugin`, and `/attach`.
 
@@ -937,7 +937,7 @@ sudo nginx -t
 sudo systemctl enable --now nginx
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). The Apprise web page should load.
 
 **Logs and files**
 
@@ -1104,7 +1104,7 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). The Apprise web page should load.
 
 **Logs and files**
 
@@ -1263,7 +1263,7 @@ sudo nginx -t
 sudo service nginx start
 ```
 
-Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). Your Apprise Server should load.
+Visit `http://your-server-ip/` (or `http://127.0.0.1/` if you're testing locally). The Apprise web page should load.
 
 **Logs and files**
 
@@ -1296,7 +1296,7 @@ http://localhost:8000/
 
 ## Persistent Storage
 
-Apprise Server supports persistent storage for:
+The server supports persistent storage for:
 
 - saved configurations
 - cached authentication metadata
@@ -1335,7 +1335,7 @@ Global mode switches always win. Even an administrator cannot send a stateful or
 
 ## Hardened Deployments
 
-Apprise Server also supports process and filesystem hardening. This protects the container itself, but it does not add HTTPS, authentication, or strict routing. For a public or multi-tenant server, combine these controls with the **Deployment Behind a Proxy** setup above.
+The server also supports process and filesystem hardening. This protects the container itself, but it does not add HTTPS, authentication, or strict routing. For a public or multi-tenant server, combine these controls with the **Deployment Behind a Proxy** setup above.
 
 Example hardened container configuration:
 
@@ -1387,7 +1387,7 @@ If you deploy in Kubernetes, see **Quick Start -> Kubernetes -> Hardened (rootle
 
 ## Health Checks
 
-Apprise Server exposes a health endpoint:
+The server exposes a health endpoint:
 
 ```text
 GET /status
@@ -1410,7 +1410,7 @@ This endpoint is suitable for:
 
 ## Reverse Proxies and Base Paths
 
-If your Apprise Server is hosted behind a reverse proxy or served under a subpath, set `APPRISE_BASE_URL` to accommodate this.
+If your server is hosted behind a reverse proxy or served under a subpath, set `APPRISE_BASE_URL` to accommodate this.
 
 For a complete HTTPS proxy example with loopback-only container access, see **Quick Start -> Docker + External Nginx** above.
 
@@ -1428,7 +1428,7 @@ This ensures:
 
 ## Authentication and Access Control
 
-Apprise Server does not require authentication by default. Set `APPRISE_AUTH_REQUIRED=yes` to protect its endpoints with HTTP Basic Auth. Only Config IDs explicitly made public can bypass it, and only for tagged notifications.
+The server does not require authentication by default. Set `APPRISE_AUTH_REQUIRED=yes` to protect its endpoints with HTTP Basic Auth. Only Config IDs explicitly made public can bypass it, and only for tagged notifications.
 
 | Mode                   | Settings                                               | Result                                                                                                                                   |
 | :--------------------- | :----------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1438,7 +1438,7 @@ Apprise Server does not require authentication by default. Set `APPRISE_AUTH_REQ
 
 `APPRISE_USER` without `APPRISE_PASSWORD` produces a startup warning and leaves the administrator account disabled. See [Environment Variables](/server/reference/environment/).
 
-`APPRISE_BASIC_AUTH_REALM` names the server in login prompts. It does not change any credentials. The default is `Apprise API`; use a different name for each hosted instance.
+`APPRISE_BASIC_AUTH_REALM` names the server in login prompts. It does not change any credentials. The default is `Apprise`; use a different name for each hosted instance.
 
 **Use HTTPS/TLS.** Basic Auth does not encrypt credentials. HTTPS is required outside `localhost` or a trusted network.
 
@@ -1485,9 +1485,9 @@ Old locks without configuration are removed after `APPRISE_AUTH_PRUNE_SECONDS` (
 
 ### Browser Origin Checks
 
-Browsers add an `Origin` header when a page changes data. Apprise Server checks this header and rejects changes sent from another website. Requests from the same site are allowed.
+Browsers add an `Origin` header when a page changes data. The server checks this header and rejects changes sent from another website. Requests from the same site are allowed.
 
-Apprise Server does not require Django's CSRF token exchange. Direct calls from `curl`, mobile apps, and other programs normally omit `Origin` and continue to work.
+The server does not require Django's CSRF token exchange. Direct calls from `curl`, mobile apps, and other programs normally omit `Origin` and continue to work.
 
 For an HTTPS site behind a reverse proxy, set `APPRISE_TRUSTED_ORIGINS` to the full public address, such as `https://apprise.example.com`. Separate multiple addresses with commas.
 
@@ -1579,5 +1579,5 @@ Only turn this on when everyone who can reach the server is trusted, since a pre
 
 - **[Address Destinations](/server/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.
 - **[Send Notifications](/server/endpoints/):** Use `/notify` or `/notify/{KEY}` from any HTTP client.
-- **[Connect Other Systems](/server/integrations/):** Integrate applications and automation tools with the Apprise Server API.
+- **[Connect Other Systems](/server/integrations/):** Integrate applications and automation tools with the Apprise REST API.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

@@ -1,11 +1,11 @@
 ---
 title: Environment Variables
-description: Comprehensive reference of all environment variables supported by the Apprise Server container.
+description: Comprehensive reference of all environment variables supported by the Apprise container.
 sidebar:
   order: 10
 ---
 
-The Apprise Server container is highly configurable via environment variables.
+The Apprise container is highly configurable via environment variables.
 
 ## Runtime Configuration
 
@@ -29,7 +29,7 @@ The Apprise Server container is highly configurable via environment variables.
 | `APPRISE_AUTH_REQUIRED`    | `no`             | Set to `yes` to enable authentication. When disabled, administrator settings and saved configuration logins are ignored. See [Authentication and Access Control](/server/deployment/#authentication-and-access-control).                                                                                                                                                                 |
 | `APPRISE_USER`             | _(None)_         | Optional administrator username used only when `APPRISE_AUTH_REQUIRED=yes`. It requires `APPRISE_PASSWORD`; colons are not allowed.                                                                                                                                                                                                                                                      |
 | `APPRISE_PASSWORD`         | _(None)_         | Optional administrator password used only when `APPRISE_AUTH_REQUIRED=yes`. It may be used without a username. Leave it unset to allow only existing configuration logins.                                                                                                                                                                                                               |
-| `APPRISE_BASIC_AUTH_REALM` | `Apprise API`    | Name shown in Basic Auth login prompts. It does not change the credentials. Use a different name for each instance sharing a host.                                                                                                                                                                                                                                                       |
+| `APPRISE_BASIC_AUTH_REALM` | `Apprise`        | Name shown in Basic Auth login prompts. It does not change the credentials. Use a different name for each instance sharing a host.                                                                                                                                                                                                                                                       |
 | `APPRISE_WEB_AUTH_SECRET`  | _(Generated)_    | Optional key that signs browser logins and the Review page's test sends. When unset, a random key is created once and saved as `.web_auth_secret` in the configuration directory while logins are required, or made at each start otherwise. Servers that share one configuration directory need the same value. Changing it signs browsers out without moving hash-mode configurations. |
 | `APPRISE_TRUSTED_ORIGINS`  | _(None)_         | Public addresses allowed to make browser changes, separated by commas. Use the full `scheme://host[:port]`, such as `https://apprise.example.com`. Direct API clients such as `curl` are unaffected.                                                                                                                                                                                     |
 | `ALLOWED_HOSTS`            | `*`              | Space-delimited list of allowed `Host` headers.                                                                                                                                                                                                                                                                                                                                          |
@@ -37,12 +37,12 @@ The Apprise Server container is highly configurable via environment variables.
 | `APPRISE_ALLOW_SERVICES`   | _(All)_          | Comma-separated list of allowed schemas. If set, only these services will work.                                                                                                                                                                                                                                                                                                          |
 
 :::note
-An entry that is not a known schema, such as a typo or a service your version of Apprise does not have, is ignored. Apprise Server logs a warning for it once and keeps running.
+An entry that is not a known schema, such as a typo or a service your version of Apprise does not have, is ignored. The server logs a warning for it once and keeps running.
 :::
 
 ### Memory Impact of Service Filtering
 
-`APPRISE_ALLOW_SERVICES` and `APPRISE_DENY_SERVICES` do more than toggle which schemas are active. Apprise Server automatically **evicts optional libraries from memory** when every plugin that depends on them is disabled.
+`APPRISE_ALLOW_SERVICES` and `APPRISE_DENY_SERVICES` do more than toggle which schemas are active. The server automatically **evicts optional libraries from memory** when every plugin that depends on them is disabled.
 
 Each notification plugin that requires a heavy optional dependency declares it internally. When the last plugin using a given library is disabled, that library is removed from the Python runtime (`sys.modules`), freeing its associated objects. This happens at startup, before the first request is served.
 
@@ -99,7 +99,7 @@ For a full guide on reducing container memory and RAM usage, see [Resource Usage
 The container also supports the following variables, which map directly to the server settings.
 
 :::note[About `<BASE_DIR>` in default values]
-`<BASE_DIR>` is **not** an environment variable. It refers to the directory where the Apprise Server application is installed and running from (its working directory). Relative paths you set for any of these variables are also resolved from that same directory. If you need to store data outside the install directory, use an absolute path (e.g. `/data/apprise/config`).
+`<BASE_DIR>` is **not** an environment variable. It refers to the directory where the server application is installed and running from (its working directory). Relative paths you set for any of these variables are also resolved from that same directory. If you need to store data outside the install directory, use an absolute path (e.g. `/data/apprise/config`).
 :::
 
 | Variable                             | Default                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                          |

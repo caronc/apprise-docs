@@ -1,11 +1,11 @@
 ---
 title: Variables d'Environnement
-description: Référence complète de toutes les variables d'environnement prises en charge par le conteneur Apprise Server.
+description: Référence complète de toutes les variables d'environnement prises en charge par le conteneur Apprise.
 sidebar:
   order: 10
 ---
 
-Le conteneur Apprise Server est hautement configurable via des variables d'environnement.
+Le conteneur Apprise est hautement configurable via des variables d'environnement.
 
 ## Configuration d'Exécution
 
@@ -29,7 +29,7 @@ Le conteneur Apprise Server est hautement configurable via des variables d'envir
 | `APPRISE_AUTH_REQUIRED`    | `no`                 | Définissez `yes` pour activer l'authentification. Lorsqu'elle est désactivée, les paramètres d'administration et les connexions de configuration enregistrées sont ignorés. Voir [Authentification et contrôle d'accès](../deployment/#authentification-et-contrôle-daccès).                                                                                                                                                                                                                                  |
 | `APPRISE_USER`             | _(Aucun)_            | Nom d'utilisateur administrateur facultatif, utilisé uniquement avec `APPRISE_AUTH_REQUIRED=yes`. Il exige `APPRISE_PASSWORD` et ne peut pas contenir de deux-points.                                                                                                                                                                                                                                                                                                                                         |
 | `APPRISE_PASSWORD`         | _(Aucun)_            | Mot de passe administrateur facultatif, utilisé uniquement avec `APPRISE_AUTH_REQUIRED=yes`. Il peut être utilisé sans nom d'utilisateur. Laissez-le non défini pour autoriser uniquement les connexions de configuration existantes.                                                                                                                                                                                                                                                                         |
-| `APPRISE_BASIC_AUTH_REALM` | `Apprise API`        | Nom affiché dans les invites Basic Auth. Il ne modifie pas les identifiants. Utilisez un nom différent pour chaque instance partageant un même hôte.                                                                                                                                                                                                                                                                                                                                                          |
+| `APPRISE_BASIC_AUTH_REALM` | `Apprise`            | Nom affiché dans les invites Basic Auth. Il ne modifie pas les identifiants. Utilisez un nom différent pour chaque instance partageant un même hôte.                                                                                                                                                                                                                                                                                                                                                          |
 | `APPRISE_WEB_AUTH_SECRET`  | _(Générée)_          | Clé facultative qui signe les connexions Web et les envois de test de l'onglet **Review**. Si elle n'est pas définie, une clé aléatoire est créée une seule fois et enregistrée dans `.web_auth_secret` au sein du dossier de configuration lorsque les connexions sont requises, ou créée à chaque démarrage sinon. Les serveurs qui partagent un même dossier de configuration doivent utiliser la même valeur. Sa modification déconnecte les navigateurs sans déplacer les configurations en mode `hash`. |
 | `APPRISE_TRUSTED_ORIGINS`  | _(Aucun)_            | Adresses publiques autorisées à effectuer des modifications depuis un navigateur, séparées par des virgules. Utilisez l'adresse complète `scheme://host[:port]`, par exemple `https://apprise.example.com`. Les clients directs comme `curl` ne sont pas affectés.                                                                                                                                                                                                                                            |
 | `ALLOWED_HOSTS`            | `*`                  | Liste, séparée par des espaces, des en-têtes `Host` autorisés.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -37,12 +37,12 @@ Le conteneur Apprise Server est hautement configurable via des variables d'envir
 | `APPRISE_ALLOW_SERVICES`   | _(Tous)_             | Liste séparée par des virgules des schémas autorisés. Si elle est définie, seuls ces services fonctionneront.                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 :::note
-Une entrée qui n'est pas un schéma connu, comme une faute de frappe ou un service absent de votre version d'Apprise, est ignorée. Apprise Server consigne un avertissement une seule fois et continue de fonctionner.
+Une entrée qui n'est pas un schéma connu, comme une faute de frappe ou un service absent de votre version d'Apprise, est ignorée. Le serveur consigne un avertissement une seule fois et continue de fonctionner.
 :::
 
 ### Impact Mémoire du Filtrage des Services
 
-`APPRISE_ALLOW_SERVICES` et `APPRISE_DENY_SERVICES` ne se contentent pas d'activer ou désactiver des schémas. Apprise Server **évince automatiquement de la mémoire les bibliothèques optionnelles** lorsque tous les plugins qui en dépendent sont désactivés.
+`APPRISE_ALLOW_SERVICES` et `APPRISE_DENY_SERVICES` ne se contentent pas d'activer ou désactiver des schémas. Le serveur **évince automatiquement de la mémoire les bibliothèques optionnelles** lorsque tous les plugins qui en dépendent sont désactivés.
 
 Chaque plugin de notification nécessitant une dépendance lourde déclare cette dépendance en interne. Lorsque le dernier plugin utilisant une bibliothèque donnée est désactivé, cette bibliothèque est retirée de l'exécution Python (`sys.modules`), ce qui libère les objets associés. Cela se produit au démarrage, avant la première requête.
 
@@ -99,7 +99,7 @@ Pour un guide complet sur la réduction de la mémoire conteneur et de la RAM, c
 Le conteneur prend aussi en charge les variables suivantes, qui correspondent directement aux paramètres du serveur.
 
 :::note[À propos de `<BASE_DIR>` dans les valeurs par défaut]
-`<BASE_DIR>` **n'est pas** une variable d'environnement : il s'agit du répertoire où l'application Apprise Server est installée et exécutée, c'est-à-dire son répertoire de travail. Les chemins relatifs que vous définissez pour ces variables sont eux aussi résolus depuis ce même répertoire. Si vous devez stocker des données en dehors du répertoire d'installation, utilisez un chemin absolu, par exemple `/data/apprise/config`.
+`<BASE_DIR>` **n'est pas** une variable d'environnement : il s'agit du répertoire où l'application serveur est installée et exécutée, c'est-à-dire son répertoire de travail. Les chemins relatifs que vous définissez pour ces variables sont eux aussi résolus depuis ce même répertoire. Si vous devez stocker des données en dehors du répertoire d'installation, utilisez un chemin absolu, par exemple `/data/apprise/config`.
 :::
 
 | Variable                             | Défaut                       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |

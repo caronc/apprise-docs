@@ -32,7 +32,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-Ce guide couvre la fonctionnalité centrale d'Apprise Server : l'envoi de notifications. Vous pouvez envoyer des notifications de deux manières :
+Ce guide couvre la fonctionnalité centrale du serveur : l'envoi de notifications. Vous pouvez envoyer des notifications de deux manières :
 
 1. **Sans état :** vous fournissez les URL de configuration dans la charge utile de la requête.
 1. **Avec état :** vous référencez une clé de configuration préalablement enregistrée.
@@ -468,7 +468,7 @@ Au maximum, `APPRISE_STREAM_WORKER_COUNT` notifications diffusées s'exécutent 
 
 `APPRISE_STREAM_QUEUE_SIZE` permet à `8` flux supplémentaires de rester connectés dans chaque processus worker pendant l'attente d'un emplacement actif ou la fin de leur réponse. Lorsque tous les emplacements actifs et la file d'attente sont occupés, un nouveau flux reçoit le code HTTP `503` avec un en-tête `Retry-After`. Les notifications qui ne diffusent pas leur progression ne sont pas concernées.
 
-Un envoi continue d'occuper son emplacement si le client se déconnecte pendant son exécution. Un proxy inverse peut aussi appliquer ses propres limites avant qu'une requête atteigne votre Apprise Server.
+Un envoi continue d'occuper son emplacement si le client se déconnecte pendant son exécution. Un proxy inverse peut aussi appliquer ses propres limites avant qu'une requête atteigne votre serveur.
 
 Dans le conteneur fourni, `APPRISE_CONNECTION_TIMEOUT` définit la durée pendant laquelle le proxy attend une activité du flux. La valeur par défaut est de 10 minutes.
 
@@ -737,7 +737,7 @@ Consultez [Rappels](../endpoints/#rappels) pour l'API.
 
 ## Mapping de la Charge Utile (Hooks)
 
-Parfois, vous ne pouvez pas changer le format de la charge utile envoyée par un outil tiers (par ex. Grafana, Prometheus). Apprise Server permet de faire correspondre les champs entrants avec les champs compatibles Apprise via des paramètres de requête préfixés par deux-points (`:`).
+Parfois, vous ne pouvez pas changer le format de la charge utile envoyée par un outil tiers (par ex. Grafana, Prometheus). Le serveur permet de faire correspondre les champs entrants avec les champs compatibles Apprise via des paramètres de requête préfixés par deux-points (`:`).
 
 :::note
 Les clés de mapping passent dans la chaîne de requête et doivent être encodées pour une URL si elles contiennent des caractères spéciaux.
@@ -832,7 +832,7 @@ Accept-Language: en-US,en;q=0.9,de;q=0.5
 
 Chaque réponse indique la langue utilisée grâce à un en-tête `Content-Language`. Les textes lus par une personne la suivent : les noms de services et les descriptions de champs renvoyés par `/details` arrivent donc dans cette langue.
 
-Apprise Server est traduit en allemand, anglais, arabe, chinois, coréen, espagnol, français, hindi, indonésien, italien, japonais, malais, néerlandais, polonais, portugais, russe, tagalog, thaï, turc et vietnamien.
+L'interface web est traduite en allemand, anglais, arabe, chinois, coréen, espagnol, français, hindi, indonésien, italien, japonais, malais, néerlandais, polonais, portugais, russe, tagalog, thaï, turc et vietnamien.
 
 :::note
 Seuls les textes lus par une personne sont traduits. Les valeurs acceptées par l'API, comme `type=success` ou `format=text`, restent toujours en anglais, tout comme les clés JSON et les mots d'état que votre code lit.

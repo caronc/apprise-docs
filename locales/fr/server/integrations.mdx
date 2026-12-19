@@ -32,13 +32,13 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   }
 `}</style>
 
-Apprise Server est conçu comme une passerelle de notification unique. Au lieu de construire des webhooks directs vers Discord, Slack, l'email et les SMS dans chaque projet, envoyez vos messages à votre Apprise Server et laissez-le router le message.
+Apprise Server est conçu comme une passerelle de notification unique. Au lieu de construire des webhooks directs vers Discord, Slack, l'email et les SMS dans chaque projet, envoyez vos messages à votre serveur et laissez-le router le message.
 
 ## Points de Terminaison
 
 :::note
 **Apprise ne vous oblige pas à ajouter Python dans votre application.**  
-Apprise lui-même est écrit en Python, mais la plupart des intégrations interagissent avec lui uniquement via HTTP en utilisant l'API d'Apprise Server. Des applications dans n'importe quel langage peuvent envoyer des notifications sans embarquer Python ni gérer localement la logique de notification.
+Apprise lui-même est écrit en Python, mais la plupart des intégrations interagissent avec lui uniquement via HTTP en utilisant l'API REST d'Apprise. Des applications dans n'importe quel langage peuvent envoyer des notifications sans embarquer Python ni gérer localement la logique de notification.
 :::
 
 | Si vous voulez...                                        | Approche recommandée                                                       |
@@ -88,14 +88,14 @@ Pour les notifications avec état, recommandées pour la plupart des intégratio
 
 - `POST /notify/{KEY}`
 
-Ici, `{KEY}` identifie une configuration enregistrée sur le serveur. Votre code client reste petit et stable, tandis que votre Apprise Server conserve les véritables URL de notification ainsi que les éventuels tags de routage.
+Ici, `{KEY}` identifie une configuration enregistrée sur le serveur. Votre code client reste petit et stable, tandis que votre serveur conserve les véritables URL de notification ainsi que les éventuels tags de routage.
 
 ## Construire l'URL de Requête
 
 Étant donné :
 
 - `scheme` : `http` ou `https`
-- `host` : le nom d'hôte ou l'adresse IP de votre Apprise Server
+- `host` : le nom d'hôte ou l'adresse IP de votre serveur
 - `port` : optionnel ; omettez-le pour 80 (http) ou 443 (https)
 - `key` : votre clé de configuration enregistrée
 
@@ -106,12 +106,12 @@ Construisez ensuite :
 - `NOTIFY = {BASE}/notify/{key}`
 
 :::note
-Si votre Apprise Server est hébergé derrière un proxy inverse sous un sous-chemin, vous devrez peut-être préfixer votre URL de base avec ce chemin (par exemple, `https://example.com/apprise`).
+Si votre serveur est hébergé derrière un proxy inverse sous un sous-chemin, vous devrez peut-être préfixer votre URL de base avec ce chemin (par exemple, `https://example.com/apprise`).
 :::
 
 ## Champs de Payload Courants
 
-Apprise Server accepte dans de nombreux cas les payloads de formulaire comme les payloads JSON. Pour les intégrations, JSON est généralement le plus simple.
+Le serveur accepte dans de nombreux cas les payloads de formulaire comme les payloads JSON. Pour les intégrations, JSON est généralement le plus simple.
 
 - `body` (requis) : contenu du message
 - `title` (optionnel) : titre du message
@@ -142,12 +142,12 @@ Pour envoyer des pièces jointes, utilisez `multipart/form-data`.
 - Utilisez `attach` comme nom de champ recommandé. Les alias `attachment` et `attachments` sont également acceptés.
 - La valeur de la pièce jointe peut être :
   - un upload de fichier local
-  - une URL distante qu'Apprise Server télécharge puis transmet
+  - une URL distante que le serveur télécharge puis transmet
 - Les charges utiles JSON qui fournissent des pièces jointes distantes ou encodées utilisent les mêmes noms de champ.
 
 ## Hooks de Mapping du Payload
 
-Si un outil tiers ne peut pas modifier ses clés JSON, Apprise Server peut faire correspondre les champs entrants aux champs Apprise via des paramètres de requête préfixés par deux-points (`:`).
+Si un outil tiers ne peut pas modifier ses clés JSON, le serveur peut faire correspondre les champs entrants aux champs Apprise via des paramètres de requête préfixés par deux-points (`:`).
 
 ### Règles de Mapping
 
@@ -165,7 +165,7 @@ POST /notify/{KEY}?:message=body
 
 ### Mapping de Champs Imbriqués / Sous-Champs
 
-Lorsqu'un payload tiers contient des objets imbriqués ou des tableaux, Apprise Server peut les parcourir en utilisant la **notation pointée** pour les objets imbriqués et la **notation entre crochets** pour les éléments de tableau. Les deux syntaxes peuvent être librement mélangées du côté source de la règle de mapping.
+Lorsqu'un payload tiers contient des objets imbriqués ou des tableaux, le serveur peut les parcourir en utilisant la **notation pointée** pour les objets imbriqués et la **notation entre crochets** pour les éléments de tableau. Les deux syntaxes peuvent être librement mélangées du côté source de la règle de mapping.
 
 #### Objets Imbriqués (Notation Pointée)
 
