@@ -4,16 +4,7 @@ description: "Transformer le courrier que votre serveur Linux envoie (cron, mise
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  :root[data-theme="dark"] .mail-flow img {
-    content: url("/assets/system-mail-flow-fr-dark.svg");
-  }
-
-  :root[data-theme="light"] .mail-flow img {
-    content: url("/assets/system-mail-flow-fr-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 Les serveurs Linux signalent leurs problèmes par e-mail. La sortie des tâches cron, les rapports de mises à jour automatiques, les alertes de santé des disques (smartd) et les pannes RAID (mdadm) arrivent tous de cette façon, et en général personne ne les lit.
 
@@ -21,19 +12,10 @@ Ce guide transmet ces e-mails à Apprise, pour qu'ils vous parviennent plutôt s
 
 ## Fonctionnement
 
-<div class="mail-flow not-content">
-  <picture>
-    <source
-      srcset="/assets/system-mail-flow-fr-dark.svg"
-      media="(prefers-color-scheme: dark)"
-    />
-    <img
-      src="/assets/system-mail-flow-fr-light.svg"
-      alt="Comment le courrier système atteint Apprise : les outils écrivent à une adresse, les alias la transmettent à votre utilisateur, son .forward transmet l'e-mail à Apprise avec un tag, et Apprise notifie les services ayant ce tag."
-      loading="lazy"
-    />
-  </picture>
-</div>
+<AppriseDiagram
+  name="guide-system-mail"
+  alt="Trois e-mails envoyés à root sur un serveur Linux : le rapport de sauvegarde de nuit de cron, un avertissement de smartd sur le disque sda qui lâche et un avertissement de mdadm sur le RAID md0 dégradé. Postfix passe le courrier de root à votre utilisateur, dont le fichier .forward lance apprise --email-input avec le tag mail. Apprise envoie chacun vers Telegram, ntfy et Slack."
+/>
 
 - Un petit serveur de messagerie (Postfix) sur votre serveur reçoit l'e-mail.
 - Un fichier `.forward` dans le dossier personnel du destinataire le transmet à `apprise --email-input`.

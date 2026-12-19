@@ -10,6 +10,8 @@ sidebar:
 import "~/styles/mobile.css";
 import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <style>{`
@@ -58,6 +60,27 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <section class="mobile-preview">
   <h2>Envoyez Maintenant ou Gardez pour Plus Tard</h2>
+  <Tabs>
+    <TabItem label="Envoyer Maintenant">
+      <AppriseDiagram
+        name="mobile-send"
+        alt="L'appli Apprise sur un téléphone envoie Le dîner est prêt! à l'étiquette famille via le serveur maison. Apprise Server le transmet au Discord des enfants, à l'e-mail de votre partenaire, à l'enceinte du salon et au Signal de mamie, et l'appli indique qu'il a été envoyé à 4 services."
+      />
+    </TabItem>
+    <TabItem label="Tous Vos Serveurs">
+      <AppriseDiagram
+        name="mobile"
+        alt="Un téléphone avec Apprise envoie une photo de plage à la famille sur le serveur maison, planifie un rappel qui allume le chauffage du chalet chaque vendredi, et prévient l'équipe sur le serveur du bureau qu'il est fermé. Chaque serveur transmet son message : Signal et e-mail pour la famille, Home Assistant pour le chalet et Slack pour l'équipe."
+      />
+    </TabItem>
+    <TabItem label="Garder pour Plus Tard">
+      <AppriseDiagram
+        name="mobile-reminders"
+        alt="Un téléphone avec Apprise planifie quatre rappels : la fête de maman chaque 14 mars pour la famille, un rendez-vous chez le médecin mardi, les poubelles chaque mercredi et un lunch d'équipe vendredi. Le serveur maison garde les trois premiers et les envoie au groupe Signal de la famille, à un téléphone avec ntfy et à l'enceinte de la cuisine dans Home Assistant. Le serveur du bureau garde le lunch d'équipe et l'envoie à Slack."
+      />
+    </TabItem>
+  </Tabs>
+
   <ul>
     <li>
       <strong>Planifiez des rappels.</strong> Enregistrez une notification que

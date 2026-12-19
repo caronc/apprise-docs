@@ -10,6 +10,8 @@ sidebar:
 import "~/styles/mobile.css";
 import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <style>{`
@@ -58,6 +60,27 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <section class="mobile-preview">
   <h2>Send It Now or Save It for Later</h2>
+  <Tabs>
+    <TabItem label="Send Now">
+      <AppriseDiagram
+        name="mobile-send"
+        alt="The Apprise app on a phone sends Dinner's ready! to the family tag through the home server. Apprise Server passes it on to the kids' Discord, your partner's email, the living room speaker and Grandma's Signal, and the app shows it was sent to 4 services."
+      />
+    </TabItem>
+    <TabItem label="Every Server">
+      <AppriseDiagram
+        name="mobile"
+        alt="A phone running Apprise sends a beach photo to the family on the home server, plans a reminder that turns the cottage heating on every Friday, and tells the staff on the work server that the office is closed. Each server passes its message on: Signal and email for the family, Home Assistant for the cottage and Slack for the team."
+      />
+    </TabItem>
+    <TabItem label="Save for Later">
+      <AppriseDiagram
+        name="mobile-reminders"
+        alt="A phone running Apprise plans four reminders: Mom's birthday every March 14 for the family, a doctor's appointment on Tuesday, garbage night every Wednesday, and a team lunch on Friday. The home server keeps the first three and sends them to the family's Signal chat, a phone through ntfy and the kitchen speaker in Home Assistant. The work server keeps the team lunch and sends it to Slack."
+      />
+    </TabItem>
+  </Tabs>
+
   <ul>
     <li>
       <strong>Schedule reminders.</strong> Save a notification for your server

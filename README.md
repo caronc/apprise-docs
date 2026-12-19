@@ -34,7 +34,7 @@ apprise-docs/
         <service>/
           index.md
           images/
-      api/
+      server/
       cli/
       library/
       tools/

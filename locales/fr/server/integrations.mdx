@@ -6,33 +6,14 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  /* Existing styling to ensure block behavior */
-  .theme-aware-sf-diagram img,
-  .theme-aware-sl-diagram img {
-    display: block;
-    width: 100%;
-  }
-
-  /* Force Dark SVG when the Astro Starlight toggle is set to 'dark' */
-  :root[data-theme="dark"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-dark.svg");
-  }
-  :root[data-theme="dark"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-dark.svg");
-  }
-
-  /* Force Light SVG when the Astro Starlight toggle is set to 'light' */
-  :root[data-theme="light"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-light.svg");
-  }
-  :root[data-theme="light"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 Apprise Server est conçu comme une passerelle de notification unique. Au lieu de construire des webhooks directs vers Discord, Slack, l'email et les SMS dans chaque projet, envoyez vos messages à votre serveur et laissez-le router le message.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, la CLI Apprise et vos scripts envoient tous au même Apprise Server, qui livre à Discord, l'e-mail, Home Assistant, ntfy et Telegram."
+/>
 
 ## Points de Terminaison
 
@@ -48,47 +29,34 @@ Apprise lui-même est écrit en Python, mais la plupart des intégrations intera
 | Utiliser Apprise comme simple passerelle HTTP            | Apprise Server (Sans État)                                                 |
 | Envoyer des notifications depuis des scripts ou la CLI   | [CLI Apprise](../../cli/) ou [Bibliothèque Python Apprise](../../library/) |
 
-### Sans État
+### Sans État ou Avec État
 
-<picture class="theme-aware-sl-diagram">
-  <source
-    srcset="../images/stateless-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateless-api-integration-light.svg"
-    alt="Intégration API sans état"
-    loading="lazy"
-  />
-</picture>
+<Tabs>
+<TabItem label="Avec État (Recommandé)">
 
-Si vous ne pouvez pas, ou ne souhaitez pas, stocker la configuration côté serveur, vous pouvez également utiliser des notifications sans état :
+`POST /notify/{KEY}` : le serveur garde les URL dans une configuration enregistrée, et votre application nomme seulement une étiquette. Les mots de passe ne quittent jamais le serveur.
 
-- `POST /notify`
+<AppriseDiagram
+  name="server-stateful"
+  alt="Votre application envoie un message à /notify/maison avec l'étiquette admin. Apprise Server cherche sa configuration enregistrée, où admin veut dire Telegram et e-mail, et le transmet aux deux."
+/>
 
-Les appels sans état incluent les URL de destination Apprise dans la charge utile de la requête.
+Plus de détails dans [Notifications avec État](../usage/#notifications-avec-état).
 
-Consultez la référence des endpoints pour la liste complète des chemins pris en charge.
+</TabItem>
+<TabItem label="Sans État">
 
-### Avec État
+`POST /notify` : votre application envoie les URL avec chaque message, et le serveur ne garde rien.
 
-<picture class="theme-aware-sf-diagram">
-  <source
-    srcset="../images/stateful-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateful-api-integration-light.svg"
-    alt="Intégration API avec état"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateless"
+  alt="Votre application envoie un message à /notify avec les URL Telegram et e-mail. Apprise Server n'enregistre rien et le transmet au groupe Telegram des admins et à une boîte de réception."
+/>
 
-Pour les notifications avec état, recommandées pour la plupart des intégrations, vous appelez un seul point de terminaison :
+Plus de détails dans [Notifications sans État](../usage/#notifications-sans-état).
 
-- `POST /notify/{KEY}`
-
-Ici, `{KEY}` identifie une configuration enregistrée sur le serveur. Votre code client reste petit et stable, tandis que votre serveur conserve les véritables URL de notification ainsi que les éventuels tags de routage.
+</TabItem>
+</Tabs>
 
 ## Construire l'URL de Requête
 

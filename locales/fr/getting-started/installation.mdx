@@ -1,27 +1,116 @@
 ---
 title: Installation
-description: "Installez Apprise avec pip ou uv sous Windows, macOS et Linux, depuis EPEL sur les systèmes de type RedHat, ou lancez la CLI et Apprise Server avec Docker."
+description: "Lancez Apprise Server avec Docker, ou installez la CLI et la bibliothèque Python d'Apprise avec pip, uv ou les paquets de votre distribution Linux."
 sidebar:
   order: 2
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
+import FeatureIcon from "~/components/icons/FeatureIcon.astro";
 
-Apprise peut être installé comme paquet Python, comme paquet système sous Linux, ou exécuté dans un conteneur. Choisissez la méthode qui convient le mieux à votre environnement.
+Choisissez comment vous voulez utiliser Apprise. La plupart des gens commencent par Apprise Server.
+
+<div class="apprise-pick not-content">
+  <a class="apprise-pick__card" href="#apprise-server">
+    <span class="apprise-pick__badge">Recommandé</span>
+    <FeatureIcon name="server" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Apprise Server</span>
+    <span class="apprise-pick__text">
+      Installez-le une fois sur votre réseau. Votre téléphone, vos applis et vos
+      scripts envoient à travers lui, et il envoie vos rappels à l'heure.
+    </span>
+    <span class="apprise-pick__how">
+      <span>Docker</span>
+      <span>Docker Compose</span>
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="#cli-et-bibliothèque-python">
+    <FeatureIcon name="terminal" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">CLI et Bibliothèque Python</span>
+    <span class="apprise-pick__text">
+      Envoyez depuis la ligne de commande, un script ou votre propre code
+      Python, directement sur la machine que vous utilisez.
+    </span>
+    <span class="apprise-pick__how">
+      <span>pip</span>
+      <span>uv</span>
+      <span>Paquets système</span>
+      <span>Docker</span>
+    </span>
+  </a>
+</div>
+
+## Apprise Server
+
+Apprise Server tourne dans un conteneur. Lancez-le avec l'une des commandes ci-dessous :
 
 <Tabs>
-<TabItem label="PyPI (Standard)">
+<TabItem label="Docker">
 
-La manière la plus courante d'installer Apprise est d'utiliser `pip`. Cette méthode fonctionne sous Windows, macOS et Linux.
+```bash
+docker run --name apprise \
+  -p 8000:8000 \
+  -v ./config:/config \
+  -v ./attach:/attach \
+  -e APPRISE_STATEFUL_MODE=simple \
+  -e APPRISE_WORKER_COUNT=1 \
+  -d caronc/apprise:latest
+```
+
+</TabItem>
+<TabItem label="Docker Compose">
+
+Enregistrez ceci sous le nom `compose.yaml` :
+
+```yaml
+services:
+  apprise:
+    image: caronc/apprise:latest
+    container_name: apprise
+    ports:
+      - "8000:8000"
+    environment:
+      APPRISE_STATEFUL_MODE: simple
+      APPRISE_WORKER_COUNT: 1
+    volumes:
+      - ./config:/config
+      - ./attach:/attach
+```
+
+Puis lancez-le :
+
+```bash
+docker compose up -d
+```
+
+</TabItem>
+</Tabs>
+
+Ouvrez `http://localhost:8000` dans votre navigateur (ou l'adresse de la machine depuis un autre appareil), et vous pouvez [envoyer votre première notification](/getting-started/quick-start/).
+
+:::note
+Cette installation est prévue pour votre réseau à la maison ou au bureau. Avant de l'ouvrir sur Internet, consultez [Déploiement](/server/deployment/) pour les connexions, le HTTPS et les autres façons de le faire tourner.
+:::
+
+Pilotez-le depuis votre téléphone avec [Apprise Mobile](/mobile/).
+
+## CLI et Bibliothèque Python
+
+Une seule installation vous donne la commande `apprise` et la bibliothèque Python.
+
+<Tabs>
+<TabItem label="pip">
+
+Fonctionne sous Windows, macOS et Linux :
 
 ```bash
 pip install apprise
 ```
 
-Si vous n'utilisez pas d'environnement virtuel ou si vous ne disposez pas des droits suffisants sur la machine utilisée, vous devrez peut-être utiliser `pip3` ou ajouter l'option `--user` :
+Hors d'un environnement virtuel, ou sans droits d'administrateur, utilisez plutôt :
 
 ```bash
-pip3 install apprise --user
+pip3 install --user apprise
 ```
 
 </TabItem>
@@ -55,95 +144,44 @@ uv add apprise
 ```
 
 </TabItem>
-<TabItem label="Distributions Linux">
+<TabItem label="Paquets Système">
 
-Apprise est empaqueté au format RPM et disponible via [EPEL](https://docs.fedoraproject.org/en-US/epel/), avec prise en charge de CentOS, Red Hat, Rocky et Oracle Linux.
-
-### Red Hat / Rocky / Oracle / Fedora
-
-Commencez par activer les dépôts EPEL si ce n'est pas déjà fait :
+De nombreux systèmes proposent Apprise dans leurs propres paquets. Chacun prépare le sien, qui peut avoir quelques versions de retard sur pip et uv :
 
 ```bash
-sudo dnf install epel-release
-```
+# Debian et Ubuntu
+sudo apt install apprise
 
-Installez ensuite Apprise :
-
-```bash
+# Fedora
 sudo dnf install apprise
+
+# Red Hat, Rocky, AlmaLinux et Oracle Linux (activez EPEL d'abord)
+sudo dnf install apprise
+
+# Arch Linux
+sudo pacman -S apprise
+
+# Alpine
+apk add apprise
+
+# macOS ou Linux avec Homebrew
+brew install apprise
 ```
+
+Le [guide d'EPEL](https://docs.fedoraproject.org/en-US/epel/getting-started/) explique comment l'activer, et [Repology](https://repology.org/project/apprise/versions) liste tous les autres systèmes qui proposent Apprise.
 
 </TabItem>
-
 <TabItem label="Docker">
 
-Apprise est disponible sous la forme d'une image Docker légère. C'est idéal si vous voulez exécuter Apprise Server ou isoler le CLI de votre système hôte.
-
-### Récupérer l'Image
+Lancez la commande `apprise` sans installer Python :
 
 ```bash
-docker pull caronc/apprise:latest
-```
-
-### Exécuter le CLI
-
-Vous pouvez lancer directement la commande `apprise` via Docker sans installer Python sur votre machine hôte :
-
-```bash
-# Envoyer une notification via Docker
 docker run --rm -it caronc/apprise \
     -t "Bonjour" -b "Monde" \
     "discord://webhook_id/webhook_token"
 ```
 
-### Exécuter Apprise Server
-
-Vous pouvez aussi installer [Apprise Server](https://github.com/caronc/apprise-api) pour garder votre configuration en un seul endroit et envoyer des notifications depuis une interface web ou par HTTP.
-
-```bash
-# /config    sert à stocker tous les fichiers de configuration
-#            générés via l'API.
-#            Le stockage persistant interne vit sous /config/store, un
-#            seul volume /config suffit donc.
-# /plugin    sert à ajouter vos propres plugins Apprise personnalisés.
-#            Vous n'avez pas besoin de le monter si vous ne comptez pas l'utiliser.
-# /attach    sert aux pièces jointes.
-#
-# /tmp       fichiers temporaires, adapté à tmpfs dans les déploiements durcis.
-#
-# L'exemple ci-dessous définit APPRISE_WORKER_COUNT à une petite valeur
-# (en remplacement d'un réglage de production plus élevé). Cela peut suffire
-# pour une solution auto-hébergée légère.
-#
-# Définir APPRISE_STATEFUL_MODE sur simple vous permet de faire correspondre
-# directement votre {key} à un fichier situé dans /config. Dans une
-# configuration domestique simple, c'est souvent l'approche idéale.
-#
-# Définissez votre UID et votre GID si vous souhaitez remplacer la valeur
-# par défaut de 1000. Dans l'exemple ci-dessous, nous nous assurons que
-# le conteneur s'exécute avec l'utilisateur qui l'a créé.
-
-# pré-créez vos répertoires
-mkdir -p /path/to/local/{config,plugin,attach}
-
-docker run --name apprise \
-   -p 8000:8000 \
-   --user "$(id -u):$(id -g)" \
-   -v /path/to/local/config:/config \
-   -v /path/to/local/plugin:/plugin \
-   -v /path/to/local/attach:/attach \
-   -e APPRISE_STATEFUL_MODE=simple \
-   -e APPRISE_WORKER_COUNT=1 \
-   -d caronc/apprise:latest
-```
-
-Vous pouvez accéder à votre nouvel Apprise Server auto-hébergé à l'adresse : [http://docker-host:8000](http://docker-host:8000)
-
-</TabItem>
-
-<TabItem label="Docker Compose">
-
-Vous pouvez configurer Apprise Server avec Docker Compose. Consultez [Déploiement](/fr/server/deployment/) pour les instructions complètes.
-
 </TabItem>
 </Tabs>
+
+Ensuite, [envoyez votre première notification](/getting-started/quick-start/).

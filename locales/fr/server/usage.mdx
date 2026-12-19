@@ -6,31 +6,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  /* Existing styling to ensure block behavior */
-  .theme-aware-sf-diagram img,
-  .theme-aware-sl-diagram img {
-    display: block;
-    width: 100%;
-  }
-
-  /* Force Dark SVG when the Astro Starlight toggle is set to 'dark' */
-  :root[data-theme="dark"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-dark.svg");
-  }
-  :root[data-theme="dark"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-dark.svg");
-  }
-
-  /* Force Light SVG when the Astro Starlight toggle is set to 'light' */
-  :root[data-theme="light"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-light.svg");
-  }
-  :root[data-theme="light"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 Ce guide couvre la fonctionnalité centrale du serveur : l'envoi de notifications. Vous pouvez envoyer des notifications de deux manières :
 
@@ -478,17 +454,10 @@ Dans le conteneur fourni, `APPRISE_CONNECTION_TIMEOUT` définit la durée pendan
 
 ## Notifications sans État
 
-<picture class="theme-aware-sl-diagram">
-  <source
-    srcset="../images/stateless-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateless-api-integration-light.svg"
-    alt="Intégration API sans état"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateless"
+  alt="Votre application envoie un message à /notify avec les URL Telegram et e-mail. Apprise Server n'enregistre rien et le transmet au groupe Telegram des admins et à une boîte de réception."
+/>
 
 Les notifications sans état sont idéales pour un usage de type « sidecar » lorsque vous ne voulez pas gérer de configuration persistante sur le serveur. Fournissez le paramètre `urls` avec chaque requête, ou définissez `APPRISE_STATELESS_URLS` sur le serveur pour l'utiliser lorsqu'il est omis.
 
@@ -537,17 +506,10 @@ Dans l'interface web, la section **Pièces jointes** de l'onglet **Notifications
 
 ## Notifications avec État
 
-<picture class="theme-aware-sf-diagram">
-  <source
-    srcset="../images/stateful-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateful-api-integration-light.svg"
-    alt="Intégration API avec état"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateful"
+  alt="Votre application envoie un message à /notify/maison avec l'étiquette admin. Apprise Server cherche sa configuration enregistrée, où admin veut dire Telegram et e-mail, et le transmet aux deux."
+/>
 
 Les notifications avec état vous permettent de simplifier votre code client. Vous stockez une fois sur le serveur les URL complexes, associées à une **clé**, puis votre client référence simplement cette clé.
 
@@ -706,7 +668,7 @@ Pour afficher une URL et l'envoyer aussi, utilisez une seule liste `privacy=0`. 
 
 ### Rappels
 
-Un rappel est une notification enregistrée maintenant et envoyée plus tard, une seule fois ou de façon répétée.
+Un rappel est une notification enregistrée maintenant et envoyée plus tard, une seule fois ou de façon répétée. Voir [Rappels](/server/reminders/) pour tout ce qu'ils peuvent faire.
 
 #### Ajouter un Rappel
 

@@ -42,7 +42,7 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
   }
 
   .api-mobile-callout__copy {
-    flex: 1 1 36rem;
+    flex: 1 1 22rem;
     min-width: 0;
     max-width: 42rem;
   }
@@ -122,6 +122,13 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
       transform 150ms ease;
   }
 
+  /* The page turns the button's words into a paragraph; keep them plain */
+  .api-mobile-callout a.api-mobile-cta p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
   .api-mobile-callout a.api-mobile-cta:hover,
   .api-mobile-callout a.api-mobile-cta:focus-visible {
     color: var(--sl-color-black);
@@ -165,7 +172,7 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
   }
 
   .api-mobile-callout__shot {
-    flex: 0 1 11rem;
+    flex: 0 0 10rem;
     margin: 0 auto;
     filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.2));
   }
@@ -233,6 +240,16 @@ Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et commen
 />
 
 </TabItem>
+<TabItem label="Rappels">
+
+Planifiez un [rappel](/server/reminders/) une fois, et le serveur l'envoie à l'heure à tous ceux qui en ont besoin, une fois ou de façon répétée.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
+/>
+
+</TabItem>
 <TabItem label="Chez Vous">
 
 Tout ce qui tourne chez vous envoie au même serveur, chacun en nommant une étiquette. Toutes les adresses et tous les mots de passe restent dans une seule configuration.
@@ -268,13 +285,13 @@ Les machines qui font tourner Apprise elles-mêmes peuvent lire la configuration
 ## Cas d'Usage
 
 - **Un seul point d'entrée.** Vos scripts, conteneurs et applications envoient tous au même endroit, au lieu de transporter chacun ses propres identifiants.
+- **Envoyer plus tard, ou selon un calendrier.** Enregistrez un [rappel](/server/reminders/) et le serveur l'envoie une fois, de façon répétée ou lors d'un jour férié. Rien d'autre n'a besoin de rester en marche pour l'envoyer.
 - **Vos URL au même endroit.** Enregistrez un ensemble de destinations sous une clé comme `my-alerts`, puis envoyez à cette clé. Changez les destinataires sans toucher à ce qui vous appelle.
 - **Ou ne rien stocker du tout.** Envoyez plutôt les URL de destination avec chaque requête, ce qui convient aux conteneurs éphémères. Un même serveur fait les deux.
 - **Python n'est pas requis.** Tout ce qui sait faire une requête HTTP peut envoyer une notification, y compris des outils et des équipements sans aucun langage de script.
 - **Une interface web incluse.** Gérez les configurations enregistrées et envoyez des tests depuis votre navigateur. Elle suit la langue de votre navigateur et se désactive avec `APPRISE_API_ONLY=yes`.
 - **Des connexions si besoin.** Activez l'[authentification](./deployment/#authentification-et-contrôle-daccès) pour donner à chaque ID de configuration sa propre connexion, avec un administrateur qui les gère toutes.
 - **Des valeurs fournies à l'envoi.** Les URL enregistrées peuvent contenir des marqueurs `${NAME}` que chaque requête [renseigne](./usage/#fournir-des-valeurs-de-substitution).
-- **Envoyer plus tard, ou selon un calendrier.** Enregistrez un [rappel](./endpoints/#rappels) et le serveur l'envoie une fois, de façon répétée ou lors d'un jour férié. Rien d'autre n'a besoin de rester en marche pour l'envoyer.
 - **S'exécute partout.** Un petit conteneur à l'aise sous Docker, Docker Compose ou Kubernetes.
 
 ## Interface Web Optionnelle
@@ -394,6 +411,7 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
 ## Étapes Suivantes
 
 - **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre serveur.
+- **[Planifiez des Rappels](./reminders/) :** laissez le serveur envoyer un message plus tard, une fois ou de façon répétée.
 - **[Ciblez les Destinations](./usage/) :** utilisez une clé de configuration enregistrée, fournissez les URL de notification avec chaque requête ou combinez les deux approches.
 - **[Envoyez Votre Première Notification](./endpoints/) :** choisissez l'endpoint adapté à votre application et effectuez une requête HTTP standard.
 - **[Sécurisez le Serveur](./security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

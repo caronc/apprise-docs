@@ -6,33 +6,14 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  /* Existing styling to ensure block behavior */
-  .theme-aware-sf-diagram img,
-  .theme-aware-sl-diagram img {
-    display: block;
-    width: 100%;
-  }
-
-  /* Force Dark SVG when the Astro Starlight toggle is set to 'dark' */
-  :root[data-theme="dark"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-dark.svg");
-  }
-  :root[data-theme="dark"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-dark.svg");
-  }
-
-  /* Force Light SVG when the Astro Starlight toggle is set to 'light' */
-  :root[data-theme="light"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-light.svg");
-  }
-  :root[data-theme="light"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 Apprise Server is meant to be a single notification gateway. Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to your server and let it route the message.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, the Apprise CLI and your own scripts all send to one Apprise Server, which delivers to Discord, email, Home Assistant, ntfy and Telegram."
+/>
 
 ## Endpoints
 
@@ -48,47 +29,34 @@ Apprise itself is written in Python, but most integrations interact with it pure
 | Use Apprise as a simple HTTP gateway                | Apprise Server (Stateless)                                                                            |
 | Send notifications from scripts or the command line | [Apprise CLI](../../cli/getting-started/) or [Apprise Python Library](../../library/getting-started/) |
 
-### Stateless
+### Stateless or Stateful
 
-<picture class="theme-aware-sl-diagram">
-  <source
-    srcset="../images/stateless-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateless-api-integration-light.svg"
-    alt="Stateless API Integration"
-    loading="lazy"
-  />
-</picture>
+<Tabs>
+<TabItem label="Stateful (Recommended)">
 
-If you cannot (or do not want to) store configuration server-side, you can also use stateless notifications:
+`POST /notify/{KEY}`: the server keeps the URLs in a saved configuration, and your app only names a tag. Passwords never leave the server.
 
-- `POST /notify`
+<AppriseDiagram
+  name="server-stateful"
+  alt="Your app posts a message to /notify/home with the admin tag. Apprise Server looks up its saved configuration, where admin means Telegram and email, and passes it on to both."
+/>
 
-Stateless calls include the destination Apprise URLs in the request payload.
+More in [Stateful Notifications](../usage/#stateful-notifications).
 
-See the endpoint reference for the full list of supported paths.
+</TabItem>
+<TabItem label="Stateless">
 
-### Stateful
+`POST /notify`: your app sends the URLs with every message, and the server keeps nothing.
 
-<picture class="theme-aware-sf-diagram">
-  <source
-    srcset="../images/stateful-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateful-api-integration-light.svg"
-    alt="Stateful API Integration"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateless"
+  alt="Your app posts a message to /notify with the Telegram and email URLs in it. Apprise Server saves nothing and passes it on to the admins' Telegram chat and an email inbox."
+/>
 
-For stateful notifications (recommended for most integrations), you call one endpoint:
+More in [Stateless Notifications](../usage/#stateless-notifications).
 
-- `POST /notify/{KEY}`
-
-Where `{KEY}` identifies a configuration saved on the server. Your client code stays small and stable, while your server holds the actual notification URLs and any routing tags.
+</TabItem>
+</Tabs>
 
 ## Build the Request URL
 

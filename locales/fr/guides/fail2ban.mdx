@@ -3,20 +3,18 @@ title: Fail2Ban
 description: "Configurez Fail2ban pour envoyer ses alertes de bannissement via Apprise, puis servez-vous de ses filtres et jails pour protéger votre Apprise Server."
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import MyIPAddr from "~/components/MyIPAddr.astro";
 
-Fail2ban est un service de surveillance des journaux qui détecte les comportements suspects, comme les échecs répétés d'authentification, et bloque automatiquement les adresses IP fautives.
+Fail2ban surveille vos journaux à la recherche de connexions ratées répétées et bloque l'adresse d'où elles viennent. Avec Apprise comme action, vous êtes prévenu de chaque blocage sur n'importe lequel des <!-- SERVICES:COUNT --> services pris en charge.
 
-Apprise s'intègre à Fail2ban comme action de notification, ce qui vous permet de recevoir des alertes via n'importe lequel des services pris en charge par Apprise, y compris l'e-mail, les notifications push, les plateformes de discussion et les webhooks.
+<AppriseDiagram
+  name="guide-fail2ban"
+  alt="Le journal SSH montre cinq connexions ratées depuis 203.0.113.7 en dix minutes. Fail2ban bloque l'adresse pendant une heure et lance son action Apprise avec l'étiquette fail2ban, qui envoie l'alerte aux admins sur Discord, par e-mail et sur un téléphone avec ntfy."
+/>
 
-Ce guide suppose :
-
-- Une installation récente de Fail2ban
-- systemd est disponible
-- Une configuration sur un seul hôte
-- sshd est le premier service surveillé
-
-Les chemins propres à chaque distribution et les configurations avancées de prison sont volontairement laissés de côté.
+Ce guide met en place la prison `sshd` sur une seule machine qui utilise systemd.
 
 ## Prérequis
 
@@ -52,16 +50,63 @@ sudo systemctl status fail2ban
 
 ## Configurer Apprise
 
-Assurez-vous d'être à l'aise avec les [fichiers de configuration Apprise](../getting-started/configuration/) et de savoir quels [services](../services/) vous comptez utiliser. Ici, nous choisissons d'attribuer le tag `fail2ban` à tous les points de terminaison que nous souhaitons notifier lorsqu'un événement se produit :
+L'action Apprise de Fail2ban lit vos URL dans `/etc/fail2ban/apprise.conf`. Donnez le tag `fail2ban` à chaque URL qui doit être prévenue des blocages. Choisissez où vivent vos URL :
+
+<Tabs>
+<TabItem label="Sur Cette Machine">
+
+Gardez vos URL dans le fichier lui-même. Utilisez n'importe lequel des [services pris en charge](/services/) :
 
 ```ini
 # /etc/fail2ban/apprise.conf
-# Définissez ici le tag de configuration fail2ban et assignez-le, par exemple,
-# à un webhook Discord pour les besoins de ce guide. Vous pouvez toutefois
-# utiliser n'importe quel service de notification pris en charge.
 fail2ban=discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js
-
 ```
+
+</TabItem>
+<TabItem label="Inclure Depuis Apprise Server">
+
+Gardez vos URL sur votre [Apprise Server](/server/) et chargez-les avec `include`. Vous pouvez toujours ajouter vos propres URL en dessous :
+
+```ini
+# /etc/fail2ban/apprise.conf
+include http://apprise.example.lan:8000/get/apprise-key
+
+# Facultatif : une URL de plus gardée sur cette machine
+fail2ban=ntfys://mon-sujet
+```
+
+Donnez aussi le tag `fail2ban` aux URL enregistrées sur votre Apprise Server.
+
+</TabItem>
+<TabItem label="Charger Depuis Apprise Server">
+
+Passez-vous du fichier local et pointez l'action directement vers votre Apprise Server. Utilisez cette ligne `action` à la place de celle de l'étape suivante :
+
+```ini
+# /etc/fail2ban/jail.local
+action = apprise[config="http://apprise.example.lan:8000/get/apprise-key", args="--tag fail2ban"]
+```
+
+Donnez le tag `fail2ban` aux URL enregistrées sur votre Apprise Server.
+
+</TabItem>
+<TabItem label="Envoyer Par Apprise Server">
+
+Laissez votre Apprise Server envoyer les alertes. C'est pratique quand cette machine ne peut pas joindre vos services elle-même, ou pour faire passer toutes les alertes par un seul endroit :
+
+```ini
+# /etc/fail2ban/apprise.conf
+fail2ban=apprise://apprise.example.lan:8000/apprise-key?tags=admins
+```
+
+Votre Apprise Server envoie l'alerte à ses URL qui ont le tag `admins`.
+
+</TabItem>
+</Tabs>
+
+- `apprise-key` est la clé sous laquelle votre configuration est enregistrée sur votre Apprise Server.
+- Ces exemples supposent que la connexion est désactivée sur votre Apprise Server. Si elle est activée, utilisez `https://` (ou `apprises://`) avec votre nom d'utilisateur et votre mot de passe dans l'URL.
+- Ne laissez lire qu'à root tout fichier qui contient des jetons ou des identifiants, par exemple avec `sudo chmod 0600 /etc/fail2ban/apprise.conf`.
 
 ## Configurer Apprise pour Fail2ban
 
@@ -125,17 +170,6 @@ bantime = 1h
 # and assign it a different set of tags.
 action = apprise[config="/etc/fail2ban/apprise.conf", args="--tag fail2ban"]
 ```
-
-:::tip
-Vous pouvez aussi charger la configuration depuis votre Apprise Server :
-
-```ini
-action = apprise[config="http://api.example.ca:8000/cfg/apprise-key", args="--tag fail2ban"]
-```
-
-Cette forme suppose que l'authentification est désactivée sur votre Apprise Server. Si l'authentification est activée, utilisez une URL de configuration HTTPS avec des identifiants adaptés et limitez la lecture du fichier qui la contient au compte exécutant Fail2ban.
-
-:::
 
 Redémarrez Fail2ban :
 

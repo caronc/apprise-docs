@@ -1,5 +1,5 @@
 ---
-title: "Home Assistant (HASS.IO) Integration with Apprise"
+title: "Using Apprise with Home Assistant"
 description: "Use the Apprise integration built into Home Assistant: set it up inline, from a local config file or Apprise Server, then target tags in your automations."
 sidebar:
   label: "Home Assistant"
@@ -7,18 +7,24 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 This guide explains how to integrate **Apprise** with **[Home Assistant](https://www.home-assistant.io/)** using the built-in Apprise notification platform. This approach allows you to centralize all notification logic in a single configuration file (or your Apprise Server) while letting Home Assistant focus purely on automation logic.
 
-:::note[Sending notifications to Home Assistant instead?]
+<AppriseDiagram
+  name="guide-hassio"
+  alt="Three Home Assistant automations, garage door left open, laundry done and a water leak, each call notify.apprise with a tag. Apprise looks up who the tag means and sends the family alerts to Discord and email, and the laundry alert to a phone through ntfy."
+/>
+
+:::note[Sending to Home Assistant]
 This guide covers using Apprise **from within** Home Assistant to deliver notifications to external services. If you want to use Apprise to send notifications **to** Home Assistant (persistent dashboard alerts or direct service calls), see the [Home Assistant service plugin](/services/homeassistant/) (`hassio://`).
 :::
 
-## 1. Installation
+## Installation
 
 Apprise is built into Home Assistant Core. You do not need to install a custom component or add-on. It is available immediately via the `notify` platform.
 
-## 2. Configuration
+## Configuration
 
 Choose the configuration method that best fits your needs.
 
@@ -169,7 +175,7 @@ If your Apprise Server uses `APPRISE_CONFIG_LOCK=yes`, this method requires glob
 </TabItem>
 </Tabs>
 
-## 3. Usage in Automations
+## Usage in Automations
 
 Once configured and Home Assistant is restarted, you can send notifications using the `notify` service.
 
@@ -220,7 +226,7 @@ You can combine tags in your `target` field to create powerful notification grou
 | `target: [devops, alarm]` | **OR**     | Notifies everything tagged `devops` **OR** `alarm`. |
 | `target: "devops alarm"`  | **AND**    | Notifies only services that have **BOTH** tags.     |
 
-## 4. Testing Your Configuration
+## Testing Your Configuration
 
 Before wiring Apprise into automations, verify it works from the command line:
 
@@ -231,7 +237,7 @@ apprise -vv -t "Test" -b "Hello from the CLI" \
 
 Then confirm Home Assistant can reach the same service by triggering the `notify.apprise` service manually from **Developer Tools > Services**.
 
-## 5. Discovering Available Notify Services
+## Discovering Available Notify Services
 
 If you want Apprise to call back into Home Assistant itself (for example, to push to a mobile device registered in the HA companion app), you can use the `hassio://` plugin in your Apprise URLs. To find the exact service name:
 
@@ -246,7 +252,7 @@ apprise -vv -t "Alert" -b "Test push" \
 
 See the [Home Assistant service plugin](/services/homeassistant/) for the full `hassio://` URL reference.
 
-## 6. Debugging & Logging
+## Debugging & Logging
 
 If your notifications aren't sending, you can enable debug logging specifically for the Apprise component in Home Assistant. Add this to your `configuration.yaml`:
 

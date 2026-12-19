@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "What Apprise is and how it works: describe each destination as a URL, hand it a message, and it delivers to every one from the CLI, Python or Apprise Server."
+description: "What Apprise is: it sends your messages to the apps people already use, from the command line, your code or your own Apprise Server, and sends reminders on time."
 sidebar:
   label: What is Apprise?
   order: 1
@@ -8,26 +8,11 @@ sidebar:
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import FeatureIcon from "~/components/icons/FeatureIcon.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 
 <style>{`
-  /* Existing styling to ensure block behavior */
-  .theme-aware-a1-diagram img {
-    display: block;
-    width: 100%;
-  }
-
-  /* Force Dark SVG when the Astro Starlight toggle is set to 'dark' */
-  :root[data-theme="dark"] .theme-aware-a1-diagram img {
-    content: url("./images/apprise-notifications-dark.svg");
-  }
-
-  /* Force Light SVG when the Astro Starlight toggle is set to 'light' */
-  :root[data-theme="light"] .theme-aware-a1-diagram img {
-    content: url("./images/apprise-notifications-light.svg");
-  }
-
-  /* Overview diagram, same light/dark swap as the diagram above. */
+  /* The overview picture for the light or dark theme */
   :root[data-theme="dark"] .apprise-flow img {
     content: url("/assets/apprise-overview-en-dark.svg");
   }
@@ -36,27 +21,144 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
     content: url("/assets/apprise-overview-en-light.svg");
   }
 
+  /* Send, Relay and Remind: three tiles like the landing page's */
+  .apprise-three {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .apprise-three__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0 !important;
+    padding: 1rem 0.9rem;
+    border-radius: 0.75rem;
+    border: 1px solid
+      color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-gray-5));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sl-color-accent) 8%, var(--sl-color-bg)),
+      color-mix(in srgb, var(--sl-color-accent) 3%, var(--sl-color-bg))
+    );
+    text-align: center;
+  }
+
+  .apprise-three__icon {
+    box-sizing: content-box;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0.5rem;
+    margin-bottom: 0.2rem;
+    border-radius: 0.7rem;
+    color: var(--sl-color-text-accent);
+    background: color-mix(in srgb, var(--sl-color-accent) 12%, var(--sl-color-bg));
+    border: 1px solid
+      color-mix(in srgb, var(--sl-color-accent) 22%, var(--sl-color-gray-5));
+  }
+
+  .apprise-three__item strong {
+    color: var(--sl-color-text-accent);
+  }
+
+  .apprise-three__item span {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 50rem) {
+    .apprise-three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 `}</style>
 
 The name **Apprise** (/əˈpraɪz/) is pronounced like "uh-prise", similar to _surprise_ or _arise_, with emphasis on the second syllable.
 
-**Apprise** is a notification router. You describe each destination as a URL, hand Apprise a message, and it delivers to every destination you listed.
+**Apprise** sends your messages to the apps people already use, with [{/* SERVICES:COUNT */} services](/services/) to pick from. It does three things:
 
-<picture class="theme-aware-a1-diagram">
-  <source
-    srcset="./images/apprise-notifications-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="./images/apprise-notifications-light.svg"
-    alt="One message sent through Apprise fanning out to many notification services."
-    loading="lazy"
-  />
-</picture>
+<div class="apprise-three">
+  <div class="apprise-three__item">
+    <FeatureIcon name="send" class="apprise-three__icon" />
+    <strong>Send</strong>
+    <span>From the command line, a script or your own code.</span>
+  </div>
+  <div class="apprise-three__item">
+    <FeatureIcon name="server" class="apprise-three__icon" />
+    <strong>Relay</strong>
+    <span>
+      Everything you run sends through your own{" "}
+      <a href="/server/">Apprise Server</a>.
+    </span>
+  </div>
+  <div class="apprise-three__item">
+    <FeatureIcon name="clock" class="apprise-three__icon" />
+    <strong>Remind</strong>
+    <span>
+      Plan a <a href="/server/reminders/">reminder</a> once. Your server sends
+      it on time.
+    </span>
+  </div>
+</div>
 
-It does not replace your chat platform, email provider, or alerting system. It sits in front of them, so you only have to learn one way to send a message.
+<AppriseDiagram
+  name="family"
+  alt="A person sends Dinner's ready! to the family tag. Apprise passes it on to the kids' Discord channel, a partner's email, the living room speaker in Home Assistant and Grandma's Signal."
+/>
 
-Whether you run cron jobs, manage containers, or build applications, Apprise saves you from learning and maintaining a different API for every service.
+It does not replace your chat platform, email provider, or alerting system. It sits in front of them, so you only learn one way to send a message.
+
+## How Apprise Fits Together
+
+<AppriseOverview alt="Sources on the left send through Apprise Server or the core library in the middle, which deliver to notification services on the right." />
+
+Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, on your Apprise Server, or on your phone.
+
+## What It Looks Like
+
+The same message, sent three ways. Point it at a different service and only the URL changes.
+
+<Tabs>
+<TabItem label="Command Line">
+
+```bash
+apprise -t "Backup Complete" -b "The server is safe" \
+  "discord://webhook_id/webhook_token"
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import apprise
+
+apobj = apprise.Apprise()
+apobj.add("discord://webhook_id/webhook_token")
+
+apobj.notify(
+    title="Backup Complete",
+    body="The server is safe",
+)
+```
+
+</TabItem>
+<TabItem label="Apprise Server">
+
+The server keeps the URL, so you only name a tag:
+
+```bash
+curl -d tag=admin -d "title=Backup Complete" \
+  -d "body=The server is safe" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+</Tabs>
 
 ## One Syntax to Rule Them All
 
@@ -153,80 +255,67 @@ At the core of Apprise is the **Universal Notification URL**. Every service, whe
 
 Switching services later means changing the URL, not your code or your scripts. The [Universal URL Syntax](/getting-started/universal-syntax/) page walks through each part in detail, or the [URL Builder](/url-builder/) can write the URL for you.
 
-## How Apprise Fits Together
-
-<AppriseOverview alt="Sources on the left send through Apprise Server or the core library in the middle, which deliver to notification services on the right." />
-
-- **Something needs to send a message.** A script, a webhook, the command line, the mobile app, or software that already speaks Apprise.
-- **Apprise handles the delivery.** You either import the Python library into your own code, or run Apprise Server as a shared gateway that anything can post to.
-- **The message goes out.** A single request can reach one destination or every destination you have configured, in parallel.
-
-Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, on your Apprise Server, or on your phone.
-
-### A Simple Example
-
-<Tabs>
-<TabItem label="Apprise">
-
-One message goes to the `family` tag. Apprise passes it on to everyone in the family, on the service each one already uses.
-
-<AppriseDiagram
-  name="family"
-  alt="A person sends Dinner's ready! to the family tag. Apprise passes it on to the kids' Discord channel, a partner's email, the living room speaker in Home Assistant and Grandma's Signal."
-/>
-
-</TabItem>
-<TabItem label="Apprise Server">
-
-The same message, sent through your own Apprise Server. The server keeps every address and password, so you only name the tag.
-
-<AppriseDiagram
-  name="server-family"
-  alt="A person sends Dinner's ready! to the family tag on their Apprise Server, which keeps the configuration and passes the message on to Discord, email, Home Assistant and Signal."
-/>
-
-</TabItem>
-</Tabs>
-
-## What It Looks Like
-
-From a script or the command line:
-
-```bash
-apprise -t "Backup Complete" -b "The server is safe" \
-  "discord://webhook_id/webhook_token"
-```
-
-Or from your own Python code:
-
-```python
-import apprise
-
-apobj = apprise.Apprise()
-apobj.add("tgram://credentials")
-
-apobj.notify(
-    body="Hello World",
-    title="My Notification",
-)
-```
-
-Both send the same notification. Point them at a different service and only the URL changes.
-
-## Key Features
-
-- **{/_ SERVICES:COUNT _/} supported services**, from popular chat platforms to specialized gateways
-- **Format-aware delivery**, including Markdown, HTML, and plain text
-- **Attachment support**, automatically adapted to each service's capabilities
-- **High performance**, with parallel notification delivery
-- **Minimal dependencies**, designed to stay lightweight
-
 ## Where to Start
 
-| If you want to...                                    | Use...                                                             |
-| ---------------------------------------------------- | ------------------------------------------------------------------ |
-| Notify from cron jobs, scripts or CI                 | [The CLI](/cli/)                                                   |
-| Send notifications from your own application         | [The Python Library](/library/)                                    |
-| Give many systems one shared notification gateway    | [Apprise Server](/server/), stateless or with saved configurations |
-| Send from your phone against your self-hosted server | [Apprise Mobile](/mobile/)                                         |
-| Send a notification later, or on a schedule          | [Reminders](/server/endpoints/#reminders) on Apprise Server        |
+<div class="apprise-pick apprise-pick--grid not-content">
+  <a class="apprise-pick__card" href="/server/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="server" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Apprise Server</span>
+    <span class="apprise-pick__text">
+      One private place that everything you run sends through.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/server/reminders/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="clock" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Reminders</span>
+    <span class="apprise-pick__text">
+      Plan a message once. Your server sends it on time.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/mobile/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="phone" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Apprise Mobile</span>
+    <span class="apprise-pick__text">
+      Send and plan reminders from your phone, through your own server.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/cli/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="terminal" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">The CLI</span>
+    <span class="apprise-pick__text">
+      Notify from cron jobs, scripts or CI.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/library/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="code" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">The Python Library</span>
+    <span class="apprise-pick__text">
+      Send notifications from your own application.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/services/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="apps" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Supported Services</span>
+    <span class="apprise-pick__text">
+      Every app Apprise can send to, and how to set each one up.
+    </span>
+  </a>
+</div>

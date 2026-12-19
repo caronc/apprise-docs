@@ -4,16 +4,7 @@ description: "Turn the mail your Linux server sends (cron, updates, disk and RAI
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  :root[data-theme="dark"] .mail-flow img {
-    content: url("/assets/system-mail-flow-en-dark.svg");
-  }
-
-  :root[data-theme="light"] .mail-flow img {
-    content: url("/assets/system-mail-flow-en-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 Linux servers report problems by email. Cron job output, automatic update reports, disk health warnings (smartd) and RAID failures (mdadm) all arrive this way, and usually nobody reads them.
 
@@ -21,19 +12,10 @@ This guide hands those emails to Apprise, so they reach you on any of the <!-- S
 
 ## How It Works
 
-<div class="mail-flow not-content">
-  <picture>
-    <source
-      srcset="/assets/system-mail-flow-en-dark.svg"
-      media="(prefers-color-scheme: dark)"
-    />
-    <img
-      src="/assets/system-mail-flow-en-light.svg"
-      alt="How system mail reaches Apprise: tools email an address, the aliases pass it to your user, that user's .forward hands it to Apprise with a tag, and Apprise notifies the services with that tag."
-      loading="lazy"
-    />
-  </picture>
-</div>
+<AppriseDiagram
+  name="guide-system-mail"
+  alt="Three emails sent to root on a Linux server: cron's nightly backup report, a smartd warning that disk sda is failing and an mdadm warning that RAID md0 is degraded. Postfix passes root's mail to your user, whose .forward file runs apprise --email-input with the mail tag. Apprise sends each one to Telegram, ntfy and Slack."
+/>
 
 - A small mail server (Postfix) on your server receives the email.
 - A `.forward` file in the receiving user's home folder hands it to `apprise --email-input`.

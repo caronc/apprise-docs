@@ -42,7 +42,7 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
   }
 
   .api-mobile-callout__copy {
-    flex: 1 1 36rem;
+    flex: 1 1 22rem;
     min-width: 0;
     max-width: 42rem;
   }
@@ -122,6 +122,13 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
       transform 150ms ease;
   }
 
+  /* The page turns the button's words into a paragraph; keep them plain */
+  .api-mobile-callout a.api-mobile-cta p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
   .api-mobile-callout a.api-mobile-cta:hover,
   .api-mobile-callout a.api-mobile-cta:focus-visible {
     color: var(--sl-color-black);
@@ -165,7 +172,7 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
   }
 
   .api-mobile-callout__shot {
-    flex: 0 1 11rem;
+    flex: 0 0 10rem;
     margin: 0 auto;
     filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.2));
   }
@@ -233,6 +240,16 @@ Send once to a tag. The server knows who is in it and how to reach them.
 />
 
 </TabItem>
+<TabItem label="Reminders">
+
+Plan a [reminder](/server/reminders/) once, and the server sends it on time to everyone who needs it, once or on a repeat.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Four family reminders are saved on an Apprise Server: Date Night every Friday, picking up Kelly from ballet on Tuesdays and Thursdays, Danny's overnight bag for a sleepover, and leaving early for Tim's haircut. The server sends each one at its time to ntfy, Signal, Telegram and a Home Assistant speaker."
+/>
+
+</TabItem>
 <TabItem label="Your Home">
 
 Everything you run sends to the same server, each naming a tag. Every address and password stays in one saved configuration.
@@ -268,13 +285,13 @@ Machines that run Apprise themselves can read the server's configuration with on
 ## Use Cases
 
 - **One endpoint for everything.** Your scripts, containers, and applications all post to the same place instead of each carrying their own credentials.
+- **Send later, or on a schedule.** Save a [reminder](/server/reminders/) and the server sends it once, on a repeating schedule, or on a public holiday. Nothing else has to stay running to send it.
 - **Keep your URLs in one spot.** Save a set of destinations under a key such as `my-alerts`, then send to that key. Change who gets notified without touching anything that calls you.
 - **Or store nothing at all.** Send the destination URLs with each request instead, which suits short-lived containers and sidecars. One server does both.
 - **No Python required.** Anything that can make an HTTP request can send a notification, including tools and appliances that have no scripting at all.
 - **A web interface included.** Manage saved configurations and send test notifications from your browser. It follows your browser language, and you can turn it off with `APPRISE_API_ONLY=yes`.
 - **Logins when you need them.** Turn on [authentication](/server/deployment/#authentication-and-access-control) to give each Config ID its own login, with an administrator who can manage them all.
 - **Values filled in at send time.** Saved URLs can hold `${NAME}` markers that each request [fills in](/server/usage/#supplying-template-values).
-- **Send later, or on a schedule.** Save a [reminder](/server/endpoints/#reminders) and the server sends it once, on a repeating schedule, or on a public holiday. Nothing else has to stay running to send it.
 - **Runs anywhere.** A small container that is at home under Docker, Docker Compose, or Kubernetes.
 
 ## Optional Web Interface
@@ -390,6 +407,7 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
 ## Next Steps
 
 - **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your server.
+- **[Plan Reminders](/server/reminders/):** Have the server send a message later, once or on a repeat.
 - **[Address Destinations](/server/usage/):** Use a saved configuration key, provide notification URLs with each request, or combine the two approaches.
 - **[Send Your First Notification](/server/endpoints/):** Pick the endpoint that fits your application and make a standard HTTP request.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

@@ -1,70 +1,53 @@
 ---
 title: Quick Start Guide
-description: "Send your first Apprise notification from the command line, a Python script, or Apprise Server using curl or its built-in web interface."
+description: "Send your first Apprise notification: through Apprise Server's web page and any app, from the command line, or from your own Python code."
 sidebar:
   order: 3
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
 import WebGuideShot from "~/components/WebGuideShot.astro";
+import FeatureIcon from "~/components/icons/FeatureIcon.astro";
 
-Now that you have Apprise installed, let's send your first notification. Choose your preferred method below.
+Send your first notification. Pick the way you installed Apprise; each walk-through takes a few minutes.
 
-<Tabs>
-<TabItem label="CLI">
+<div class="apprise-pick apprise-pick--three not-content">
+  <a class="apprise-pick__card" href="#apprise-server">
+    <span class="apprise-pick__badge">Recommended</span>
+    <FeatureIcon name="server" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Apprise Server</span>
+    <span class="apprise-pick__text">
+      Use the web page, then send from any app with one web request.
+    </span>
+    <span class="apprise-pick__how">
+      <span>Web page</span>
+      <span>curl</span>
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="#the-cli">
+    <FeatureIcon name="terminal" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">The CLI</span>
+    <span class="apprise-pick__text">
+      Send from your terminal, a script or a cron job.
+    </span>
+    <span class="apprise-pick__how">
+      <span>apprise</span>
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="#python-library">
+    <FeatureIcon name="code" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Python Library</span>
+    <span class="apprise-pick__text">Send from your own Python code.</span>
+    <span class="apprise-pick__how">
+      <span>import apprise</span>
+    </span>
+  </a>
+</div>
 
-The quickest way to test Apprise is via the command line.
+## Apprise Server
 
-```bash
-# Send a notification to a specific service
-apprise -t "Hello" -b "World" \
-    "discord://webhook_id/webhook_token"
-```
+Make sure your Apprise Server is running (see [Installation](/getting-started/installation/)), then open `http://localhost:8000` in your browser.
 
-</TabItem>
-<TabItem label="Python">
-
-If you are a developer, here is how you use Apprise in a Python script:
-
-```python
-import apprise
-
-# Create an Apprise instance
-apobj = apprise.Apprise()
-
-# Add notification services using URLs
-apobj.add('mailto://user:pass@gmail.com')
-apobj.add('discord://webhook_id/webhook_token')
-
-# Send a notification
-apobj.notify(
-    body='This is a test notification!',
-    title='Hello World',
-)
-```
-
-</TabItem>
-<TabItem label="Apprise Server">
-
-Ensure your Apprise Server container is running (see [Installation](/getting-started/installation/)).
-
-### 1. Stateless (Fastest)
-
-You can send a notification immediately without configuring anything on the server by passing the URLs in the request.
-
-```bash
-# Send a notification via curl
-curl -X POST \
-  -d 'urls=discord://webhook_id/webhook_token' \
-  -d 'body=Hello World' \
-  http://localhost:8000/notify
-```
-
-### 2. The Web Interface
-
-The API includes a built-in Configuration Manager at `http://localhost:8000`.
-
-#### Step 1: Save a Configuration
+### Step 1: Save a Configuration
 
 Pick a **Config ID**, a name such as `my-alerts` that your settings are saved under. Open the **Configuration** tab, enter your Apprise URLs (TEXT or YAML format), and press **Save Configuration**. Not sure how to write a URL? The **Apprise URL Builder** button builds one for you.
 
@@ -78,7 +61,7 @@ Pick a **Config ID**, a name such as `my-alerts` that your settings are saved un
 
 </WebGuideShot>
 
-#### Step 2: Review Your URLs
+### Step 2: Review Your URLs
 
 The **Review** tab lists every URL Apprise loaded from your configuration, along with its **tags**. Click a tag to include that service in your next notification, or press the arrow beside a URL to send it a quick test.
 
@@ -91,7 +74,7 @@ The **Review** tab lists every URL Apprise loaded from your configuration, along
 
 </WebGuideShot>
 
-#### Step 3: Send a Notification
+### Step 3: Send a Notification
 
 Switch to the **Notifications** tab. The tags you picked are already filled in, and you can add more. The body is the only required field. Press **Send Notification**, or **Add Reminder** to have it sent later.
 
@@ -105,16 +88,155 @@ Switch to the **Notifications** tab. The tags you picked are already filled in, 
 
 </WebGuideShot>
 
-### Developer API (Swagger)
+### Step 4: Send From Any App
 
-The Apprise REST API follows the OpenAPI 3.0 specification. You can find the `swagger.yaml` spec [in the root of the repository](https://github.com/caronc/apprise-api/blob/master/swagger.yaml). The [OpenAPI Specification](/server/reference/openapi/) page shows how to browse it in Swagger UI.
+Anything that can make a web request can now send through your saved configuration. This sends to every service tagged `alerts`:
 
-</TabItem>
-</Tabs>
+```bash
+curl -X POST \
+  -d 'tag=alerts' \
+  -d 'body=Hello World' \
+  http://localhost:8000/notify/my-alerts
+```
 
-## Next Steps
+You can also send without saving anything on the server first. [Stateless or Stateful](/server/usage/#stateful-notifications) explains both ways.
 
-- **[Learn the Syntax](/getting-started/universal-syntax/):** Understand how Apprise URLs work.
-- **[Configure It](/getting-started/configuration/):** Learn how to use configuration files to manage your URLs.
-- **[Find Services](/services/):** Browse the supported services catalog.
-- **[Build a URL](/url-builder/):** Pick a service, fill in a short form, and copy the finished URL.
+## The CLI
+
+### Step 1: Send to One Service
+
+Every service has its own URL. [Supported Services](/services/) lists them all, and the [URL Builder](/url-builder/) writes one for you.
+
+```bash
+apprise -t "Hello" -b "World" \
+    "discord://webhook_id/webhook_token"
+```
+
+### Step 2: Keep Your URLs in a File
+
+Save your URLs once in `~/.config/apprise/apprise.conf`. Tags go before the `=`, so one name can stand for several services:
+
+```ini
+# ~/.config/apprise/apprise.conf
+family=discord://webhook_id/webhook_token
+family=mailto://user:pass@gmail.com
+me=ntfys://my-topic
+```
+
+### Step 3: Send by Tag
+
+Apprise reads that file for you, so you never type a URL again:
+
+```bash
+apprise --tag family \
+    -t "Dinner's ready!" -b "Come down when you can."
+```
+
+### Step 4: Share Your Server's URLs
+
+Already running Apprise Server? One `include` line loads the URLs saved there, so every machine uses the same list:
+
+```ini
+# ~/.config/apprise/apprise.conf
+include http://localhost:8000/get/my-alerts
+```
+
+To have the server do the sending instead, see [Using Apprise Server](/cli/usage/#using-apprise-server).
+
+## Python Library
+
+### Step 1: Send to One Service
+
+```python
+import apprise
+
+apobj = apprise.Apprise()
+apobj.add("discord://webhook_id/webhook_token")
+
+apobj.notify(title="Hello", body="World")
+```
+
+### Step 2: Load Your URLs and Send by Tag
+
+Load the same file the CLI uses, or your Apprise Server's saved URLs, then send by tag:
+
+```python
+import apprise
+
+config = apprise.AppriseConfig()
+config.add("apprise.conf")  # or "http://localhost:8000/get/my-alerts"
+
+apobj = apprise.Apprise()
+apobj.add(config)
+
+apobj.notify(
+    title="Dinner's ready!",
+    body="Come down when you can.",
+    tag="family",
+)
+```
+
+## Where to Go Next
+
+<div class="apprise-pick apprise-pick--grid not-content">
+  <a class="apprise-pick__card" href="/getting-started/universal-syntax/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="link" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Universal URL Syntax</span>
+    <span class="apprise-pick__text">
+      How every Apprise URL is put together.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/getting-started/configuration/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="file" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Configuration</span>
+    <span class="apprise-pick__text">
+      Tags, groups and includes in your configuration file.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/services/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="apps" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Supported Services</span>
+    <span class="apprise-pick__text">
+      Every service Apprise can send to, and how to set each one up.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/url-builder/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="bolt" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">URL Builder</span>
+    <span class="apprise-pick__text">
+      Pick a service, fill in a short form and copy the URL.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/server/reminders/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="clock" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Reminders</span>
+    <span class="apprise-pick__text">
+      Plan a message once. Your server sends it on time.
+    </span>
+  </a>
+  <a class="apprise-pick__card" href="/mobile/">
+    <span class="apprise-pick__go" aria-hidden="true">
+      →
+    </span>
+    <FeatureIcon name="phone" class="apprise-pick__icon" />
+    <span class="apprise-pick__title">Apprise Mobile</span>
+    <span class="apprise-pick__text">
+      Send and plan reminders from your phone.
+    </span>
+  </a>
+</div>

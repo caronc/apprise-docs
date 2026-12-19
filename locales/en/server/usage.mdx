@@ -6,31 +6,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-
-<style>{`
-  /* Existing styling to ensure block behavior */
-  .theme-aware-sf-diagram img,
-  .theme-aware-sl-diagram img {
-    display: block;
-    width: 100%;
-  }
-
-  /* Force Dark SVG when the Astro Starlight toggle is set to 'dark' */
-  :root[data-theme="dark"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-dark.svg");
-  }
-  :root[data-theme="dark"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-dark.svg");
-  }
-
-  /* Force Light SVG when the Astro Starlight toggle is set to 'light' */
-  :root[data-theme="light"] .theme-aware-sl-diagram img {
-    content: url("../images/stateless-api-integration-light.svg");
-  }
-  :root[data-theme="light"] .theme-aware-sf-diagram img {
-    content: url("../images/stateful-api-integration-light.svg");
-  }
-`}</style>
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 This guide covers the core job of the server: sending notifications. You can send notifications in two ways:
 
@@ -478,17 +454,10 @@ In the packaged container, `APPRISE_CONNECTION_TIMEOUT` controls how long a prox
 
 ## Stateless Notifications
 
-<picture class="theme-aware-sl-diagram">
-  <source
-    srcset="../images/stateless-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateless-api-integration-light.svg"
-    alt="Stateless API Integration"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateless"
+  alt="Your app posts a message to /notify with the Telegram and email URLs in it. Apprise Server saves nothing and passes it on to the admins' Telegram chat and an email inbox."
+/>
 
 Stateless notifications are ideal for "sidecar" usage where you don't want to manage persistent configuration on the server. Provide the `urls` parameter with each request, or set `APPRISE_STATELESS_URLS` on the server to use when it is left out.
 
@@ -537,17 +506,10 @@ In the web interface, the **Attachments** section of the **Notifications** tab t
 
 ## Stateful Notifications
 
-<picture class="theme-aware-sf-diagram">
-  <source
-    srcset="../images/stateful-api-integration-dark.svg"
-    media="(prefers-color-scheme: dark)"
-  />
-  <img
-    src="../images/stateful-api-integration-light.svg"
-    alt="Stateful API Integration"
-    loading="lazy"
-  />
-</picture>
+<AppriseDiagram
+  name="server-stateful"
+  alt="Your app posts a message to /notify/home with the admin tag. Apprise Server looks up its saved configuration, where admin means Telegram and email, and passes it on to both."
+/>
 
 Stateful notifications allow you to simplify your client code. You store the complex URLs on the server once, assigned to a **Key**, and your client simply references that Key.
 
@@ -706,7 +668,7 @@ To show a URL and send it too, use one `privacy=0` listing. Each entry's `privac
 
 ### Reminders
 
-A reminder is a notification saved now and sent later, once or on a repeating schedule.
+A reminder is a notification saved now and sent later, once or on a repeating schedule. See [Reminders](/server/reminders/) for what they can do.
 
 #### Add a Reminder
 
