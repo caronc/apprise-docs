@@ -1,10 +1,10 @@
 ---
 title: "Notifications Pinglet"
-description: "Publiez des notifications dans un sujet d'un espace de noms Pinglet, hébergé ou auto-hébergé, avec priorité au choix, badges et métadonnées."
+description: "Publiez des notifications dans un sujet d'un espace de noms Pinglet, avec priorité au choix, badges et métadonnées."
 sidebar:
   label: "Pinglet"
 
-source: https://pinglet.co.uk/
+source: https://pinglet.dev/
 
 schemas:
   - pinglet: insecure
@@ -28,7 +28,7 @@ limits:
 
 ## Configuration du Compte
 
-Connectez-vous a votre compte [Pinglet](https://pinglet.co.uk/) (ou a votre instance auto-hebergee) et generez une cle API depuis la section compte/API.
+Connectez-vous a votre compte [Pinglet](https://pinglet.dev/) et generez une cle API depuis la section compte/API.
 
 Les notifications sont publiees sur un **sujet** (topic) au sein d'un **espace de noms** (namespace). Les deux sont crees automatiquement des la premiere publication, il n'y a donc rien a preparer au prealable dans le tableau de bord.
 
@@ -43,7 +43,7 @@ La syntaxe valide est la suivante :
 - `pinglets://{token}@{hostname}:{port}/{namespace}/{topic}`
 - `pinglets://{token}@{hostname}{path}{namespace}/{topic}`
 
-Cette derniere forme concerne un serveur Pinglet auto-heberge place derriere un prefixe de chemin de proxy inverse, ou `{path}` est le point de montage (par exemple `/pinglet/`).
+Cette derniere forme concerne un point d'acces Pinglet atteint via un prefixe de chemin de proxy inverse, ou `{path}` est le point de montage (par exemple `/pinglet/`).
 
 ## Détail des Paramètres
 
@@ -70,19 +70,19 @@ Envoyer une simple notification Pinglet :
 
 ```bash
 # Supposons que notre {token} soit abc123
-# Supposons que notre {hostname} soit app.pinglet.co.uk
+# Supposons que notre {hostname} soit pinglet.dev
 apprise -vv -t "Deploiement Termine" -b "Build #482 deploye en production" \
-   "pinglets://abc123@app.pinglet.co.uk/acme/deploys"
+   "pinglets://abc123@pinglet.dev/acme/deploys"
 ```
 
 Envoyer avec une priorite, un badge et une metadonnee :
 
 ```bash
 apprise -vv -t "Deploiement Termine" -b "Build #482 deploye en production" \
-   "pinglets://abc123@app.pinglet.co.uk/acme/deploys?priority=urgent&:Host=web-1&+region=eu-west"
+   "pinglets://abc123@pinglet.dev/acme/deploys?priority=urgent&:Host=web-1&+region=eu-west"
 ```
 
-Envoyer vers une instance auto-hebergee montee derriere un prefixe de chemin de proxy inverse :
+Envoyer via un prefixe de chemin de proxy inverse :
 
 ```bash
 apprise -vv -t "Deploiement Termine" -b "Build #482 deploye en production" \
