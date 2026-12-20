@@ -1,0 +1,69 @@
+---
+title: Persistent Storage
+description: "What Apprise Server keeps on disk for services between sends, why folders can be shared between Config IDs, and how to keep it safe and clean it up."
+sidebar:
+  order: 6.5
+---
+
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+Some services make Apprise sign in or look something up before it can send. Apprise Server keeps those answers on disk, such as a sign-in token the service handed out, so later sends reuse them instead of asking again. The result is fewer web requests between the server and each service, and quicker sends. It is on by default, and it holds real secrets, such as sign-in tokens and private keys.
+
+<AppriseDiagram
+  name="server-storage"
+  alt="Two Config IDs, home and office. Their Telegram URLs use the same bot token, so both land in folder fe159d5d in /config/store. The Matrix login is kept in 06d5258f and a second bot in ac0c9f8f."
+/>
+
+## What Is Kept
+
+- Notifications sent with a saved configuration, and reminders, use it.
+- Stateless notifications, which send their URLs with the request, keep nothing unless `APPRISE_STATELESS_STORAGE=yes`.
+- What each service keeps is listed in [Services That Use It](/cli/persistent-storage/#services-that-use-it). It includes Matrix logins, Office 365 sign-in tokens and the private keys made for PGP email and Web Push.
+
+## Shared Between Config IDs
+
+Each folder is named from the login in a URL, not from the Config ID.
+
+- The same login in two Config IDs shares one folder, as the same bot token does above.
+- A different token, user or password always gets its own folder.
+- What a shared folder holds belongs to that same account, so it only reaches someone who already has that login.
+
+## Where It Is Kept
+
+The container keeps it in `/config/store`, inside the `/config` volume. Without the container, it is in `APPRISE_STORAGE_DIR`, which is `store` inside `APPRISE_CONFIG_DIR` by default.
+
+## Keeping It Safe
+
+- Treat `/config` like a password file: only the server should be able to read it.
+- Backups of `/config` carry these tokens and keys too. Keep them as safe as the server.
+- A saved configuration can never point an attachment or file at these folders. The server refuses its own folders.
+- To keep nothing on disk, set `APPRISE_STORAGE_MODE=memory`. Services then sign in again on every send.
+
+:::note
+To keep one URL out of persistent storage, add `?store=no` to it (or `&store=no` if the URL already has a `?`). Nothing is read from or written to disk for that URL; what it needs stays in memory for that send only. Every other URL keeps working as before.
+
+```text
+tgram://bot_token/chat_id?store=no
+```
+
+:::
+
+## Cleaning Up
+
+Removing a URL or a Config ID leaves its folder in place. The daily cleanup removes data older than 30 days (see [Pruning](/server/deployment/#pruning)). To remove everything now:
+
+```bash
+docker exec -it apprise python manage.py storeprune --days 0
+```
+
+Each service signs in or looks things up again on its next send.
+
+## Settings
+
+| Variable                     | Default         | What It Does                                                                              |
+| :--------------------------- | :-------------- | :---------------------------------------------------------------------------------------- |
+| `APPRISE_STORAGE_DIR`        | `/config/store` | Where the folders are kept                                                                |
+| `APPRISE_STORAGE_MODE`       | `auto`          | `auto`, `flush` or `memory` (see [Storage Modes](/cli/persistent-storage/#storage-modes)) |
+| `APPRISE_STORAGE_PRUNE_DAYS` | `30`            | The age at which the daily cleanup removes data                                           |
+| `APPRISE_STORAGE_UID_LENGTH` | `8`             | How many characters each folder's ID has                                                  |
+| `APPRISE_STATELESS_STORAGE`  | `no`            | Lets stateless notifications use it too                                                   |

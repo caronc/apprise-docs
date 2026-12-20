@@ -62,6 +62,8 @@ When a provider is recognized, Apprise automatically configures:
 
 In most cases, you only need to provide your email and password.
 
+<div class="wrap-code">
+
 | Provider                                     | Example URL                                                                                  | Notes                                                                                                                                                                                 |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Google (Gmail)**                           | `mailto://user:app-password@gmail.com`                                                       | If 2-Step Verification is enabled, generate an App Password: [https://security.google.com/settings/security/apppasswords](https://security.google.com/settings/security/apppasswords) |
@@ -76,6 +78,8 @@ In most cases, you only need to provide your email and password.
 | **163.com**                                  | `mailto://user:password@163.com`                                                             | Provider defaults are applied automatically.                                                                                                                                          |
 | **Comcast**                                  | `mailto://user:password@comcast.net`                                                         | Provider defaults are applied automatically.                                                                                                                                          |
 | **Microsoft (Outlook, Hotmail, Office 365)** | _Use `azure://` instead_                                                                     | Microsoft disabled SMTP basic authentication. Use the [`azure://` plugin](/services/office365/).                                                                                      |
+
+</div>
 
 > This is not an exhaustive list. Additional domains are automatically detected when supported.
 

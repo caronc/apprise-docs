@@ -31,9 +31,8 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 import FeatureIcon from "~/components/icons/FeatureIcon.astro";
 import "~/styles/landing.css";
 
-{/* The logo for the light or dark theme, and what phones leave out */}
-
 <style>{`
+  /* The logo for the light or dark theme, and what phones leave out */
   .apprise-landing img.apprise-hero-logo--dark { display: none; }
   :root[data-theme="dark"] .apprise-landing img.apprise-hero-logo--light { display: none; }
   :root[data-theme="dark"] .apprise-landing img.apprise-hero-logo--dark { display: block; }
@@ -128,7 +127,7 @@ Everything you run sends through your own Apprise Server. It knows where each me
 </TabItem>
 <TabItem label="Remind">
 
-Plan a reminder once. Your server sends it on time, once or on a repeat.
+Set a reminder once or on a repeat, and your server delivers it on time.
 
 <AppriseDiagram
   name="server-reminders"

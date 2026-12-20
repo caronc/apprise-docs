@@ -100,8 +100,8 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
     <FeatureIcon name="clock" class="apprise-three__icon" />
     <strong>Rappeler</strong>
     <span>
-      Planifiez un <a href="../server/reminders/">rappel</a> une fois. Votre
-      serveur l'envoie à l'heure.
+      Créez un <a href="../server/reminders/">rappel</a> et laissez{" "}
+      <a href="../server/">Apprise Server</a> le suivre et l'envoyer à l'heure.
     </span>
   </div>
 </div>
@@ -111,7 +111,7 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
   alt="Une personne envoie « Le dîner est prêt! » à l'étiquette famille. Apprise le transmet au salon Discord des enfants, à l'e-mail du conjoint, à l'enceinte du salon dans Home Assistant et au Signal de mamie."
 />
 
-Apprise ne remplace pas votre plateforme de discussion, votre fournisseur de messagerie ni votre système d'alerte. Il se place devant eux, pour que vous n'ayez qu'une seule façon d'envoyer un message à apprendre.
+Apprise ne remplace ni votre messagerie, ni vos e-mails, ni vos outils d'alerte. Il vous donne une seule façon de les joindre tous.
 
 ## Comment Apprise s'Articule
 
@@ -160,9 +160,9 @@ curl -d tag=admin -d "title=Sauvegarde terminée" \
 </TabItem>
 </Tabs>
 
-## Une Syntaxe pour Toutes les Gouverner
+## Une URL pour Chaque Service
 
-Au cœur d'Apprise se trouve l'**URL Universelle de Notification**. Chaque service, qu'il s'agisse de Discord, d'un e-mail ou d'une passerelle SMS, se configure avec la même adresse en quatre parties :
+Chaque service, de Discord à l'e-mail en passant par les SMS, se configure avec un seul type d'adresse : l'**URL Universelle de Notification**. Elle a quatre parties :
 
 <div class="url-anatomy">
   <p class="url-anatomy__url">
@@ -253,7 +253,7 @@ Au cœur d'Apprise se trouve l'**URL Universelle de Notification**. Chaque servi
   </ul>
 </div>
 
-Changer de service plus tard revient à modifier l'URL, pas votre code ni vos scripts. La page [Syntaxe URL Universelle](/fr/getting-started/universal-syntax/) détaille chaque partie, et le [Générateur d'URL](/url-builder/) peut écrire l'URL pour vous.
+Pour changer de service plus tard, modifiez l'URL. Votre code et vos scripts restent les mêmes. La page [Syntaxe URL Universelle](/getting-started/universal-syntax/) détaille chaque partie, et le [Générateur d'URL](/url-builder/) peut écrire une URL pour vous.
 
 ## Par Où Commencer
 
@@ -265,7 +265,7 @@ Changer de service plus tard revient à modifier l'URL, pas votre code ni vos sc
     <FeatureIcon name="server" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Apprise Server</span>
     <span class="apprise-pick__text">
-      Un seul endroit privé par lequel passe tout ce que vous utilisez.
+      Faites passer tout ce que vous utilisez par un seul serveur privé.
     </span>
   </a>
   <a class="apprise-pick__card" href="../server/reminders/">
@@ -275,7 +275,7 @@ Changer de service plus tard revient à modifier l'URL, pas votre code ni vos sc
     <FeatureIcon name="clock" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Rappels</span>
     <span class="apprise-pick__text">
-      Planifiez un message une fois. Votre serveur l'envoie à l'heure.
+      Créez un rappel et laissez votre serveur l'envoyer à l'heure.
     </span>
   </a>
   <a class="apprise-pick__card" href="../mobile/">

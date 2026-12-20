@@ -13,6 +13,9 @@ module.exports = {
 	 MD001: { front_matter_title: "" },
 	 // link text such as [here] is allowed
 	 MD059: false,
+	 // the same heading may repeat under different sections (each part of a
+	 // guide can have its own "Step 1"), just not twice under one parent
+	 MD024: { siblings_only: true },
      // MD051 slug algorithm differs from Starlight's github-slugger (which strips
      // accents); this causes false positives on French headings that contain
      // accented characters. Disabled because the runtime links are correct.

@@ -100,8 +100,8 @@ The name **Apprise** (/əˈpraɪz/) is pronounced like "uh-prise", similar to _s
     <FeatureIcon name="clock" class="apprise-three__icon" />
     <strong>Remind</strong>
     <span>
-      Plan a <a href="/server/reminders/">reminder</a> once. Your server sends
-      it on time.
+      Set a <a href="/server/reminders/">reminder</a> and let the{" "}
+      <a href="/server/">Apprise Server</a> track and deliver it on time.
     </span>
   </div>
 </div>
@@ -111,7 +111,7 @@ The name **Apprise** (/əˈpraɪz/) is pronounced like "uh-prise", similar to _s
   alt="A person sends Dinner's ready! to the family tag. Apprise passes it on to the kids' Discord channel, a partner's email, the living room speaker in Home Assistant and Grandma's Signal."
 />
 
-It does not replace your chat platform, email provider, or alerting system. It sits in front of them, so you only learn one way to send a message.
+Apprise doesn't replace your chat app, email or alerting tools. It gives you one way to reach all of them.
 
 ## How Apprise Fits Together
 
@@ -160,9 +160,9 @@ curl -d tag=admin -d "title=Backup Complete" \
 </TabItem>
 </Tabs>
 
-## One Syntax to Rule Them All
+## One URL for Every Service
 
-At the core of Apprise is the **Universal Notification URL**. Every service, whether it is Discord, email, or an SMS gateway, is set up with the same four-part address:
+Every service, from Discord to email to SMS, is set up with one kind of address: the **Universal Notification URL**. It has four parts:
 
 <div class="url-anatomy">
   <p class="url-anatomy__url">
@@ -253,7 +253,7 @@ At the core of Apprise is the **Universal Notification URL**. Every service, whe
   </ul>
 </div>
 
-Switching services later means changing the URL, not your code or your scripts. The [Universal URL Syntax](/getting-started/universal-syntax/) page walks through each part in detail, or the [URL Builder](/url-builder/) can write the URL for you.
+To switch services later, change the URL. Your code and scripts stay the same. The [Universal URL Syntax](/getting-started/universal-syntax/) page covers each part, and the [URL Builder](/url-builder/) can write a URL for you.
 
 ## Where to Start
 
@@ -265,7 +265,7 @@ Switching services later means changing the URL, not your code or your scripts. 
     <FeatureIcon name="server" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Apprise Server</span>
     <span class="apprise-pick__text">
-      One private place that everything you run sends through.
+      Send everything you run through one private server.
     </span>
   </a>
   <a class="apprise-pick__card" href="/server/reminders/">
@@ -275,7 +275,7 @@ Switching services later means changing the URL, not your code or your scripts. 
     <FeatureIcon name="clock" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Reminders</span>
     <span class="apprise-pick__text">
-      Plan a message once. Your server sends it on time.
+      Set a reminder and let your server deliver it on time.
     </span>
   </a>
   <a class="apprise-pick__card" href="/mobile/">

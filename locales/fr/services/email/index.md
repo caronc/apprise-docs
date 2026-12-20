@@ -62,6 +62,8 @@ Lorsqu'un fournisseur est reconnu, Apprise configure automatiquement :
 
 Dans la plupart des cas, il vous suffit de fournir votre adresse e-mail et votre mot de passe.
 
+<div class="wrap-code">
+
 | Fournisseur                                  | Exemple d'URL                                                                                | Remarques                                                                                                                                                                                                  |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Google (Gmail)**                           | `mailto://user:app-password@gmail.com`                                                       | Si la validation en 2 étapes est activée, générez un mot de passe d'application : [https://security.google.com/settings/security/apppasswords](https://security.google.com/settings/security/apppasswords) |
@@ -76,6 +78,8 @@ Dans la plupart des cas, il vous suffit de fournir votre adresse e-mail et votre
 | **163.com**                                  | `mailto://user:password@163.com`                                                             | Les valeurs par défaut du fournisseur sont appliquées automatiquement.                                                                                                                                     |
 | **Comcast**                                  | `mailto://user:password@comcast.net`                                                         | Les valeurs par défaut du fournisseur sont appliquées automatiquement.                                                                                                                                     |
 | **Microsoft (Outlook, Hotmail, Office 365)** | _Utilisez `azure://` à la place_                                                             | Microsoft a désactivé l'authentification SMTP basique. Utilisez le plugin [`azure://`](../office365/).                                                                                                     |
+
+</div>
 
 > Cette liste n'est pas exhaustive. Des domaines supplémentaires sont détectés automatiquement lorsqu'ils sont pris en charge.
 

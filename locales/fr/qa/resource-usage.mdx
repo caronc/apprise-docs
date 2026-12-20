@@ -82,7 +82,7 @@ Le conteneur exécute ces processus :
 
 Le worker est le principal poste de dépense. Apprise charge **les {/_ SERVICES:COUNT _/} services de notification au démarrage** même ceux que vous n'utiliserez jamais. C'est ce qui crée ce socle fixe. Le cœur Python, Django et l'infrastructure de services sont toujours chargés ; en revanche, certaines bibliothèques tierces optionnelles utilisées uniquement par des services spécifiques peuvent être évincées au démarrage si ces services sont désactivés (voir [Réduire davantage la mémoire avec le filtrage de services](#avancé--réduire-davantage-la-mémoire-avec-le-filtrage-de-services)).
 
-Le nombre de workers par défaut vaut `(2 × nombre de cœurs CPU) + 1`. Sur une machine à 2 cœurs, cela fait **5 workers**, ce qui peut pousser l'utilisation mémoire à 700 MB ou plus avant même l'envoi d'une seule notification. Réduire à `APPRISE_WORKER_COUNT=1` est le levier le plus efficace.
+Le nombre de workers par défaut vaut un par cœur CPU plus un, avec un maximum de 12. Sur une machine à 2 cœurs, cela fait **3 workers**, ce qui peut pousser l'utilisation mémoire à 400 MB ou plus avant même l'envoi d'une seule notification. Réduire à `APPRISE_WORKER_COUNT=1` est le levier le plus efficace.
 
 ## Croissance de la Mémoire avec le Temps
 
@@ -115,13 +115,13 @@ Le jitter n'affecte pas l'usage mémoire ; seuls `APPRISE_WORKER_COUNT` et `APPR
 
 ## Variables d'Environnement Liées
 
-| Variable                             |     Défaut     | Description                                                                                      |
-| :----------------------------------- | :------------: | :----------------------------------------------------------------------------------------------- |
-| `APPRISE_WORKER_COUNT`               | `(2×CPUs) + 1` | Nombre de workers Gunicorn. Réglez à `1` pour les déploiements à faibles ressources.             |
-| `APPRISE_WORKER_MAX_REQUESTS`        |     `1000`     | Nombre de requêtes avant redémarrage d'un worker et libération de la mémoire accumulée.          |
-| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |      `50`      | Décalage aléatoire par worker pour étaler les redémarrages. Sans importance avec un seul worker. |
-| `APPRISE_WORKER_TIMEOUT`             |     `300`      | Timeout du worker en secondes.                                                                   |
-| `APPRISE_REMINDER_ENABLED`           |     `yes`      | Définissez `no` pour désactiver les rappels et leur processus de planification.                  |
+| Variable                             |   Défaut   | Description                                                                                      |
+| :----------------------------------- | :--------: | :----------------------------------------------------------------------------------------------- |
+| `APPRISE_WORKER_COUNT`               | `CPUs + 1` | Nombre de workers Gunicorn. Réglez à `1` pour les déploiements à faibles ressources.             |
+| `APPRISE_WORKER_MAX_REQUESTS`        |   `1000`   | Nombre de requêtes avant redémarrage d'un worker et libération de la mémoire accumulée.          |
+| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |    `50`    | Décalage aléatoire par worker pour étaler les redémarrages. Sans importance avec un seul worker. |
+| `APPRISE_WORKER_TIMEOUT`             |   `300`    | Timeout du worker en secondes.                                                                   |
+| `APPRISE_REMINDER_ENABLED`           |   `yes`    | Définissez `no` pour désactiver les rappels et leur processus de planification.                  |
 
 Consultez la [référence des variables d'environnement](../../server/reference/environment/) pour la liste complète.
 

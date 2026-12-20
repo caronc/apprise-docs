@@ -82,7 +82,7 @@ The container runs these processes:
 
 The worker is the main driver. Apprise loads **all {/_ SERVICES:COUNT _/} notification services at startup**, even ones you will never use. This is what creates the fixed baseline. The core Python, Django, and service scaffolding always loads; however, optional third-party libraries used only by specific services can be evicted at startup if those services are disabled (see [Reducing Memory Further with Service Filtering](#advanced-reducing-memory-further-with-service-filtering)).
 
-The default worker count is `(2 × CPU cores) + 1`. On a 2-core host that is **5 workers**, which can push usage to 700 MB or more before a single notification is sent. Reducing to `APPRISE_WORKER_COUNT=1` has the most effect on memory use.
+The default worker count is one per CPU core plus one, to a maximum of 12. On a 2-core host that is **3 workers**, which can push usage to 400 MB or more before a single notification is sent. Reducing to `APPRISE_WORKER_COUNT=1` has the most effect on memory use.
 
 ## Memory Growth over Time
 
@@ -115,13 +115,13 @@ Jitter does not affect memory usage. Only `APPRISE_WORKER_COUNT` and `APPRISE_WO
 
 ## Related Environment Variables
 
-| Variable                             |    Default     | Description                                                                        |
-| :----------------------------------- | :------------: | :--------------------------------------------------------------------------------- |
-| `APPRISE_WORKER_COUNT`               | `(2×CPUs) + 1` | Number of Gunicorn workers. Set to `1` for low-resource deployments.               |
-| `APPRISE_WORKER_MAX_REQUESTS`        |     `1000`     | Requests before a worker restarts and releases accumulated memory.                 |
-| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |      `50`      | Random offset per worker to stagger restarts. Irrelevant for single-worker setups. |
-| `APPRISE_WORKER_TIMEOUT`             |     `300`      | Worker timeout in seconds.                                                         |
-| `APPRISE_REMINDER_ENABLED`           |     `yes`      | Set to `no` to turn off reminders and their scheduler process.                     |
+| Variable                             |  Default   | Description                                                                        |
+| :----------------------------------- | :--------: | :--------------------------------------------------------------------------------- |
+| `APPRISE_WORKER_COUNT`               | `CPUs + 1` | Number of Gunicorn workers. Set to `1` for low-resource deployments.               |
+| `APPRISE_WORKER_MAX_REQUESTS`        |   `1000`   | Requests before a worker restarts and releases accumulated memory.                 |
+| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |    `50`    | Random offset per worker to stagger restarts. Irrelevant for single-worker setups. |
+| `APPRISE_WORKER_TIMEOUT`             |   `300`    | Worker timeout in seconds.                                                         |
+| `APPRISE_REMINDER_ENABLED`           |   `yes`    | Set to `no` to turn off reminders and their scheduler process.                     |
 
 See the [Environment Variables reference](../../server/reference/environment/) for a full list.
 

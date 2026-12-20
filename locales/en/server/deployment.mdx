@@ -1302,6 +1302,8 @@ The server supports persistent storage for:
 - cached authentication metadata
 - uploaded attachments
 
+What services save between sends (logins, tokens and keys) is explained in [Persistent Storage](/server/persistent-storage/).
+
 The container expects the following writable paths:
 
 | Path      | Purpose                                     |
@@ -1562,7 +1564,7 @@ This mode is intended for development only and is **not recommended for producti
 An attachment preview or send can be refused because of where its web address points. The preview in the web interface names the setting involved.
 
 - **Previews:** `/attach` does not download from local network addresses (loopback, private, link-local and other non-public addresses) unless `APPRISE_ATTACH_PREVIEW_INTERNAL` is set to `yes`. Sends are not affected by this setting.
-- **Previews and sends:** both follow `APPRISE_ATTACH_REJECT_URL` and `APPRISE_ATTACH_ALLOW_URL`. By default `127.0.*` and `localhost*` are refused. Adding `internal` to `APPRISE_ATTACH_REJECT_URL` refuses every local network address, previews included.
+- **Previews and sends:** both follow `APPRISE_REJECT_URLS` and `APPRISE_ALLOW_URLS`. By default `127.0.*` and `localhost*` are refused. Adding `internal` to `APPRISE_REJECT_URLS` refuses every local network address, previews included.
 
 To preview a snapshot from a camera on your LAN, such as `http://192.168.1.50/snapshot.jpg`:
 

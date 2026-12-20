@@ -1,6 +1,6 @@
 ---
 title: API Usage
-description: Learn how to send stateless and stateful notifications through your Apprise Server.
+description: Learn how to send stateful and stateless notifications through your Apprise Server.
 sidebar:
   order: 3
 ---
@@ -8,501 +8,12 @@ sidebar:
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-This guide covers the core job of the server: sending notifications. You can send notifications in two ways:
+This guide covers the core job of the server: sending notifications. There are two ways to send:
 
-1. **Stateless:** You provide the configuration URLs in the request payload.
-1. **Stateful:** You reference a pre-saved configuration Key.
+1. **[Stateful](#stateful-notifications):** save your URLs on the server under a key, then send to that key.
+1. **[Stateless](#stateless-notifications):** include the URLs with each request. The server saves nothing.
 
-## Quick Reference
-
-Every way of sending below works on both endpoints. Stateless requests go to `/notify`; stateful requests go to `/notify/{KEY}`, or to `/notify` with an `X-Apprise-Config-ID` header.
-
-| Method          | Stateless (`/notify`)                                       | Stateful (`/notify/{KEY}`)                              |
-| --------------- | ----------------------------------------------------------- | ------------------------------------------------------- |
-| Body only       | `{"body": "..."}` sends to `APPRISE_STATELESS_URLS`         | `{"body": "..."}` sends to the URLs with no tag         |
-| Form            | `body=...&title=...`                                        | `body=...&tag=devops`                                   |
-| Plain text      | `Content-Type: text/plain`, the request body is the message | Same, by path or with `X-Apprise-Config-ID`             |
-| HTML / Markdown | `Content-Type: text/html` or `text/markdown`                | Same                                                    |
-| Headers         | `X-Apprise-Title`, `X-Apprise-Type`                         | Also `X-Apprise-Tag` and `X-Apprise-Template`           |
-| Query string    | `?title=...&type=...&format=...`                            | Also `?tag=...`                                         |
-| Attachments     | `-F attach=@file`, with or without a body                   | Same                                                    |
-| Template values | Not used                                                    | `template` object, `template[name]` fields, or a header |
-| Explicit URLs   | `urls` in a JSON or form payload                            | Not used                                                |
-
-## Field Priority
-
-A field can be sent in the payload, in an `X-Apprise-*` header, or in the query string. When it is sent in more than one place, the first source in this table wins, reading left to right:
-
-| Field      | Payload                                                                          | Header                                                     | Query string           | When none is sent                                                                          |
-| ---------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `body`     | `body`, or the whole request body for `text/plain`, `text/html`, `text/markdown` | -                                                          | -                      | Required, unless an attachment is sent                                                     |
-| `title`    | `title`                                                                          | `X-Apprise-Title`                                          | `?title=`              | No title                                                                                   |
-| `type`     | `type`                                                                           | `X-Apprise-Type`                                           | `?type=`               | `info`                                                                                     |
-| `tag`      | `tag`, then `tags`                                                               | `X-Apprise-Tag`                                            | `?tag=`, then `?tags=` | Stateful: only the URLs with no tag. Stateless: every URL                                  |
-| `format`   | `format`                                                                         | -                                                          | `?format=`             | Plain text: set by its `Content-Type`. JSON: `APPRISE_DEFAULT_FORMAT`. Form: no conversion |
-| `template` | `template` object, or `template[name]` form fields                               | `X-Apprise-Template`                                       | -                      | Each name falls back to its configuration default, then `APPRISE_TEMPLATE_<NAME>`          |
-| `urls`     | `urls` (stateless only)                                                          | `X-Apprise-Config-ID` uses the saved configuration instead | -                      | `APPRISE_STATELESS_URLS`, for an administrator only when authentication is on              |
-
-- An empty `title`, `type`, or `tag` counts as not sent, so the next source is used.
-- Values set by [payload mapping](#payload-mapping-hooks) (`?:field=`) count as payload values.
-- The `template` sources do not mix: non-empty payload values replace the header completely. If the payload has no usable values, the header may fill them in.
-- These values never change who may send. Authentication, and the tag rules for `locked` and `public` configurations, apply wherever a value comes from.
-
-## Plain Text Messages and Headers
-
-Clients that cannot build JSON can send the message as the whole request body. The `Content-Type` sets its format:
-
-| Content-Type    | The body is sent as |
-| --------------- | ------------------- |
-| `text/plain`    | Text                |
-| `text/html`     | HTML                |
-| `text/markdown` | Markdown            |
-
-Add `?format=` to use a different format. Requests with any other `Content-Type`, or none at all, work as they always have.
-
-```bash
-# Notify the untagged URLs saved under 'my-alerts'
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Deployment completed" \
-  http://localhost:8000/notify/my-alerts
-
-# Stateless: sends to the server's APPRISE_STATELESS_URLS
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Deployment completed" \
-  http://localhost:8000/notify
-```
-
-The rest of the message can travel in headers. These headers work with every supported request format, including JSON and forms:
-
-| Header               | Sets                                                               |
-| -------------------- | ------------------------------------------------------------------ |
-| `X-Apprise-Title`    | The title                                                          |
-| `X-Apprise-Type`     | The type: `info`, `success`, `warning`, or `failure`               |
-| `X-Apprise-Tag`      | The [tag expression](#tagging)                                     |
-| `X-Apprise-Template` | [Template values](#supplying-template-values) as URL-encoded pairs |
-
-```http
-POST /notify/my-alerts HTTP/1.1
-Content-Type: text/plain
-X-Apprise-Title: Deployment Status
-X-Apprise-Type: success
-X-Apprise-Tag: devops
-
-Deployment completed successfully
-```
-
-When a field is sent in more than one place, see [Field Priority](#field-priority) for which one wins. The tabs below provide copy-and-paste examples for body-only, form, JSON, query-string, header, attachment, and template requests in both stateful and stateless modes.
-
-## Examples
-
-Each tab shows one way of sending. For the same requests in Python, Go, Java, and other languages, see [Integrations](../integrations/#examples).
-
-<Tabs syncKey="apprise-api-notify-mode">
-<TabItem label="Stateless">
-
-The examples without `urls` send to the server's `APPRISE_STATELESS_URLS`.
-
-<Tabs syncKey="apprise-api-notify-method">
-<TabItem label="Body only">
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"body": "Backup completed"}' \
-  http://localhost:8000/notify
-```
-
-The title is empty and the type is `info`.
-
-</TabItem>
-<TabItem label="Form">
-
-```bash
-curl -X POST \
-  -d "title=Nightly Backup" \
-  -d "body=Backup completed" \
-  http://localhost:8000/notify
-```
-
-</TabItem>
-<TabItem label="Plain text">
-
-```bash
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Backup completed" \
-  http://localhost:8000/notify
-```
-
-The whole request body is the message. No JSON or form encoding is needed.
-
-</TabItem>
-<TabItem label="HTML / Markdown">
-
-```bash
-# Sent as Markdown
-curl -X POST \
-  -H "Content-Type: text/markdown" \
-  --data-raw "**Backup** completed" \
-  http://localhost:8000/notify
-
-# Sent as HTML
-curl -X POST \
-  -H "Content-Type: text/html" \
-  --data-raw "<b>Backup</b> completed" \
-  http://localhost:8000/notify
-
-# A text/plain body read as Markdown
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "**Backup** completed" \
-  "http://localhost:8000/notify?format=markdown"
-```
-
-</TabItem>
-<TabItem label="Headers">
-
-```bash
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  -H "X-Apprise-Title: Nightly Backup" \
-  -H "X-Apprise-Type: success" \
-  --data-raw "Backup completed" \
-  http://localhost:8000/notify
-```
-
-</TabItem>
-<TabItem label="Query string">
-
-```bash
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Disk almost full" \
-  "http://localhost:8000/notify?title=Storage&type=warning"
-```
-
-</TabItem>
-<TabItem label="Mix and match">
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -H "X-Apprise-Title: Title from the header" \
-  -H "X-Apprise-Type: warning" \
-  -d '{"body": "Disk almost full", "title": "Storage"}' \
-  "http://localhost:8000/notify?type=failure"
-```
-
-The title is `Storage`, because the payload wins over the header. The type is `warning`, because the header wins over the query string.
-
-</TabItem>
-<TabItem label="Attachments">
-
-```bash
-# Upload a local file
-curl -X POST \
-  -F "body=See attached log" \
-  -F "attach=@/var/log/syslog" \
-  http://localhost:8000/notify
-
-# An attachment alone is enough; the body is optional
-curl -X POST \
-  -F "attach=@/path/to/snapshot.jpg" \
-  http://localhost:8000/notify
-
-# Have the server download a remote file
-curl -X POST \
-  -F "body=Security camera snapshot" \
-  -F "attach=http://camera.local/snapshot.jpg" \
-  http://localhost:8000/notify
-```
-
-</TabItem>
-<TabItem label="Explicit URLs">
-
-```bash
-# JSON
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{
-    "urls": ["discord://webhook_id/webhook_token", "mailto://user:pass@gmail.com"],
-    "body": "Backup completed"
-  }' \
-  http://localhost:8000/notify
-
-# Form
-curl -X POST \
-  -d "urls=mailto://user:pass@gmail.com" \
-  -d "body=Backup completed" \
-  http://localhost:8000/notify
-```
-
-`urls` replaces `APPRISE_STATELESS_URLS` for this request. Plain text requests cannot carry `urls`.
-
-</TabItem>
-</Tabs>
-
-</TabItem>
-<TabItem label="Stateful">
-
-These examples send through a configuration saved under the key `my-alerts`.
-
-<Tabs syncKey="apprise-api-notify-method">
-<TabItem label="Body only">
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"body": "Backup completed"}' \
-  http://localhost:8000/notify/my-alerts
-```
-
-Without a tag, only the URLs that have no tag are notified, just like the Apprise CLI.
-
-</TabItem>
-<TabItem label="Form">
-
-```bash
-curl -X POST \
-  -d "tag=devops" \
-  -d "body=Backup completed" \
-  http://localhost:8000/notify/my-alerts
-```
-
-</TabItem>
-<TabItem label="Plain text">
-
-```bash
-# The key in the path
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Backup completed" \
-  http://localhost:8000/notify/my-alerts
-
-# The key in a header, keeping it out of the URL
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  -H "X-Apprise-Config-ID: my-alerts" \
-  --data-raw "Backup completed" \
-  http://localhost:8000/notify
-```
-
-</TabItem>
-<TabItem label="HTML / Markdown">
-
-```bash
-# Sent as Markdown
-curl -X POST \
-  -H "Content-Type: text/markdown" \
-  --data-raw "**Backup** completed" \
-  http://localhost:8000/notify/my-alerts
-
-# Sent as HTML
-curl -X POST \
-  -H "Content-Type: text/html" \
-  --data-raw "<b>Backup</b> completed" \
-  http://localhost:8000/notify/my-alerts
-```
-
-</TabItem>
-<TabItem label="Headers">
-
-```bash
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  -H "X-Apprise-Title: Deployment Status" \
-  -H "X-Apprise-Type: success" \
-  -H "X-Apprise-Tag: devops" \
-  --data-raw "Deployment completed successfully" \
-  http://localhost:8000/notify/my-alerts
-```
-
-</TabItem>
-<TabItem label="Query string">
-
-```bash
-# Plain text
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  --data-raw "Database connection lost" \
-  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
-
-# JSON
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"body": "Database connection lost"}' \
-  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
-```
-
-This suits tools that let you set a URL but not headers or a payload layout.
-
-</TabItem>
-<TabItem label="Mix and match">
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -H "X-Apprise-Tag: operations" \
-  -H "X-Apprise-Type: warning" \
-  -d '{"body": "Database connection lost", "tag": "devops"}' \
-  "http://localhost:8000/notify/my-alerts?type=failure&title=Database"
-```
-
-The tag is `devops` (payload over header), the type is `warning` (header over query string), and the title is `Database` (only the query string sets it).
-
-</TabItem>
-<TabItem label="Attachments">
-
-```bash
-# Upload a local file
-curl -X POST \
-  -F "tag=devops" \
-  -F "body=See attached log" \
-  -F "attach=@/var/log/syslog" \
-  http://localhost:8000/notify/my-alerts
-
-# An attachment alone is enough; the body is optional
-curl -X POST \
-  -F "attach=@/path/to/snapshot.jpg" \
-  http://localhost:8000/notify/my-alerts
-```
-
-</TabItem>
-<TabItem label="Template values">
-
-```bash
-# JSON
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"tag": "alerts", "body": "Backup completed", "template": {"api_key": "your-secret-key"}}' \
-  http://localhost:8000/notify/my-alerts
-
-# Form
-curl -X POST \
-  -F "tag=alerts" \
-  -F "body=Backup completed" \
-  -F "template[api_key]=your-secret-key" \
-  http://localhost:8000/notify/my-alerts
-
-# Header, with any Content-Type
-curl -X POST \
-  -H "Content-Type: text/plain" \
-  -H "X-Apprise-Tag: alerts" \
-  -H "X-Apprise-Template: api_key=your-secret-key" \
-  --data-raw "Backup completed" \
-  http://localhost:8000/notify/my-alerts
-```
-
-See [Supplying Template Values](#supplying-template-values).
-
-</TabItem>
-</Tabs>
-
-</TabItem>
-</Tabs>
-
-## Response Formats
-
-By default, endpoints return `text/plain`. If you prefer JSON, send `Accept: application/json`.
-
-For notification endpoints (`/notify` and `/notify/{KEY}`), you can also request a simple HTML log view by sending `Accept: text/html`. This is mainly useful for human testing in a browser.
-
-These normal responses wait for notification work to finish, then send retained logs one entry at a time. This avoids rebuilding a large on-disk result in memory and does not change the response format.
-
-### Live Progress Streaming
-
-Notification endpoints can report progress as each service is notified. Use `?stream=yes` or send `Accept: text/event-stream`.
-
-Any `log` events are followed by one `result` event. An unexpected failure produces an `error` event instead.
-
-```bash
-curl -N -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"body": "Backup completed successfully.", "title": "System Status"}' \
-  "http://localhost:8000/notify?stream=yes"
-```
-
-```text
-event: log
-data: {"level": "INFO", "asctime": "2025-01-01 12:00:00,000", "message": "Sent to Telegram", "service": "Telegram"}
-
-event: result
-data: {"status": "SUCCESS"}
-```
-
-The stream starts with HTTP `200`, before delivery finishes. Check the final `result` status (`SUCCESS`, `FAILURE`, `NOMATCH`, `PARTIAL`, or `TIMEOUT`) instead of expecting HTTP `424`.
-
-Each connection keeps up to 2 MB of waiting logs in memory. If the client falls behind, up to 256 MB more can use temporary disk storage. Events stay ordered unless either limit is reached.
-
-If the storage limit is reached or temporary storage fails, notification delivery continues. The stream sends an `ERROR` log asking the caller to contact the server administrator. New entries resume after the stored backlog drains.
-
-Operators can change these limits with `APPRISE_STREAM_MEMORY_SIZE` and `APPRISE_STREAM_DISK_SIZE`. The same limits also keep the completed result's logs from growing without bound in memory. See [Environment Variables](/server/reference/environment/#storage--limits) for the zero-value modes.
-
-At most `APPRISE_STREAM_WORKER_COUNT` streamed notifications run concurrently in each Gunicorn worker process. The default is `4`, so the effective server-wide default is `APPRISE_WORKER_COUNT * 4`.
-
-`APPRISE_STREAM_QUEUE_SIZE` allows up to `8` additional streams to remain connected in each worker process while waiting for an active slot or finishing their responses. When both the active and queued slots are full, a new stream receives HTTP `503` with a `Retry-After` header. Non-streaming notifications are unaffected.
-
-Work still occupies its slot if the client disconnects during delivery. A reverse proxy may also enforce its own limits before a request reaches your server.
-
-In the packaged container, `APPRISE_CONNECTION_TIMEOUT` controls how long a proxy waits for live-stream activity and defaults to 10 minutes.
-
-:::note
-`-N` (`--no-buffer`) tells `curl` to print each event as it arrives instead of waiting for the connection to close.
-:::
-
-## Stateless Notifications
-
-<AppriseDiagram
-  name="server-stateless"
-  alt="Your app posts a message to /notify with the Telegram and email URLs in it. Apprise Server saves nothing and passes it on to the admins' Telegram chat and an email inbox."
-/>
-
-Stateless notifications are ideal for "sidecar" usage where you don't want to manage persistent configuration on the server. Provide the `urls` parameter with each request, or set `APPRISE_STATELESS_URLS` on the server to use when it is left out.
-
-With authentication enabled, use administrator credentials, or send explicit `urls` with configuration-user credentials and the matching `X-Apprise-Config-ID` header. Configuration-user access must be `user`; `locked`, `public`, and `disabled` cannot send stateless notifications. For compatibility with version 2 of the API, the header without `urls` remains a stateful send through the saved configuration.
-
-### Basic JSON Request
-
-The most common method is sending a JSON payload to `/notify`.
-
-**Endpoint:** `POST /notify`
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{
-    "urls": "mailto://user:pass@gmail.com",
-    "body": "Backup completed successfully.",
-    "title": "System Status"
-  }' \
-  http://localhost:8000/notify
-```
-
-### File Attachments
-
-To send attachments, use `multipart/form-data`. The API accepts standard file uploads or remote URLs. Use `attach` as the recommended field name. The aliases `attachment` and `attachments` are also accepted.
-
-For JSON payloads that supply remote or encoded attachment values, use the same field names.
-
-```bash
-# Upload a local file
-curl -X POST \
-    -F "urls=discord://webhook_id/token" \
-    -F "body=See attached log." \
-    -F "attach=@/var/log/syslog" \
-    http://localhost:8000/notify
-
-# Reference a remote URL (Apprise will download and forward it)
-curl -X POST \
-    -F "urls=discord://webhook_id/token" \
-    -F "body=Security Camera Snapshot" \
-    -F "attach=http://camera-ip/snapshot.jpg" \
-    http://localhost:8000/notify
-```
-
-In the web interface, the **Attachments** section of the **Notifications** tab takes uploaded files and web addresses. **Preview** downloads a web address the way a send would and shows the file, or why it could not be fetched (such as a `404`). It always offers a **Download** button.
+Both accept the same [request formats](#request-formats), with copy-and-paste examples for each.
 
 ## Stateful Notifications
 
@@ -696,6 +207,499 @@ The tab is available to the administrator and to a configuration login while its
 After a Config ID has a login, the administrator can set its reminder count and attachment allowance on the access page. These limits do not apply to the administrator, although files added by the administrator still count toward the configuration's attachment use.
 
 See [Reminders](../endpoints/#reminders) for the API.
+
+## Stateless Notifications
+
+<AppriseDiagram
+  name="server-stateless"
+  alt="Your app posts a message to /notify with the Telegram and email URLs in it. Apprise Server saves nothing and passes it on to the admins' Telegram chat and an email inbox."
+/>
+
+Stateless notifications are ideal for "sidecar" usage where you don't want to manage persistent configuration on the server. Provide the `urls` parameter with each request, or set `APPRISE_STATELESS_URLS` on the server to use when it is left out.
+
+With authentication enabled, use administrator credentials, or send explicit `urls` with configuration-user credentials and the matching `X-Apprise-Config-ID` header. Configuration-user access must be `user`; `locked`, `public`, and `disabled` cannot send stateless notifications. For compatibility with version 2 of the API, the header without `urls` remains a stateful send through the saved configuration.
+
+### Basic JSON Request
+
+The most common method is sending a JSON payload to `/notify`.
+
+**Endpoint:** `POST /notify`
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": "mailto://user:pass@gmail.com",
+    "body": "Backup completed successfully.",
+    "title": "System Status"
+  }' \
+  http://localhost:8000/notify
+```
+
+### File Attachments
+
+To send attachments, use `multipart/form-data`. The API accepts standard file uploads or remote URLs. Use `attach` as the recommended field name. The aliases `attachment` and `attachments` are also accepted.
+
+For JSON payloads that supply remote or encoded attachment values, use the same field names.
+
+```bash
+# Upload a local file
+curl -X POST \
+    -F "urls=discord://webhook_id/token" \
+    -F "body=See attached log." \
+    -F "attach=@/var/log/syslog" \
+    http://localhost:8000/notify
+
+# Reference a remote URL (Apprise will download and forward it)
+curl -X POST \
+    -F "urls=discord://webhook_id/token" \
+    -F "body=Security Camera Snapshot" \
+    -F "attach=http://camera-ip/snapshot.jpg" \
+    http://localhost:8000/notify
+```
+
+In the web interface, the **Attachments** section of the **Notifications** tab takes uploaded files and web addresses. **Preview** downloads a web address the way a send would and shows the file, or why it could not be fetched (such as a `404`). It always offers a **Download** button.
+
+## Request Formats
+
+### Quick Reference
+
+Every way of sending below works on both endpoints. Stateful requests go to `/notify/{KEY}`, or to `/notify` with an `X-Apprise-Config-ID` header; stateless requests go to `/notify`.
+
+| Method          | Stateful (`/notify/{KEY}`)                              | Stateless (`/notify`)                                       |
+| --------------- | ------------------------------------------------------- | ----------------------------------------------------------- |
+| Body only       | `{"body": "..."}` sends to the URLs with no tag         | `{"body": "..."}` sends to `APPRISE_STATELESS_URLS`         |
+| Form            | `body=...&tag=devops`                                   | `body=...&title=...`                                        |
+| Plain text      | Same, by path or with `X-Apprise-Config-ID`             | `Content-Type: text/plain`, the request body is the message |
+| HTML / Markdown | Same                                                    | `Content-Type: text/html` or `text/markdown`                |
+| Headers         | Also `X-Apprise-Tag` and `X-Apprise-Template`           | `X-Apprise-Title`, `X-Apprise-Type`                         |
+| Query string    | Also `?tag=...`                                         | `?title=...&type=...&format=...`                            |
+| Attachments     | Same                                                    | `-F attach=@file`, with or without a body                   |
+| Template values | `template` object, `template[name]` fields, or a header | Not used                                                    |
+| Explicit URLs   | Not used                                                | `urls` in a JSON or form payload                            |
+
+### Field Priority
+
+A field can be sent in the payload, in an `X-Apprise-*` header, or in the query string. When it is sent in more than one place, the first source in this table wins, reading left to right:
+
+| Field      | Payload                                                                          | Header                                                     | Query string           | When none is sent                                                                          |
+| ---------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------ |
+| `body`     | `body`, or the whole request body for `text/plain`, `text/html`, `text/markdown` | -                                                          | -                      | Required, unless an attachment is sent                                                     |
+| `title`    | `title`                                                                          | `X-Apprise-Title`                                          | `?title=`              | No title                                                                                   |
+| `type`     | `type`                                                                           | `X-Apprise-Type`                                           | `?type=`               | `info`                                                                                     |
+| `tag`      | `tag`, then `tags`                                                               | `X-Apprise-Tag`                                            | `?tag=`, then `?tags=` | Stateful: only the URLs with no tag. Stateless: every URL                                  |
+| `format`   | `format`                                                                         | -                                                          | `?format=`             | Plain text: set by its `Content-Type`. JSON: `APPRISE_DEFAULT_FORMAT`. Form: no conversion |
+| `template` | `template` object, or `template[name]` form fields                               | `X-Apprise-Template`                                       | -                      | Each name falls back to its configuration default, then `APPRISE_TEMPLATE_<NAME>`          |
+| `urls`     | `urls` (stateless only)                                                          | `X-Apprise-Config-ID` uses the saved configuration instead | -                      | `APPRISE_STATELESS_URLS`, for an administrator only when authentication is on              |
+
+- An empty `title`, `type`, or `tag` counts as not sent, so the next source is used.
+- Values set by [payload mapping](#payload-mapping-hooks) (`?:field=`) count as payload values.
+- The `template` sources do not mix: non-empty payload values replace the header completely. If the payload has no usable values, the header may fill them in.
+- These values never change who may send. Authentication, and the tag rules for `locked` and `public` configurations, apply wherever a value comes from.
+
+### Plain Text Messages and Headers
+
+Clients that cannot build JSON can send the message as the whole request body. The `Content-Type` sets its format:
+
+| Content-Type    | The body is sent as |
+| --------------- | ------------------- |
+| `text/plain`    | Text                |
+| `text/html`     | HTML                |
+| `text/markdown` | Markdown            |
+
+Add `?format=` to use a different format. Requests with any other `Content-Type`, or none at all, work as they always have.
+
+```bash
+# Notify the untagged URLs saved under 'my-alerts'
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Deployment completed" \
+  http://localhost:8000/notify/my-alerts
+
+# Stateless: sends to the server's APPRISE_STATELESS_URLS
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Deployment completed" \
+  http://localhost:8000/notify
+```
+
+The rest of the message can travel in headers. These headers work with every supported request format, including JSON and forms:
+
+| Header               | Sets                                                               |
+| -------------------- | ------------------------------------------------------------------ |
+| `X-Apprise-Title`    | The title                                                          |
+| `X-Apprise-Type`     | The type: `info`, `success`, `warning`, or `failure`               |
+| `X-Apprise-Tag`      | The [tag expression](#tagging)                                     |
+| `X-Apprise-Template` | [Template values](#supplying-template-values) as URL-encoded pairs |
+
+```http
+POST /notify/my-alerts HTTP/1.1
+Content-Type: text/plain
+X-Apprise-Title: Deployment Status
+X-Apprise-Type: success
+X-Apprise-Tag: devops
+
+Deployment completed successfully
+```
+
+When a field is sent in more than one place, see [Field Priority](#field-priority) for which one wins. The tabs below provide copy-and-paste examples for body-only, form, JSON, query-string, header, attachment, and template requests in both stateful and stateless modes.
+
+### Examples
+
+Each tab shows one way of sending. For the same requests in Python, Go, Java, and other languages, see [Integrations](../integrations/#examples).
+
+<Tabs syncKey="apprise-api-notify-mode">
+<TabItem label="Stateful">
+
+These examples send through a configuration saved under the key `my-alerts`.
+
+<Tabs syncKey="apprise-api-notify-method">
+<TabItem label="Body only">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Backup completed"}' \
+  http://localhost:8000/notify/my-alerts
+```
+
+Without a tag, only the URLs that have no tag are notified, just like the Apprise CLI.
+
+</TabItem>
+<TabItem label="Form">
+
+```bash
+curl -X POST \
+  -d "tag=devops" \
+  -d "body=Backup completed" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Plain text">
+
+```bash
+# The key in the path
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Backup completed" \
+  http://localhost:8000/notify/my-alerts
+
+# The key in a header, keeping it out of the URL
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Config-ID: my-alerts" \
+  --data-raw "Backup completed" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="HTML / Markdown">
+
+```bash
+# Sent as Markdown
+curl -X POST \
+  -H "Content-Type: text/markdown" \
+  --data-raw "**Backup** completed" \
+  http://localhost:8000/notify/my-alerts
+
+# Sent as HTML
+curl -X POST \
+  -H "Content-Type: text/html" \
+  --data-raw "<b>Backup</b> completed" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Headers">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Title: Deployment Status" \
+  -H "X-Apprise-Type: success" \
+  -H "X-Apprise-Tag: devops" \
+  --data-raw "Deployment completed successfully" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Query string">
+
+```bash
+# Plain text
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Database connection lost" \
+  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
+
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Database connection lost"}' \
+  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
+```
+
+This suits tools that let you set a URL but not headers or a payload layout.
+
+</TabItem>
+<TabItem label="Mix and match">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "X-Apprise-Tag: operations" \
+  -H "X-Apprise-Type: warning" \
+  -d '{"body": "Database connection lost", "tag": "devops"}' \
+  "http://localhost:8000/notify/my-alerts?type=failure&title=Database"
+```
+
+The tag is `devops` (payload over header), the type is `warning` (header over query string), and the title is `Database` (only the query string sets it).
+
+</TabItem>
+<TabItem label="Attachments">
+
+```bash
+# Upload a local file
+curl -X POST \
+  -F "tag=devops" \
+  -F "body=See attached log" \
+  -F "attach=@/var/log/syslog" \
+  http://localhost:8000/notify/my-alerts
+
+# An attachment alone is enough; the body is optional
+curl -X POST \
+  -F "attach=@/path/to/snapshot.jpg" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Template values">
+
+```bash
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"tag": "alerts", "body": "Backup completed", "template": {"api_key": "your-secret-key"}}' \
+  http://localhost:8000/notify/my-alerts
+
+# Form
+curl -X POST \
+  -F "tag=alerts" \
+  -F "body=Backup completed" \
+  -F "template[api_key]=your-secret-key" \
+  http://localhost:8000/notify/my-alerts
+
+# Header, with any Content-Type
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Tag: alerts" \
+  -H "X-Apprise-Template: api_key=your-secret-key" \
+  --data-raw "Backup completed" \
+  http://localhost:8000/notify/my-alerts
+```
+
+See [Supplying Template Values](#supplying-template-values).
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem label="Stateless">
+
+The examples without `urls` send to the server's `APPRISE_STATELESS_URLS`.
+
+<Tabs syncKey="apprise-api-notify-method">
+<TabItem label="Body only">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Backup completed"}' \
+  http://localhost:8000/notify
+```
+
+The title is empty and the type is `info`.
+
+</TabItem>
+<TabItem label="Form">
+
+```bash
+curl -X POST \
+  -d "title=Nightly Backup" \
+  -d "body=Backup completed" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="Plain text">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Backup completed" \
+  http://localhost:8000/notify
+```
+
+The whole request body is the message. No JSON or form encoding is needed.
+
+</TabItem>
+<TabItem label="HTML / Markdown">
+
+```bash
+# Sent as Markdown
+curl -X POST \
+  -H "Content-Type: text/markdown" \
+  --data-raw "**Backup** completed" \
+  http://localhost:8000/notify
+
+# Sent as HTML
+curl -X POST \
+  -H "Content-Type: text/html" \
+  --data-raw "<b>Backup</b> completed" \
+  http://localhost:8000/notify
+
+# A text/plain body read as Markdown
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "**Backup** completed" \
+  "http://localhost:8000/notify?format=markdown"
+```
+
+</TabItem>
+<TabItem label="Headers">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Title: Nightly Backup" \
+  -H "X-Apprise-Type: success" \
+  --data-raw "Backup completed" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="Query string">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Disk almost full" \
+  "http://localhost:8000/notify?title=Storage&type=warning"
+```
+
+</TabItem>
+<TabItem label="Mix and match">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "X-Apprise-Title: Title from the header" \
+  -H "X-Apprise-Type: warning" \
+  -d '{"body": "Disk almost full", "title": "Storage"}' \
+  "http://localhost:8000/notify?type=failure"
+```
+
+The title is `Storage`, because the payload wins over the header. The type is `warning`, because the header wins over the query string.
+
+</TabItem>
+<TabItem label="Attachments">
+
+```bash
+# Upload a local file
+curl -X POST \
+  -F "body=See attached log" \
+  -F "attach=@/var/log/syslog" \
+  http://localhost:8000/notify
+
+# An attachment alone is enough; the body is optional
+curl -X POST \
+  -F "attach=@/path/to/snapshot.jpg" \
+  http://localhost:8000/notify
+
+# Have the server download a remote file
+curl -X POST \
+  -F "body=Security camera snapshot" \
+  -F "attach=http://camera.local/snapshot.jpg" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="Explicit URLs">
+
+```bash
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["discord://webhook_id/webhook_token", "mailto://user:pass@gmail.com"],
+    "body": "Backup completed"
+  }' \
+  http://localhost:8000/notify
+
+# Form
+curl -X POST \
+  -d "urls=mailto://user:pass@gmail.com" \
+  -d "body=Backup completed" \
+  http://localhost:8000/notify
+```
+
+`urls` replaces `APPRISE_STATELESS_URLS` for this request. Plain text requests cannot carry `urls`.
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+</Tabs>
+
+## Response Formats
+
+By default, endpoints return `text/plain`. If you prefer JSON, send `Accept: application/json`.
+
+For notification endpoints (`/notify` and `/notify/{KEY}`), you can also request a simple HTML log view by sending `Accept: text/html`. This is mainly useful for human testing in a browser.
+
+These normal responses wait for notification work to finish, then send retained logs one entry at a time. This avoids rebuilding a large on-disk result in memory and does not change the response format.
+
+### Live Progress Streaming
+
+Notification endpoints can report progress as each service is notified. Use `?stream=yes` or send `Accept: text/event-stream`.
+
+Any `log` events are followed by one `result` event. An unexpected failure produces an `error` event instead.
+
+```bash
+curl -N -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Backup completed successfully.", "title": "System Status"}' \
+  "http://localhost:8000/notify?stream=yes"
+```
+
+```text
+event: log
+data: {"level": "INFO", "asctime": "2025-01-01 12:00:00,000", "message": "Sent to Telegram", "service": "Telegram"}
+
+event: result
+data: {"status": "SUCCESS"}
+```
+
+The stream starts with HTTP `200`, before delivery finishes. Check the final `result` status (`SUCCESS`, `FAILURE`, `NOMATCH`, `PARTIAL`, or `TIMEOUT`) instead of expecting HTTP `424`.
+
+Each connection keeps up to 2 MB of waiting logs in memory. If the client falls behind, up to 256 MB more can use temporary disk storage. Events stay ordered unless either limit is reached.
+
+If the storage limit is reached or temporary storage fails, notification delivery continues. The stream sends an `ERROR` log asking the caller to contact the server administrator. New entries resume after the stored backlog drains.
+
+Operators can change these limits with `APPRISE_STREAM_MEMORY_SIZE` and `APPRISE_STREAM_DISK_SIZE`. The same limits also keep the completed result's logs from growing without bound in memory. See [Environment Variables](/server/reference/environment/#storage--limits) for the zero-value modes.
+
+At most `APPRISE_STREAM_WORKER_COUNT` streamed notifications run concurrently in each Gunicorn worker process. The default is `4`, so the effective server-wide default is `APPRISE_WORKER_COUNT * 4`.
+
+`APPRISE_STREAM_QUEUE_SIZE` allows up to `8` additional streams to remain connected in each worker process while waiting for an active slot or finishing their responses. When both the active and queued slots are full, a new stream receives HTTP `503` with a `Retry-After` header. Non-streaming notifications are unaffected.
+
+Work still occupies its slot if the client disconnects during delivery. A reverse proxy may also enforce its own limits before a request reaches your server.
+
+In the packaged container, `APPRISE_CONNECTION_TIMEOUT` controls how long a proxy waits for live-stream activity and defaults to 10 minutes.
+
+:::note
+`-N` (`--no-buffer`) tells `curl` to print each event as it arrives instead of waiting for the connection to close.
+:::
 
 ## Payload Mapping (Hooks)
 
