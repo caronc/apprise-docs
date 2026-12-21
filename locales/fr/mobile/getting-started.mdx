@@ -1,6 +1,6 @@
 ---
 title: Configurer Apprise Mobile
-description: Connectez Apprise Mobile sur Android, iPhone ou iPad à votre serveur API Apprise auto-hébergé.
+description: Connectez Apprise Mobile sur Android, iPhone ou iPad à votre Apprise Server auto-hébergé.
 sidebar:
   label: Premiers Pas
   order: 2
@@ -17,8 +17,8 @@ import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
     <h2>De l'Installation au Premier Message</h2>
     <p>
       Apprise Mobile fonctionne de la même façon sur Android, iPhone et iPad.
-      L'application se connecte à votre propre serveur Apprise API, qui transmet
-      vos notifications aux services que vous y avez configurés.
+      L'application se connecte à votre propre Apprise Server, qui transmet vos
+      notifications aux services que vous y avez configurés.
     </p>
     <nav class="mobile-setup-path" aria-label="Étapes de configuration">
       <a href="#installer-lapplication">
@@ -58,7 +58,7 @@ Téléchargez Apprise Mobile depuis la boutique de votre appareil. Les mises à 
 
 Apprise Mobile est un client pour un serveur que vous gérez. L'application ne livre rien par elle-même.
 
-- [Déployez Apprise API](/fr/api/deployment/) si vous ne l'utilisez pas encore.
+- [Déployez Apprise Server](/fr/server/deployment/) si vous ne l'utilisez pas encore.
 - Ouvrez sa page web et ajoutez une configuration avec au moins un service de notification.
 - Vérifiez que votre téléphone peut joindre le serveur. Un serveur sur votre réseau domestique peut demander le Wi-Fi ou un VPN lorsque vous êtes ailleurs.
 - Utilisez HTTPS sur un réseau auquel vous ne faites pas confiance.
@@ -88,11 +88,11 @@ Apprise Mobile est un client pour un serveur que vous gérez. L'application ne l
 
 ## Connecter Apprise Mobile
 
-Ajoutez un serveur dans l'application. Scannez le code QR de la page web d'Apprise API, ou saisissez vous-même l'adresse du serveur et l'identifiant de configuration.
+Ajoutez un serveur dans l'application. Scannez le code QR de la page web de votre Apprise Server, ou saisissez vous-même l'adresse du serveur et l'identifiant de configuration.
 
 - Autorisez l'accès à la caméra pour scanner.
 - Si votre serveur a un mot de passe, vous devrez peut-être le saisir après le scan. Consultez [pourquoi un code QR peut omettre le mot de passe](/fr/qa/mobile-qr-password/).
-- Utilisez une adresse que votre téléphone peut joindre. `localhost` sur votre téléphone désigne le téléphone lui-même, pas l'ordinateur qui exécute Apprise API.
+- Utilisez une adresse que votre téléphone peut joindre. `localhost` sur votre téléphone désigne le téléphone lui-même, pas l'ordinateur qui exécute Apprise Server.
 - Gardez vos identifiants et vos codes QR privés.
 
 Une fois connecté, vos services remplissent le [tableau de bord](../usage/dashboard/).
@@ -138,7 +138,7 @@ Touchez une étiquette dans la [barre des étiquettes](../usage/dashboard/#la-ba
 
 <div class="mobile-tip" data-icon="share">
 
-### Partager depuis une Autre Application
+### Partager Depuis une Autre Application
 
 Choisissez Apprise dans la feuille de partage de votre téléphone pour envoyer du texte, des photos ou des fichiers.
 
@@ -164,7 +164,7 @@ Android et iOS gèrent les tâches en arrière-plan différemment.
 
 ### Gérez Plusieurs Configurations
 
-Regroupez tous vos serveurs Apprise API et leurs identifiants de configuration dans une seule application.
+Regroupez tous vos Apprise Server et leurs identifiants de configuration dans une seule application.
 
 - Ajoutez plusieurs serveurs, chacun avec un ou plusieurs identifiants de configuration.
 - Retrouvez les services et les tags de toutes vos configurations sur un même tableau de bord.

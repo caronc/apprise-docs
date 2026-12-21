@@ -1,0 +1,210 @@
+---
+title: Mesures de Performance
+description: "Combien de rappels et de requêtes Apprise Server traite chaque seconde, mesuré sur un portable, et les réglages qui changent ces chiffres."
+sidebar:
+  order: 6.8
+---
+
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+Ces chiffres viennent d'Apprise Server sur un portable de 2019 : un Intel Core i7-9750H (6 cœurs, 12 threads), 32 Go de mémoire et un SSD NVMe. Les notifications allaient à un serveur web sur la même machine, donc les chiffres montrent ce qu'Apprise Server peut faire lui-même. Un vrai service ajoute sa propre attente à chaque envoi.
+
+Pour la mémoire utilisée, voir [Utilisation des Ressources](/qa/resource-usage/).
+
+## En Bref
+
+- Tout cela a tourné sur un portable ordinaire de 2019, avec d'autres programmes ouverts. Un serveur dédié devrait faire aussi bien ou mieux.
+- Apprise Server a envoyé environ 1 000 notifications par seconde, et environ 750 par seconde par une configuration enregistrée.
+- Il a répondu à plus de 4 000 vérifications de santé par seconde.
+- 1 000 rappels prévus à la même seconde sont tous partis en environ 15 secondes. Des services lents imposent un rythme plus lent, et plus de fils d'envoi le compensent.
+- Avec 100 000 rappels enregistrés, le planificateur les parcourt encore tous en moins d'une seconde.
+- Un serveur à la maison ou dans un petit bureau avec quelques centaines de rappels n'approche jamais ces limites.
+
+:::note
+L'essentiel du temps d'une notification se passe à attendre la réponse du service, et la plupart des services n'acceptent que quelques messages par seconde par canal. Un serveur ou un langage de programmation plus rapide n'y change rien.
+:::
+
+## Envoi des Rappels
+
+**Ce qui est mesuré :** 1 000 rappels ont été enregistrés pour partir à la même seconde. On compte combien Apprise Server en envoie chaque seconde, et combien un service lent le ralentit. Les fils d'envoi sont le nombre de rappels envoyés en même temps (`APPRISE_REMINDER_WORKERS`).
+
+<AppriseDiagram
+  name="benchmark-sends"
+  alt="Graphique en barres des rappels envoyés par seconde avec 8, 16 et 64 fils d'envoi, pour des services qui répondent aussitôt, en 0,2 seconde et en 1 seconde."
+/>
+
+Rappels envoyés par seconde, avec 1 000 rappels prévus à la même seconde :
+
+| Le Service Répond | 4 Fils d'Envoi | 8 Fils d'Envoi (par Défaut) | 16 Fils d'Envoi | 64 Fils d'Envoi |
+| ----------------- | -------------- | --------------------------- | --------------- | --------------- |
+| Aussitôt          | 61,5           | 69,0                        | 67,8            | 62,0            |
+| En 0,2 seconde    | 14,4           | 35,8                        | 56,9            | 55,7            |
+| En 1 seconde      | 3,7            | 7,4                         | 14,7            | 55,0            |
+
+- Chaque fil d'envoi envoie un rappel à la fois, donc un service lent donne le rythme. Avec 8 fils et un service qui met 1 seconde, les 1 000 rappels ont mis environ 2 minutes à partir. Avec 64 fils, ils ont mis 18 secondes.
+- Quand les services répondent aussitôt, c'est le processeur qui limite : environ 60 à 70 par seconde, quel que soit le nombre de fils.
+- Augmentez `APPRISE_REMINDER_WORKERS` quand beaucoup de rappels tombent en même temps et que vos services tardent à répondre.
+- Un rappel qui attend un fil libre est encore envoyé jusqu'à `APPRISE_REMINDER_GRACE` secondes en retard (1 heure par défaut).
+
+:::note
+Un fil d'envoi passe presque tout son temps à attendre la réponse du service, et attendre n'utilise pas le processeur. C'est pourquoi 64 fils d'envoi fonctionnent bien sur un portable à 12 threads. Plus de fils d'envoi aident quand les services sont lents. Plus de cœurs n'aident pas, car le planificateur utilise environ un cœur.
+:::
+
+**En clair :** quelques rappels prévus à la même minute partent tous en moins d'une seconde. 1 000 rappels à la fois partent en environ 15 secondes quand les services répondent vite. Des services lents prennent plus de temps, sauf si vous ajoutez des fils d'envoi.
+
+## Analyse des Rappels
+
+**Ce qui est mesuré :** avant de s'endormir, le planificateur analyse tous les rappels enregistrés pour trouver le prochain à envoyer, et sait ainsi quand se réveiller. Il le fait au démarrage, quand un rappel est enregistré, modifié ou supprimé, et quand un rappel arrive à échéance. Plus il y a de rappels enregistrés, plus une analyse prend de temps.
+
+<AppriseDiagram
+  name="benchmark-scan"
+  alt="Graphique en barres des secondes qu'il faut au planificateur pour lire tous les fichiers de rappels, pour 100, 1 000 et 10 000 Config ID de 1, 10 ou 100 rappels chacun."
+/>
+
+| Config ID | 1 Rappel Chacun | 10 Rappels Chacun | 100 Rappels Chacun |
+| --------- | --------------- | ----------------- | ------------------ |
+| 100       | 0,007 s         | 0,010 s           | 0,050 s            |
+| 1 000     | 0,045 s         | 0,091 s           | 0,51 s             |
+| 10 000    | 0,44 s          | 0,87 s            | 5,4 s              |
+
+- Jusqu'à environ 100 000 rappels en tout, une analyse prend une seconde ou moins.
+- Quand plus de rappels sont dus que les fils d'envoi ne peuvent en prendre, chaque fil qui se libère fait relire au planificateur seulement les fichiers encore en attente. Une fois tous les fils occupés, il cesse de lire jusqu'à ce qu'un fil se libère. Avec 100 000 autres rappels enregistrés, 1 000 rappels dus sont partis presque aussi vite que sans eux, qu'ils soient dans 100 Config ID ou dans 1 000 : 30 à 35 par seconde avec 8 fils et des services qui répondent en 0,2 seconde.
+
+**En clair :** un serveur qui garde des dizaines de milliers de rappels les vérifie tous en bien moins d'une seconde. Ce n'est qu'au-delà d'environ 100 000 rappels qu'une vérification dure assez longtemps pour retarder les rappels de quelques secondes.
+
+## Requêtes Web
+
+**Ce qui est mesuré :** combien de requêtes Apprise Server traite chaque seconde quand des scripts, Home Assistant et d'autres outils l'appellent. Les workers Gunicorn sont les processus qui répondent aux requêtes (`APPRISE_WORKER_COUNT`).
+
+<AppriseDiagram
+  name="benchmark-http"
+  alt="Graphique en barres des requêtes traitées par seconde avec 4 et 12 workers Gunicorn, pour chaque requête du tableau ci-dessous sauf la vérification de santé."
+/>
+
+Gunicorn tournait avec des workers gevent, comme dans le conteneur, et traitait 64 requêtes à la fois sans nginx devant. Requêtes traitées par seconde :
+
+| Requête                                                          | 4 Workers | 12 Workers |
+| ---------------------------------------------------------------- | --------- | ---------- |
+| Vérification de santé (`GET /status`)                            | 2 640     | 4 055      |
+| Envoyer aux URL de la requête (`POST /notify/`)                  | 560       | 1 004      |
+| Envoyer par une configuration enregistrée (`POST /notify/{key}`) | 517       | 757        |
+| Enregistrer une configuration (`POST /add/{key}`)                | 205       | 200        |
+| Supprimer une configuration (`POST /del/{key}`)                  | 313       | 337        |
+| Ajouter un rappel (`POST /reminder/{key}`)                       | 164       | 167        |
+| Modifier un rappel (`PATCH /reminder/{key}/{id}`)                | 137       | 155        |
+| Supprimer un rappel (`DELETE /reminder/{key}/{id}`)              | 187       | 199        |
+
+- Le graphique laisse de côté la vérification de santé, bien plus rapide que toutes les autres requêtes.
+- `APPRISE_WORKER_COUNT` fixe le nombre de workers. La valeur par défaut est `CPUs + 1`, au maximum 12, soit 12 sur ce portable.
+- Un worker par thread du processeur est le maximum utile, car chaque worker en utilise un à la fois. Ce portable a 12 threads, donc les tests s'arrêtent à 12 workers. Une machine avec plus de processeurs peut en utiliser davantage.
+- Enregistrer, modifier et supprimer des configurations et des rappels partagent un même verrou, donc plus de workers ne les accélèrent pas.
+- Aucune requête n'a échoué, et chaque notification est arrivée au serveur web.
+
+**En clair :** 12 workers, la valeur par défaut sur ce portable, ont envoyé les notifications jusqu'à presque deux fois plus vite que 4. Enregistrer et supprimer se fait à 130 à 340 par seconde quel que soit le nombre de workers, bien plus que ce qu'on fait à la main.
+
+Voir [Variables d'Environnement](/server/reference/environment/) pour chaque réglage nommé sur cette page.
+
+## Méthode de Mesure
+
+- **Logiciels** : Apprise 2.5.0 avec l'Apprise Server correspondant, sur Python 3.14 avec Gunicorn 27 et gevent.
+- **Rappels** : les fichiers de rappels ont été écrits d'abord, puis le code du planificateur a tourné comme dans le conteneur jusqu'à l'envoi de chaque rappel. Pour le tableau des envois, les 1 000 rappels dus étaient dans 100 Config ID, 10 chacun.
+- **Requêtes web** : `ab` (ApacheBench) envoyait les vérifications de santé et les notifications, 64 à la fois. Pour les enregistrements, 64 Config ID ont chacun enregistré leur configuration 100 fois et ajouté 100 rappels, tous en même temps. `curl` a ensuite modifié et supprimé ces 6 400 rappels, puis enregistré et supprimé 1 000 autres Config ID, 64 à la fois.
+- Tous les tableaux de cette page ont été mesurés d'une traite. Les résultats ont varié d'environ 10 % d'une mesure à l'autre, et jusqu'à la moitié un autre jour, car le portable servait au quotidien avec d'autres programmes ouverts. Un serveur qui ne fait rien d'autre devrait faire aussi bien ou mieux.
+
+## Faire ces Mesures Vous-Même
+
+Vous pouvez mesurer votre propre serveur avec `curl`, `jq` et `ab` (ApacheBench, dans le paquet `httpd-tools` ou `apache2-utils`). Utilisez un serveur de test : ces mesures enregistrent et suppriment un Config ID et envoient des milliers de notifications. Elles couvrent les requêtes web et le délai d'envoi des rappels dus. Le tableau d'analyse demande d'écrire les fichiers de rappels directement sur le disque, il n'est donc pas couvert ici.
+
+**1. Lancez un récepteur de test.** Il accepte chaque notification sans rien en faire, donc seul Apprise Server est mesuré. Enregistrez-le sous `receiver.py` et lancez `python3 receiver.py` :
+
+```python
+import http.server
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+class Server(http.server.ThreadingHTTPServer):
+    # De la place pour beaucoup de connexions à la fois
+    request_queue_size = 1024
+
+
+Server(("0.0.0.0", 8999), Handler).serve_forever()
+```
+
+**2. Lancez les mesures.** Mettez dans `RECEIVER` l'adresse de la machine qui fait tourner `receiver.py`, telle qu'Apprise Server la voit. Dans un conteneur, `localhost` est le conteneur lui-même.
+
+```bash
+SERVER=http://localhost:8000
+RECEIVER=json://192.168.1.10:8999
+
+# Un Config ID de test qui envoie au récepteur
+curl -d "urls=$RECEIVER" $SERVER/add/bench
+
+# Envoyer une notification par le Config ID, 64 à la fois
+echo '{"body": "Benchmark"}' > notify.json
+ab -n 5000 -c 64 -p notify.json -T application/json $SERVER/notify/bench
+
+# Envoyer une notification à l'URL de la requête, 64 à la fois
+echo "{\"urls\": \"$RECEIVER\", \"body\": \"Benchmark\"}" > stateless.json
+ab -n 5000 -c 64 -p stateless.json -T application/json $SERVER/notify/
+```
+
+Lisez `Requests per second` dans ce qu'affiche `ab`. `Failed requests` et `Non-2xx responses` doivent valoir 0 tous les deux.
+
+**3. Enregistrez, modifiez et supprimez.** `ab` ne sait pas envoyer `PATCH` ni `DELETE`, donc `curl` les envoie, 64 à la fois. Chaque commande affiche combien de réponses de chaque code elle a reçues (toutes doivent être `200` ou `204`) et combien de temps elle a pris. Divisez le nombre de requêtes par le temps `real` pour obtenir les requêtes par seconde.
+
+```bash
+# Enregistrer à nouveau la configuration, 64 à la fois
+echo "urls=$RECEIVER" > config.txt
+ab -n 1000 -c 64 -p config.txt -T application/x-www-form-urlencoded $SERVER/add/bench
+
+# Ajouter 100 rappels, 64 à la fois (100 est le maximum d'un Config ID)
+echo '{"body": "Benchmark"}' > later.json
+ab -n 100 -c 64 -p later.json -T application/json $SERVER/reminder/bench/
+
+# Leurs ID, un par ligne
+curl -s -H "Accept: application/json" $SERVER/reminder/bench/ | jq -r '.reminders[].id' > ids.txt
+
+# Modifier chaque rappel 10 fois
+time (for i in $(seq 10); do cat ids.txt; done \
+  | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X PATCH \
+      -H "Content-Type: application/json" -d '{"body": "Changed"}' $SERVER/reminder/bench/{} \
+  | sort | uniq -c)
+
+# Supprimer tous les rappels
+time (xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X DELETE \
+  $SERVER/reminder/bench/{} < ids.txt | sort | uniq -c)
+
+# Enregistrer 1 000 autres Config ID, puis les supprimer
+time (seq 1000 | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+  -d "urls=$RECEIVER" $SERVER/add/bench{} | sort | uniq -c)
+time (seq 1000 | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+  -X POST $SERVER/del/bench{} | sort | uniq -c)
+```
+
+**4. Chronométrez l'envoi des rappels.** Enregistrez 100 rappels prévus dans 3 minutes, attendez leur envoi, puis voyez combien de temps le dernier a pris :
+
+```bash
+AT=$(date -u -d "+3 min" +%Y-%m-%dT%H:%M:00)
+echo "{\"body\": \"Benchmark\", \"when\": {\"tz\": \"UTC\", \"at\": \"$AT\"}}" > reminder.json
+ab -n 100 -c 1 -p reminder.json -T application/json $SERVER/reminder/bench/
+
+# Après l'échéance : secondes entre l'échéance et le dernier envoi
+curl -s -H "Accept: application/json" $SERVER/reminder/bench/ \
+  | jq '.reminders | (map(.last.at) | max) - (map(.last.due) | min)'
+
+# Supprimer le Config ID de test et ses rappels
+curl -X POST $SERVER/del/bench
+```
+
+- Le nginx du conteneur répond à `/status` au plus 5 fois par seconde pour chaque adresse, donc mesurer `/status` ainsi ne mesure que cette limite.
+- `nginx-strict.conf` limite aussi les requêtes qui nomment un Config ID.
+- Un Config ID contient 100 rappels au plus, sauf si `APPRISE_REMINDER_MAX` est augmenté.

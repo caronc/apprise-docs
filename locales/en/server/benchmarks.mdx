@@ -1,0 +1,210 @@
+---
+title: Benchmarks
+description: "How many reminders and requests Apprise Server handles each second, measured on a laptop, and the settings that change it."
+sidebar:
+  order: 6.8
+---
+
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+These numbers come from Apprise Server on a 2019 laptop: an Intel Core i7-9750H (6 cores, 12 threads), 32 GB of memory and an NVMe SSD. Notifications went to a web server on the same machine, so the numbers show what Apprise Server itself can do. A real service adds its own wait to every send.
+
+For memory use, see [Resource Usage](/qa/resource-usage/).
+
+## At a Glance
+
+- All of this ran on an ordinary 2019 laptop with other programs open. A dedicated server should do as well or better.
+- Apprise Server sent about 1,000 notifications a second, and about 750 a second through a saved configuration.
+- It answered more than 4,000 health checks a second.
+- 1,000 reminders due at the same second all went out in about 15 seconds. Slow services set a slower pace, and more send threads make up for it.
+- With 100,000 reminders saved, the scheduler still looks through all of them in under a second.
+- A home or small office server with a few hundred reminders never comes near these limits.
+
+:::note
+Most of the time a notification takes is spent waiting for the service to answer, and most services allow only a few messages a second per channel. A faster server or programming language does not change that.
+:::
+
+## Sending Reminders
+
+**What this tests:** 1,000 reminders were saved to go out at the same second. This counts how many Apprise Server sends each second, and how much a slow service holds it up. Send threads are how many reminders go out at the same time (`APPRISE_REMINDER_WORKERS`).
+
+<AppriseDiagram
+  name="benchmark-sends"
+  alt="Bar chart of reminders sent per second with 8, 16 and 64 send threads, for services that answer at once, in 0.2 seconds and in 1 second."
+/>
+
+Reminders sent per second, with 1,000 due at the same second:
+
+| Service Answers | 4 Send Threads | 8 Send Threads (Default) | 16 Send Threads | 64 Send Threads |
+| --------------- | -------------- | ------------------------ | --------------- | --------------- |
+| At once         | 61.5           | 69.0                     | 67.8            | 62.0            |
+| In 0.2 seconds  | 14.4           | 35.8                     | 56.9            | 55.7            |
+| In 1 second     | 3.7            | 7.4                      | 14.7            | 55.0            |
+
+- Each send thread sends one reminder at a time, so a slow service sets the pace. With 8 threads and a service that takes 1 second, the 1,000 reminders took about 2 minutes to go out. With 64 threads they took 18 seconds.
+- When services answer at once, the processor is the limit: about 60 to 70 a second, however many threads there are.
+- Raise `APPRISE_REMINDER_WORKERS` when many reminders fall due together and your services are slow to answer.
+- A reminder waiting for a free thread is still sent up to `APPRISE_REMINDER_GRACE` seconds late (1 hour by default).
+
+:::note
+A send thread spends nearly all its time waiting for the service to answer, and waiting uses no processor time. That is why 64 send threads work well on a laptop with 12 threads. More send threads help when services are slow. More processor cores do not, as the scheduler uses about one core.
+:::
+
+**In plain words:** a handful of reminders set for the same minute all go out within a second. 1,000 reminders at once go out in about 15 seconds when the services answer quickly. Slow services take longer, unless you add send threads.
+
+## Scanning Reminders
+
+**What this tests:** before it sleeps, the scheduler scans every saved reminder to find the one due next, so it knows when to wake up. It scans when it starts, when a reminder is saved, changed or removed, and when one falls due. The more reminders are stored, the longer a scan takes.
+
+<AppriseDiagram
+  name="benchmark-scan"
+  alt="Bar chart of the seconds the scheduler takes to read every reminder file, for 100, 1,000 and 10,000 Config IDs holding 1, 10 or 100 reminders each."
+/>
+
+| Config IDs | 1 Reminder Each | 10 Reminders Each | 100 Reminders Each |
+| ---------- | --------------- | ----------------- | ------------------ |
+| 100        | 0.007 s         | 0.010 s           | 0.050 s            |
+| 1,000      | 0.045 s         | 0.091 s           | 0.51 s             |
+| 10,000     | 0.44 s          | 0.87 s            | 5.4 s              |
+
+- Up to about 100,000 reminders in all, one scan takes a second or less.
+- When more reminders are due than the send threads can take, each thread that frees up makes the scheduler read again only the files still waiting. Once every thread is busy, it stops reading until one frees up. With 100,000 other reminders stored, 1,000 due reminders went out nearly as fast as with none, whether they were in 100 Config IDs or 1,000: 30 to 35 a second with 8 threads and services answering in 0.2 seconds.
+
+**In plain words:** a server holding tens of thousands of reminders still checks them all in well under a second. Only past about 100,000 reminders does each check take long enough to make reminders a few seconds late.
+
+## Web Requests
+
+**What this tests:** how many requests Apprise Server answers each second when scripts, Home Assistant and other tools call it. Gunicorn workers are the processes that answer requests (`APPRISE_WORKER_COUNT`).
+
+<AppriseDiagram
+  name="benchmark-http"
+  alt="Bar chart of requests answered per second with 4 and 12 Gunicorn workers, for every request in the table below except the health check."
+/>
+
+Gunicorn ran with gevent workers, as in the container, answering 64 requests at a time without nginx in front. Requests answered per second:
+
+| Request                                                   | 4 Workers | 12 Workers |
+| --------------------------------------------------------- | --------- | ---------- |
+| Health check (`GET /status`)                              | 2,640     | 4,055      |
+| Send to the URLs in the request (`POST /notify/`)         | 560       | 1,004      |
+| Send through a saved configuration (`POST /notify/{key}`) | 517       | 757        |
+| Save a configuration (`POST /add/{key}`)                  | 205       | 200        |
+| Remove a configuration (`POST /del/{key}`)                | 313       | 337        |
+| Add a reminder (`POST /reminder/{key}`)                   | 164       | 167        |
+| Change a reminder (`PATCH /reminder/{key}/{id}`)          | 137       | 155        |
+| Remove a reminder (`DELETE /reminder/{key}/{id}`)         | 187       | 199        |
+
+- The chart leaves out the health check, which answers far faster than every other request.
+- `APPRISE_WORKER_COUNT` sets the number of workers. The default is `CPUs + 1`, at most 12, which is 12 on this laptop.
+- One worker per CPU thread is the most that helps, as each worker uses one at a time. This laptop has 12 threads, so the tests stop at 12 workers. A machine with more CPUs can use more.
+- Saving, changing and removing configurations and reminders share one lock, so more workers do not make them faster.
+- No request failed, and every notification reached the web server.
+
+**In plain words:** 12 workers, the default on this laptop, sent notifications up to almost twice as fast as 4. Saving and removing runs at 130 to 340 a second whatever the number of workers, far more than people make by hand.
+
+See [Environment Variables](/server/reference/environment/) for every setting named on this page.
+
+## How These Were Measured
+
+- **Software**: Apprise 2.5.0 with its matching Apprise Server, on Python 3.14 with Gunicorn 27 and gevent.
+- **Reminders**: the reminder files were written first, then the scheduler code ran as it does in the container until every reminder was sent. For the send table, the 1,000 due reminders were in 100 Config IDs, 10 each.
+- **Web requests**: `ab` (ApacheBench) sent the health checks and notifications, 64 at a time. For saves, 64 Config IDs each saved their configuration 100 times and added 100 reminders, all at once. `curl` then changed and removed those 6,400 reminders, and saved and removed 1,000 more Config IDs, 64 at a time.
+- Every table on this page was taken in one sitting. Results moved by about 10% from one run to the next, and by up to half on another day, as the laptop was in everyday use with other programs open. A server that does nothing else should do as well or better.
+
+## Running These Tests Yourself
+
+You can measure your own server with `curl`, `jq` and `ab` (ApacheBench, in the `httpd-tools` or `apache2-utils` package). Use a test server: these tests save and remove a Config ID and send thousands of notifications. They cover the web requests and how soon due reminders go out. The scan table needs reminder files written straight to disk, so it is not covered here.
+
+**1. Start a test receiver.** It accepts every notification and does nothing with it, so only Apprise Server is measured. Save it as `receiver.py` and run `python3 receiver.py`:
+
+```python
+import http.server
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+class Server(http.server.ThreadingHTTPServer):
+    # Room for many connections at once
+    request_queue_size = 1024
+
+
+Server(("0.0.0.0", 8999), Handler).serve_forever()
+```
+
+**2. Run the tests.** Set `RECEIVER` to the address of the machine running `receiver.py`, as Apprise Server sees it. Inside a container, `localhost` is the container itself.
+
+```bash
+SERVER=http://localhost:8000
+RECEIVER=json://192.168.1.10:8999
+
+# A test Config ID that sends to the receiver
+curl -d "urls=$RECEIVER" $SERVER/add/bench
+
+# Send a notification through the Config ID, 64 at a time
+echo '{"body": "Benchmark"}' > notify.json
+ab -n 5000 -c 64 -p notify.json -T application/json $SERVER/notify/bench
+
+# Send a notification to the URL in the request, 64 at a time
+echo "{\"urls\": \"$RECEIVER\", \"body\": \"Benchmark\"}" > stateless.json
+ab -n 5000 -c 64 -p stateless.json -T application/json $SERVER/notify/
+```
+
+Read `Requests per second` in what `ab` prints. `Failed requests` and `Non-2xx responses` should both be 0.
+
+**3. Save, change and remove.** `ab` cannot send `PATCH` or `DELETE`, so `curl` sends those, 64 at a time. Each prints how many of each answer it got (all should be `200` or `204`) and how long it took. Divide the number of requests by the `real` time to get requests per second.
+
+```bash
+# Save the configuration again, 64 at a time
+echo "urls=$RECEIVER" > config.txt
+ab -n 1000 -c 64 -p config.txt -T application/x-www-form-urlencoded $SERVER/add/bench
+
+# Add 100 reminders, 64 at a time (100 is the most one Config ID holds)
+echo '{"body": "Benchmark"}' > later.json
+ab -n 100 -c 64 -p later.json -T application/json $SERVER/reminder/bench/
+
+# Their IDs, one per line
+curl -s -H "Accept: application/json" $SERVER/reminder/bench/ | jq -r '.reminders[].id' > ids.txt
+
+# Change each reminder 10 times
+time (for i in $(seq 10); do cat ids.txt; done \
+  | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X PATCH \
+      -H "Content-Type: application/json" -d '{"body": "Changed"}' $SERVER/reminder/bench/{} \
+  | sort | uniq -c)
+
+# Remove every reminder
+time (xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X DELETE \
+  $SERVER/reminder/bench/{} < ids.txt | sort | uniq -c)
+
+# Save 1,000 more Config IDs, then remove them
+time (seq 1000 | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+  -d "urls=$RECEIVER" $SERVER/add/bench{} | sort | uniq -c)
+time (seq 1000 | xargs -P 64 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+  -X POST $SERVER/del/bench{} | sort | uniq -c)
+```
+
+**4. Time reminder sends.** Save 100 reminders due in 3 minutes, wait for them to go out, then see how long the last one took:
+
+```bash
+AT=$(date -u -d "+3 min" +%Y-%m-%dT%H:%M:00)
+echo "{\"body\": \"Benchmark\", \"when\": {\"tz\": \"UTC\", \"at\": \"$AT\"}}" > reminder.json
+ab -n 100 -c 1 -p reminder.json -T application/json $SERVER/reminder/bench/
+
+# After the due time: seconds from the due time to the last send
+curl -s -H "Accept: application/json" $SERVER/reminder/bench/ \
+  | jq '.reminders | (map(.last.at) | max) - (map(.last.due) | min)'
+
+# Remove the test Config ID and its reminders
+curl -X POST $SERVER/del/bench
+```
+
+- The container's nginx answers `/status` at most 5 times a second for each address, so testing `/status` this way only measures that limit.
+- `nginx-strict.conf` also limits requests that name a Config ID.
+- A Config ID holds 100 reminders unless `APPRISE_REMINDER_MAX` is raised.

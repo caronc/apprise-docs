@@ -12,11 +12,11 @@ Les présentes Conditions constituent un accord entre vous et Chris Caron, le d�
 
 ## 1. Fonctionnement de l'Application
 
-L'application accompagne les serveurs Apprise API que vous-même ou un tiers exploitez. Elle stocke des données sur votre appareil et envoie des requêtes directement aux serveurs que vous configurez afin de les gérer et d'envoyer des notifications.
+L'application accompagne les Apprise Server que vous-même ou un tiers exploitez. Elle stocke des données sur votre appareil et envoie des requêtes directement aux serveurs que vous configurez afin de les gérer et d'envoyer des notifications.
 
-Les rappels programmés sont enregistrés sur le serveur Apprise API que vous configurez, et c'est lui qui les envoie. L'application se contente de les créer, de les modifier et de les supprimer.
+Les rappels programmés sont enregistrés sur l'Apprise Server que vous configurez, et c'est lui qui les envoie. L'application se contente de les créer, de les modifier et de les supprimer.
 
-Apprise API est un logiciel serveur libre et distinct. Nous n'exploitons pas votre serveur, ne recevons pas ses échanges et ne contrôlons pas les services de notification qu'il contacte. Nous n'avons aucun accès à votre appareil, à vos serveurs, à vos identifiants de connexion ni à vos URL de notification, et nous ne pouvons pas les sécuriser à votre place.
+Apprise Server est un logiciel serveur libre et distinct. Nous n'exploitons pas votre serveur, ne recevons pas ses échanges et ne contrôlons pas les services de notification qu'il contacte. Nous n'avons aucun accès à votre appareil, à vos serveurs, à vos identifiants de connexion ni à vos URL de notification, et nous ne pouvons pas les sécuriser à votre place.
 
 ## 2. Vos Responsabilités
 
@@ -33,7 +33,7 @@ N'utilisez pas l'application pour envoyer des pourriels, harceler autrui, diffus
 
 ## 3. Services Auto-Hébergés et Tiers
 
-L'application dépend de votre appareil, des serveurs Apprise API configurés, des réseaux et des services de notification. Leur disponibilité, leur sécurité, leur traitement des données et leurs résultats de livraison échappent au contrôle de l'application et peuvent être régis par des conditions et politiques de confidentialité distinctes.
+L'application dépend de votre appareil, des Apprise Server configurés, des réseaux et des services de notification. Leur disponibilité, leur sécurité, leur traitement des données et leurs résultats de livraison échappent au contrôle de l'application et peuvent être régis par des conditions et politiques de confidentialité distinctes.
 
 ## 4. Achat de la Version Complète
 

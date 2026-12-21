@@ -57,7 +57,7 @@ Apprise utilise le mode distant lorsque l'URL contient l'un des éléments suiva
 Utilisez `?mode=local` ou `?mode=remote` pour le choisir vous-même, par exemple pour un nom de serveur sans point (`cups://printserver/office?mode=remote`).
 
 :::note
-L'API Apprise désactive ce service par défaut afin que les appelants ne puissent pas imprimer sur votre réseau. Retirez `cups` de `APPRISE_DENY_SERVICES` pour l'y utiliser.
+Apprise Server désactive ce service par défaut afin que les appelants ne puissent pas imprimer sur votre réseau. Retirez `cups` de `APPRISE_DENY_SERVICES` pour l'y utiliser.
 :::
 
 ## Syntaxe

@@ -1,0 +1,152 @@
+---
+title: Stockage Persistant
+description: "Comment Apprise garde sur disque les connexions et les recherches entre deux envois, où sont les fichiers et comment les lister, purger ou effacer avec apprise storage."
+sidebar:
+  order: 3
+---
+
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+Certains services obligent Apprise à se connecter ou à chercher une information avant de pouvoir envoyer. Le stockage persistant garde ces réponses sur le disque, comme un jeton de connexion donné par le service, pour que les envois suivants les réutilisent au lieu de les redemander. Résultat : moins de requêtes web entre vous et le service, et des envois plus rapides. La CLI l'active par défaut, et il n'y a rien à configurer.
+
+<AppriseDiagram
+  name="storage"
+  alt="Deux URL Telegram avec le même jeton de bot partagent l'ID fe159d5d et un seul dossier du cache. Matrix garde sa connexion dans le dossier 06d5258f. ntfy reçoit un ID mais ne garde rien."
+/>
+
+## Services Qui l'Utilisent
+
+| Service                                                        | Ce Qu'Apprise Garde                                                   |
+| :------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| [Email](/services/email/)                                      | Les clés PGP créées pour les messages chiffrés envoyés à vous-même    |
+| [Jira](/services/jira/), [Opsgenie](/services/opsgenie/)       | Les alertes d'un lot déjà livrées, pour qu'un nouvel essai les saute  |
+| [KakaoTalk](/services/kakaotalk/)                              | Le dernier jeton de connexion                                         |
+| [Matrix](/services/matrix/)                                    | La connexion, et les salons déjà cherchés                             |
+| [Mattermost](/services/mattermost/)                            | Les canaux déjà cherchés                                              |
+| [Nextcloud](/services/nextcloud/)                              | Les membres de chaque groupe                                          |
+| [Nostr](/services/nostr/)                                      | Les adresses et les relais déjà cherchés                              |
+| [Office 365](/services/office365/)                             | Le jeton de connexion et l'expéditeur                                 |
+| [SendPulse](/services/sendpulse/), [WeChat](/services/wechat/) | Le jeton d'accès                                                      |
+| [Telegram](/services/telegram/)                                | La discussion du propriétaire du bot, quand une URL n'en nomme aucune |
+| [Teltonika](/services/teltonika/)                              | Le jeton de connexion et le modem à utiliser                          |
+| [Vikunja](/services/vikunja/)                                  | Les étiquettes et les projets déjà cherchés                           |
+| [Web Push](/services/vapid/)                                   | Sa clé privée, et les abonnements qui ne fonctionnent plus            |
+
+Les autres services ne gardent rien entre deux envois.
+
+## Où Sont les Fichiers
+
+Chaque URL reçoit un court ID, calculé à partir de ses informations de connexion. L'ID nomme un dossier du cache, et le fichier `cache.psdata` de ce dossier contient ce qui a été gardé. Seules les URL avec exactement la même connexion partagent un ID, comme deux discussions sur un même bot Telegram. Un autre jeton, utilisateur ou mot de passe donne à l'URL son propre dossier.
+
+| Système        | Dossier du Cache               |
+| :------------- | :----------------------------- |
+| Linux et macOS | `~/.local/share/apprise/cache` |
+| Windows        | `%APPDATA%/Apprise/cache`      |
+
+Apprise Server a son propre dossier ; voir [Stockage Persistant sur le Serveur](/server/persistent-storage/).
+
+Pour le placer ailleurs, définissez `APPRISE_STORAGE_PATH` ou passez `--storage-path` :
+
+```bash
+export APPRISE_STORAGE_PATH=/var/cache/apprise
+```
+
+## Trouver l'ID d'une URL
+
+Passez une URL à `apprise storage list` pour voir son ID, même avant que quoi que ce soit soit gardé :
+
+```bash
+apprise storage list "tgram://bot_token/chat_id"
+```
+
+Ou listez les URL d'une étiquette (`-g` en abrégé) :
+
+```bash
+apprise storage list --tag famille
+```
+
+Pour voir l'ID de chaque URL de votre configuration, faites un essai à blanc :
+
+```bash
+apprise --dry-run --tag=all
+```
+
+<AppriseDiagram
+  name="storage-ids"
+  alt="apprise --dry-run liste quatre URL. Les deux premières URL Telegram utilisent le même bot et montrent toutes deux l'ID fe159d5d, entouré en jaune. Matrix montre 06d5258f, entouré en violet, et une URL Telegram avec un autre bot montre ac0c9f8f, entouré en bleu."
+/>
+
+Les URL avec exactement les mêmes identifiants partagent un ID, et donc un dossier du stockage persistant, comme les deux URL Telegram sur le même bot (en jaune). Tout autre identifiant reçoit son propre ID, même sur le même service (en bleu).
+
+Un service qui ne garde jamais rien, comme `dbus://`, affiche `- n/a -` au lieu d'un ID.
+
+## Lister le Cache
+
+```bash
+apprise storage
+```
+
+<AppriseDiagram
+  name="storage-list"
+  alt="apprise storage liste quatre ID, avec les colonnes ID de l'URL, Taille et État nommées au-dessus : fe159d5d et 06d5258f sont active, ac0c9f8f est unused et a16812c2 est stale. Une légende dessous explique chaque état."
+/>
+
+Pour réduire la liste, ajoutez un ID (ses premières lettres suffisent) ou une URL :
+
+```bash
+apprise storage list fe15
+apprise storage list "tgram://bot_token/chat_id"
+```
+
+## Supprimer les Anciennes Données
+
+`prune` supprime les données gardées depuis plus de 30 jours. Utilisez `--storage-prune-days` pour choisir une autre durée :
+
+```bash
+apprise storage prune
+apprise storage prune --storage-prune-days=7
+```
+
+## Vider le Cache
+
+`clear` supprime tout de suite les données gardées, quel que soit leur âge. Un service qui en a besoin se reconnecte ou cherche de nouveau au prochain envoi.
+
+```bash
+apprise storage clear
+```
+
+`prune` et `clear` peuvent se limiter à un ID, une URL ou une étiquette :
+
+```bash
+apprise storage clear fe159d5d
+apprise storage clear "tgram://bot_token/chat_id"
+apprise storage prune --tag=famille
+```
+
+## Modes de Stockage
+
+Choisissez un mode avec `--storage-mode` :
+
+| Mode     | Ce Qu'il Fait                                                                                                                 |
+| :------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| `auto`   | (Par défaut) N'écrit sur le disque que lorsqu'un service a quelque chose à garder.                                            |
+| `flush`  | Comme `auto`, mais écrit chaque changement sur le disque aussitôt. Plus sûr si Apprise s'arrête net, mais écrit plus souvent. |
+| `memory` | N'écrit rien sur le disque. Chaque exécution démarre sans rien de gardé.                                                      |
+
+:::note
+Pour tenir une URL à l'écart du stockage persistant, ajoutez-y `?store=no` (ou `&store=no` si l'URL contient déjà un `?`). Rien n'est lu ni écrit sur le disque pour cette URL : ce dont elle a besoin reste en mémoire, le temps de l'exécution. Son ID reste le même.
+
+```text
+tgram://bot_token/chat_id?store=no
+```
+
+:::
+
+## Réglages
+
+| Option                          | Variable d'Environnement     | Par Défaut                              |
+| :------------------------------ | :--------------------------- | :-------------------------------------- |
+| `--storage-path` (`-S`)         | `APPRISE_STORAGE_PATH`       | Voir [plus haut](#où-sont-les-fichiers) |
+| `--storage-mode` (`-SM`)        |                              | `auto`                                  |
+| `--storage-prune-days` (`-SPD`) | `APPRISE_STORAGE_PRUNE_DAYS` | `30`                                    |
+| `--storage-uid-length` (`-SUL`) | `APPRISE_STORAGE_UID_LENGTH` | `8` caractères                          |

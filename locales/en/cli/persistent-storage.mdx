@@ -1,0 +1,152 @@
+---
+title: Persistent Storage
+description: "How Apprise saves logins and lookups on disk between sends, where the files are, and how to list, prune or clear them with apprise storage."
+sidebar:
+  order: 3
+---
+
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+Some services make Apprise sign in or look something up before it can send. Persistent storage keeps those answers on disk, such as a sign-in token the service handed out, so later sends reuse them instead of asking again. The result is fewer web requests between you and the service, and quicker sends. The CLI turns it on by default, and there is nothing to set up.
+
+<AppriseDiagram
+  name="storage"
+  alt="Two Telegram URLs with the same bot token share the ID fe159d5d and one folder in the cache. Matrix keeps its login in folder 06d5258f. ntfy gets an ID but saves nothing."
+/>
+
+## Services That Use It
+
+| Service                                                        | What Apprise Keeps                                            |
+| :------------------------------------------------------------- | :------------------------------------------------------------ |
+| [Email](/services/email/)                                      | The PGP keys made for encrypted messages to yourself          |
+| [Jira](/services/jira/), [Opsgenie](/services/opsgenie/)       | Which alerts of a batch were delivered, so a retry skips them |
+| [KakaoTalk](/services/kakaotalk/)                              | The latest sign-in token                                      |
+| [Matrix](/services/matrix/)                                    | The login, and the rooms it has looked up                     |
+| [Mattermost](/services/mattermost/)                            | The channels it has looked up                                 |
+| [Nextcloud](/services/nextcloud/)                              | The members of each group                                     |
+| [Nostr](/services/nostr/)                                      | The addresses and relays it has looked up                     |
+| [Office 365](/services/office365/)                             | The sign-in token and the sender                              |
+| [SendPulse](/services/sendpulse/), [WeChat](/services/wechat/) | The access token                                              |
+| [Telegram](/services/telegram/)                                | The bot owner's chat, used when a URL names no chat           |
+| [Teltonika](/services/teltonika/)                              | The sign-in token and the modem to use                        |
+| [Vikunja](/services/vikunja/)                                  | The labels and projects it has looked up                      |
+| [Web Push](/services/vapid/)                                   | Its private key, and the subscriptions that stopped working   |
+
+Every other service keeps nothing between sends.
+
+## Where the Files Are
+
+Each URL gets a short ID, made from its login details. The ID names a folder in the cache, and a `cache.psdata` file in that folder holds what was saved. Only URLs with the exact same login share an ID, such as two chats on one Telegram bot. A different token, user or password gives the URL its own folder.
+
+| System          | Cache Folder                   |
+| :-------------- | :----------------------------- |
+| Linux and macOS | `~/.local/share/apprise/cache` |
+| Windows         | `%APPDATA%/Apprise/cache`      |
+
+Apprise Server keeps its own folder; see [Persistent Storage on the Server](/server/persistent-storage/).
+
+To keep it somewhere else, set `APPRISE_STORAGE_PATH` or pass `--storage-path`:
+
+```bash
+export APPRISE_STORAGE_PATH=/var/cache/apprise
+```
+
+## Finding a URL's ID
+
+Pass a URL to `apprise storage list` to see its ID, even before anything is saved:
+
+```bash
+apprise storage list "tgram://bot_token/chat_id"
+```
+
+Or list the URLs with a tag (`-g` for short):
+
+```bash
+apprise storage list --tag family
+```
+
+To see the ID of every URL in your configuration, do a dry run:
+
+```bash
+apprise --dry-run --tag=all
+```
+
+<AppriseDiagram
+  name="storage-ids"
+  alt="apprise --dry-run lists four URLs. The first two Telegram URLs use the same bot and both show the ID fe159d5d, ringed in yellow. Matrix shows 06d5258f, ringed in purple, and a Telegram URL with another bot shows ac0c9f8f, ringed in blue."
+/>
+
+URLs with the very same credentials share one ID, and so one folder of persistent storage, like the two Telegram URLs on the same bot (yellow). Any other credentials get an ID of their own, even on the same service (blue).
+
+A service that can never save anything, such as `dbus://`, shows `- n/a -` instead of an ID.
+
+## Listing the Cache
+
+```bash
+apprise storage
+```
+
+<AppriseDiagram
+  name="storage-list"
+  alt="apprise storage lists four IDs, with the columns named URL ID, Size and State above them: fe159d5d and 06d5258f are active, ac0c9f8f is unused and a16812c2 is stale. A key under it explains each state."
+/>
+
+To narrow the list, add an ID (its first few letters are enough) or a URL:
+
+```bash
+apprise storage list fe15
+apprise storage list "tgram://bot_token/chat_id"
+```
+
+## Removing Old Data
+
+`prune` removes saved data older than 30 days. Use `--storage-prune-days` to pick another age:
+
+```bash
+apprise storage prune
+apprise storage prune --storage-prune-days=7
+```
+
+## Clearing the Cache
+
+`clear` removes saved data right away, whatever its age. A service that needs it signs in or looks it up again on its next send.
+
+```bash
+apprise storage clear
+```
+
+Both `prune` and `clear` can be limited to an ID, a URL or a tag:
+
+```bash
+apprise storage clear fe159d5d
+apprise storage clear "tgram://bot_token/chat_id"
+apprise storage prune --tag=family
+```
+
+## Storage Modes
+
+Choose a mode with `--storage-mode`:
+
+| Mode     | What It Does                                                                                                  |
+| :------- | :------------------------------------------------------------------------------------------------------------ |
+| `auto`   | (Default) Writes to disk only when a service has something to keep.                                           |
+| `flush`  | Like `auto`, but writes every change to disk at once. Safer if Apprise stops suddenly, but writes more often. |
+| `memory` | Writes nothing to disk. Each run starts with nothing saved.                                                   |
+
+:::note
+To keep one URL out of persistent storage, add `?store=no` to it (or `&store=no` if the URL already has a `?`). Nothing is read from or written to disk for that URL; what it needs stays in memory for that run only. Its ID stays the same.
+
+```text
+tgram://bot_token/chat_id?store=no
+```
+
+:::
+
+## Settings
+
+| Switch                          | Environment Variable         | Default                           |
+| :------------------------------ | :--------------------------- | :-------------------------------- |
+| `--storage-path` (`-S`)         | `APPRISE_STORAGE_PATH`       | See [above](#where-the-files-are) |
+| `--storage-mode` (`-SM`)        |                              | `auto`                            |
+| `--storage-prune-days` (`-SPD`) | `APPRISE_STORAGE_PRUNE_DAYS` | `30`                              |
+| `--storage-uid-length` (`-SUL`) | `APPRISE_STORAGE_UID_LENGTH` | `8` characters                    |

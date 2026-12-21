@@ -1,0 +1,92 @@
+---
+title: Reminders
+description: "Self-hosted reminders for your family and your home: plan a notification once, and Apprise Server sends it on time, once or on a repeat, to phones, group chats and speakers over ntfy, Telegram, Signal, email and over 200 more services."
+sidebar:
+  order: 1.5
+head:
+  - tag: title
+    content: "Self-Hosted Reminders: Recurring Push Notifications | Apprise Documentation"
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
+
+Apprise Server remembers things for you. Plan a reminder once and your server sends it at the right time, every time: to your phone, your partner's phone, the family group chat or the kitchen speaker. Your reminders live on a server you run, so they still go out when your phone is off.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Four family reminders are saved on an Apprise Server: Date Night every Friday, picking up Kelly from ballet on Tuesdays and Thursdays, Danny's overnight bag for a sleepover, and leaving early for Tim's haircut. The server sends each one at its time to ntfy, Signal, Telegram and a Home Assistant speaker."
+/>
+
+## What to Remind People About
+
+- **Family plans:** date night every Friday, ballet pickup on Tuesdays and Thursdays, the overnight bag before a sleepover.
+- **Appointments:** a haircut, the dentist or a school meeting, early enough to beat the traffic.
+- **Chores and bills:** the bins every Wednesday night, the rent on the 1st of the month.
+- **Health:** medication at the same time every day.
+- **Holidays:** a note on New Year's Day or Thanksgiving, sent every year it comes round.
+- **Your servers:** renew a certificate, test the backups every month.
+
+## When It Goes Out
+
+- **Once**, at a date and time.
+- **On a repeat:** every few minutes, hours, days, weeks, months or years. Pick the weekdays or months it runs on, and when it stops.
+- **On a cron schedule**, for anything more particular.
+- **On a public holiday**, every year it falls, for your country and region.
+
+## Who Gets It
+
+A reminder goes to a tag in your saved configuration, the same way as any message you send. Everyone with that tag gets it, on the app they already use: ntfy, Telegram, Signal, email, Discord, Home Assistant or any of the [over 200 services](/services/) Apprise supports. A photo or a file can go with it, and a web address is downloaded each time it is sent, so a camera snapshot is always the latest one.
+
+## Three Ways to Make One
+
+<Tabs>
+<TabItem label="Web Interface">
+
+On the **Notifications** tab, write the message and pick the tags. Then fill in the reminder under it:
+
+<WebGuideShot name="remind" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1441} alt="The reminder form under a message, with seven numbered marks: Date Night every Friday at 5:00 PM, with the next send times listed.">
+
+1. **Reminder**: opens under your message.
+2. **Name**: how it shows on the Reminders tab.
+3. **Starts**: the first time it goes out.
+4. **Make recurring**: repeats it.
+5. **Every**: how often. Here, every week on Friday.
+6. **Upcoming**: the next send times, to check before you save.
+7. **Add Reminder**: saves it. The server sends it on time, even with the page closed.
+
+</WebGuideShot>
+
+The **Reminders** tab shows a calendar of what is coming up, where you can pause, edit, test or remove any of them. See [Reminders](/server/usage/#reminders) in the usage guide.
+
+</TabItem>
+<TabItem label="Mobile App">
+
+The Apprise app for Android and iOS plans reminders on your Apprise Server from your phone, with a calendar of everything coming up. See [Reminders](/mobile/usage/reminders/) in the app guide.
+
+</TabItem>
+<TabItem label="Command Line">
+
+Anything that can make a web request can add a reminder. Here, `home` is your saved configuration and `tz` is your time zone:
+
+```bash
+# Date Night, every Friday at 5 PM
+curl -d "name=Date Night" -d "body=Book the table and call the sitter." \
+  -d tag=us -d "at=2027-01-08 17:00" -d every=weeks -d days=Fri \
+  -d tz=America/Toronto http://localhost:8000/reminder/home
+
+# Tim's haircut, once
+curl -d "name=Tim's haircut" -d "body=It's at 3:30. Traffic will be bad, so leave early." \
+  -d tag=me -d "at=2027-01-11 14:30" -d tz=America/Toronto \
+  http://localhost:8000/reminder/home
+```
+
+See [Reminders](/server/endpoints/#reminders) in the API reference for every option.
+
+</TabItem>
+</Tabs>
+
+## Get Started
+
+Reminders come with Apprise Server and are on as soon as it keeps saved configurations. The [Docker quick start](/server/deployment/#quick-start) sets that up in one command. If a reminder did not go out as expected, [Reminder Diagnostics](/server/reference/reminder-diagnostics/) explains why.

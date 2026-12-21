@@ -1,22 +1,20 @@
 ---
 title: Fail2Ban
-description: "Set up Fail2ban to send ban alerts through Apprise, then use Fail2ban filters and jails to protect your Apprise API server from abuse."
+description: "Set up Fail2ban to send ban alerts through Apprise, then use Fail2ban filters and jails to protect your Apprise Server from abuse."
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import MyIPAddr from "~/components/MyIPAddr.astro";
 
-Fail2ban is a log-monitoring service that detects suspicious behaviour, such as repeated authentication failures, and automatically blocks offending IP addresses.
+Fail2ban watches your logs for repeated failed logins and blocks the address they come from. With Apprise as its action, you hear about every ban on any of the <!-- SERVICES:COUNT --> supported services.
 
-Apprise integrates with Fail2ban as a notification action, allowing you to receive alerts through any of Apprise's supported services, including email, push notifications, chat platforms, and webhooks.
+<AppriseDiagram
+  name="guide-fail2ban"
+  alt="The SSH log shows five failed logins from 203.0.113.7 in ten minutes. Fail2ban bans the address for an hour and runs its Apprise action with the fail2ban tag, which sends the alert to the admins on Discord, by email and to a phone through ntfy."
+/>
 
-This guide assumes:
-
-- A fresh Fail2ban installation
-- systemd is available
-- A single host configuration
-- sshd is the first service being monitored
-
-Distribution-specific paths and advanced jail configurations are intentionally deferred.
+This guide sets up the `sshd` jail on one machine that uses systemd.
 
 ## Prerequisites
 
@@ -24,7 +22,7 @@ Before you begin, ensure the following are installed:
 
 - Fail2ban
 - Apprise (CLI)
-- Apprise API is optional (if configuration is centralized)
+- Apprise Server is optional (if configuration is centralized)
 
 Verify both are available:
 
@@ -52,16 +50,63 @@ sudo systemctl status fail2ban
 
 ## Configuring Apprise
 
-Be sure to be comfortable with [Apprise Configuration Files](/getting-started/configuration/) and know which [service(s)](/services/) you plan on using. We will choose to assign the tag `fail2ban` to all of the end points we wish to be notified if an event occurs:
+Fail2ban's Apprise action reads your URLs from `/etc/fail2ban/apprise.conf`. Tag every URL that should hear about bans with `fail2ban`. Pick where your URLs live:
+
+<Tabs>
+<TabItem label="On This Machine">
+
+Keep your URLs in the file itself. Use any of the [supported services](/services/):
 
 ```ini
 # /etc/fail2ban/apprise.conf
-# Define our fail2ban configuration tag, and assign it to a Discord webhook
-# as an example for the purpose of this guide.  But you can use any
-# service you want.
 fail2ban=discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js
-
 ```
+
+</TabItem>
+<TabItem label="Include From Apprise Server">
+
+Keep your URLs on your [Apprise Server](/server/) and pull them in with `include`. You can still add URLs of your own below it:
+
+```ini
+# /etc/fail2ban/apprise.conf
+include http://apprise.example.lan:8000/get/apprise-key
+
+# Optional: one more URL kept on this machine
+fail2ban=ntfys://my-topic
+```
+
+Tag the URLs saved on your Apprise Server with `fail2ban` too.
+
+</TabItem>
+<TabItem label="Load From Apprise Server">
+
+Skip the local file and point the action straight at your Apprise Server. Use this `action` line in place of the one in the next step:
+
+```ini
+# /etc/fail2ban/jail.local
+action = apprise[config="http://apprise.example.lan:8000/get/apprise-key", args="--tag fail2ban"]
+```
+
+Tag the URLs saved on your Apprise Server with `fail2ban`.
+
+</TabItem>
+<TabItem label="Send Through Apprise Server">
+
+Let your Apprise Server do the sending. This helps when this machine can't reach your services itself, or when you want every alert to go through one place:
+
+```ini
+# /etc/fail2ban/apprise.conf
+fail2ban=apprise://apprise.example.lan:8000/apprise-key?tags=admins
+```
+
+Your Apprise Server sends the alert to its URLs tagged `admins`.
+
+</TabItem>
+</Tabs>
+
+- `apprise-key` is the key your configuration is saved under on your Apprise Server.
+- These examples assume login is turned off on your Apprise Server. If it is on, use `https://` (or `apprises://`) with your username and password in the URL.
+- Keep any file that holds tokens or a login readable by root only, such as `sudo chmod 0600 /etc/fail2ban/apprise.conf`.
 
 ## Configuring Apprise for Fail2ban
 
@@ -125,19 +170,6 @@ bantime = 1h
 action = apprise[config="/etc/fail2ban/apprise.conf", args="--tag fail2ban"]
 ```
 
-:::tip
-You can easily leverage an Apprise API instance by setting:
-
-```ini
-action = apprise[config="http://api.example.ca:8000/cfg/apprise-key", args="--tag fail2ban"]
-```
-
-This form assumes Apprise API authentication is disabled. If authentication
-is enabled, use an HTTPS configuration URL with suitable credentials and keep
-the file containing it readable only by the account running Fail2ban.
-
-:::
-
 Restart Fail2ban:
 
 ```bash
@@ -160,11 +192,11 @@ sudo fail2ban-client set sshd banip 203.0.113.10
 
 You should receive an Apprise notification immediately.
 
-## Protecting Apprise API
+## Protecting Apprise Server
 
-Fail2ban can also monitor the nginx access log in front of Apprise API and ban clients that repeatedly fail authentication, ignore rate limits, or probe unsupported routes.
+Fail2ban can also monitor the nginx access log in front of your Apprise Server and ban clients that repeatedly fail authentication, ignore rate limits, or probe unsupported routes.
 
-Apprise API uses ordinary nginx access-log lines in both regular and strict mode. Strict mode additionally limits authentication traffic and accepts only known routes. It returns standard statuses that a reverse proxy can relay and log:
+Apprise Server uses ordinary nginx access-log lines in both regular and strict mode. Strict mode additionally limits authentication traffic and accepts only known routes. It returns standard statuses that a reverse proxy can relay and log:
 
 - `401` means credentials were missing or invalid.
 - `404` means the route does not exist.

@@ -20,11 +20,11 @@ Inside `send()`, `body_format` is the format of the body you received. It is no 
 
 The input format depends on how the notification was sent:
 
-| Interface                 | Default when no format is declared                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| [CLI](../../cli/)         | `text`: the CLI always sets an input format; override with `--input-format`               |
-| [Python Library](../)     | `none`: unless `body_format` is passed to `notify()` or preset in `AppriseAsset`          |
-| [Apprise API](../../api/) | `none`: formatting is entirely opt-in; set `format` in the request payload to change this |
+| Interface                       | Default when no format is declared                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| [CLI](../../cli/)               | `text`: the CLI always sets an input format; override with `--input-format`               |
+| [Python Library](../)           | `none`: unless `body_format` is passed to `notify()` or preset in `AppriseAsset`          |
+| [Apprise Server](../../server/) | `none`: formatting is entirely opt-in; set `format` in the request payload to change this |
 
 See [Formatting](../../getting-started/formatting/) for the user-facing behavior.
 
@@ -185,9 +185,9 @@ class NotifyExample(NotifyBase):
     # send() can still be used as a fallback.
 ```
 
-Most plugins only need one format and can ignore this section. Relay plugins such as Custom JSON/XML/Form and Apprise API may support all three.
+Most plugins only need one format and can ignore this section. Relay plugins such as Custom JSON/XML/Form and Apprise Server may support all three.
 
-The Apprise API relay (`apprise://`) forwards content unchanged because the destination server handles conversion. It includes a declared source format, or an explicit `?format=` value when no source format was given.
+The Apprise Server relay (`apprise://`) forwards content unchanged because the destination server handles conversion. It includes a declared source format, or an explicit `?format=` value when no source format was given.
 
 Tooling that introspects `Apprise().details()` (a URL builder, for example) can read a service's declared formats from `args.format.supported` -- see [The `format` Argument](../inspection/#the-format-argument) for the full schema shape.
 

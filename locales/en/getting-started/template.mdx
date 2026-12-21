@@ -2,19 +2,16 @@
 title: Template Variables
 description: Declare reusable YAML values and supply them from the CLI, API, or environment.
 sidebar:
-  order: 4.5
+  order: 6
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-Template variables let an administrator leave selected YAML values open until
-a notification is sent. They are useful for shared configurations and secrets
-provided by an automation platform.
+Template variables let an administrator leave selected YAML values open until a notification is sent. They are useful for shared configurations and secrets provided by an automation platform.
 
 ## Define a Template
 
-Declare each name under `template:`, then use `${NAME}` in a URL or one of its
-settings:
+Declare each name under `template:`, then use `${NAME}` in a URL or one of its settings:
 
 ```yaml title="apprise.yml"
 template:
@@ -33,16 +30,13 @@ urls:
 ## Simple Rules
 
 - Templates work only in YAML configuration.
-- A marker is replaced only when its name is declared under `template:`.
-  Undeclared `${NAME}` text remains unchanged.
+- A marker is replaced only when its name is declared under `template:`. Undeclared `${NAME}` text remains unchanged.
 - `tag:` and `tags:` cannot contain template markers.
-- The service name before `://` cannot be a template. For example,
-  `${SERVICE}://...` is invalid.
+- The service name before `://` cannot be a template. For example, `${SERVICE}://...` is invalid.
 - Names are case-insensitive and may contain letters, numbers, and underscores.
 - Values are substituted once and otherwise kept as supplied.
 
-If an entry still needs a value, Apprise skips that entry and continues with
-the others.
+If an entry still needs a value, Apprise skips that entry and continues with the others.
 
 ## Supplying Values
 
@@ -52,8 +46,7 @@ Apprise uses the first available value in this order:
 2. The default in `template:`
 3. `APPRISE_TEMPLATE_<NAME>` from the environment
 
-Blank notification and environment values are ignored. An explicit empty YAML
-string, such as `name: ""`, is still a valid default.
+Blank notification and environment values are ignored. An explicit empty YAML string, such as `name: ""`, is still a valid default.
 
 <Tabs syncKey="template-client">
 <TabItem label="Configuration">
@@ -66,8 +59,7 @@ template:
   - smtp_host: smtp.example.com
 ```
 
-Both forms behave the same way. A name without a value must be supplied when
-the notification is sent or through the environment.
+Both forms behave the same way. A name without a value must be supplied when the notification is sent or through the environment.
 
 </TabItem>
 <TabItem label="CLI">
@@ -90,7 +82,7 @@ apprise --config apprise.yml --tag alerts --body "Backup complete"
 Add `--dry-run` to report missing values without sending.
 
 </TabItem>
-<TabItem label="Apprise API">
+<TabItem label="Apprise Server">
 
 For a saved configuration, send values in a JSON `template` object:
 
@@ -105,8 +97,7 @@ curl -X POST \
   http://localhost:8000/notify/my-alerts
 ```
 
-Form requests use `template[name]`, such as
-`template[recipient]=admin@example.com`.
+Form requests use `template[name]`, such as `template[recipient]=admin@example.com`.
 
 </TabItem>
 </Tabs>
@@ -126,16 +117,10 @@ urls:
 ```
 
 :::caution
-URL markers use direct substitution, which is useful when you trust whoever
-supplies the value. On shared or enterprise systems, use named YAML settings
-for values from other users so each value stays within one option.
+URL markers use direct substitution, which is useful when you trust whoever supplies the value. On shared or enterprise systems, use named YAML settings for values from other users so each value stays within one option.
 :::
 
-Characters such as `/`, `?`, `&`, `#`, `@`, and `:` stay in the selected
-field instead of becoming new URL options. When one marker replaces the entire
-host or username, it may also supply the supported `user@host` or `user:pass`
-form. A few services validate fields while loading; if a marker is rejected,
-use another supported position or a named setting.
+Characters such as `/`, `?`, `&`, `#`, `@`, and `:` stay in the selected field instead of becoming new URL options. When one marker replaces the entire host or username, it may also supply the supported `user@host` or `user:pass` form. A few services validate fields while loading; if a marker is rejected, use another supported position or a named setting.
 
 ## Additional Behavior
 
@@ -144,5 +129,4 @@ use another supported position or a named setting.
 - Extra supplied names are ignored and recorded by name in the local debug log.
 - Names may be up to 32 characters and values up to 1,024 characters.
 - Repeated `template:` or `urls:` sections make the YAML invalid.
-- If some matching entries send while others lack values, the result is
-  `PARTIAL`. If every matching entry lacks a value, the result is `FAILURE`.
+- If some matching entries send while others lack values, the result is `PARTIAL`. If every matching entry lacks a value, the result is `FAILURE`.

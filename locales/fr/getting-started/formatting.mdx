@@ -2,7 +2,7 @@
 title: Formatage
 description: "Comment Apprise envoie texte brut, Markdown et HTML, adapte votre message à ce que chaque service accepte et vous laisse choisir le format par URL."
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Apprise peut envoyer du **texte brut**, du **Markdown** et du **HTML**, puis adapter ce que vous transmettez à ce que chaque service peut réellement accepter. Par exemple, un service qui ne prend en charge que du texte recevra tout de même votre notification, mais tout format enrichi sera réduit de manière appropriée.
@@ -24,7 +24,7 @@ Apprise reconnaît quatre **états de format d'entrée** :
 
 - Le CLI utilise `text` par défaut et ne propose pas `none` comme choix.
 - La bibliothèque Python utilise `none` lorsque `body_format=None`.
-- Apprise-API utilise `none` lorsque `format` est omis, vide ou `null`, sauf si le serveur fournit une valeur par défaut pour un champ omis.
+- Apprise Server utilise `none` lorsque `format` est omis, vide ou `null`, sauf si le serveur fournit une valeur par défaut pour un champ omis.
 
 :::
 
@@ -55,13 +55,13 @@ Cela rend les destinations plus compatibles _sans_ vous obliger à adapter manue
 
 Si vous ne précisez **pas** de format, Apprise suppose des états légèrement différents selon le composant utilisé :
 
-| Interface                    | Format d'entrée par défaut                                                                                                                |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [CLI](../../cli/)            | `text` - sauf si une configuration YAML définit `body_format` sous `asset:`                                                               |
-| [Python API](../../library/) | `none` - aucune conversion automatique sauf si `body_format` est fourni dans `notify()` ou défini dans `AppriseAsset()`                   |
-| [Apprise-API](../../api/)    | `none` - aucune conversion automatique sauf si la requête fournit `format`, ou si l'opérateur du serveur définit `APPRISE_DEFAULT_FORMAT` |
+| Interface                       | Format d'entrée par défaut                                                                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [CLI](../../cli/)               | `text` - sauf si une configuration YAML définit `body_format` sous `asset:`                                                               |
+| [Python API](../../library/)    | `none` - aucune conversion automatique sauf si `body_format` est fourni dans `notify()` ou défini dans `AppriseAsset()`                   |
+| [Apprise Server](../../server/) | `none` - aucune conversion automatique sauf si la requête fournit `format`, ou si l'opérateur du serveur définit `APPRISE_DEFAULT_FORMAT` |
 
-Le formatage sur l'Apprise-API est entièrement optionnel, requête par requête. Si vous gérez votre propre serveur Apprise-API et souhaitez que chaque requête omettant `format` en suppose un automatiquement, définissez la variable d'environnement `APPRISE_DEFAULT_FORMAT` (par exemple `APPRISE_DEFAULT_FORMAT=text`) -- consultez la [référence des variables d'environnement](../../api/reference/environment/) pour plus de détails. Les appelants peuvent toujours passer outre requête par requête : fournir une vraie valeur `format` l'emporte toujours, tout comme le fait de l'envoyer volontairement vide ou `null` -- ce qui est interprété comme une demande explicite de ne rien formater, même si vous avez défini une valeur par défaut à l'échelle du serveur.
+Le formatage sur Apprise Server est entièrement optionnel, requête par requête. Si vous gérez votre propre Apprise Server et souhaitez que chaque requête omettant `format` en suppose un automatiquement, définissez la variable d'environnement `APPRISE_DEFAULT_FORMAT` (par exemple `APPRISE_DEFAULT_FORMAT=text`) -- consultez la [référence des variables d'environnement](../../server/reference/environment/) pour plus de détails. Les appelants peuvent toujours passer outre requête par requête : fournir une vraie valeur `format` l'emporte toujours, tout comme le fait de l'envoyer volontairement vide ou `null` -- ce qui est interprété comme une demande explicite de ne rien formater, même si vous avez défini une valeur par défaut à l'échelle du serveur.
 
 À l'exception du CLI, si aucun format d'entrée n'est précisé, Apprise ignore la conversion automatique et la réparation du balisage. La destination décide encore comment afficher le contenu. Par exemple, `?format=html` indique à un service compatible HTML que le corps est déjà prêt à l'emploi.
 
@@ -121,7 +121,7 @@ apobj.notify(
 )
 ```
 
-## Exemples Apprise-API
+## Exemples Apprise Server
 
 Pour les charges utiles JSON, utilisez le champ `format` :
 
@@ -142,10 +142,10 @@ curl -X POST http://localhost:8000/notify/team-alerts/\
   -d 'format=html'
 ```
 
-Si vous utilisez déjà Apprise, envisagez simplement d'utiliser le [service API Apprise](../../services/apprise_api/) pour simplifier les requêtes avec état :
+Si vous utilisez déjà Apprise, envisagez d'utiliser votre [Apprise Server](../../services/apprise_api/) pour simplifier les requêtes avec état :
 
 ```bash
-# --config= vous permet de pointer vers une API Apprise amont pour votre
+# --config= vous permet de pointer vers un Apprise Server amont pour votre
 # configuration.
 apprise --config=http://localhost:8000/cfg/team-alerts/ \
   --tag=outage \
@@ -156,11 +156,11 @@ apprise --config=http://localhost:8000/cfg/team-alerts/ \
 ```
 
 :::tip[Pour les Développeurs]
-Si vous utilisez déjà l'API de manière intensive (en particulier pour les exemples multilingues et les envois multipart), la page [Intégrations API](../../api/integrations/) reste la référence canonique.
+Si vous utilisez déjà l'API de manière intensive (en particulier pour les exemples multilingues et les envois multipart), la page [Intégrations API](../../server/integrations/) reste la référence canonique.
 :::
 
 :::tip[Pour les Administrateurs]
-Vous pouvez placer l'URL de configuration de votre API Apprise dans l'un des emplacements par défaut utilisés par la CLI Apprise. Un serveur avec `APPRISE_CONFIG_LOCK=yes` exige les identifiants de l'administrateur global :
+Vous pouvez placer l'URL de configuration de votre Apprise Server dans l'un des emplacements par défaut utilisés par la CLI Apprise. Un serveur avec `APPRISE_CONFIG_LOCK=yes` exige les identifiants de l'administrateur global :
 
 ```yaml
 # ~/.config/apprise/apprise.yaml

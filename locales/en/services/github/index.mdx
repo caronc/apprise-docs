@@ -145,7 +145,7 @@ apprise -vv -b "This is now fixed." \
 
 ## GitHub Actions
 
-GitHub Actions can send directly through `github://`, or call a self-hosted Apprise API server. Keep tokens and API credentials in GitHub secrets; GitHub masks registered secret values in workflow logs.
+GitHub Actions can send directly through `github://`, or call a self-hosted Apprise Server. Keep tokens and API credentials in GitHub secrets; GitHub masks registered secret values in workflow logs.
 
 The built-in `secrets.GITHUB_TOKEN` works only with the repository running the workflow. Choose its access with a `permissions:` block:
 
@@ -227,14 +227,14 @@ jobs:
 The `environment: notifications` line uses secrets from a GitHub environment named `notifications`. Omit it when using repository secrets.
 
 </TabItem>
-<TabItem label="Self-Hosted Apprise API">
+<TabItem label="Self-Hosted Apprise Server">
 
-First, save the desired `github://` URL in Apprise API under a configuration key such as `github-alerts`. The GitHub token then stays on your server.
+First, save the desired `github://` URL in your Apprise Server under a configuration key such as `github-alerts`. The GitHub token then stays on your server.
 
 Create a GitHub environment named `notifications` with these secrets:
 
 - `APPRISE_API_NOTIFY_URL`: the full endpoint, such as `https://apprise.example.com/notify/github-alerts`
-- `APPRISE_API_AUTH`: the Apprise API login in `user:password` form
+- `APPRISE_API_AUTH`: the Apprise Server login in `user:password` form
 
 This workflow calls that endpoint with `curl` after a test failure:
 
@@ -254,7 +254,7 @@ jobs:
       - name: Run the tests
         run: ./run-tests.sh
 
-      - name: Notify Apprise API
+      - name: Notify Apprise Server
         if: failure()
         env:
           APPRISE_API_NOTIFY_URL: ${{ secrets.APPRISE_API_NOTIFY_URL }}
@@ -269,7 +269,7 @@ jobs:
             "${APPRISE_API_NOTIFY_URL}"
 ```
 
-Remove `--user` and `APPRISE_API_AUTH` if authentication is disabled. See [API Usage](/api/usage/) for server configuration and authentication options.
+Remove `--user` and `APPRISE_API_AUTH` if authentication is disabled. See [API Usage](/server/usage/) for server configuration and authentication options.
 
 No extra setting is needed for `curl` to reach a public HTTPS endpoint. For an API available only on a private network, use a self-hosted runner on that network or [GitHub private networking](https://docs.github.com/en/actions/concepts/runners/private-networking).
 

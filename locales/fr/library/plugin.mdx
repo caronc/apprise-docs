@@ -923,7 +923,7 @@ Si deux URL décrivent la même configuration effective, elles devraient génér
 
 Notez également l'interrupteur de stockage :
 
-- Si `store=no` est défini, `url_id()` renvoie `None`, et `url()` doit conserver `store=no` dans sa sortie.
+- Si `store=no` est défini, `url_id()` renvoie toujours le même ID ; les données de l'URL restent simplement en mémoire et ne sont jamais lues ni écrites sur le disque. `url()` doit conserver `store=no` dans sa sortie.
 
 Exemple :
 

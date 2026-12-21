@@ -169,7 +169,7 @@ Which produced:
 ### Signal API sends my SMS message, but Apprise reports a failure
 
 The message was sent, but `signal-cli-rest-api` took longer than Apprise's
-default 4-second timeout to confirm it. When using the Apprise API, this may be
+default 4-second timeout to confirm it. When using Apprise Server, this may be
 logged as `A Connection error occured sending ...`, and a priority chain may
 continue to the next service. It can be more noticeable on the first message
 after a Gunicorn worker restarts.

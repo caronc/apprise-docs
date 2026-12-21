@@ -31,13 +31,13 @@ for headings, lists, and end-of-page navigation.
 
 Use these guidelines when adding or editing content:
 
-### Service documentation
+### Service Documentation
 
 ```text
 locales/<locale>/services/<service>/index.md
 ```
 
-### Guides and how-to articles
+### Guides and How-To Articles
 
 ```text
 locales/<locale>/guides/
@@ -47,7 +47,7 @@ locales/<locale>/guides/
 
 Place images in an `images/` directory beside the page that uses them.
 
-### Shared assets
+### Shared Assets
 
 ```text
 locales/<locale>/assets/
@@ -192,7 +192,7 @@ The sync pipeline copies all `images/` files to the public directory automatical
 ## Internal Links
 
 - Prefer relative links for documentation pages within the same locale
-- Avoid root-absolute internal docs links such as `/services/`, `/url-builder/`, `/api/`, `/cli/`, `/guides/`, `/library/`, `/qa/`, `/contributing/`, and `/getting-started/`
+- Avoid root-absolute internal docs links such as `/services/`, `/url-builder/`, `/server/`, `/cli/`, `/guides/`, `/library/`, `/qa/`, `/contributing/`, and `/getting-started/`
 - Root-absolute shared assets such as `/assets/...` are acceptable when the asset is intentionally global to the site
 
 Examples:
@@ -296,7 +296,7 @@ The `keywords:` field is validated by the docs linter (`pnpm lint`). Any unsuppo
 
 The Apprise documentation includes a sponsorship recognition system that gives service providers and companies visibility across the site. Understanding how it works helps you avoid accidentally overwriting sponsor data.
 
-### Service-level sponsorship
+### Service-Level Sponsorship
 
 A notification service can be marked as sponsored directly in its frontmatter:
 
@@ -341,7 +341,7 @@ The docs linter validates sponsor frontmatter when these fields are present:
 
 Sponsor control fields (`has_sponsorship`, `sponsorship_level`, `sponsorship_weight`, and `sponsor_since`) must match across translated service pages. The canonical locale defaults to English and can be changed by setting `APPRISE_DOCS_SPONSOR_LOCALE`. Run `pnpm lint:fix` to copy the canonical sponsor control fields to translated service pages.
 
-### Company-level sponsorship (`sponsorships/` directory)
+### Company-Level Sponsorship (`sponsorships/` Directory)
 
 Organizations that sponsor Apprise as a whole (independent of a specific service) are represented in the root-level `sponsorships/` directory:
 
@@ -384,7 +384,7 @@ The docs linter validates each `sponsorships/<id>/meta.json` file. It requires a
 
 Do not add entries to `sponsorships/` unless you are the project maintainer. These entries represent active commercial relationships.
 
-### Documentation markers used by the sponsorship system
+### Documentation Markers Used by the Sponsorship System
 
 The sponsors page uses a special marker that is replaced at build time:
 

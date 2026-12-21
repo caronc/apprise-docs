@@ -9,7 +9,7 @@
       "getting-started": "Getting Started",
       "guides": "Integrations & Guides",
       "cli": "Apprise CLI",
-      "api": "Apprise API",
+      "server": "Apprise Server",
       "mobile": "Apprise Mobile",
       "library": "Python Library",
       "services": "Supported Services",
@@ -17,7 +17,7 @@
       "contributing": "Project & Community"
     },
     "subcategories": {
-      "api": {
+      "server": {
         "reference": "Reference"
       },
       "library": {
@@ -51,6 +51,7 @@
     "default_body_format": "Default",
     "default_limit_name": "Body",
     "build_url": "Build Your Apprise URL",
+    "server_hint": "Keep this URL in your own Apprise Server to notify by tag from anything on your network, or to send it scheduled reminders.",
     "sponsor_badge": "This provider proudly supports Apprise open source development."
   },
   "tables": {
@@ -200,7 +201,7 @@
   "overview": {
     "mobile": "Apprise Mobile",
     "webhook": "HTTP / Webhook",
-    "api": "Apprise API",
+    "server": "Apprise Server",
     "cli": "Apprise CLI",
     "software": "Apprise-Aware Software",
     "library": "Apprise Core Library",

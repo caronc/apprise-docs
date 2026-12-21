@@ -923,7 +923,7 @@ If two URLs describe the same effective configuration, they should generate the 
 
 Also note the storage switch:
 
-- If `store=no` is set, `url_id()` returns `None`, and `url()` should preserve `store=no` in its output.
+- If `store=no` is set, `url_id()` still returns the same ID; the URL's data just stays in memory and is never read from or written to disk. `url()` should preserve `store=no` in its output.
 
 Example:
 

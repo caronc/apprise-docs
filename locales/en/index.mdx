@@ -1,6 +1,9 @@
 ---
 title: Welcome to Apprise
-description: "One URL format to notify almost any popular service, from the command line, Python, the Apprise API, or the Apprise Mobile app, which also schedules reminders."
+description: "Self-hosted notifications and reminders. Send to over 200 services from the command line, your code or your own Apprise Server, and plan reminders it sends on time."
+head:
+  - tag: title
+    content: "Apprise: Self-Hosted Notifications and Reminders"
 tableOfContents: false
 ---
 
@@ -8,9 +11,13 @@ import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 import {
   Card,
   CardGrid,
+  Code,
   Icon,
   LinkButton,
+  TabItem,
+  Tabs,
 } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
 import GitHubIcon from "~/components/icons/GitHubIcon.astro";
 import ShowcaseIcon from "~/components/icons/ShowcaseIcon.astro";
@@ -20,16 +27,39 @@ import SyntaxIcon from "~/components/icons/SyntaxIcon.astro";
 import CoreLibraryIcon from "~/components/icons/CoreLibraryIcon.astro";
 import DocsIcon from "~/components/icons/DocsIcon.astro";
 import SupportProject from "~/components/SupportProject.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
+import FeatureIcon from "~/components/icons/FeatureIcon.astro";
 import "~/styles/landing.css";
+
+<style>{`
+  /* The logo for the light or dark theme, and what phones leave out */
+  .apprise-landing img.apprise-hero-logo--dark { display: none; }
+  :root[data-theme="dark"] .apprise-landing img.apprise-hero-logo--light { display: none; }
+  :root[data-theme="dark"] .apprise-landing img.apprise-hero-logo--dark { display: block; }
+
+  .apprise-landing .apprise-jobs { margin-bottom: 2rem; }
+
+  /* Phones keep the one-line summaries; the pictures are too small to read */
+  @media (max-width: 40rem) {
+    .apprise-landing .apprise-jobs .apprise-diagram { display: none; }
+  }
+`}</style>
 
 <div class="apprise-landing">
   <div class="apprise-hero">
     <img
-      src="/assets/apprise-logo.png"
-      alt="Apprise Documentation"
-      width="1080"
-      height="464"
-      class="apprise-hero-logo"
+      src="/assets/apprise-logo-light.svg"
+      alt="Apprise"
+      width="1131"
+      height="449"
+      class="apprise-hero-logo apprise-hero-logo--light"
+    />
+    <img
+      src="/assets/apprise-logo-dark.svg"
+      alt="Apprise"
+      width="1131"
+      height="449"
+      class="apprise-hero-logo apprise-hero-logo--dark"
     />
 
     <div class="apprise-definition">
@@ -43,13 +73,15 @@ import "~/styles/landing.css";
     </div>
 
     <p class="apprise-tagline">
-      <em>Apprise</em> lets you send notifications to most popular services using one consistent URL
-      format, for your apps, automation, and infrastructure.
+      <em>Apprise</em> lets you send a notification to almost all of the most popular <a href="/services/">notification services</a> available today, such as Telegram, Discord, Slack, ntfy and Gotify, all with one simple URL format.
     </p>
 
     <div class="apprise-cta">
       <LinkButton href="/getting-started/" variant="primary" icon="right-arrow">
         Get Started
+      </LinkButton>
+      <LinkButton href="/server/" variant="secondary" icon="laptop">
+        Apprise Server
       </LinkButton>
       <LinkButton href="/services/" variant="secondary" icon="list-format">
         Supported Services
@@ -60,60 +92,223 @@ import "~/styles/landing.css";
     </div>
 
     <div class="apprise-badges" aria-label="Key Capabilities">
-      <span class="apprise-badge">
+      <a class="apprise-badge" href="/services/">
         <strong class="apprise-badge-count"><!-- SERVICES:COUNT --></strong>
         <span>supported services</span>
-      </span>
+      </a>
       <span class="apprise-badge">Python Library and CLI</span>
-      <span class="apprise-badge">Self-hosted API Gateway</span>
-      <span class="apprise-badge">Attachments & Rich Text</span>
+      <span class="apprise-badge">Self-Hosted Apprise Server</span>
+      <span class="apprise-badge">Scheduled Reminders</span>
     </div>
 
   </div>
 
+<section class="apprise-jobs" aria-label="What Apprise does">
+<Tabs>
+<TabItem label="Send">
+
+Send from the command line, a script or your own code. Apprise passes it on to everyone on the tag.
+
+<AppriseDiagram
+  name="family"
+  alt="A person sends Dinner's ready! to the family tag. Apprise passes it on to the kids' Discord channel, a partner's email, the living room speaker in Home Assistant and Grandma's Signal."
+/>
+
+</TabItem>
+<TabItem label="Relay">
+
+Everything you run sends through your own Apprise Server. It knows where each message goes.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, the Apprise CLI and your own scripts all send to one Apprise Server, which delivers to Discord, email, Home Assistant, ntfy and Telegram."
+/>
+
+</TabItem>
+<TabItem label="Remind">
+
+Set a reminder once or on a repeat, and your server delivers it on time.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Four family reminders are saved on an Apprise Server: Date Night every Friday, picking up Kelly from ballet on Tuesdays and Thursdays, Danny's overnight bag for a sleepover, and leaving early for Tim's haircut. The server sends each one at its time to ntfy, Signal, Telegram and a Home Assistant speaker."
+/>
+
+</TabItem>
+<TabItem label="Mobile">
+
+Write a message on your phone with [Apprise Mobile](/mobile/), and your Apprise Server passes it on to everyone on the tag.
+
+<AppriseDiagram
+  name="mobile-send"
+  alt="The Apprise app on a phone sends Dinner's ready! to the family tag through the home server. Apprise Server passes it on to the kids' Discord, your partner's email, the living room speaker and Grandma's Signal, and the app shows it was sent to 4 services."
+/>
+
+</TabItem>
+<TabItem label="Monitor">
+
+A script checks on your things. When one stops answering, Apprise tells you.
+
+<AppriseDiagram
+  name="monitor"
+  alt="A script checks a website, a NAS and a Raspberry Pi every 5 minutes. The NAS does not answer, so Apprise sends an alert to the admins' Telegram chat, an email inbox and a phone."
+/>
+
+</TabItem>
+<TabItem label="Apps">
+
+Apps that already speak Apprise point at your server and use the services you saved there.
+
+<AppriseDiagram
+  name="server-apps"
+  alt="Immich, Home Assistant, the Apprise CLI and your own scripts each keep one apprise:// URL that points at a central Apprise Server, which delivers to Discord, email, ntfy and Telegram."
+/>
+
+</TabItem>
+<TabItem label="Centralize">
+
+Centralize and secure your URLs in one spot. Your whole server fleet reads them from there, so a change is made once.
+
+<AppriseDiagram
+  name="server-shared"
+  alt="A web server, a backup server and a Raspberry Pi each read their configuration from one Apprise Server with an include line, then send their own messages to email and Telegram."
+/>
+
+</TabItem>
+<TabItem label="Command Center">
+
+One app for all your Apprise Servers and their configurations. Send to the family at home, plan a reminder for the cottage and reach the team at work, all from the same phone.
+
+<AppriseDiagram
+  name="mobile"
+  alt="A phone running Apprise sends a beach photo to the family on the home server, plans a reminder that turns the cottage heating on every Friday, and tells the staff on the work server that the office is closed. Each server passes its message on: Signal and email for the family, Home Assistant for the cottage and Slack for the team."
+/>
+
+</TabItem>
+</Tabs>
+</section>
+
+<section class="apprise-server" aria-labelledby="apprise-server-title">
+  <div class="apprise-server-inner">
+    <div class="apprise-server-text">
+      <h2 id="apprise-server-title" class="apprise-card-title">
+        <span class="apprise-card-icon" aria-hidden="true">
+          <ApiServerIcon />
+        </span>
+        <a class="apprise-card-link" href="/server/">
+          Apprise Server
+        </a>
+      </h2>
+      <p class="apprise-server-lede">
+        One centralized, secure place for every notification.
+      </p>
+      <p>
+        Save your notification URLs once, on a server you run. Home Assistant,
+        cron jobs, CI, monitoring tools, and your own scripts then notify by
+        tag, and none of them needs to hold your passwords and tokens.
+      </p>
+      <ul class="apprise-server-points">
+        <li>Sends your reminders on time, once or on repeat.</li>
+        <li>A web page to add, check and test your services.</li>
+        <li>Logins and locks keep your passwords safe.</li>
+        <li>
+          Works with the <a href="/mobile/">Apprise Mobile</a> app on your
+          phone.
+        </li>
+      </ul>
+    </div>
+    <div class="apprise-server-shot">
+      <AppriseDiagram
+        name="server-card"
+        alt="Apprise Server holds a saved configuration of tags and URLs. Each tag reaches its services, such as Discord, email, ntfy and Home Assistant, and reminders go out at their times."
+      />
+    </div>
+    <div class="apprise-server-code">
+      <Code
+        lang="bash"
+        title="Start it with Docker"
+        code={`docker run -d --name apprise \\
+  -p 8000:8000 -v ./config:/config \\
+  -e APPRISE_STATEFUL_MODE=simple \\
+  caronc/apprise:latest`}
+      />
+    </div>
+    <div class="apprise-server-links">
+      <div class="apprise-card-actions">
+        <LinkButton href="/server/" variant="minimal">
+          <span class="apprise-card-action">
+            <span class="apprise-card-action-label">Server Docs</span>
+            <span class="apprise-card-action-icon">
+              <DocsIcon />
+            </span>
+          </span>
+        </LinkButton>
+        <LinkButton
+          href="https://hub.docker.com/r/caronc/apprise"
+          variant="minimal"
+        >
+          <span class="apprise-card-action">
+            <span class="apprise-card-action-label">Docker Hub</span>
+            <span class="apprise-card-action-icon">
+              <Icon name="seti:docker" />
+            </span>
+          </span>
+        </LinkButton>
+        <LinkButton
+          href="https://github.com/caronc/apprise-api"
+          variant="minimal"
+        >
+          <span class="apprise-card-action">
+            <span class="apprise-card-action-label">Repo</span>
+            <span class="apprise-card-action-icon">
+              <GitHubIcon />
+            </span>
+          </span>
+        </LinkButton>
+      </div>
+    </div>
+  </div>
+</section>
+
   <CardGrid>
     <Card>
       <div class="apprise-card-title">
-        <span class="apprise-card-icon"><SyntaxIcon /></span>
-        <span class="apprise-card-title-text">Universal Syntax</span>
+        <span class="apprise-card-icon" aria-hidden="true"><Icon name="mobile-android" /></span>
+        <a class="apprise-card-link" href="/mobile/">Apprise Mobile</a>
       </div>
 
       <div class="apprise-card-body">
-      Stop learning dozens of different APIs.
-      Use one consistent URL format across services.
+        The companion app for your Apprise Server, on Android, iPhone, or iPad. Send notifications, manage services,
+        and review delivery results wherever you are.
       </div>
 
-      <code class="apprise-code-sample">service://credentials/direction/?parameter=value</code>
-
-      <div class="apprise-card-actions">
-        <LinkButton href="/getting-started/universal-syntax/" variant="minimal">
-          <span class="apprise-card-action">
-            <span class="apprise-card-action-label">URL Basics</span>
-            <span class="apprise-card-action-icon">
-             <DocsIcon />
+      <div class="apprise-mobile-foot">
+        <div class="apprise-card-actions">
+          <LinkButton href="/mobile/" variant="minimal">
+            <span class="apprise-card-action">
+              <span class="apprise-card-action-label">Mobile Docs</span>
+              <span class="apprise-card-action-icon">
+                <DocsIcon />
+              </span>
             </span>
-          </span>
-        </LinkButton>
-        <LinkButton href="./url-builder/" variant="minimal">
-          <span class="apprise-card-action">
-            <span class="apprise-card-action-label">URL Builder</span>
-            <span class="apprise-card-action-icon">
-             <DocsIcon />
-            </span>
-          </span>
-        </LinkButton>
+          </LinkButton>
+        </div>
+        <MobileStoreLinks lang="en" />
       </div>
+
     </Card>
 
     <Card>
       <div class="apprise-card-title">
         <span class="apprise-card-icon"><CoreLibraryIcon /></span>
-        <span class="apprise-card-title-text">Core Library and CLI</span>
+        <a class="apprise-card-link" href="/library/">Core Library and CLI</a>
       </div>
 
       <div class="apprise-card-body">
       Integrate Apprise in your applications, or use the CLI for administration and automation.
       </div>
+
+      <code class="apprise-code-sample">pip install apprise</code>
 
       <div class="apprise-card-actions">
         <LinkButton href="/library/" variant="minimal">
@@ -147,55 +342,41 @@ import "~/styles/landing.css";
 
     <Card>
       <div class="apprise-card-title">
-        <span class="apprise-card-icon"><ApiServerIcon /></span>
-        <span class="apprise-card-title-text">Apprise API Server</span>
+        <span class="apprise-card-icon"><SyntaxIcon /></span>
+        <a class="apprise-card-link" href="/getting-started/universal-syntax/">Universal Syntax</a>
       </div>
 
       <div class="apprise-card-body">
-        Self-host a stateless notification gateway
-        with a web interface, ideal as a sidecar service.
-        Save reminders for it to send later, once or on a schedule.
+      Stop learning dozens of different APIs.
+      Use one consistent URL format across services.
       </div>
+
+      <code class="apprise-code-sample">service://credentials/direction/?parameter=value</code>
 
       <div class="apprise-card-actions">
-        <LinkButton href="/api/" variant="minimal">
+        <LinkButton href="/getting-started/universal-syntax/" variant="minimal">
           <span class="apprise-card-action">
-           <span class="apprise-card-action-label">API Docs</span>
-           <span class="apprise-card-action-icon">
-            <DocsIcon />
-           </span>
+            <span class="apprise-card-action-label">URL Basics</span>
+            <span class="apprise-card-action-icon">
+             <DocsIcon />
+            </span>
           </span>
         </LinkButton>
-        <LinkButton href="https://github.com/caronc/apprise-api" variant="minimal">
+        <LinkButton href="./url-builder/" variant="minimal">
           <span class="apprise-card-action">
-           <span class="apprise-card-action-label">Repo</span>
-           <span class="apprise-card-action-icon">
-            <GitHubIcon />
-           </span>
+            <span class="apprise-card-action-label">URL Builder</span>
+            <span class="apprise-card-action-icon">
+             <DocsIcon />
+            </span>
           </span>
         </LinkButton>
       </div>
-    </Card>
-
-    <Card>
-      <div class="apprise-card-title">
-        <span class="apprise-card-icon" aria-hidden="true"><Icon name="mobile-android" /></span>
-        <a class="apprise-mobile-docs" href="/mobile/">Apprise Mobile</a>
-      </div>
-
-      <div class="apprise-card-body">
-        Connect to your self-hosted Apprise API Server from Android, iPhone, or iPad. Send notifications, manage services,
-        and review delivery results wherever you are.
-      </div>
-
-      <MobileStoreLinks lang="en" />
-
     </Card>
 
     <Card>
       <div class="apprise-card-title">
         <span class="apprise-card-icon"><DocsIcon /></span>
-        <span class="apprise-card-title-text">Documentation and Contributions</span>
+        <a class="apprise-card-link" href="/contributing/">Documentation and Contributions</a>
       </div>
 
       <div class="apprise-card-body">
@@ -235,54 +416,54 @@ import "~/styles/landing.css";
   </CardGrid>
 
   <div class="apprise-why-wrapper">
-    <div class="apprise-why-visual" aria-hidden="true">
-      <img
-        src="/assets/apprise-notifications.png"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-
     <div class="apprise-why-header">
       <h2 class="apprise-why-title">Why Apprise</h2>
-      <p class="apprise-why-lede">One notification library to rule them all.</p>
+      <p class="apprise-why-lede">One way to reach everyone, from anything you run.</p>
     </div>
 
     <ul class="apprise-why-list">
       <li class="apprise-why-item">
+        <FeatureIcon name="link" class="apprise-why-icon" />
         <span class="apprise-why-term">Universal</span>
         <span class="apprise-why-text">A single, intuitive URL format for many notification providers.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="clock" class="apprise-why-icon" />
+        <span class="apprise-why-term">Reminders</span>
+        <span class="apprise-why-text">Save a notification for Apprise Server to send later: once, on a repeating schedule, or on a public holiday.</span>
+      </li>
+      <li class="apprise-why-item">
+        <FeatureIcon name="webhook" class="apprise-why-icon" />
         <span class="apprise-why-term">Any Webhook</span>
         <span class="apprise-why-text">Service not listed? Send JSON, form, or XML to any web address.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="bolt" class="apprise-why-icon" />
         <span class="apprise-why-term">Lightweight</span>
         <span class="apprise-why-text">Sends messages asynchronously with minimal overhead, built for automation workflows.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="file" class="apprise-why-icon" />
         <span class="apprise-why-term">Config Files</span>
-        <span class="apprise-why-text">One YAML or text file holds your URLs and tags. The CLI, API, library, and mobile app all use it.</span>
+        <span class="apprise-why-text">One YAML or text file holds your URLs and tags. The CLI, Apprise Server, library, and mobile app all use it.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="phone" class="apprise-why-icon" />
         <span class="apprise-why-term">Mobile App</span>
-        <span class="apprise-why-text">A companion app for your Apprise API server. Send notifications and check delivery from Android or iOS.</span>
+        <span class="apprise-why-text">A companion app for your Apprise Server. Send notifications and check delivery from Android or iOS.</span>
       </li>
       <li class="apprise-why-item">
-        <span class="apprise-why-term">Reminders</span>
-        <span class="apprise-why-text">Save a notification for the API server to send later: once, on a repeating schedule, or on a public holiday.</span>
-      </li>
-      <li class="apprise-why-item">
+        <FeatureIcon name="tag" class="apprise-why-icon" />
         <span class="apprise-why-term">Tagging</span>
         <span class="apprise-why-text">Group services with tags, then notify only the ones that need to know.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="shield" class="apprise-why-icon" />
         <span class="apprise-why-term">Secure</span>
-        <span class="apprise-why-text">Authentication on the API server, a login per configuration, and saved passwords kept hidden.</span>
+        <span class="apprise-why-text">Authentication on Apprise Server, a login per configuration, and saved passwords kept hidden.</span>
       </li>
       <li class="apprise-why-item">
+        <FeatureIcon name="lock" class="apprise-why-icon" />
         <span class="apprise-why-term">Private</span>
         <span class="apprise-why-text">Messages go straight to each service from your own machine, with no third party in between.</span>
       </li>

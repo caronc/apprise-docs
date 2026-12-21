@@ -1,0 +1,92 @@
+---
+title: Rappels
+description: "Des rappels auto-hébergés pour votre famille et votre maison : planifiez une notification une fois, et Apprise Server l'envoie à l'heure, une fois ou de façon répétée, vers les téléphones, les groupes et les enceintes via ntfy, Telegram, Signal, l'e-mail et plus de 200 autres services."
+sidebar:
+  order: 1.5
+head:
+  - tag: title
+    content: "Rappels auto-hébergés : notifications push récurrentes | Documentation Apprise"
+---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
+
+Apprise Server se souvient des choses pour vous. Planifiez un rappel une fois et votre serveur l'envoie au bon moment, à chaque fois : sur votre téléphone, celui de votre conjoint, le groupe de la famille ou l'enceinte de la cuisine. Vos rappels vivent sur un serveur que vous gérez, alors ils partent même quand votre téléphone est éteint.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
+/>
+
+## De Quoi se Souvenir
+
+- **La vie de famille :** la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac pour la nuit avant une soirée chez un ami.
+- **Les rendez-vous :** le coiffeur, le dentiste ou une réunion à l'école, assez tôt pour éviter les bouchons.
+- **Les tâches et les factures :** les poubelles chaque mercredi soir, le loyer le 1er du mois.
+- **La santé :** un médicament à la même heure chaque jour.
+- **Les jours fériés :** un mot le jour de l'An, envoyé chaque année.
+- **Vos serveurs :** renouveler un certificat, tester les sauvegardes chaque mois.
+
+## Quand Il Part
+
+- **Une fois**, à une date et une heure.
+- **De façon répétée :** toutes les quelques minutes, heures, jours, semaines, mois ou années. Choisissez les jours de la semaine ou les mois, et quand il s'arrête.
+- **Selon un calendrier cron**, pour les cas plus particuliers.
+- **Lors d'un jour férié**, chaque année, pour votre pays et votre région.
+
+## Qui le Reçoit
+
+Un rappel part vers une étiquette de votre configuration enregistrée, comme tout message que vous envoyez. Chaque personne qui a cette étiquette le reçoit, dans l'application qu'elle utilise déjà : ntfy, Telegram, Signal, l'e-mail, Discord, Home Assistant ou l'un des [plus de 200 services](/services/) pris en charge par Apprise. Une photo ou un fichier peut l'accompagner, et une adresse web est téléchargée à chaque envoi : l'image d'une caméra est donc toujours la plus récente.
+
+## Trois Façons d'en Créer Un
+
+<Tabs>
+<TabItem label="Interface Web">
+
+Dans l'onglet **Notifications**, écrivez le message et choisissez les étiquettes. Remplissez ensuite le rappel juste en dessous :
+
+<WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1441} alt="Le formulaire de rappel sous un message, avec sept repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois listés.">
+
+1. **Rappel** : s'ouvre sous votre message.
+2. **Nom** : son nom dans l'onglet Rappels.
+3. **Début** : la première fois qu'il est envoyé.
+4. **Rendre récurrent** : le répète.
+5. **Tous les** : la fréquence. Ici, chaque semaine le vendredi.
+6. **À venir** : les prochains envois, à vérifier avant d'enregistrer.
+7. **Ajouter un rappel** : l'enregistre. Le serveur l'envoie à l'heure, même page fermée.
+
+</WebGuideShot>
+
+L'onglet **Rappels** affiche un calendrier de ce qui s'en vient, où vous pouvez mettre en pause, modifier, tester ou supprimer chacun d'eux. Voir [Rappels](/server/usage/#rappels) dans le guide d'utilisation.
+
+</TabItem>
+<TabItem label="Application Mobile">
+
+L'application Apprise pour Android et iOS planifie des rappels sur votre Apprise Server depuis votre téléphone, avec un calendrier de tout ce qui s'en vient. Voir [Rappels](/mobile/usage/reminders/) dans le guide de l'application.
+
+</TabItem>
+<TabItem label="Ligne de Commande">
+
+Tout ce qui peut faire une requête web peut ajouter un rappel. Ici, `maison` est votre configuration enregistrée et `tz` votre fuseau horaire :
+
+```bash
+# Soirée en amoureux, chaque vendredi à 17 h
+curl -d "name=Soirée en amoureux" -d "body=Réservez la table et appelez la gardienne." \
+  -d tag=nous -d "at=2027-01-08 17:00" -d every=weeks -d days=Fri \
+  -d tz=America/Toronto http://localhost:8000/reminder/maison
+
+# La coupe de Tim, une fois
+curl -d "name=Coupe de Tim" -d "body=C'est à 15 h 30. Il y aura des bouchons, partez tôt." \
+  -d tag=moi -d "at=2027-01-11 14:30" -d tz=America/Toronto \
+  http://localhost:8000/reminder/maison
+```
+
+Voir [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.
+
+</TabItem>
+</Tabs>
+
+## Pour Commencer
+
+Les rappels sont fournis avec Apprise Server et fonctionnent dès qu'il garde des configurations enregistrées. Le [démarrage rapide avec Docker](/server/deployment/#démarrage-rapide) met cela en place en une commande. Si un rappel n'est pas parti comme prévu, les [Diagnostics des Rappels](/server/reference/reminder-diagnostics/) expliquent pourquoi.

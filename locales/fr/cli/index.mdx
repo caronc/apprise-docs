@@ -20,7 +20,7 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
 
 La CLI Apprise (`apprise`) est un outil léger en ligne de commande qui vous permet d'envoyer des notifications vers pratiquement n'importe quel service directement depuis votre terminal. Elle est idéale pour les administrateurs système, les ingénieurs DevOps et les scripts d'automatisation.
 
-La CLI est l'une des portes d'entrée d'Apprise. Elle utilise les mêmes URL de notification que le reste, et peut s'adresser à un serveur API Apprise plutôt que d'envoyer directement.
+La CLI est l'une des portes d'entrée d'Apprise. Elle utilise les mêmes URL de notification que le reste, et peut s'adresser à un Apprise Server plutôt que d'envoyer directement.
 
 <AppriseOverview
   highlight="cli"
@@ -33,7 +33,7 @@ La commande `apprise` est incluse dans l'installation de base d'Apprise.
 
 La plupart des utilisateurs l'installent via `pip install apprise`. Si vous utilisez [uv](https://docs.astral.sh/uv/), `uv tool install apprise` fait la même chose.
 
-Les images Docker ciblent principalement **Apprise API**, même si la CLI reste disponible dans le conteneur pour un usage opérationnel.
+Les images Docker ciblent principalement **Apprise Server**, même si la CLI reste disponible dans le conteneur pour un usage opérationnel.
 
 Pour toutes les options d'installation, consultez [Installation](../getting-started/installation/).
 
@@ -74,7 +74,7 @@ apprise -vv -t "Alerte serveur" -b "Utilisation CPU élevée détectée." \
 Ajouter `-v` (mode verbeux) est utile pour le débogage. Cela affiche l'état de livraison et des informations de diagnostic dans la console. La verbosité augmente à chaque `v` supplémentaire (par exemple `-vv`, `-vvv`), les niveaux plus élevés produisant une sortie plus détaillée.
 :::
 
-## Lecture depuis l'Entrée Standard (`stdin`)
+## Lecture Depuis l'Entrée Standard (`stdin`)
 
 La CLI fonctionne naturellement avec l'entrée standard (`stdin`). Si vous ne spécifiez pas de corps (`-b`), Apprise lit ce qui arrive par le pipe. C'est idéal pour surveiller des journaux ou capturer la sortie d'une commande.
 

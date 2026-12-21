@@ -1,0 +1,813 @@
+---
+title: Utilisation de l'API
+description: Apprenez à envoyer des notifications avec état et sans état via votre Apprise Server.
+sidebar:
+  order: 3
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+
+Ce guide couvre la fonctionnalité centrale du serveur : l'envoi de notifications. Il y a deux façons d'envoyer :
+
+1. **[Avec état](#notifications-avec-état) :** enregistrez vos URL sur le serveur sous une clé, puis envoyez vers cette clé.
+1. **[Sans état](#notifications-sans-état) :** incluez les URL dans chaque requête. Le serveur n'enregistre rien.
+
+Les deux acceptent les mêmes [formats de requête](#formats-de-requête), avec des exemples prêts à copier pour chacun.
+
+## Notifications avec État
+
+<AppriseDiagram
+  name="server-stateful"
+  alt="Votre application envoie un message à /notify/maison avec l'étiquette admin. Apprise Server cherche sa configuration enregistrée, où admin veut dire Telegram et e-mail, et le transmet aux deux."
+/>
+
+Les notifications avec état vous permettent de simplifier votre code client. Vous stockez une fois sur le serveur les URL complexes, associées à une **clé**, puis votre client référence simplement cette clé.
+
+**Point de terminaison :** `POST /notify/{KEY}`
+
+### Envoyer Vers une Clé
+
+Si vous avez enregistré une configuration sous la clé `my-alerts` :
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "body": "Échec de la connexion à la base de données",
+    "type": "warning"
+  }' \
+  http://localhost:8000/notify/my-alerts
+```
+
+Lorsque l'authentification est activée, conservez la même URL avec la clé et ajoutez Basic Auth :
+
+```bash
+curl -u "user:password" -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Échec de la connexion à la base de données", "type": "warning"}' \
+  http://localhost:8000/notify/my-alerts
+```
+
+Une connexion administrateur avec mot de passe uniquement utilise `-u ":password"`.
+
+Un administrateur peut aussi définir un ID de configuration comme `public`. Les appelants publics omettent Basic Auth, mais doivent fournir un tag précis autre que `all`. L'accès public fonctionne uniquement pour les notifications avec état ; les autres points de terminaison restent protégés.
+
+Le mode `disabled` bloque l'accès de l'utilisateur sans supprimer sa configuration ni ses identifiants. Un administrateur peut toujours la gérer et l'utiliser, mais ses rappels sont conservés tels quels : aucun ne s'exécute ni ne peut être modifié, pas même par l'administrateur, tant que son accès ne change pas.
+
+### Tags
+
+Les configurations avec état prennent en charge les tags, ce qui vous permet de notifier des sous-groupes spécifiques de vos URL enregistrées.
+
+La valeur passée dans le champ `tag` suit les règles suivantes :
+
+| Valeur `tag`       | Services sélectionnés                        |
+| ------------------ | -------------------------------------------- |
+| `"TagA"`           | Possède `TagA`                               |
+| `"TagA TagB"`      | Possède `TagA` **ET** `TagB`                 |
+| `"TagA+TagB"`      | Possède `TagA` **ET** `TagB`                 |
+| `"TagA&TagB"`      | Possède `TagA` **ET** `TagB`                 |
+| `"TagA,TagB"`      | Possède `TagA` **OU** `TagB`                 |
+| `"TagA\|TagB"`     | Possède `TagA` **OU** `TagB`                 |
+| `"TagA TagC,TagB"` | Possède (`TagA` **ET** `TagC`) **OU** `TagB` |
+
+```bash
+# Notifier les services tagués "devops" OU "admin"
+curl -X POST -d '{"tag": "devops,admin", "body": "..."}' ...
+
+# Notifier les services tagués "devops" ET "critical"
+curl -X POST -d '{"tag": "devops critical", "body": "..."}' ...
+
+# Notifier les services correspondant à ('comment' ET 'create') OU 'admin'
+curl -X POST -d '{"tag": "comment create,admin", "body": "..."}' ...
+```
+
+Le tag peut aussi être envoyé dans l'en-tête `X-Apprise-Tag` ou dans la chaîne de requête `?tag=`. Consultez [Priorité des champs](#priorité-des-champs) pour savoir lequel l'emporte.
+
+### Fournir des Valeurs de Substitution
+
+Si une configuration enregistrée utilise des marqueurs `${NOM}`, les URL qui en dépendent ne sont pas utilisées tant qu'une valeur n'est pas disponible. Vous pouvez fournir ces valeurs avec la notification elle-même.
+
+Le YAML enregistré doit déclarer chaque marqueur :
+
+```yaml
+template:
+  api_key:
+
+urls:
+  - sendgrid://${API_KEY}:noreply@example.com/admin@example.com:
+      - tag: alerts
+```
+
+En JSON, utilisez un objet `template` :
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tag": "alerts",
+    "body": "Échec de la connexion à la base de données",
+    "template": {"api_key": "votre-cle-secrete"}
+  }' \
+  http://localhost:8000/notify/my-alerts
+```
+
+Avec un formulaire, nommez chaque champ `template[nom]` :
+
+```bash
+curl -X POST \
+  -F "tag=alerts" \
+  -F "body=Échec de la connexion à la base de données" \
+  -F "template[api_key]=votre-cle-secrete" \
+  http://localhost:8000/notify/my-alerts
+```
+
+Pour toute autre requête, envoyez des paires `nom=valeur` encodées pour URL dans l'en-tête `X-Apprise-Template`. Encodez `&` et `=` dans une valeur en `%26` et `%3D` :
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Tag: alerts" \
+  -H "X-Apprise-Template: api_key=votre-cle-secrete" \
+  --data-raw "Échec de la connexion à la base de données" \
+  http://localhost:8000/notify/my-alerts
+```
+
+L'en-tête n'est utilisé que si la charge utile ne contient aucune valeur `template`. Un en-tête mal formé renvoie le code HTTP `400`.
+
+Une valeur envoyée ainsi passe en premier. Si elle est vide ou ne contient que des espaces, Apprise utilise la valeur par défaut de la configuration, puis l'environnement du serveur. Les noms ne sont pas sensibles à la casse. Les noms valides supplémentaires sont acceptés et ignorés ; seul leur nom apparaît dans le journal de débogage local du serveur.
+
+Une valeur manquante ignore seulement les URL concernées. Le résultat est `PARTIAL` si une autre URL correspondante est envoyée, ou `FAILURE` si elles sont toutes ignorées. Les noms manquants apparaissent uniquement dans le journal local du serveur. Utilisez l'onglet **Review** ou `GET /json/urls/{KEY}` pour voir ce qu'attend la configuration.
+
+Ces valeurs concernent uniquement les configurations enregistrées ; les requêtes sans état les ignorent.
+
+L'onglet **Notifications** ajoute une ligne clé/valeur masquée pour chaque variable utilisée par les destinations sélectionnées. Les valeurs par défaut déclarées dans `template:` sont remplies lorsqu'elles sont disponibles, mais celles de l'environnement du serveur ne sont jamais affichées. Un champ vide utilise la valeur par défaut de la configuration, puis l'environnement. Vous pouvez supprimer librement des lignes, et **Clear Form** reconstruit les suggestions. **Add Value** devient disponible lorsque chaque ligne actuelle possède un nom ; les lignes mises en évidence seront envoyées. Les tests rapides utilisent une fenêtre masquée distincte. Les tests sans état ne changent pas.
+
+Tout appelant autorisé à envoyer via une configuration enregistrée peut fournir ses valeurs déclarées. Consultez [Variables de substitution](../getting-started/template/) pour la configuration et le choix des emplacements.
+
+:::note
+`X-Apprise-Log-Level: debug` (ou `trace`) peut révéler une configuration enregistrée. Ce niveau exige les droits d'administrateur ou l'accès `user`. Les accès `locked`, `public` et `disabled` ne reçoivent pas plus que `info`.
+:::
+
+### Voir Ce Dont une Configuration a Besoin
+
+`GET /json/urls/{KEY}` liste chaque URL enregistrée avec les noms de substitution qu'elle utilise :
+
+```json
+{
+  "url": "mailto://user:pass@gmail.com?smtp=${SMTPSERVER}&to=${RECIPIENT}",
+  "template": { "smtpserver": null, "recipient": "default@example.com" }
+}
+```
+
+`template` associe chaque nom utilisé par l'URL à la valeur par défaut déclarée pour lui dans la section `template:` de la configuration :
+
+- `null` signifie qu'aucune valeur par défaut ne peut être transmise. Soit aucune n'a été écrite, soit `privacy=1` ou `APPRISE_CONFIG_LOCK` l'a masquée.
+- `null` ne veut pas dire que la valeur est indisponible. Le serveur peut encore la fournir depuis son propre environnement au moment de l'envoi. Les valeurs de l'environnement, et même leur existence, ne sont jamais indiquées.
+- L'objet est toujours présent. Il est vide lorsqu'il n'y a rien à signaler.
+
+Les marqueurs présents dans `url` sont laissés exactement tels qu'ils ont été écrits :
+
+- Ils ne sont jamais encodés en pourcentage ni masqués. Un client peut donc les rechercher et y substituer ses propres valeurs.
+- Les noms des marqueurs sont en majuscules alors que les clés de `template` sont en minuscules. Comparez-les sans tenir compte de la casse.
+
+Chaque `url` reprend aussi les paramètres écrits sous elle dans la configuration : en substituant les marqueurs, vous obtenez donc une URL qui envoie comme le fait l'entrée enregistrée. Seule exception : un paramètre pour lequel le service n'a aucun argument d'URL est omis, car une URL ne peut pas l'exprimer.
+
+Avec `privacy=1`, le texte autour de chaque marqueur est masqué et toutes les valeurs par défaut sont retirées. Cette liste convient à l'affichage, mais ne permet pas d'envoyer.
+
+Pour afficher une URL et l'envoyer aussi, utilisez une seule liste `privacy=0`. Le `privacy_url` de chaque entrée est la même URL avec ses secrets masqués, prête à afficher, et son `url` est celle à envoyer.
+
+### Rappels
+
+Un rappel est une notification enregistrée maintenant et envoyée plus tard, une seule fois ou de façon répétée. Voir [Rappels](/server/reminders/) pour tout ce qu'ils peuvent faire.
+
+#### Ajouter un Rappel
+
+Dans l'onglet **Notifications**, rédigez le message et sélectionnez **Ajouter un rappel**. Choisissez une date et une heure ou un jour férié, puis sélectionnez de nouveau **Ajouter un rappel** pour l'enregistrer. Si vous laissez le nom vide, le titre ou la première ligne du message est utilisé.
+
+Sélectionnez **Rendre récurrent** pour répéter le rappel par secondes, minutes, heures, jours, semaines, mois ou années. Vous pouvez limiter la planification à certains jours de la semaine ou certains mois, et ajouter une date de fin. Le **Décalage** déplace chaque heure planifiée vers plus tard ou, avec une valeur négative, vers plus tôt.
+
+Les fichiers téléversés sont enregistrés avec le rappel. Les adresses web sont téléchargées au moment de l'envoi : un lien vers un fichier qui change, comme une capture de caméra, récupère ainsi son contenu actuel.
+
+#### Afficher et Gérer les Rappels
+
+L'onglet **Rappels** propose une vue calendrier et une vue **Tous**. Dans les deux vues, vous pouvez :
+
+- mettre un rappel en pause ou le reprendre ;
+- le modifier, le copier, le tester ou le supprimer ;
+- modifier une seule occurrence ou toute la série lorsqu'il se répète ;
+- choisir le fuseau horaire utilisé pour afficher les dates sans changer l'heure d'envoi.
+
+Les rappels en pause restent visibles. Les rappels terminés restent dans la vue **Tous** jusqu'à leur suppression. Sélectionner un jour vide du calendrier commence un rappel à cette date.
+
+L'onglet est accessible à l'administrateur et à l'identifiant d'une configuration tant que son accès est `user`. Lorsque `APPRISE_ADMIN` est activé en mode avec état simple, la **Liste des rappels** affiche les rappels de chaque Config ID.
+
+#### Limites
+
+Après la création d'un identifiant pour un Config ID, l'administrateur peut définir le nombre de rappels et l'espace réservé aux pièces jointes sur la page d'accès. Ces limites ne s'appliquent pas à l'administrateur, mais les fichiers qu'il ajoute comptent tout de même dans l'espace utilisé par la configuration.
+
+Consultez [Rappels](../endpoints/#rappels) pour l'API.
+
+## Notifications sans État
+
+<AppriseDiagram
+  name="server-stateless"
+  alt="Votre application envoie un message à /notify avec les URL Telegram et e-mail. Apprise Server n'enregistre rien et le transmet au groupe Telegram des admins et à une boîte de réception."
+/>
+
+Les notifications sans état sont idéales pour un usage de type « sidecar » lorsque vous ne voulez pas gérer de configuration persistante sur le serveur. Fournissez le paramètre `urls` avec chaque requête, ou définissez `APPRISE_STATELESS_URLS` sur le serveur pour l'utiliser lorsqu'il est omis.
+
+Lorsque l'authentification est activée, utilisez les identifiants administrateur ou envoyez des `urls` explicites avec les identifiants d'un utilisateur de configuration et l'en-tête `X-Apprise-Config-ID` correspondant. L'accès de cet utilisateur doit être `user` ; `locked`, `public` et `disabled` ne peuvent pas envoyer de notifications sans état. Pour rester compatible avec la version 2 de l'API, l'en-tête envoyé sans `urls` reste un envoi avec état via la configuration enregistrée.
+
+### Requête JSON de Base
+
+La méthode la plus courante consiste à envoyer une charge utile JSON à `/notify`.
+
+**Point de terminaison :** `POST /notify`
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": "mailto://user:pass@gmail.com",
+    "body": "Sauvegarde terminée avec succès.",
+    "title": "État du système"
+  }' \
+  http://localhost:8000/notify
+```
+
+### Pièces Jointes
+
+Pour envoyer des pièces jointes, utilisez `multipart/form-data`. L'API accepte les envois de fichiers classiques ainsi que les URL distantes. Utilisez `attach` comme nom de champ recommandé. Les alias `attachment` et `attachments` sont également acceptés.
+
+Pour les charges utiles JSON qui fournissent des pièces jointes distantes ou encodées, utilisez les mêmes noms de champ.
+
+```bash
+# Envoyer un fichier local
+curl -X POST \
+    -F "urls=discord://webhook_id/token" \
+    -F "body=Voir le journal joint." \
+    -F "attach=@/var/log/syslog" \
+    http://localhost:8000/notify
+
+# Référencer une URL distante (Apprise la téléchargera puis la transmettra)
+curl -X POST \
+    -F "urls=discord://webhook_id/token" \
+    -F "body=Instantané de la caméra de sécurité" \
+    -F "attach=http://camera-ip/snapshot.jpg" \
+    http://localhost:8000/notify
+```
+
+Dans l'interface web, la section **Pièces jointes** de l'onglet **Notifications** accepte des fichiers téléversés et des adresses web. **Aperçu** télécharge une adresse web comme le ferait un envoi et affiche le fichier, ou la raison pour laquelle il n'a pas pu être récupéré (comme un `404`). Un bouton **Télécharger** est toujours proposé.
+
+## Formats de Requête
+
+### Référence Rapide
+
+Chaque méthode d'envoi ci-dessous fonctionne avec les deux points de terminaison. Les requêtes avec état vont vers `/notify/{KEY}`, ou vers `/notify` avec un en-tête `X-Apprise-Config-ID` ; les requêtes sans état vont vers `/notify`.
+
+| Méthode                 | Avec état (`/notify/{KEY}`)                         | Sans état (`/notify`)                                             |
+| ----------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
+| Corps seul              | `{"body": "..."}` envoie vers les URL sans tag      | `{"body": "..."}` envoie vers `APPRISE_STATELESS_URLS`            |
+| Formulaire              | `body=...&tag=devops`                               | `body=...&title=...`                                              |
+| Texte brut              | Idem, par le chemin ou avec `X-Apprise-Config-ID`   | `Content-Type: text/plain`, le corps de la requête est le message |
+| HTML / Markdown         | Idem                                                | `Content-Type: text/html` ou `text/markdown`                      |
+| En-têtes                | Aussi `X-Apprise-Tag` et `X-Apprise-Template`       | `X-Apprise-Title`, `X-Apprise-Type`                               |
+| Chaîne de requête       | Aussi `?tag=...`                                    | `?title=...&type=...&format=...`                                  |
+| Pièces jointes          | Idem                                                | `-F attach=@fichier`, avec ou sans corps                          |
+| Valeurs de substitution | Objet `template`, champs `template[nom]` ou en-tête | Non utilisées                                                     |
+| URL explicites          | Non utilisées                                       | `urls` dans une charge utile JSON ou de formulaire                |
+
+### Priorité des Champs
+
+Un champ peut être envoyé dans la charge utile, dans un en-tête `X-Apprise-*` ou dans la chaîne de requête. Lorsqu'il est envoyé à plusieurs endroits, la première source de ce tableau l'emporte, de gauche à droite :
+
+| Champ      | Charge utile                                                                              | En-tête                                                           | Chaîne de requête      | Si rien n'est envoyé                                                                                        |
+| ---------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `body`     | `body`, ou le corps complet de la requête pour `text/plain`, `text/html`, `text/markdown` | -                                                                 | -                      | Obligatoire, sauf si une pièce jointe est envoyée                                                           |
+| `title`    | `title`                                                                                   | `X-Apprise-Title`                                                 | `?title=`              | Aucun titre                                                                                                 |
+| `type`     | `type`                                                                                    | `X-Apprise-Type`                                                  | `?type=`               | `info`                                                                                                      |
+| `tag`      | `tag`, puis `tags`                                                                        | `X-Apprise-Tag`                                                   | `?tag=`, puis `?tags=` | Avec état : seulement les URL sans tag. Sans état : toutes les URL                                          |
+| `format`   | `format`                                                                                  | -                                                                 | `?format=`             | Texte brut : défini par son `Content-Type`. JSON : `APPRISE_DEFAULT_FORMAT`. Formulaire : aucune conversion |
+| `template` | Objet `template`, ou champs de formulaire `template[nom]`                                 | `X-Apprise-Template`                                              | -                      | Chaque nom utilise la valeur par défaut de la configuration, puis `APPRISE_TEMPLATE_<NOM>`                  |
+| `urls`     | `urls` (sans état uniquement)                                                             | `X-Apprise-Config-ID` utilise plutôt la configuration enregistrée | -                      | `APPRISE_STATELESS_URLS`, pour un administrateur uniquement si l'authentification est activée               |
+
+- Un `title`, un `type` ou un `tag` vide compte comme non envoyé ; la source suivante est donc utilisée.
+- Les valeurs définies par le [mapping de la charge utile](#mapping-de-la-charge-utile-hooks) (`?:champ=`) comptent comme des valeurs de la charge utile.
+- Les sources de `template` ne se combinent pas : des valeurs non vides dans la charge utile remplacent entièrement l'en-tête. Si la charge utile ne contient aucune valeur utilisable, l'en-tête peut les fournir.
+- Ces valeurs ne changent jamais qui peut envoyer. L'authentification et les règles de tag des configurations `locked` et `public` s'appliquent quelle que soit la provenance d'une valeur.
+
+### Messages en Texte Brut et En-têtes
+
+Les clients qui ne peuvent pas construire de JSON peuvent envoyer le message comme corps complet de la requête. Le `Content-Type` en définit le format :
+
+| Content-Type    | Le corps est envoyé comme |
+| --------------- | ------------------------- |
+| `text/plain`    | Texte                     |
+| `text/html`     | HTML                      |
+| `text/markdown` | Markdown                  |
+
+Ajoutez `?format=` pour utiliser un autre format. Les requêtes avec tout autre `Content-Type`, ou sans aucun, fonctionnent comme avant.
+
+```bash
+# Notifier les URL sans tag enregistrées sous 'my-alerts'
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Déploiement terminé" \
+  http://localhost:8000/notify/my-alerts
+
+# Sans état : envoie vers APPRISE_STATELESS_URLS du serveur
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Déploiement terminé" \
+  http://localhost:8000/notify
+```
+
+Le reste du message peut passer par des en-têtes. Ces en-têtes fonctionnent avec chaque format de requête pris en charge, y compris JSON et les formulaires :
+
+| En-tête              | Définit                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `X-Apprise-Title`    | Le titre                                                                                        |
+| `X-Apprise-Type`     | Le type : `info`, `success`, `warning` ou `failure`                                             |
+| `X-Apprise-Tag`      | L'[expression de tags](#tags)                                                                   |
+| `X-Apprise-Template` | Les [valeurs de substitution](#fournir-des-valeurs-de-substitution) en paires encodées pour URL |
+
+```http
+POST /notify/my-alerts HTTP/1.1
+Content-Type: text/plain
+X-Apprise-Title: État du déploiement
+X-Apprise-Type: success
+X-Apprise-Tag: devops
+
+Déploiement terminé avec succès
+```
+
+Lorsqu'un champ est envoyé à plusieurs endroits, consultez [Priorité des champs](#priorité-des-champs) pour savoir lequel l'emporte. Les onglets ci-dessous proposent des exemples prêts à copier pour les requêtes avec corps seul, formulaire, JSON, chaîne de requête, en-têtes, pièces jointes et valeurs de substitution, dans les modes avec et sans état.
+
+### Exemples
+
+Chaque onglet montre une méthode d'envoi. Pour les mêmes requêtes en Python, Go, Java et d'autres langages, consultez [Intégrations](../integrations/#exemples).
+
+<Tabs syncKey="apprise-api-notify-mode">
+<TabItem label="Avec état">
+
+Ces exemples envoient via une configuration enregistrée sous la clé `my-alerts`.
+
+<Tabs syncKey="apprise-api-notify-method">
+<TabItem label="Corps seul">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Sauvegarde terminée"}' \
+  http://localhost:8000/notify/my-alerts
+```
+
+Sans tag, seules les URL qui n'ont aucun tag sont notifiées, comme avec la CLI d'Apprise.
+
+</TabItem>
+<TabItem label="Formulaire">
+
+```bash
+curl -X POST \
+  -d "tag=devops" \
+  -d "body=Sauvegarde terminée" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Texte brut">
+
+```bash
+# La clé dans le chemin
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Sauvegarde terminée" \
+  http://localhost:8000/notify/my-alerts
+
+# La clé dans un en-tête, hors de l'URL
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Config-ID: my-alerts" \
+  --data-raw "Sauvegarde terminée" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="HTML / Markdown">
+
+```bash
+# Envoyé en Markdown
+curl -X POST \
+  -H "Content-Type: text/markdown" \
+  --data-raw "**Sauvegarde** terminée" \
+  http://localhost:8000/notify/my-alerts
+
+# Envoyé en HTML
+curl -X POST \
+  -H "Content-Type: text/html" \
+  --data-raw "<b>Sauvegarde</b> terminée" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="En-têtes">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Title: État du déploiement" \
+  -H "X-Apprise-Type: success" \
+  -H "X-Apprise-Tag: devops" \
+  --data-raw "Déploiement terminé avec succès" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Chaîne de requête">
+
+```bash
+# Texte brut
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Connexion à la base de données perdue" \
+  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
+
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Connexion à la base de données perdue"}' \
+  "http://localhost:8000/notify/my-alerts?type=warning&tag=operations"
+```
+
+Cela convient aux outils qui permettent de définir une URL, mais pas d'en-têtes ni la structure de la charge utile.
+
+</TabItem>
+<TabItem label="Combinaison">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "X-Apprise-Tag: operations" \
+  -H "X-Apprise-Type: warning" \
+  -d '{"body": "Connexion à la base de données perdue", "tag": "devops"}' \
+  "http://localhost:8000/notify/my-alerts?type=failure&title=PostgreSQL"
+```
+
+Le tag est `devops` (charge utile avant en-tête), le type est `warning` (en-tête avant chaîne de requête) et le titre est `PostgreSQL` (seule la chaîne de requête le définit).
+
+</TabItem>
+<TabItem label="Pièces jointes">
+
+```bash
+# Téléverser un fichier local
+curl -X POST \
+  -F "tag=devops" \
+  -F "body=Voir le journal joint" \
+  -F "attach=@/var/log/syslog" \
+  http://localhost:8000/notify/my-alerts
+
+# Une pièce jointe seule suffit ; le corps est facultatif
+curl -X POST \
+  -F "attach=@/path/to/snapshot.jpg" \
+  http://localhost:8000/notify/my-alerts
+```
+
+</TabItem>
+<TabItem label="Valeurs de substitution">
+
+```bash
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"tag": "alerts", "body": "Sauvegarde terminée", "template": {"api_key": "votre-cle-secrete"}}' \
+  http://localhost:8000/notify/my-alerts
+
+# Formulaire
+curl -X POST \
+  -F "tag=alerts" \
+  -F "body=Sauvegarde terminée" \
+  -F "template[api_key]=votre-cle-secrete" \
+  http://localhost:8000/notify/my-alerts
+
+# En-tête, avec n'importe quel Content-Type
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Tag: alerts" \
+  -H "X-Apprise-Template: api_key=votre-cle-secrete" \
+  --data-raw "Sauvegarde terminée" \
+  http://localhost:8000/notify/my-alerts
+```
+
+Consultez [Fournir des valeurs de substitution](#fournir-des-valeurs-de-substitution).
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem label="Sans état">
+
+Les exemples sans `urls` envoient vers `APPRISE_STATELESS_URLS` du serveur.
+
+<Tabs syncKey="apprise-api-notify-method">
+<TabItem label="Corps seul">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Sauvegarde terminée"}' \
+  http://localhost:8000/notify
+```
+
+Le titre est vide et le type est `info`.
+
+</TabItem>
+<TabItem label="Formulaire">
+
+```bash
+curl -X POST \
+  -d "title=Sauvegarde nocturne" \
+  -d "body=Sauvegarde terminée" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="Texte brut">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Sauvegarde terminée" \
+  http://localhost:8000/notify
+```
+
+Le corps complet de la requête est le message. Aucun encodage JSON ou de formulaire n'est nécessaire.
+
+</TabItem>
+<TabItem label="HTML / Markdown">
+
+```bash
+# Envoyé en Markdown
+curl -X POST \
+  -H "Content-Type: text/markdown" \
+  --data-raw "**Sauvegarde** terminée" \
+  http://localhost:8000/notify
+
+# Envoyé en HTML
+curl -X POST \
+  -H "Content-Type: text/html" \
+  --data-raw "<b>Sauvegarde</b> terminée" \
+  http://localhost:8000/notify
+
+# Un corps text/plain lu comme du Markdown
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "**Sauvegarde** terminée" \
+  "http://localhost:8000/notify?format=markdown"
+```
+
+</TabItem>
+<TabItem label="En-têtes">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  -H "X-Apprise-Title: Sauvegarde nocturne" \
+  -H "X-Apprise-Type: success" \
+  --data-raw "Sauvegarde terminée" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="Chaîne de requête">
+
+```bash
+curl -X POST \
+  -H "Content-Type: text/plain" \
+  --data-raw "Disque presque plein" \
+  "http://localhost:8000/notify?title=Stockage&type=warning"
+```
+
+</TabItem>
+<TabItem label="Combinaison">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -H "X-Apprise-Title: Titre de l'en-tête" \
+  -H "X-Apprise-Type: warning" \
+  -d '{"body": "Disque presque plein", "title": "Stockage"}' \
+  "http://localhost:8000/notify?type=failure"
+```
+
+Le titre est `Stockage`, car la charge utile l'emporte sur l'en-tête. Le type est `warning`, car l'en-tête l'emporte sur la chaîne de requête.
+
+</TabItem>
+<TabItem label="Pièces jointes">
+
+```bash
+# Téléverser un fichier local
+curl -X POST \
+  -F "body=Voir le journal joint" \
+  -F "attach=@/var/log/syslog" \
+  http://localhost:8000/notify
+
+# Une pièce jointe seule suffit ; le corps est facultatif
+curl -X POST \
+  -F "attach=@/path/to/snapshot.jpg" \
+  http://localhost:8000/notify
+
+# Faire télécharger un fichier distant par le serveur
+curl -X POST \
+  -F "body=Capture de la caméra de sécurité" \
+  -F "attach=http://camera.local/snapshot.jpg" \
+  http://localhost:8000/notify
+```
+
+</TabItem>
+<TabItem label="URL explicites">
+
+```bash
+# JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["discord://webhook_id/webhook_token", "mailto://user:pass@gmail.com"],
+    "body": "Sauvegarde terminée"
+  }' \
+  http://localhost:8000/notify
+
+# Formulaire
+curl -X POST \
+  -d "urls=mailto://user:pass@gmail.com" \
+  -d "body=Sauvegarde terminée" \
+  http://localhost:8000/notify
+```
+
+`urls` remplace `APPRISE_STATELESS_URLS` pour cette requête. Une requête en texte brut ne peut pas transmettre `urls`.
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+</Tabs>
+
+## Formats de Réponse
+
+Par défaut, les points de terminaison renvoient `text/plain`. Si vous préférez du JSON, envoyez `Accept: application/json`.
+
+Pour les points de terminaison de notification (`/notify` et `/notify/{KEY}`), vous pouvez aussi demander une vue HTML simple des journaux avec `Accept: text/html`. C'est principalement utile pour des tests manuels dans un navigateur.
+
+Ces réponses attendent la fin de l'envoi des notifications, puis transmettent les journaux une entrée à la fois. Un résultat volumineux stocké sur disque n'est donc pas reconstruit en mémoire et le format de la réponse ne change pas.
+
+### Diffusion en Direct de la Progression
+
+Les points de terminaison de notification peuvent indiquer leur progression à mesure que chaque service est notifié. Utilisez `?stream=yes` ou envoyez `Accept: text/event-stream`.
+
+Les éventuels événements `log` sont suivis d'un événement `result`. Une erreur inattendue produit plutôt un événement `error`.
+
+```bash
+curl -N -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"body": "Sauvegarde terminée avec succès.", "title": "État du système"}' \
+  "http://localhost:8000/notify?stream=yes"
+```
+
+```text
+event: log
+data: {"level": "INFO", "asctime": "2025-01-01 12:00:00,000", "message": "Sent to Telegram", "service": "Telegram"}
+
+event: result
+data: {"status": "SUCCESS"}
+```
+
+Le flux commence avec le code HTTP `200`, avant la fin de l'envoi. Consultez le statut du dernier événement `result` (`SUCCESS`, `FAILURE`, `NOMATCH`, `PARTIAL` ou `TIMEOUT`) au lieu de compter sur le code HTTP `424`.
+
+Chaque connexion conserve jusqu'à 2 Mo de journaux en attente en mémoire. Si le client prend du retard, jusqu'à 256 Mo supplémentaires peuvent être conservés dans un stockage temporaire. Les événements restent ordonnés tant qu'aucune limite n'est atteinte.
+
+Si la limite est atteinte ou si le stockage temporaire échoue, l'envoi des notifications continue. Le flux émet un journal `ERROR` demandant de contacter l'administrateur du serveur. Le flux reprend les nouvelles entrées une fois les événements stockés envoyés.
+
+Les opérateurs peuvent modifier ces limites avec `APPRISE_STREAM_MEMORY_SIZE` et `APPRISE_STREAM_DISK_SIZE`. Les mêmes limites empêchent aussi les journaux du résultat final de croître sans limite en mémoire. Consultez [Variables d'environnement](/server/reference/environment/#stockage-et-limites) pour connaître les modes utilisant la valeur zéro.
+
+Au maximum, `APPRISE_STREAM_WORKER_COUNT` notifications diffusées s'exécutent simultanément dans chaque processus worker Gunicorn. La valeur par défaut est `4` ; la valeur effective par défaut pour tout le serveur est donc `APPRISE_WORKER_COUNT * 4`.
+
+`APPRISE_STREAM_QUEUE_SIZE` permet à `8` flux supplémentaires de rester connectés dans chaque processus worker pendant l'attente d'un emplacement actif ou la fin de leur réponse. Lorsque tous les emplacements actifs et la file d'attente sont occupés, un nouveau flux reçoit le code HTTP `503` avec un en-tête `Retry-After`. Les notifications qui ne diffusent pas leur progression ne sont pas concernées.
+
+Un envoi continue d'occuper son emplacement si le client se déconnecte pendant son exécution. Un proxy inverse peut aussi appliquer ses propres limites avant qu'une requête atteigne votre serveur.
+
+Dans le conteneur fourni, `APPRISE_CONNECTION_TIMEOUT` définit la durée pendant laquelle le proxy attend une activité du flux. La valeur par défaut est de 10 minutes.
+
+:::note
+`-N` (`--no-buffer`) indique à `curl` d'afficher chaque événement dès son arrivée plutôt que d'attendre la fermeture de la connexion.
+:::
+
+## Mapping de la Charge Utile (Hooks)
+
+Parfois, vous ne pouvez pas changer le format de la charge utile envoyée par un outil tiers (par ex. Grafana, Prometheus). Le serveur permet de faire correspondre les champs entrants avec les champs compatibles Apprise via des paramètres de requête préfixés par deux-points (`:`).
+
+:::note
+Les clés de mapping passent dans la chaîne de requête et doivent être encodées pour une URL si elles contiennent des caractères spéciaux.
+:::
+
+### Règles de Mapping
+
+| Syntaxe                          | Effet                                          |
+| -------------------------------- | ---------------------------------------------- |
+| `?:incoming_field=apprise_field` | Renomme `incoming_field` vers le champ Apprise |
+| `?:incoming_field=`              | Supprime `incoming_field` de la charge utile   |
+| `?:apprise_field=literal value`  | Force `apprise_field` à une chaîne fixe        |
+
+**Exemple** : votre outil envoie `{"message": "Server Down", "severity": "high"}`, mais Apprise attend `body` et `type` :
+
+```bash
+curl -X POST \
+  -d '{"message": "Server Down", "severity": "high"}' \
+  "http://localhost:8000/notify/my-alerts?:message=body&:severity=type"
+```
+
+### Mapping de Champs Imbriqués
+
+Lorsque la charge utile entrante utilise des objets imbriqués ou des tableaux, référencez-les côté source de la règle avec une **notation pointée** pour les objets imbriqués et une **notation entre crochets** pour les éléments de tableau. Les deux peuvent être combinés librement.
+
+#### Objets Imbriqués (Notation Pointée)
+
+Utilisez un chemin séparé par des points pour parcourir des dictionnaires imbriqués :
+
+```bash
+# Charge utile provenant d'un outil de supervision :
+# { "event": { "title": "CPU spike", "state": "critical" },
+#   "component": { "name": "web-server-01" } }
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"event":{"title":"CPU spike","state":"critical"},"component":{"name":"web-server-01"}}' \
+  "http://localhost:8000/notify/my-alerts?:event.title=title&:event.state=type&:component.name=body"
+```
+
+#### Éléments de Tableau (Notation Entre Crochets)
+
+Ajoutez `[N]` juste après le nom de clé pour déréférencer l'index `N` dans ce tableau. Les indices multiples et le mélange avec la notation pointée sont pris en charge :
+
+```bash
+# Charge utile provenant d'un webhook de forum ou de gestion de projet (ex. Scoold / Para) :
+# { "items": [ { "title": "New post", "objectURI": "https://example.com/q/1234" } ] }
+curl -g -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"title":"New post","objectURI":"https://example.com/q/1234"}]}' \
+  "http://localhost:8000/notify/my-alerts?:items[0].title=title&:items[0].objectURI=body"
+```
+
+:::note
+`curl` traite les crochets dans les URL comme une syntaxe de globbing ; `-g` (ou `--globoff`) est donc requis lorsque vous utilisez des chemins de mapping tels que `items[0].title`. Gardez l'URL entre guillemets afin que le shell la transmette telle quelle.
+:::
+
+Les indices chaînés permettent de traverser des tableaux imbriqués :
+
+```text
+# Clé source           Ce à quoi elle correspond
+items[0]               premier élément du tableau items
+items[0].objectURI     propriété .objectURI du premier élément
+matrix[0][1]           ligne 0, colonne 1 d'un tableau 2D
+a[0][1][2].value[3]    tableaux imbriqués -> dict -> tableau
+```
+
+**Règles et limites :**
+
+- Seul le côté **source** peut utiliser la notation de chemin ; la cible doit être un champ Apprise simple (`title`, `body`, `type`, `format`, `tag`, etc.).
+- `N` dans `[N]` doit être un entier positif ou nul. `key[abc]` (non entier), tout comme `key[0` / `key0]` (crochet non fermé), sont rejetés avec un `WARNING`.
+- Si une étape du chemin ne peut pas être résolue (clé absente, index hors limites, ou nœud qui n'est pas une liste rencontré lors d'une étape d'index), le serveur renvoie **400** et journalise un `WARNING`. Aucune notification n'est envoyée. Cela vous permet de repérer les règles mal configurées sans perdre des messages en silence.
+- La **profondeur** correspond au nombre total d'opérations de parcours individuelles : chaque recherche de clé de dictionnaire _et_ chaque déréférencement d'index de tableau compte pour une étape. Par exemple, `items[0].objectURI` représente **3** étapes (`items` -> `[0]` -> `objectURI`), et `a[0][1][2].b[3]` en représente **6**.
+- La profondeur de parcours maximale est de **5** par défaut. Ajustez-la avec la variable d'environnement `APPRISE_WEBHOOK_MAPPING_MAX_DEPTH`.
+
+## Langue
+
+L'interface Web choisit une langue pour chaque page qu'elle affiche, dans cet ordre :
+
+1. La langue que vous sélectionnez dans le menu en haut de la page. Elle est conservée dans un cookie pendant un an et l'emporte toujours.
+2. Sinon, l'en-tête `Accept-Language` envoyé par votre navigateur, selon l'ordre de préférence qu'il contient. Une langue que votre navigateur signale comme non souhaitée (`q=0`) est ignorée.
+3. Chaque tag complet de cet en-tête est essayé avant tout tag raccourci. Demander `pt-BR, de` essaie `pt-BR`, puis `de`, et seulement ensuite `pt`.
+4. L'anglais, lorsqu'aucune de vos langues n'est disponible.
+
+### Demander une Langue Depuis Votre Propre Code
+
+Cet en-tête n'est pas réservé aux navigateurs. N'importe quel client peut l'envoyer, et les étapes 2 à 4 ci-dessus s'appliquent de la même manière :
+
+```http
+GET /details HTTP/1.1
+Accept-Language: en-US,en;q=0.9,de;q=0.5
+```
+
+Chaque réponse indique la langue utilisée grâce à un en-tête `Content-Language`. Les textes lus par une personne la suivent : les noms de services et les descriptions de champs renvoyés par `/details` arrivent donc dans cette langue.
+
+L'interface web est traduite en allemand, anglais, arabe, chinois, coréen, espagnol, français, hindi, indonésien, italien, japonais, malais, néerlandais, polonais, portugais, russe, tagalog, thaï, turc et vietnamien.
+
+:::note
+Seuls les textes lus par une personne sont traduits. Les valeurs acceptées par l'API, comme `type=success` ou `format=text`, restent toujours en anglais, tout comme les clés JSON et les mots d'état que votre code lit.
+:::
+
+## Mode Confidentialité
+
+L'interface web masque les ID de configuration, les valeurs de modèle et le code QR d'Apprise Mobile jusqu'à ce que vous appuyiez sur l'œil à côté. Le bouclier en haut de la page désactive ce masquage pour le navigateur que vous utilisez :
+
+- Une fois désactivé, toutes les valeurs masquées sont affichées et les yeux disparaissent.
+- Ce choix est conservé dans un cookie pendant un an. Les autres navigateurs, et les autres personnes, voient toujours les valeurs masquées.
+- Les mots de passe que vous saisissez, comme sur la page de connexion, gardent leur œil dans tous les cas.

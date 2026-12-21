@@ -33,6 +33,22 @@ asyncio.run(main())
 
 Voir [Résultats de notification](/library/results/) pour tout ce que `result` peut vous dire : détail par service, durée, journaux capturés, et plus encore.
 
+## Envoi depuis Plusieurs Fils
+
+Chaque processus envoie aux services par un seul groupe de fils partagé. Par défaut, il envoie à 32 services en même temps. Les autres attendent leur tour, et cette attente compte dans le délai de chaque service.
+
+Si votre programme envoie depuis plus de fils que cela, augmentez la limite une fois au démarrage :
+
+```python
+from apprise.apprise import set_pool_size
+
+# Envoyer à 64 services au plus en même temps
+set_pool_size(64)
+```
+
+- Une valeur inférieure à la valeur par défaut est ignorée.
+- Les envois déjà en cours se terminent normalement.
+
 ## Sérialisation (Pickle)
 
 Les objets Apprise peuvent être sérialisés (`pickled`). Cela vous permet de configurer un objet Apprise une seule fois, de l'enregistrer sur disque (ou dans une base de données), puis de le recharger plus tard avec tous ses services déjà configurés.

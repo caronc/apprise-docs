@@ -1,6 +1,6 @@
 ---
 title: Apprise Mobile
-description: Send notifications and attachments from anywhere with your self-hosted Apprise API, and schedule reminders your server sends later.
+description: Send notifications and attachments from anywhere with your self-hosted Apprise Server, and schedule reminders your server sends later.
 tableOfContents: false
 sidebar:
   label: Introduction
@@ -10,6 +10,8 @@ sidebar:
 import "~/styles/mobile.css";
 import MobileStoreLinks from "~/components/MobileStoreLinks.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <style>{`
@@ -31,13 +33,13 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
       <p>
         Send a message or a photo you just took to one destination, a group, or every destination
         you have configured. Apprise Mobile connects your phone or tablet to
-        <!-- SERVICES:COUNT --> supported services through your self-hosted Apprise API.
+        <!-- SERVICES:COUNT --> supported services through your self-hosted Apprise Server.
       </p>
       <p>
         Not ready to send yet? Set a <a href="/mobile/usage/reminders/">reminder</a> and your server sends it later, once or on a repeating schedule, even with your phone switched off.
       </p>
       <p>
-        Requires a running <a href="/api/deployment/">Apprise API server</a>. Apprise Mobile is a
+        Requires a running <a href="/server/deployment/">Apprise Server</a>. Apprise Mobile is a
         client for your server, not a notification service on its own.
       </p>
       <MobileStoreLinks lang="en" />
@@ -48,7 +50,7 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <h2>Where Apprise Mobile Fits</h2>
   <p>
     Apprise Mobile is a client for a server you run. It talks to your Apprise
-    API, which does the delivering.
+    Server, which does the delivering.
   </p>
   <AppriseOverview
     highlight="mobile"
@@ -58,6 +60,27 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
 <section class="mobile-preview">
   <h2>Send It Now or Save It for Later</h2>
+  <Tabs>
+    <TabItem label="Send Now">
+      <AppriseDiagram
+        name="mobile-send"
+        alt="The Apprise app on a phone sends Dinner's ready! to the family tag through the home server. Apprise Server passes it on to the kids' Discord, your partner's email, the living room speaker and Grandma's Signal, and the app shows it was sent to 4 services."
+      />
+    </TabItem>
+    <TabItem label="Every Server">
+      <AppriseDiagram
+        name="mobile"
+        alt="A phone running Apprise sends a beach photo to the family on the home server, plans a reminder that turns the cottage heating on every Friday, and tells the staff on the work server that the office is closed. Each server passes its message on: Signal and email for the family, Home Assistant for the cottage and Slack for the team."
+      />
+    </TabItem>
+    <TabItem label="Save for Later">
+      <AppriseDiagram
+        name="mobile-reminders"
+        alt="A phone running Apprise plans four reminders: Mom's birthday every March 14 for the family, a doctor's appointment on Tuesday, garbage night every Wednesday, and a team lunch on Friday. The home server keeps the first three and sends them to the family's Signal chat, a phone through ntfy and the kitchen speaker in Home Assistant. The work server keeps the team lunch and sends it to Slack."
+      />
+    </TabItem>
+  </Tabs>
+
   <ul>
     <li>
       <strong>Schedule reminders.</strong> Save a notification for your server
@@ -69,8 +92,8 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
       that matter from your phone.
     </li>
     <li>
-      <strong>Every server in one place.</strong> See all your Apprise API
-      servers and Configuration IDs on one dashboard, each with a health light.
+      <strong>Every server in one place.</strong> See all your Apprise Servers
+      and Configuration IDs on one dashboard, each with a health light.
     </li>
     <li>
       <strong>No signal? Send anyway.</strong> A message sent offline waits on
@@ -86,8 +109,8 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
       targets as templates, then send them again on demand.
     </li>
     <li>
-      <strong>Connect quickly.</strong> Scan a QR code from the Apprise API Web
-      interface to add a server and its configuration.
+      <strong>Connect quickly.</strong> Scan a QR code from the Apprise Server
+      web interface to add a server and its configuration.
     </li>
     <li>
       <strong>Edit when needed.</strong> Work with remote configurations in Text
@@ -187,8 +210,8 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <h2>Connect Your Phone or Tablet</h2>
   <p>
     Available for Android 8.0 or later and iPhone or iPad with iOS 17.2 or
-    later. Install from the store above, connect your Apprise API server, and
-    send your first notification.
+    later. Install from the store above, connect your Apprise Server, and send
+    your first notification.
   </p>
   <a class="mobile-get-link mobile-get-link-primary" href="./getting-started/">
     Set up Apprise Mobile

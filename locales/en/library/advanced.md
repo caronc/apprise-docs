@@ -32,6 +32,22 @@ asyncio.run(main())
 
 See [Notification Results](/library/results/) for everything `result` can tell you (per-service detail, timing, captured logs, and more).
 
+## Sending from Many Threads
+
+Each process sends to services through one shared pool of threads. By default it sends to 32 services at once. Others wait their turn, and the wait counts against each service's time limit.
+
+If your program sends from more threads than that, raise the limit once at startup:
+
+```python
+from apprise.apprise import set_pool_size
+
+# Let up to 64 services be sent to at once
+set_pool_size(64)
+```
+
+- A value below the default is ignored.
+- Sends already running finish normally.
+
 ## Serialization (Pickle)
 
 Apprise objects can be serialized (pickled). This allows you to configure an Apprise object once, save it to disk (or a database), and reload it later with all services configured.

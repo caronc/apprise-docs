@@ -2,7 +2,7 @@
 title: Formatting
 description: "How Apprise sends plain text, Markdown and HTML, converts your message to what each service accepts, and lets you pick the output format per URL."
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Apprise can deliver **plain text**, **Markdown**, and **HTML**, then adapt what you send to what each service can actually accept. For example, a service that only supports text will still receive your notification, but any rich formatting will be reduced appropriately.
@@ -24,7 +24,7 @@ Apprise recognises four **input format states**:
 
 - The CLI uses `text` by default and does not offer `none` as a choice.
 - The Python Library uses `none` when `body_format=None`.
-- Apprise-API uses `none` when `format` is omitted, blank, or `null`, unless the server supplies a default for an omitted field.
+- Apprise Server uses `none` when `format` is omitted, blank, or `null`, unless the server supplies a default for an omitted field.
 
   :::
 
@@ -55,13 +55,13 @@ This makes destinations more compatible _without_ requiring you to manually tail
 
 If you do **not** specify a format, Apprise assumes slightly different states depending on which component you're using:
 
-| Interface                    | Default input format                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [CLI](../../cli/)            | `text` - unless a YAML configuration sets `body_format` under `asset:`                                                             |
-| [Python API](../../library/) | `none` - no automatic format conversion unless `body_format` is provided in `notify()` or preset in `AppriseAsset()`               |
-| [Apprise-API](../../api/)    | `none` - no automatic format conversion unless the request supplies `format`, or the server operator sets `APPRISE_DEFAULT_FORMAT` |
+| Interface                       | Default input format                                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [CLI](../../cli/)               | `text` - unless a YAML configuration sets `body_format` under `asset:`                                                             |
+| [Python API](../../library/)    | `none` - no automatic format conversion unless `body_format` is provided in `notify()` or preset in `AppriseAsset()`               |
+| [Apprise Server](../../server/) | `none` - no automatic format conversion unless the request supplies `format`, or the server operator sets `APPRISE_DEFAULT_FORMAT` |
 
-Formatting on the Apprise-API is entirely opt-in per request. If you run your own Apprise-API server and want every request that leaves out `format` to assume one automatically, set the `APPRISE_DEFAULT_FORMAT` environment variable (e.g. `APPRISE_DEFAULT_FORMAT=text`) -- see the [Environment Variables reference](../../api/reference/environment/) for details. Callers can still override this on a per-request basis: sending a real `format` value always wins, and so does deliberately sending it blank or `null` -- that's treated as the caller explicitly asking for no formatting, even if you've set a server-wide default.
+Formatting on Apprise Server is entirely opt-in per request. If you run your own Apprise Server and want every request that leaves out `format` to assume one automatically, set the `APPRISE_DEFAULT_FORMAT` environment variable (e.g. `APPRISE_DEFAULT_FORMAT=text`) -- see the [Environment Variables reference](../../server/reference/environment/) for details. Callers can still override this on a per-request basis: sending a real `format` value always wins, and so does deliberately sending it blank or `null` -- that's treated as the caller explicitly asking for no formatting, even if you've set a server-wide default.
 
 With the exception of the CLI, if no input format is specified, Apprise skips automatic format conversion and markup repair. The destination still decides how to display the content. For example, `?format=html` tells an HTML-capable service to treat the body as ready-to-use HTML.
 
@@ -121,7 +121,7 @@ apobj.notify(
 )
 ```
 
-## Apprise-API Examples
+## Apprise Server Examples
 
 For JSON payloads, use the `format` field:
 
@@ -142,10 +142,10 @@ curl -X POST http://localhost:8000/notify/team-alerts/\
   -d 'format=html'
 ```
 
-If you're using Apprise already, consider just using the [Apprise API Service](../../services/apprise_api/) to simplify Stateful queries:
+If you're using Apprise already, consider using your [Apprise Server](../../services/apprise_api/) to simplify stateful queries:
 
 ```bash
-# --config= allows you to source an upstream Apprise API for your
+# --config= allows you to source an upstream Apprise Server for your
 # configuration.
 apprise --config=http://localhost:8000/cfg/team-alerts/ \
   --tag=outage \
@@ -156,11 +156,11 @@ apprise --config=http://localhost:8000/cfg/team-alerts/ \
 ```
 
 :::tip[For Developers]
-If you are already using the API heavily (especially for multi-language examples and multipart uploads), the [API Integrations](../../api/integrations/) page is the canonical reference.
+If you are already using the API heavily (especially for multi-language examples and multipart uploads), the [API Integrations](../../server/integrations/) page is the canonical reference.
 :::
 
 :::tip[For Admins]
-You can put your Apprise API configuration URL in one of the default configurations used by the Apprise CLI. A server with `APPRISE_CONFIG_LOCK=yes` requires global administrator credentials:
+You can put your Apprise Server configuration URL in one of the default configurations used by the Apprise CLI. A server with `APPRISE_CONFIG_LOCK=yes` requires global administrator credentials:
 
 ```yaml
 # ~/.config/apprise/apprise.yaml

@@ -164,7 +164,7 @@ If Apprise can write to the file, it also tidies out subscriptions that stop wor
 </TabItem>
 <TabItem label="Host it elsewhere">
 
-Best when you cannot reach the filesystem at all, which is the usual situation behind the [Apprise API](https://github.com/caronc/apprise-api).
+Best when you cannot reach the filesystem at all, which is the usual situation behind [Apprise Server](https://github.com/caronc/apprise-api).
 
 Point at a web address instead of a path. Apprise fetches it when it sends, and a username and password are supported:
 
@@ -420,7 +420,7 @@ The last two forms carry the subscription itself instead of naming one. See [Put
 | ttl      | No       | How long, in seconds, the push service may retain a message for an offline device (default `0`, maximum `60`). `0` means deliver immediately or discard it.                                                                                                            |
 
 :::note
-A remote `subfile` is fetched for the duration of the notification and treated as read-only, since there is nothing local for Apprise to update. This is the practical choice when you run Apprise behind the [Apprise API](https://github.com/caronc/apprise-api) on a server where you cannot drop a file into the storage directory yourself.
+A remote `subfile` is fetched for the duration of the notification and treated as read-only, since there is nothing local for Apprise to update. This is the practical choice when you run Apprise behind [Apprise Server](https://github.com/caronc/apprise-api) on a server where you cannot drop a file into the storage directory yourself.
 :::
 
 ### About the `mode` Setting
@@ -556,7 +556,7 @@ urls:
       subfile: /path/to/subscriptions.json
 ```
 
-Both the `keyfile` and the `subfile` can also be hosted elsewhere, including behind a username and password. This is how you would run Vapid under the Apprise API, where you have no easy way to place files on the server:
+Both the `keyfile` and the `subfile` can also be hosted elsewhere, including behind a username and password. This is how you would run Vapid under Apprise Server, where you have no easy way to place files on the server:
 
 ```yaml
 urls:

@@ -20,7 +20,7 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
 
 The Apprise CLI (`apprise`) is a lightweight command-line tool that allows you to send notifications to virtually any service directly from your terminal. It is ideal for system administrators, DevOps engineers, and automation scripts.
 
-The CLI is one of the ways into Apprise. It uses the same notification URLs as everything else, and can talk to an Apprise API server instead of sending directly.
+The CLI is one of the ways into Apprise. It uses the same notification URLs as everything else, and can talk to an Apprise Server instead of sending directly.
 
 <AppriseOverview
   highlight="cli"
@@ -33,7 +33,7 @@ The `apprise` command is included with the Apprise core installation.
 
 Most users install it via `pip install apprise`. If you use [uv](https://docs.astral.sh/uv/), `uv tool install apprise` does the same thing.
 
-Docker images primarily target the **Apprise API**, though the CLI is available inside the container for operational use.
+Docker images primarily target **Apprise Server**, though the CLI is available inside the container for operational use.
 
 For full installation options, see [Installation](/getting-started/installation/).
 

@@ -20,11 +20,11 @@ Dans `send()`, `body_format` correspond au format du corps reçu. Ce n'est plus 
 
 Le format d'entrée dépend de la façon dont la notification a été envoyée :
 
-| Interface                  | Valeur par défaut lorsqu'aucun format n'est déclaré                                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [CLI](../../cli/)          | `text` : la CLI définit toujours un format d'entrée ; remplacez-le avec `--input-format`                                              |
-| [Bibliothèque Python](../) | `none` : sauf si `body_format` est passé à `notify()` ou prédéfini dans `AppriseAsset`                                                |
-| [Apprise API](../../api/)  | `none` : le formatage est entièrement optionnel ; définissez `format` dans la charge utile de la requête pour changer ce comportement |
+| Interface                       | Valeur par défaut lorsqu'aucun format n'est déclaré                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [CLI](../../cli/)               | `text` : la CLI définit toujours un format d'entrée ; remplacez-le avec `--input-format`                                              |
+| [Bibliothèque Python](../)      | `none` : sauf si `body_format` est passé à `notify()` ou prédéfini dans `AppriseAsset`                                                |
+| [Apprise Server](../../server/) | `none` : le formatage est entièrement optionnel ; définissez `format` dans la charge utile de la requête pour changer ce comportement |
 
 Consultez [Formatage](../../getting-started/formatting/) pour le comportement visible par l'utilisateur.
 
@@ -185,9 +185,9 @@ class NotifyExample(NotifyBase):
     # send() peut toujours servir de méthode de repli.
 ```
 
-La plupart des plugins n'ont besoin que d'un format et peuvent ignorer cette section. Les plugins de relais, comme Custom JSON/XML/Form et Apprise API, peuvent prendre en charge les trois formats.
+La plupart des plugins n'ont besoin que d'un format et peuvent ignorer cette section. Les plugins de relais, comme Custom JSON/XML/Form et Apprise Server, peuvent prendre en charge les trois formats.
 
-Le relais Apprise API (`apprise://`) transmet le contenu sans le modifier, car le serveur de destination effectue la conversion. Il inclut le format source déclaré ou une valeur `?format=` explicite lorsqu'aucun format source n'est fourni.
+Le relais Apprise Server (`apprise://`) transmet le contenu sans le modifier, car le serveur de destination effectue la conversion. Il inclut le format source déclaré ou une valeur `?format=` explicite lorsqu'aucun format source n'est fourni.
 
 Un outil qui explore `Apprise().details()` (un générateur d'URL, par exemple) peut lire les formats déclarés d'un service via `args.format.supported` -- voir [L'argument `format`](../inspection/#largument-format) pour le détail complet du schéma.
 

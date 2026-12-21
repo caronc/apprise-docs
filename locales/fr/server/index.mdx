@@ -1,0 +1,427 @@
+---
+title: Apprise Server
+description: "Apprise Server est un hub de notification auto-hébergé : vos URL de notification en un lieu privé, des envois via HTTP et des rappels planifiés."
+sidebar:
+  label: "Introduction"
+  order: 1
+---
+
+import { Icon, TabItem, Tabs } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
+import AppriseOverview from "~/components/AppriseOverview.astro";
+import WebGuideShot from "~/components/WebGuideShot.astro";
+
+<style>{`
+    :root[data-theme="dark"] .apprise-flow img {
+    content: url("/assets/apprise-overview-fr-dark.svg");
+  }
+
+  :root[data-theme="light"] .apprise-flow img {
+    content: url("/assets/apprise-overview-fr-light.svg");
+  }
+
+  /* Companion app callout. Colours come from the theme so it follows the toggle. */
+  .api-mobile-callout {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    overflow: hidden;
+    margin: 1.75rem 0;
+    padding: clamp(1.2rem, 3vw, 1.65rem);
+    border-radius: 1rem;
+    border: 1px solid
+      color-mix(in srgb, var(--sl-color-accent) 32%, var(--sl-color-gray-5) 68%);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sl-color-accent) 13%, var(--sl-color-bg) 87%),
+      color-mix(in srgb, var(--sl-color-accent) 4%, var(--sl-color-bg) 96%)
+    );
+  }
+
+  .api-mobile-callout__copy {
+    flex: 1 1 22rem;
+    min-width: 0;
+    max-width: 42rem;
+  }
+
+  .api-mobile-callout__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .api-mobile-callout__icon {
+    display: grid;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    color: var(--sl-color-text-accent);
+  }
+
+  .api-mobile-callout__icon svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .api-mobile-callout__title {
+    min-width: 0;
+  }
+
+  .api-mobile-callout__eyebrow {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--sl-color-text-accent);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .api-mobile-callout__title strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--sl-color-text);
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .api-mobile-callout__copy p {
+    margin: 0.8rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+  }
+
+  .api-mobile-callout__action {
+    display: flex;
+    flex: 1 0 12.5rem;
+    justify-content: center;
+  }
+
+  .api-mobile-callout a.api-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-text-accent);
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0.4rem 1rem
+      color-mix(in srgb, var(--sl-color-accent) 13%, transparent);
+    transition:
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  /* The page turns the button's words into a paragraph; keep them plain */
+  .api-mobile-callout a.api-mobile-cta p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .api-mobile-callout a.api-mobile-cta:hover,
+  .api-mobile-callout a.api-mobile-cta:focus-visible {
+    color: var(--sl-color-black);
+    box-shadow: 0 0.55rem 1.3rem
+      color-mix(in srgb, var(--sl-color-accent) 22%, transparent);
+    transform: translateY(-1px);
+  }
+
+  /* Why the app is worth adding, beside a picture of it. */
+  .api-mobile-callout__reasons {
+    margin: 0.9rem 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .api-mobile-callout__reasons li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .api-mobile-callout__reasons li + li {
+    margin-top: 0.45rem;
+  }
+
+  .api-mobile-callout__reasons li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.55em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--sl-color-text-accent);
+  }
+
+  .api-mobile-callout__reasons b {
+    color: var(--sl-color-text);
+  }
+
+  .api-mobile-callout__shot {
+    flex: 0 0 10rem;
+    margin: 0 auto;
+    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.2));
+  }
+
+  .api-mobile-callout__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .api-mobile-callout__shot .api-mobile-callout__dark,
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .api-mobile-callout__shot .api-mobile-callout__dark {
+    display: block;
+  }
+
+  @media (max-width: 36rem) {
+    .api-mobile-callout__shot {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .api-mobile-callout__action {
+      flex-basis: 100%;
+    }
+
+    .api-mobile-callout a.api-mobile-cta {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .api-mobile-callout__icon {
+      display: none;
+    }
+  }
+
+`}</style>
+
+**Apprise Server** (anciennement Apprise API) est un hub de notification auto-hébergé. Gardez toutes vos URL de notification en un seul lieu privé, sur un serveur que vous gérez, et laissez tous vos outils envoyer par son intermédiaire. Il peut aussi envoyer vos rappels, une fois ou de façon planifiée.
+
+Tout ce qui sait faire une requête HTTP peut notifier par son intermédiaire : Home Assistant, tâches cron, pipelines CI, outils de supervision et scripts shell. Ils n'ont besoin ni de Python ni de la CLI Apprise, et ne voient jamais les identifiants des services situés derrière.
+
+C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauche lui confie un message, et il se charge de la remise vers tout ce qui se trouve à droite.
+
+<AppriseOverview
+  highlight="server"
+  alt="Les sources à gauche envoient vers Apprise Server au centre, qui distribue vers les services de notification à droite."
+/>
+
+## Exemples d'Utilisation
+
+<Tabs>
+<TabItem label="Un Message">
+
+Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et comment les joindre.
+
+<AppriseDiagram
+  name="server-family"
+  alt="Une personne envoie « Le dîner est prêt ! » à l'étiquette famille sur son Apprise Server, qui garde la configuration et transmet le message à Discord, l'e-mail, Home Assistant et Signal."
+/>
+
+</TabItem>
+<TabItem label="Mobile">
+
+Écrivez un message sur votre téléphone avec [Apprise Mobile](/mobile/), et votre serveur le transmet à tous ceux qui ont l'étiquette.
+
+<AppriseDiagram
+  name="mobile-send"
+  alt="L'appli Apprise sur un téléphone envoie Le dîner est prêt! à l'étiquette famille via le serveur maison. Apprise Server le transmet au Discord des enfants, à l'e-mail de votre partenaire, à l'enceinte du salon et au Signal de mamie, et l'appli indique qu'il a été envoyé à 4 services."
+/>
+
+</TabItem>
+<TabItem label="Rappels">
+
+Créez un [rappel](/server/reminders/), une fois ou répété, et le serveur l'envoie à l'heure à tous ceux qui en ont besoin.
+
+<AppriseDiagram
+  name="server-reminders"
+  alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
+/>
+
+</TabItem>
+<TabItem label="Chez Vous">
+
+Tout ce qui tourne chez vous envoie au même serveur, chacun en nommant une étiquette. Toutes les adresses et tous les mots de passe restent dans une seule configuration.
+
+<AppriseDiagram
+  name="server-hub"
+  alt="Home Assistant, Immich, la CLI Apprise et vos scripts envoient tous au même Apprise Server, qui livre à Discord, l'e-mail, Home Assistant, ntfy et Telegram."
+/>
+
+</TabItem>
+<TabItem label="Applications avec Apprise">
+
+[Les applications qui utilisent déjà Apprise](/contributing/showcase/), comme Immich et Home Assistant, n'ont besoin que d'une [URL `apprise://`](/services/apprise_api/) qui pointe vers votre serveur. Il en va de même pour la CLI Apprise et vos scripts. Le serveur se charge de l'envoi.
+
+<AppriseDiagram
+  name="server-apps"
+  alt="Immich, Home Assistant, la CLI Apprise et vos scripts gardent chacun une URL apprise:// qui pointe vers un Apprise Server central, qui livre à Discord, l'e-mail, ntfy et Telegram."
+/>
+
+</TabItem>
+<TabItem label="Configuration Partagée">
+
+Les machines qui font tourner Apprise elles-mêmes peuvent lire la configuration du serveur avec une seule ligne [`include`](/getting-started/configuration/#includes-text), puis envoyer elles-mêmes. Changez une adresse une fois sur le serveur et chaque machine l'utilise.
+
+<AppriseDiagram
+  name="server-shared"
+  alt="Un serveur web, un serveur de sauvegarde et un Raspberry Pi lisent leur configuration sur un Apprise Server avec une ligne include, puis envoient eux-mêmes leurs messages par e-mail et Telegram."
+/>
+
+</TabItem>
+</Tabs>
+
+## Cas d'Usage
+
+- **Un seul point d'entrée.** Vos scripts, conteneurs et applications envoient tous au même endroit, au lieu de transporter chacun ses propres identifiants.
+- **Envoyer plus tard, ou selon un calendrier.** Enregistrez un [rappel](/server/reminders/) et le serveur l'envoie une fois, de façon répétée ou lors d'un jour férié. Rien d'autre n'a besoin de rester en marche pour l'envoyer.
+- **Vos URL au même endroit.** Enregistrez un ensemble de destinations sous une clé comme `my-alerts`, puis envoyez à cette clé. Changez les destinataires sans toucher à ce qui vous appelle.
+- **Ou ne rien stocker du tout.** Envoyez plutôt les URL de destination avec chaque requête, ce qui convient aux conteneurs éphémères. Un même serveur fait les deux.
+- **Python n'est pas requis.** Tout ce qui sait faire une requête HTTP peut envoyer une notification, y compris des outils et des équipements sans aucun langage de script.
+- **Une interface web incluse.** Gérez les configurations enregistrées et envoyez des tests depuis votre navigateur. Elle suit la langue de votre navigateur et se désactive avec `APPRISE_API_ONLY=yes`.
+- **Des connexions si besoin.** Activez l'[authentification](./deployment/#authentification-et-contrôle-daccès) pour donner à chaque ID de configuration sa propre connexion, avec un administrateur qui les gère toutes.
+- **Des valeurs fournies à l'envoi.** Les URL enregistrées peuvent contenir des marqueurs `${NAME}` que chaque requête [renseigne](./usage/#fournir-des-valeurs-de-substitution).
+- **S'exécute partout.** Un petit conteneur à l'aise sous Docker, Docker Compose ou Kubernetes.
+
+## Interface Web Optionnelle
+
+Tout ce qui précède fonctionne avec de simples requêtes HTTP, et c'est l'usage principal du serveur. Si vous préférez cliquer plutôt qu'écrire un script, le serveur inclut aussi une interface web à l'adresse `http://localhost:8000` pour enregistrer vos URL, vérifier ce qui a été chargé et envoyer un test. Vous n'utilisez que l'API ? Désactivez l'interface avec `APPRISE_API_ONLY=yes`.
+
+<Tabs>
+<TabItem label="Configurer">
+
+Choisissez un ID de configuration, saisissez vos URL au format TEXT ou YAML, puis enregistrez. Le bouton Générateur d'URL vous aide si vous ne savez pas comment en écrire une.
+
+<WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1363} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
+
+1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
+2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
+3. **Ajoutez vos URL, une par ligne** : les tags se placent avant le `=`. Une ligne comme `famille=moi,conjoint,enfants` permet à un nom d'en regrouper plusieurs autres.
+4. **Besoin d'aide ? Construisez une URL ici** : le Générateur d'URL Apprise demande chaque partie et écrit l'URL pour vous.
+5. **Enregistrez** : la configuration est conservée sur le serveur.
+
+</WebGuideShot>
+
+</TabItem>
+<TabItem label="Vérifier">
+
+Consultez chaque URL chargée par le serveur, avec ses tags. Choisissez les tags à notifier, ou envoyez un test rapide à une seule URL.
+
+<WebGuideShot name="review" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1022} alt="L'onglet Vérification avec quatre repères numérotés, avec le tag alertes sélectionné sur deux services.">
+
+1. **Ouvrez l'onglet Vérification** : chaque URL chargée par le serveur, avec ses tags. Les mots de passe restent masqués.
+2. **Cliquez sur un tag pour inclure ce service** : chaque service qui porte ce tag est sélectionné. Ici, `alertes` sélectionne les deux premiers.
+3. **Testez rapidement cette URL** : notifiez ce seul service et consultez la sortie de débogage complète.
+4. **Services qui seront notifiés** : le nombre de services que votre prochaine notification atteindra.
+
+</WebGuideShot>
+
+</TabItem>
+<TabItem label="Envoyer">
+
+Rédigez un message et envoyez-le aux tags choisis, ou transformez-le en rappel qui partira plus tard.
+
+<WebGuideShot name="notify" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1832} alt="L'onglet Notifications avec cinq repères numérotés, avec le tag alertes sélectionné et un message prêt à partir.">
+
+1. **Ouvrez l'onglet Notifications** : le nombre indique combien de services sont sélectionnés.
+2. **Les tags choisissent qui reçoit le message** : les tags choisis dans Vérification sont déjà là. Tapez-en d'autres pour les ajouter.
+3. **Le corps est le seul champ obligatoire** : le titre au-dessus est facultatif.
+4. **Envoyez maintenant** : le serveur le livre à chaque service sélectionné.
+5. **Ou envoyez-le plus tard** : enregistrez-le comme rappel, envoyé une fois ou selon un calendrier.
+
+</WebGuideShot>
+
+</TabItem>
+</Tabs>
+
+Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces écrans étape par étape.
+
+<div class="api-mobile-callout">
+  <div class="api-mobile-callout__copy">
+    <div class="api-mobile-callout__heading">
+      <span class="api-mobile-callout__icon" aria-hidden="true">
+        <Icon name="mobile-android" />
+      </span>
+      <div class="api-mobile-callout__title">
+        <span class="api-mobile-callout__eyebrow">
+          Application Android / iOS
+        </span>
+        <strong>Ajoutez votre téléphone au tableau</strong>
+      </div>
+    </div>
+    <p>
+      Apprise Mobile est l'application compagnon officielle de votre Apprise
+      Server. Scannez le code QR de l'interface web pour vous connecter, puis :
+    </p>
+    <ul class="api-mobile-callout__reasons">
+      <li>
+        <b>Tous vos serveurs au même endroit.</b> Retrouvez tous vos serveurs et
+        identifiants de configuration sur un seul tableau de bord, chacun avec
+        son voyant d'état.
+      </li>
+      <li>
+        <b>Envoyez en quelques secondes.</b> Touchez une étiquette, faites
+        glisser un service ou partagez une photo depuis votre appareil photo.
+      </li>
+      <li>
+        <b>Pas de réseau ? Envoyez quand même.</b> Les messages attendent sur
+        votre téléphone et partent d'eux-mêmes dès que vous êtes de nouveau en
+        ligne.
+      </li>
+      <li>
+        <b>Des rappels partout.</b> Planifiez des messages que votre serveur
+        envoie plus tard, même téléphone éteint.
+      </li>
+    </ul>
+    <a class="api-mobile-cta" href="/fr/mobile/">
+      Obtenir Apprise Mobile
+    </a>
+  </div>
+  <div class="api-mobile-callout__shot">
+    <img
+      class="api-mobile-callout__light"
+      src="/assets/mobile-guide/view-all-fr-light.webp"
+      alt="Le tableau de bord d'Apprise Mobile listant les services de deux serveurs."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
+    <img
+      class="api-mobile-callout__dark"
+      src="/assets/mobile-guide/view-all-fr-dark.webp"
+      alt="Le tableau de bord d'Apprise Mobile listant les services de deux serveurs."
+      width="760"
+      height="1658"
+      loading="lazy"
+    />
+  </div>
+</div>
+
+## Étapes Suivantes
+
+- **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre serveur.
+- **[Planifiez des Rappels](./reminders/) :** laissez le serveur envoyer un message plus tard, une fois ou de façon répétée.
+- **[Ciblez les Destinations](./usage/) :** utilisez une clé de configuration enregistrée, fournissez les URL de notification avec chaque requête ou combinez les deux approches.
+- **[Envoyez Votre Première Notification](./endpoints/) :** choisissez l'endpoint adapté à votre application et effectuez une requête HTTP standard.
+- **[Sécurisez le Serveur](./security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

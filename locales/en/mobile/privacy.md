@@ -12,7 +12,7 @@ This Privacy Policy applies to Apprise Mobile, published as **Apprise** on Googl
 
 ## Overview
 
-The app is local-first. We do not operate an app backend, require an account, or include advertising, analytics, tracking, or crash-reporting SDKs. The app connects directly to the Apprise API Servers you choose to configure.
+The app is local-first. We do not operate an app backend, require an account, or include advertising, analytics, tracking, or crash-reporting SDKs. The app connects directly to the Apprise Servers you choose to configure.
 
 ## Information Stored on Your Device
 
@@ -32,9 +32,9 @@ Credentials, configuration IDs, and notification URLs may authorize your server 
 
 Apprise Mobile does not send your personal data, credentials, notification content, attachments, server details, or app activity to us, advertisers, analytics providers, or any third-party service selected by us.
 
-Server details, credentials, notification URLs, templates, messages, and other app settings are stored locally on your device. Remote configurations remain on the Apprise API Servers you configure, and the app may cache copies locally.
+Server details, credentials, notification URLs, templates, messages, and other app settings are stored locally on your device. Remote configurations remain on the Apprise Servers you configure, and the app may cache copies locally.
 
-When you use a notification or server-management feature, Apprise Mobile communicates directly and only with the Apprise API Servers you explicitly configure. A request may include credentials, a configuration ID, notification content, targets, tags, or attachments. When you add an attachment by URL, the app may make a one-time request directly to that URL solely to check whether it is reachable.
+When you use a notification or server-management feature, Apprise Mobile communicates directly and only with the Apprise Servers you explicitly configure. A request may include credentials, a configuration ID, notification content, targets, tags, or attachments. When you add an attachment by URL, the app may make a one-time request directly to that URL solely to check whether it is reachable.
 
 Any subsequent delivery to downstream notification services is performed solely by your configured server. We do not act as an intermediary, monitor, or receive that traffic. Your server operator and the notification services it contacts may process or retain the information under their own policies. Review those policies and your server configuration before sending sensitive content.
 

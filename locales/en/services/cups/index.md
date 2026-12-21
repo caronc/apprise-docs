@@ -57,7 +57,7 @@ Apprise uses remote mode when the URL has any of the following, and local mode o
 Use `?mode=local` or `?mode=remote` to choose it yourself, such as for a server name with no dot (`cups://printserver/office?mode=remote`).
 
 :::note
-Apprise API turns this service off by default so that callers cannot print on your network. Remove `cups` from `APPRISE_DENY_SERVICES` to use it there.
+Apprise Server turns this service off by default so that callers cannot print on your network. Remove `cups` from `APPRISE_DENY_SERVICES` to use it there.
 :::
 
 ## Syntax

@@ -62,6 +62,8 @@ When a provider is recognized, Apprise automatically configures:
 
 In most cases, you only need to provide your email and password.
 
+<div class="wrap-code">
+
 | Provider                                     | Example URL                                                                                  | Notes                                                                                                                                                                                 |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Google (Gmail)**                           | `mailto://user:app-password@gmail.com`                                                       | If 2-Step Verification is enabled, generate an App Password: [https://security.google.com/settings/security/apppasswords](https://security.google.com/settings/security/apppasswords) |
@@ -76,6 +78,8 @@ In most cases, you only need to provide your email and password.
 | **163.com**                                  | `mailto://user:password@163.com`                                                             | Provider defaults are applied automatically.                                                                                                                                          |
 | **Comcast**                                  | `mailto://user:password@comcast.net`                                                         | Provider defaults are applied automatically.                                                                                                                                          |
 | **Microsoft (Outlook, Hotmail, Office 365)** | _Use `azure://` instead_                                                                     | Microsoft disabled SMTP basic authentication. Use the [`azure://` plugin](/services/office365/).                                                                                      |
+
+</div>
 
 > This is not an exhaustive list. Additional domains are automatically detected when supported.
 
@@ -474,7 +478,7 @@ To find the namespace directory for a given URL, use `apprise storage list`:
 apprise storage list "mailtos://user:pass@example.com"
 ```
 
-The uid column in the output (e.g. `2a3f8b1c`) is the 8-character namespace hash for that URL, the same identifier shown on the Apprise-API review tab. The full cache directory is `{storage-path}/2a3f8b1c/`. Copy your key file into that directory with a matching name, such as `user@example.com-pub.asc` for a public key or `user-prv.asc` for a private key, and Apprise will find it without any `pgppub=` or `pgpprv=` parameter.
+The uid column in the output (e.g. `2a3f8b1c`) is the 8-character namespace hash for that URL, the same identifier shown on the Apprise Server review tab. The full cache directory is `{storage-path}/2a3f8b1c/`. Copy your key file into that directory with a matching name, such as `user@example.com-pub.asc` for a public key or `user-prv.asc` for a private key, and Apprise will find it without any `pgppub=` or `pgpprv=` parameter.
 
 #### Per-Recipient Keys (Multiple Recipients)
 

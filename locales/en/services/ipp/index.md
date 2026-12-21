@@ -43,7 +43,7 @@ Printers often use a self-signed certificate. Add `?verify=no` when you use `ipp
 :::
 
 :::note
-Apprise API turns this service off by default so that callers cannot print on your network. Remove `ipp` from `APPRISE_DENY_SERVICES` to use it there.
+Apprise Server turns this service off by default so that callers cannot print on your network. Remove `ipp` from `APPRISE_DENY_SERVICES` to use it there.
 :::
 
 ## Syntax

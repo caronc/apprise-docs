@@ -1,24 +1,30 @@
 ---
-title: "Intégration de Home Assistant (HASS.IO) avec Apprise"
-description: "Utilisez Apprise, intégré à Home Assistant : configuration en ligne, par fichier local ou via Apprise API, puis ciblage par tags dans vos automatisations."
+title: "Utiliser Apprise avec Home Assistant"
+description: "Utilisez Apprise, intégré à Home Assistant : configuration en ligne, par fichier local ou via Apprise Server, puis ciblage par tags dans vos automatisations."
 sidebar:
   label: "Home Assistant"
   order: 100
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-Ce guide explique comment intégrer **Apprise** à **[Home Assistant](https://www.home-assistant.io/)** à l'aide de la plateforme de notification Apprise intégrée. Cette approche vous permet de centraliser toute la logique de notification dans un seul fichier de configuration, ou dans une source Apprise API, tout en laissant Home Assistant se concentrer sur la logique d'automatisation.
+Ce guide explique comment intégrer **Apprise** à **[Home Assistant](https://www.home-assistant.io/)** à l'aide de la plateforme de notification Apprise intégrée. Cette approche vous permet de centraliser toute la logique de notification dans un seul fichier de configuration, ou dans votre Apprise Server, tout en laissant Home Assistant se concentrer sur la logique d'automatisation.
 
-:::note[Envoyer des notifications vers Home Assistant à la place ?]
+<AppriseDiagram
+  name="guide-hassio"
+  alt="Trois automatisations de Home Assistant, garage ouvert, lessive terminée et fuite d'eau, appellent notify.apprise avec une étiquette. Apprise cherche qui l'étiquette désigne et envoie les alertes de la famille à Discord et par e-mail, et celle de la lessive à un téléphone avec ntfy."
+/>
+
+:::note[Envoyer vers Home Assistant]
 Ce guide explique comment utiliser Apprise **depuis** Home Assistant pour envoyer des notifications vers des services externes. Si vous souhaitez utiliser Apprise pour envoyer des notifications **vers** Home Assistant lui-même, par exemple des alertes persistantes sur le tableau de bord ou des appels de service directs, consultez le [plugin de service Home Assistant](../services/homeassistant/) (`hassio://`).
 :::
 
-## 1. Installation
+## Installation
 
 Apprise est intégré à Home Assistant Core. Vous n'avez pas besoin d'installer un composant personnalisé ni un module complémentaire. Il est disponible immédiatement via la plateforme `notify`.
 
-## 2. Configuration
+## Configuration
 
 Choisissez la méthode de configuration qui correspond le mieux à votre usage.
 
@@ -98,7 +104,7 @@ Vous pouvez aussi utiliser la directive `include` dans votre fichier local pour 
 ```yaml
 # /config/apprise.yaml
 
-# Pointer vers une instance Apprise API :
+# Pointer vers une instance Apprise Server :
 include http://apprise.host/get/my-profile-key
 
 urls:
@@ -128,7 +134,7 @@ Vous pouvez aussi utiliser la directive `include` dans votre fichier local pour 
 ```text
 # /config/apprise.conf
 
-# Pointer vers une instance Apprise API :
+# Pointer vers une instance Apprise Server :
 include http://apprise.host/get/my-profile-key
 
 # Plus des surcharges locales
@@ -141,13 +147,13 @@ mailtos://local-user@example.com
 
 </Tabs>
 :::note
-La directive `include` exige les identifiants de l'administrateur global lorsque votre serveur Apprise API utilise `APPRISE_CONFIG_LOCK=yes`.
+La directive `include` exige les identifiants de l'administrateur global lorsque votre Apprise Server utilise `APPRISE_CONFIG_LOCK=yes`.
 :::
 
 </TabItem>
 
 <TabItem label="Méthode 3 : Configuration Distante (API)">
-Cette méthode est idéale pour des **configurations itinérantes**. Si vous gérez plusieurs instances Home Assistant ou d'autres services, vous pouvez centraliser toute votre logique de notification dans une instance [Apprise API](../api/) auto-hébergée.
+Cette méthode est idéale pour des **configurations itinérantes**. Si vous gérez plusieurs instances Home Assistant ou d'autres services, vous pouvez centraliser toute votre logique de notification dans un [Apprise Server](../server/) auto-hébergé.
 
 **Modifiez `configuration.yaml`**
 
@@ -163,13 +169,13 @@ notify:
 ```
 
 :::caution[Restriction d'Accès]
-Si votre serveur Apprise API utilise `APPRISE_CONFIG_LOCK=yes`, cette méthode exige les identifiants de l'administrateur global.
+Si votre Apprise Server utilise `APPRISE_CONFIG_LOCK=yes`, cette méthode exige les identifiants de l'administrateur global.
 :::
 
 </TabItem>
 </Tabs>
 
-## 3. Utilisation dans les Automatisations
+## Utilisation dans les Automatisations
 
 Une fois la configuration en place et Home Assistant redémarré, vous pouvez envoyer des notifications à l'aide du service `notify`.
 
@@ -220,7 +226,7 @@ Vous pouvez combiner les tags dans votre champ `target` afin de créer à la vol
 | `target: [devops, alarm]` | **OU**     | Notifie tous les services tagués `devops` **OU** `alarm`.        |
 | `target: "devops alarm"`  | **ET**     | Notifie uniquement les services qui possèdent **LES DEUX** tags. |
 
-## 4. Tester Votre Configuration
+## Tester Votre Configuration
 
 Avant d'intégrer Apprise dans vos automatisations, vérifiez qu'il fonctionne bien depuis la ligne de commande :
 
@@ -231,7 +237,7 @@ apprise -vv -t "Test" -b "Bonjour depuis la CLI" \
 
 Confirmez ensuite que Home Assistant peut joindre le même service en déclenchant manuellement le service `notify.apprise` depuis **Outils de développement > Services**.
 
-## 5. Découvrir les Services `notify` Disponibles
+## Découvrir les Services `notify` Disponibles
 
 Si vous souhaitez qu'Apprise appelle Home Assistant lui-même en retour, par exemple pour envoyer une notification push vers un appareil mobile enregistré dans l'application compagnon HA, vous pouvez utiliser le plugin `hassio://` dans vos URL Apprise. Pour trouver le nom exact du service :
 
@@ -246,7 +252,7 @@ apprise -vv -t "Alerte" -b "Test push" \
 
 Consultez le [plugin de service Home Assistant](../services/homeassistant/) pour la référence complète de l'URL `hassio://`.
 
-## 6. Débogage et Journalisation
+## Débogage et Journalisation
 
 Si vos notifications ne partent pas, vous pouvez activer la journalisation de débogage spécifiquement pour le composant Apprise dans Home Assistant. Ajoutez ceci à votre `configuration.yaml` :
 

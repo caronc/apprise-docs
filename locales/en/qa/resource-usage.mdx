@@ -1,6 +1,6 @@
 ---
 title: "Resource Usage"
-description: "Troubleshoot high memory and CPU usage in Apprise API Docker containers, and reduce it for low-traffic deployments."
+description: "Troubleshoot high memory and CPU usage in Apprise Server Docker containers, and reduce it for low-traffic deployments."
 sidebar:
   label: "Resource Usage"
   order: 7
@@ -8,8 +8,7 @@ sidebar:
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-**Is the Apprise API Docker container using more RAM or memory than you expect?**
-The table below maps your usage level to the right settings. For most personal and hobbyist deployments, a few environment variables are all it takes.
+**Is the Apprise Server Docker container using more RAM or memory than you expect?** The table below maps your usage level to the right settings. For most personal and hobbyist deployments, a few environment variables are all it takes.
 
 ## Quick Reference
 
@@ -70,7 +69,7 @@ If the container hits its memory limit, Docker terminates it with an out-of-memo
   </TabItem>
 </Tabs>
 
-## Why Is ~150 MB the Minimum?
+## The ~150 MB Minimum
 
 The container runs these processes:
 
@@ -83,9 +82,9 @@ The container runs these processes:
 
 The worker is the main driver. Apprise loads **all {/_ SERVICES:COUNT _/} notification services at startup**, even ones you will never use. This is what creates the fixed baseline. The core Python, Django, and service scaffolding always loads; however, optional third-party libraries used only by specific services can be evicted at startup if those services are disabled (see [Reducing Memory Further with Service Filtering](#advanced-reducing-memory-further-with-service-filtering)).
 
-The default worker count is `(2 × CPU cores) + 1`. On a 2-core host that is **5 workers**, which can push usage to 700 MB or more before a single notification is sent. Reducing to `APPRISE_WORKER_COUNT=1` has the most effect on memory use.
+The default worker count is one per CPU core plus one, to a maximum of 12. On a 2-core host that is **3 workers**, which can push usage to 400 MB or more before a single notification is sent. Reducing to `APPRISE_WORKER_COUNT=1` has the most effect on memory use.
 
-## Why Does Memory Grow Over Time?
+## Memory Growth over Time
 
 Python's internal allocator retains freed memory rather than returning it to the OS immediately. This is normal, not a leak. Memory is only fully released when a worker **restarts**.
 
@@ -93,7 +92,7 @@ Python's internal allocator retains freed memory rather than returning it to the
 
 ## Reminders
 
-[Reminders](../../api/endpoints/#reminders) are sent by a scheduler process of its own. Its memory depends on whether any reminder is waiting to be sent. Each figure is the scheduler's whole total, not an amount on top of another:
+[Reminders](../../server/endpoints/#reminders) are sent by a scheduler process of its own. Its memory depends on whether any reminder is waiting to be sent. Each figure is the scheduler's whole total, not an amount on top of another:
 
 | Reminders                                  | Scheduler RAM | Notes                                                            |
 | :----------------------------------------- | :-----------: | :--------------------------------------------------------------- |
@@ -102,7 +101,7 @@ Python's internal allocator retains freed memory rather than returning it to the
 | Turned off (`APPRISE_REMINDER_ENABLED=no`) |     None      | The scheduler exits at startup.                                  |
 
 - After a minute with no reminder waiting to be sent, the scheduler rests. Paused and finished reminders are not waiting to be sent.
-- A reminder saved through the same Apprise API instance wakes it right away.
+- A reminder saved through the same Apprise Server wakes it right away.
 - A reminder saved by another instance sharing the configuration directory (another container or host) is found at its next check, within a minute.
 
 ## Advanced: Jitter
@@ -116,19 +115,19 @@ Jitter does not affect memory usage. Only `APPRISE_WORKER_COUNT` and `APPRISE_WO
 
 ## Related Environment Variables
 
-| Variable                             |    Default     | Description                                                                        |
-| :----------------------------------- | :------------: | :--------------------------------------------------------------------------------- |
-| `APPRISE_WORKER_COUNT`               | `(2×CPUs) + 1` | Number of Gunicorn workers. Set to `1` for low-resource deployments.               |
-| `APPRISE_WORKER_MAX_REQUESTS`        |     `1000`     | Requests before a worker restarts and releases accumulated memory.                 |
-| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |      `50`      | Random offset per worker to stagger restarts. Irrelevant for single-worker setups. |
-| `APPRISE_WORKER_TIMEOUT`             |     `300`      | Worker timeout in seconds.                                                         |
-| `APPRISE_REMINDER_ENABLED`           |     `yes`      | Set to `no` to turn off reminders and their scheduler process.                     |
+| Variable                             |  Default   | Description                                                                        |
+| :----------------------------------- | :--------: | :--------------------------------------------------------------------------------- |
+| `APPRISE_WORKER_COUNT`               | `CPUs + 1` | Number of Gunicorn workers. Set to `1` for low-resource deployments.               |
+| `APPRISE_WORKER_MAX_REQUESTS`        |   `1000`   | Requests before a worker restarts and releases accumulated memory.                 |
+| `APPRISE_WORKER_MAX_REQUESTS_JITTER` |    `50`    | Random offset per worker to stagger restarts. Irrelevant for single-worker setups. |
+| `APPRISE_WORKER_TIMEOUT`             |   `300`    | Worker timeout in seconds.                                                         |
+| `APPRISE_REMINDER_ENABLED`           |   `yes`    | Set to `no` to turn off reminders and their scheduler process.                     |
 
-See the [Environment Variables reference](../../api/reference/environment/) for a full list.
+See the [Environment Variables reference](../../server/reference/environment/) for a full list.
 
 ## Advanced: Reducing Memory Further with Service Filtering
 
-If you only use a small set of notification services, you can reclaim additional memory by telling the API which services you actually need. The Apprise API will evict the optional libraries used exclusively by the disabled plugins from memory at startup.
+If you only use a small set of notification services, you can reclaim additional memory by telling the API which services you actually need. Apprise Server will evict the optional libraries used exclusively by the disabled plugins from memory at startup.
 
 ```bash
 APPRISE_ALLOW_SERVICES=tgram,ntfy
@@ -138,4 +137,4 @@ Libraries that are no longer needed by any enabled plugin are automatically remo
 
 <!-- TEMPLATE:EVICTION-TABLE -->
 
-For full details on how this works and configuration examples, see [Memory Impact of Service Filtering](../../api/reference/environment/#memory-impact-of-service-filtering).
+For full details on how this works and configuration examples, see [Memory Impact of Service Filtering](../../server/reference/environment/#memory-impact-of-service-filtering).
