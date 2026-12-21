@@ -39,10 +39,8 @@ import "~/styles/landing.css";
 
   .apprise-landing .apprise-jobs { margin-bottom: 2rem; }
 
-  /* Phones keep the one-line summaries; the pictures are too small to read */
-  @media (max-width: 40rem) {
-    .apprise-landing .apprise-jobs .apprise-diagram { display: none; }
-  }
+  /* The headings over the tabs and the resources, centred like the Why Apprise heading */
+  .apprise-landing h2.apprise-section-title { margin: 2rem 0 1.25rem !important; text-align: center; }
 `}</style>
 
 <div class="apprise-landing">
@@ -103,7 +101,9 @@ import "~/styles/landing.css";
 
   </div>
 
-<section class="apprise-jobs" aria-label="What Apprise does">
+<section class="apprise-jobs" aria-labelledby="apprise-jobs-title">
+<h2 id="apprise-jobs-title" class="apprise-why-title apprise-section-title">Apprise Use Cases</h2>
+
 <Tabs>
 <TabItem label="Send">
 
@@ -187,6 +187,8 @@ One app for all your Apprise Servers and their configurations. Send to the famil
 </TabItem>
 </Tabs>
 </section>
+
+<h2 class="apprise-why-title apprise-section-title">Apprise Resources</h2>
 
 <section class="apprise-server" aria-labelledby="apprise-server-title">
   <div class="apprise-server-inner">
