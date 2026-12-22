@@ -21,8 +21,8 @@ The service is always there. Which of the other three parts you need depends on 
   <p class="url-anatomy__url">
     <span class="ua-schema">service://</span>
     <span class="ua-creds">credentials</span>
-    <span class="ua-target">/direction/</span>
-    <span class="ua-params">?parameter=value</span>
+    <span class="ua-target">/targets</span>
+    <span class="ua-params">?option=value</span>
   </p>
   <dl class="url-anatomy__legend">
     <div class="ua-schema">
@@ -57,7 +57,7 @@ The service is always there. Which of the other three parts you need depends on 
             <path d="m10 13 4-4" />
           </svg>
         </span>
-        Direction
+        Targets
       </dt>
       <dd>The channel, chat, topic, or person.</dd>
     </div>
@@ -70,7 +70,7 @@ The service is always there. Which of the other three parts you need depends on 
             <circle cx="9" cy="17" r="2" />
           </svg>
         </span>
-        Parameters
+        Options
       </dt>
       <dd>Optional settings for that service.</dd>
     </div>
@@ -145,7 +145,7 @@ This part tells the service who you are, or where your server lives. Depending o
 If a password or token contains characters such as `@`, `/`, `:` or `#`, encode them or Apprise will split the URL in the wrong place. For example, `@` becomes `%40`. See [URL Construction](/qa/special-characters/) for the full list.
 :::
 
-### 3. The Direction (`/direction`)
+### 3. The Targets (`/targets`)
 
 This part says where the message goes: a channel, a chat, a topic, a phone number, or a person. Many services take several at once, separated by `/`.
 
@@ -175,9 +175,9 @@ This part says where the message goes: a channel, a chat, a topic, a phone numbe
   </ul>
 </div>
 
-### 4. Parameters (`?key=value`)
+### 4. Options (`?key=value`)
 
-Optional settings go at the end, after a `?`. Each one is written as `key=value`, and several are joined with `&`. Most belong to one service, but a few such as `format=` work everywhere (see [Formatting](/getting-started/formatting/)).
+Optional settings go at the end, after a `?`. Each one is written as `key=value`, and several are joined with `&`. Most belong to one service, but a few such as `format=` work everywhere (see [Formatting](/getting-started/formatting/)). Each [service page](/services/) lists its options under Parameter Breakdown.
 
 <div class="url-anatomy url-anatomy--compact" data-focus="params">
   <ul class="url-anatomy__examples url-anatomy__examples--noted">

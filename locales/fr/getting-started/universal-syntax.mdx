@@ -21,8 +21,8 @@ Le service est toujours présent. Les trois autres parties dont vous avez besoin
   <p class="url-anatomy__url">
     <span class="ua-schema">service://</span>
     <span class="ua-creds">credentials</span>
-    <span class="ua-target">/direction/</span>
-    <span class="ua-params">?parameter=value</span>
+    <span class="ua-target">/targets</span>
+    <span class="ua-params">?option=value</span>
   </p>
   <dl class="url-anatomy__legend">
     <div class="ua-schema">
@@ -57,7 +57,7 @@ Le service est toujours présent. Les trois autres parties dont vous avez besoin
             <path d="m10 13 4-4" />
           </svg>
         </span>
-        Direction
+        Cibles
       </dt>
       <dd>Le canal, la discussion, le sujet ou la personne.</dd>
     </div>
@@ -70,7 +70,7 @@ Le service est toujours présent. Les trois autres parties dont vous avez besoin
             <circle cx="9" cy="17" r="2" />
           </svg>
         </span>
-        Paramètres
+        Options
       </dt>
       <dd>Réglages optionnels propres au service.</dd>
     </div>
@@ -145,7 +145,7 @@ Cette partie indique au service qui vous êtes, ou où se trouve votre serveur. 
 Si un mot de passe ou un jeton contient des caractères comme `@`, `/`, `:` ou `#`, encodez-les, sinon Apprise découpera l'URL au mauvais endroit. Par exemple, `@` devient `%40`. Consultez [Construction d'URL](/qa/special-characters/) pour la liste complète.
 :::
 
-### 3. La Direction (`/direction`)
+### 3. Les Cibles (`/targets`)
 
 Cette partie indique où va le message : un canal, une discussion, un sujet, un numéro de téléphone ou une personne. Beaucoup de services en acceptent plusieurs à la fois, séparés par `/`.
 
@@ -175,9 +175,9 @@ Cette partie indique où va le message : un canal, une discussion, un sujet, un 
   </ul>
 </div>
 
-### 4. Les Paramètres (`?key=value`)
+### 4. Les Options (`?key=value`)
 
-Les réglages optionnels se placent à la fin, après un `?`. Chacun s'écrit `key=value`, et plusieurs se joignent avec `&`. La plupart sont propres à un service, mais quelques-uns comme `format=` fonctionnent partout (voir [Formatage](/getting-started/formatting/)).
+Les réglages optionnels se placent à la fin, après un `?`. Chacun s'écrit `key=value`, et plusieurs se joignent avec `&`. La plupart sont propres à un service, mais quelques-uns comme `format=` fonctionnent partout (voir [Formatage](/getting-started/formatting/)). Chaque [page de service](/services/) liste ses options sous Détail des Paramètres.
 
 <div class="url-anatomy url-anatomy--compact" data-focus="params">
   <ul class="url-anatomy__examples url-anatomy__examples--noted">
