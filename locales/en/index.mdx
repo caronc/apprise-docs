@@ -105,9 +105,9 @@ import "~/styles/landing.css";
 <h2 id="apprise-jobs-title" class="apprise-why-title apprise-section-title">Apprise Use Cases</h2>
 
 <Tabs>
-<TabItem label="Send">
+<TabItem label="Send Directly">
 
-Send from the command line, a script or your own code. Apprise passes it on to everyone on the tag.
+Send from the command line or your own Python code. Apprise passes it on to everyone on the tag.
 
 <AppriseDiagram
   name="family"
@@ -115,9 +115,9 @@ Send from the command line, a script or your own code. Apprise passes it on to e
 />
 
 </TabItem>
-<TabItem label="Relay">
+<TabItem label="Use a Server">
 
-Everything you run sends through your own Apprise Server. It knows where each message goes.
+Let your apps and automation send through one server you control. It keeps every address and secret, and knows where each message goes.
 
 <AppriseDiagram
   name="server-hub"
@@ -125,19 +125,9 @@ Everything you run sends through your own Apprise Server. It knows where each me
 />
 
 </TabItem>
-<TabItem label="Remind">
+<TabItem label="Send from Mobile">
 
-Set a reminder once or on a repeat, and your server delivers it on time.
-
-<AppriseDiagram
-  name="server-reminders"
-  alt="Four family reminders are saved on an Apprise Server: Date Night every Friday, picking up Kelly from ballet on Tuesdays and Thursdays, Danny's overnight bag for a sleepover, and leaving early for Tim's haircut. The server sends each one at its time to ntfy, Signal, Telegram and a Home Assistant speaker."
-/>
-
-</TabItem>
-<TabItem label="Mobile">
-
-Write a message on your phone with [Apprise Mobile](/mobile/), and your Apprise Server passes it on to everyone on the tag.
+Connect [Apprise Mobile](/mobile/) to your servers and send from your phone. Your server passes it on to everyone on the tag.
 
 <AppriseDiagram
   name="mobile-send"
@@ -145,47 +135,20 @@ Write a message on your phone with [Apprise Mobile](/mobile/), and your Apprise 
 />
 
 </TabItem>
-<TabItem label="Monitor">
+<TabItem label="Schedule Reminders">
 
-A script checks on your things. When one stops answering, Apprise tells you.
-
-<AppriseDiagram
-  name="monitor"
-  alt="A script checks a website, a NAS and a Raspberry Pi every 5 minutes. The NAS does not answer, so Apprise sends an alert to the admins' Telegram chat, an email inbox and a phone."
-/>
-
-</TabItem>
-<TabItem label="Apps">
-
-Apps that already speak Apprise point at your server and use the services you saved there.
+Let your server deliver a message later, once or on a repeating schedule.
 
 <AppriseDiagram
-  name="server-apps"
-  alt="Immich, Home Assistant, the Apprise CLI and your own scripts each keep one apprise:// URL that points at a central Apprise Server, which delivers to Discord, email, ntfy and Telegram."
-/>
-
-</TabItem>
-<TabItem label="Centralize">
-
-Centralize and secure your URLs in one spot. Your whole server fleet reads them from there, so a change is made once.
-
-<AppriseDiagram
-  name="server-shared"
-  alt="A web server, a backup server and a Raspberry Pi each read their configuration from one Apprise Server with an include line, then send their own messages to email and Telegram."
-/>
-
-</TabItem>
-<TabItem label="Command Center">
-
-One app for all your Apprise Servers and their configurations. Send to the family at home, plan a reminder for the cottage and reach the team at work, all from the same phone.
-
-<AppriseDiagram
-  name="mobile"
-  alt="A phone running Apprise sends a beach photo to the family on the home server, plans a reminder that turns the cottage heating on every Friday, and tells the staff on the work server that the office is closed. Each server passes its message on: Signal and email for the family, Home Assistant for the cottage and Slack for the team."
+  name="server-reminders"
+  alt="Four family reminders are saved on an Apprise Server: Date Night every Friday, picking up Kelly from ballet on Tuesdays and Thursdays, Danny's overnight bag for a sleepover, and leaving early for Tim's haircut. The server sends each one at its time to ntfy, Signal, Telegram and a Home Assistant speaker."
 />
 
 </TabItem>
 </Tabs>
+
+More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobile](/mobile/) pages.
+
 </section>
 
 <h2 class="apprise-why-title apprise-section-title">Apprise Resources</h2>
@@ -201,28 +164,24 @@ One app for all your Apprise Servers and their configurations. Send to the famil
           Apprise Server
         </a>
       </h2>
-      <p class="apprise-server-lede">
-        One centralized, secure place for every notification.
-      </p>
+      <p class="apprise-server-lede">Your self-hosted notification hub.</p>
       <p>
-        Save your notification URLs once, on a server you run. Home Assistant,
-        cron jobs, CI, monitoring tools, and your own scripts then notify by
-        tag, and none of them needs to hold your passwords and tokens.
+        Connect your notification services once, then send to them from apps,
+        scripts, monitoring tools, and anything else that can make an HTTP
+        request. Apprise Server keeps the destination settings and credentials
+        on your server and handles delivery.
       </p>
       <ul class="apprise-server-points">
-        <li>Sends your reminders on time, once or on repeat.</li>
-        <li>A web page to add, check and test your services.</li>
-        <li>Logins and locks keep your passwords safe.</li>
-        <li>
-          Works with the <a href="/mobile/">Apprise Mobile</a> app on your
-          phone.
-        </li>
+        <li>Route each message to one destination, a group, or all of them.</li>
+        <li>Send immediately or schedule a one-time or repeating reminder.</li>
+        <li>Manage destinations and send tests from the web interface.</li>
+        <li>Add optional authentication and access controls.</li>
       </ul>
     </div>
     <div class="apprise-server-shot">
       <AppriseDiagram
         name="server-card"
-        alt="Apprise Server holds a saved configuration of tags and URLs. Each tag reaches its services, such as Discord, email, ntfy and Home Assistant, and reminders go out at their times."
+        alt="Apprise Server holds a saved configuration of tags and URLs. Each tag reaches its services, such as Discord, email, ntfy and Home Assistant, reminders go out at their times, and Apprise Mobile sends a message right away."
       />
     </div>
     <div class="apprise-server-code">
@@ -232,6 +191,7 @@ One app for all your Apprise Servers and their configurations. Send to the famil
         code={`docker run -d --name apprise \\
   -p 8000:8000 -v ./config:/config \\
   -e APPRISE_STATEFUL_MODE=simple \\
+  -e APPRISE_WORKER_COUNT=1 \\
   caronc/apprise:latest`}
       />
     </div>
@@ -280,8 +240,8 @@ One app for all your Apprise Servers and their configurations. Send to the famil
       </div>
 
       <div class="apprise-card-body">
-        The companion app for your Apprise Server, on Android, iPhone, or iPad. Send notifications, manage services,
-        and review delivery results wherever you are.
+        Connect to your Apprise Servers from Android or iOS. Send messages and files, schedule reminders, manage
+        destinations, and review delivery results from your phone or tablet.
       </div>
 
       <div class="apprise-mobile-foot">
@@ -303,11 +263,12 @@ One app for all your Apprise Servers and their configurations. Send to the famil
     <Card>
       <div class="apprise-card-title">
         <span class="apprise-card-icon"><CoreLibraryIcon /></span>
-        <a class="apprise-card-link" href="/library/">Core Library and CLI</a>
+        <a class="apprise-card-link" href="/library/">Python Library and CLI</a>
       </div>
 
       <div class="apprise-card-body">
-      Integrate Apprise in your applications, or use the CLI for administration and automation.
+      The Python engine behind Apprise. Add notification delivery to your applications with the library, or send from
+      terminals, scripts, and automation with the included CLI.
       </div>
 
       <code class="apprise-code-sample">pip install apprise</code>
@@ -349,11 +310,11 @@ One app for all your Apprise Servers and their configurations. Send to the famil
       </div>
 
       <div class="apprise-card-body">
-      Stop learning dozens of different APIs.
-      Use one consistent URL format across services.
+      Describe each notification destination with one consistent Apprise URL. Apprise Server, Apprise Mobile, the CLI,
+      and the Python library all understand the same format.
       </div>
 
-      <code class="apprise-code-sample">service://credentials/direction/?parameter=value</code>
+      <code class="apprise-code-sample">service://credentials/targets?option=value</code>
 
       <div class="apprise-card-actions">
         <LinkButton href="/getting-started/universal-syntax/" variant="minimal">
@@ -452,7 +413,7 @@ One app for all your Apprise Servers and their configurations. Send to the famil
       <li class="apprise-why-item">
         <FeatureIcon name="phone" class="apprise-why-icon" />
         <span class="apprise-why-term">Mobile App</span>
-        <span class="apprise-why-text">A companion app for your Apprise Server. Send notifications and check delivery from Android or iOS.</span>
+        <span class="apprise-why-text">Connect to your Apprise Servers from Android or iOS. Send notifications, schedule reminders, and check delivery.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="tag" class="apprise-why-icon" />

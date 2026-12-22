@@ -105,9 +105,9 @@ import "~/styles/landing.css";
 <h2 id="apprise-jobs-title" class="apprise-why-title apprise-section-title">Cas d'Utilisation d'Apprise</h2>
 
 <Tabs>
-<TabItem label="Envoyer">
+<TabItem label="Envoyer Directement">
 
-Envoyez depuis la ligne de commande, un script ou votre propre code. Apprise le transmet à tous les destinataires du tag.
+Envoyez depuis la ligne de commande ou votre propre code Python. Apprise le transmet à tous les destinataires du tag.
 
 <AppriseDiagram
   name="family"
@@ -115,9 +115,9 @@ Envoyez depuis la ligne de commande, un script ou votre propre code. Apprise le 
 />
 
 </TabItem>
-<TabItem label="Relayer">
+<TabItem label="Passer par un Serveur">
 
-Tout ce que vous utilisez envoie via votre propre Apprise Server. Il sait où va chaque message.
+Vos applications et automatisations envoient via un seul serveur que vous contrôlez. Il garde chaque adresse et chaque secret, et sait où va chaque message.
 
 <AppriseDiagram
   name="server-hub"
@@ -125,19 +125,9 @@ Tout ce que vous utilisez envoie via votre propre Apprise Server. Il sait où va
 />
 
 </TabItem>
-<TabItem label="Rappeler">
+<TabItem label="Envoyer du Mobile">
 
-Créez un rappel, une fois ou répété, et votre serveur l'envoie à l'heure.
-
-<AppriseDiagram
-  name="server-reminders"
-  alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
-/>
-
-</TabItem>
-<TabItem label="Mobile">
-
-Écrivez un message sur votre téléphone avec [Apprise Mobile](./mobile/), et votre Apprise Server le transmet à tous ceux qui ont l'étiquette.
+Connectez [Apprise Mobile](./mobile/) à vos serveurs et envoyez depuis votre téléphone. Votre serveur le transmet à tous ceux qui ont l'étiquette.
 
 <AppriseDiagram
   name="mobile-send"
@@ -145,47 +135,20 @@ Créez un rappel, une fois ou répété, et votre serveur l'envoie à l'heure.
 />
 
 </TabItem>
-<TabItem label="Surveiller">
+<TabItem label="Planifier des Rappels">
 
-Un script surveille vos appareils. Dès que l'un ne répond plus, Apprise vous prévient.
-
-<AppriseDiagram
-  name="monitor"
-  alt="Un script vérifie un site Web, un NAS et un Raspberry Pi toutes les 5 minutes. Le NAS ne répond pas : Apprise envoie une alerte au groupe Telegram des admins, à une boîte de réception et à un téléphone."
-/>
-
-</TabItem>
-<TabItem label="Applications">
-
-Les applications qui parlent déjà Apprise pointent vers votre serveur et utilisent les services que vous y avez enregistrés.
+Votre serveur envoie un message plus tard, une fois ou de façon répétée.
 
 <AppriseDiagram
-  name="server-apps"
-  alt="Immich, Home Assistant, la CLI Apprise et vos scripts gardent chacun une URL apprise:// qui pointe vers un Apprise Server central, qui livre à Discord, l'e-mail, ntfy et Telegram."
-/>
-
-</TabItem>
-<TabItem label="Centraliser">
-
-Centralisez et protégez vos URL en un seul endroit. Tout votre parc de serveurs les lit là : un changement se fait une seule fois.
-
-<AppriseDiagram
-  name="server-shared"
-  alt="Un serveur web, un serveur de sauvegarde et un Raspberry Pi lisent leur configuration sur un Apprise Server avec une ligne include, puis envoient eux-mêmes leurs messages par e-mail et Telegram."
-/>
-
-</TabItem>
-<TabItem label="Centre de Contrôle">
-
-Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez à la famille à la maison, planifiez un rappel pour le chalet et prévenez l'équipe au bureau, tout depuis le même téléphone.
-
-<AppriseDiagram
-  name="mobile"
-  alt="Un téléphone avec Apprise envoie une photo de plage à la famille sur le serveur maison, planifie un rappel qui allume le chauffage du chalet chaque vendredi, et prévient l'équipe sur le serveur du bureau qu'il est fermé. Chaque serveur transmet son message : Signal et e-mail pour la famille, Home Assistant pour le chalet et Slack pour l'équipe."
+  name="server-reminders"
+  alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
 />
 
 </TabItem>
 </Tabs>
+
+D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutilisation) et [Apprise Mobile](./mobile/).
+
 </section>
 
 <h2 class="apprise-why-title apprise-section-title">Ressources Apprise</h2>
@@ -202,28 +165,32 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
         </a>
       </h2>
       <p class="apprise-server-lede">
-        Un seul endroit centralisé et sécurisé pour toutes vos notifications.
+        Votre hub de notifications auto-hébergé.
       </p>
       <p>
-        Enregistrez vos URL de notification une seule fois, sur un serveur que
-        vous gérez. Home Assistant, les tâches cron, la CI, vos outils de
-        surveillance et vos scripts notifient ensuite par tag, sans qu'aucun
-        d'eux ne détienne vos mots de passe et jetons.
+        Connectez vos services de notification une seule fois, puis envoyez-leur
+        des messages depuis vos applications, vos scripts, vos outils de
+        surveillance et tout ce qui peut faire une requête HTTP. Apprise Server
+        garde les réglages des destinations et les identifiants sur votre
+        serveur et s'occupe de la livraison.
       </p>
       <ul class="apprise-server-points">
-        <li>Envoie vos rappels à l'heure, une fois ou de façon répétée.</li>
-        <li>Une page Web pour ajouter, vérifier et tester vos services.</li>
-        <li>Des connexions et des verrous protègent vos mots de passe.</li>
         <li>
-          Fonctionne avec l'appli <a href="./mobile/">Apprise Mobile</a> sur
-          votre téléphone.
+          Envoyez chaque message à une destination, à un groupe ou à toutes.
+        </li>
+        <li>Envoyez tout de suite ou planifiez un rappel, unique ou répété.</li>
+        <li>
+          Gérez vos destinations et envoyez des tests depuis l'interface web.
+        </li>
+        <li>
+          Ajoutez si besoin une authentification et des contrôles d'accès.
         </li>
       </ul>
     </div>
     <div class="apprise-server-shot">
       <AppriseDiagram
         name="server-card"
-        alt="Apprise Server garde une configuration enregistrée d'étiquettes et d'URL. Chaque étiquette joint ses services, comme Discord, l'e-mail, ntfy et Home Assistant, et les rappels partent à leur heure."
+        alt="Apprise Server garde une configuration enregistrée d'étiquettes et d'URL. Chaque étiquette joint ses services, comme Discord, l'e-mail, ntfy et Home Assistant, les rappels partent à leur heure, et Apprise Mobile envoie un message sur le moment."
       />
     </div>
     <div class="apprise-server-code">
@@ -233,6 +200,7 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
         code={`docker run -d --name apprise \\
   -p 8000:8000 -v ./config:/config \\
   -e APPRISE_STATEFUL_MODE=simple \\
+  -e APPRISE_WORKER_COUNT=1 \\
   caronc/apprise:latest`}
       />
     </div>
@@ -281,8 +249,8 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
       </div>
 
       <div class="apprise-card-body">
-        L'application compagnon de votre Apprise Server, sur Android, iPhone ou iPad. Envoyez des notifications,
-        gérez vos services et consultez les résultats où que vous soyez.
+        Connectez-vous à vos Apprise Server depuis Android ou iOS. Envoyez des messages et des fichiers, planifiez des
+        rappels, gérez vos destinations et consultez les résultats d'envoi depuis votre téléphone ou votre tablette.
       </div>
 
       <div class="apprise-mobile-foot">
@@ -304,11 +272,12 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
     <Card>
       <div class="apprise-card-title">
         <span class="apprise-card-icon"><CoreLibraryIcon /></span>
-        <a class="apprise-card-link" href="./library/">Bibliothèque Principale et CLI</a>
+        <a class="apprise-card-link" href="./library/">Bibliothèque Python et CLI</a>
       </div>
 
       <div class="apprise-card-body">
-      Intégrez Apprise dans vos applications, ou utilisez la CLI pour l'administration et l'automatisation.
+      Le moteur Python derrière Apprise. Ajoutez l'envoi de notifications à vos applications avec la bibliothèque, ou
+      envoyez depuis le terminal, vos scripts et vos automatisations avec la CLI incluse.
       </div>
 
       <code class="apprise-code-sample">pip install apprise</code>
@@ -350,11 +319,11 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
       </div>
 
       <div class="apprise-card-body">
-      Cessez d'apprendre des dizaines d'API différentes.
-      Utilisez un format d'URL unique et cohérent pour tous les services.
+      Décrivez chaque destination de notification avec une seule URL Apprise cohérente. Apprise Server, Apprise Mobile,
+      la CLI et la bibliothèque Python comprennent tous le même format.
       </div>
 
-      <code class="apprise-code-sample">service://credentials/direction/?parameter=value</code>
+      <code class="apprise-code-sample">service://credentials/targets?option=value</code>
 
       <div class="apprise-card-actions">
         <LinkButton href="./getting-started/universal-syntax/" variant="minimal">
@@ -453,7 +422,7 @@ Une seule appli pour tous vos Apprise Server et leurs configurations. Écrivez �
       <li class="apprise-why-item">
         <FeatureIcon name="phone" class="apprise-why-icon" />
         <span class="apprise-why-term">Application Mobile</span>
-        <span class="apprise-why-text">Une application compagnon pour votre Apprise Server. Envoyez des notifications et suivez leur livraison depuis Android ou iOS.</span>
+        <span class="apprise-why-text">Connectez-vous à vos Apprise Server depuis Android ou iOS. Envoyez des notifications, planifiez des rappels et suivez leur livraison.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="tag" class="apprise-why-icon" />

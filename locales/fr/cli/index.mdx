@@ -6,6 +6,7 @@ sidebar:
   order: 1
 ---
 
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 
 <style>{`
@@ -69,6 +70,13 @@ apprise -vv -t "Alerte serveur" -b "Utilisation CPU élevée détectée." \
    "discord://webhook_id/webhook_token" \
    "mailto://user:pass@gmail.com"
 ```
+
+Lancez une vérification de ce genre depuis un script toutes les quelques minutes, et Apprise vous prévient dès qu'une de vos machines ne répond plus :
+
+<AppriseDiagram
+  name="monitor"
+  alt="Un script vérifie un site Web, un NAS et un Raspberry Pi toutes les 5 minutes. Le NAS ne répond pas : Apprise envoie une alerte au groupe Telegram des admins, à une boîte de réception et à un téléphone."
+/>
 
 :::tip
 Ajouter `-v` (mode verbeux) est utile pour le débogage. Cela affiche l'état de livraison et des informations de diagnostic dans la console. La verbosité augmente à chaque `v` supplémentaire (par exemple `-vv`, `-vvv`), les niveaux plus élevés produisant une sortie plus détaillée.

@@ -6,6 +6,7 @@ sidebar:
   order: 1
 ---
 
+import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import AppriseOverview from "~/components/AppriseOverview.astro";
 
 <style>{`
@@ -69,6 +70,13 @@ apprise -vv -t "Server Alert" -b "High CPU usage detected." \
    "discord://webhook_id/webhook_token" \
    "mailto://user:pass@gmail.com"
 ```
+
+Run a check like this from a script every few minutes, and Apprise tells you when one of your machines stops answering:
+
+<AppriseDiagram
+  name="monitor"
+  alt="A script checks a website, a NAS and a Raspberry Pi every 5 minutes. The NAS does not answer, so Apprise sends an alert to the admins' Telegram chat, an email inbox and a phone."
+/>
 
 :::tip
 Adding `-v` (verbose) is useful for debugging. It prints delivery status and diagnostic information to the console. Verbosity increases with each additional `v` (for example `-vv`, `-vvv`), with higher levels producing more detailed output.
