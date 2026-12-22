@@ -80,3 +80,5 @@ apprise -vv -t "Payments API down" -b "5 errors in a row" \
 ```
 
 When you do not give a title, the start of your message is used as the page title.
+
+Your message is shown as the page's details. TeamPager shows up to 600 characters of it.

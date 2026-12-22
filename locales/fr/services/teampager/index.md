@@ -80,3 +80,5 @@ apprise -vv -t "API de paiement en panne" -b "5 erreurs de suite" \
 ```
 
 Si vous n'indiquez pas de titre, le début de votre message sert de titre à la page.
+
+Votre message s'affiche comme détails de la page. TeamPager en affiche jusqu'à 600 caractères.
