@@ -10,6 +10,9 @@ keywords: "Echo酱"
 schemas:
   - echonotify
 
+limits:
+  max_chars: 4000
+
 sample_urls:
   - echonotify://{push_id}/
   - echonotify://{push_id}/?secret={secret}
@@ -22,38 +25,48 @@ sample_urls:
 
 1. Sign in to the [EchoNotify dashboard](https://echo.dorimu.cn/dashboard/user/) and open **Channel Management** (频道管理).
 2. Select a regular notification channel. Check that it lists the device you want to notify.
-3. Copy the channel’s **Push ID** (推送 ID).
+3. Copy the channel's **Push ID** (推送 ID).
+4. If you turned on [request signing](https://echo.dorimu.cn/guide/signing/) for the channel, also use the 64-character signing key you saved at the time. EchoNotify shows each key only once.
 
 ## Syntax
 
-Create a file named `alerts.conf`. Copy the URL that matches your channel settings into the file.
+Valid syntax is as follows:
 
-| Request signing | URL                                       |
-| --------------- | ----------------------------------------- |
-| Disabled        | `echonotify://{push_id}/`                 |
-| Enabled         | `echonotify://{push_id}/?secret={secret}` |
+- `echonotify://{push_id}/`
+- `echonotify://{push_id}/?secret={secret}`
 
-**Keep this file private.** Anyone with the complete URL can send messages to your channel.
+Use the second form when the channel has request signing turned on. Keep these URLs private, since anyone with the complete URL can send messages to your channel.
 
 ## Parameter Breakdown
 
-Replace each placeholder, including the braces, and save the file.
-
-| Placeholder | What to enter                                                                                                                                  |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `{push_id}` | The Push ID you copied from Channel Management.                                                                                                |
-| `{secret}`  | The 64-character [signing key](https://echo.dorimu.cn/guide/signing/) you saved when you enabled signing. EchoNotify shows each key only once. |
+| Variable | Required | Description                                                                                       |
+| -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| push_id  | Yes      | The Push ID you copied from Channel Management. It is case-sensitive.                             |
+| secret   | No       | The 64-character signing key for the channel. Only needed when the channel has signing turned on. |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
-## Send a Test Notification
+By default, Apprise keeps the first 120 characters of the title and the first 4,000 characters of the message. When no title is given, `Apprise` is sent as the title.
 
-Open a terminal in the folder where you saved `alerts.conf`. **This command sends a real notification to the devices on your channel.**
+## Examples
+
+Send an EchoNotify notification:
 
 ```bash
-apprise -c alerts.conf -t "EchoNotify test" -b "Apprise sent this message."
+# Assume:
+#  - our {push_id} is DemoChannel_AbC-123
+apprise -vv -t "EchoNotify test" -b "Apprise sent this message." \
+   echonotify://DemoChannel_AbC-123/
 ```
 
-Look for **EchoNotify test** on your device. If Apprise reports success but you don’t see a notification, open **Message Center** (消息中心) in the dashboard. Select the test message and check the delivery status for your device.
+Send a notification to a channel that has request signing turned on:
 
-Apprise keeps the first 120 characters of the title and the first 4,000 characters of the message by default.
+```bash
+# Assume:
+#  - our {push_id} is DemoChannel_AbC-123
+#  - our {secret} is 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+apprise -vv -t "EchoNotify test" -b "Apprise sent this message." \
+   "echonotify://DemoChannel_AbC-123/?secret=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+```
+
+If Apprise reports success but you don't see a notification, open **Message Center** (消息中心) in the dashboard. Select the test message and check the delivery status for your device.
