@@ -47,11 +47,11 @@
     "image_support": "Prise en charge des images",
     "attachment_support": "Prise en charge des pièces jointes",
     "message_character_limits": "Limites de caractères des messages",
-    "body_formats": "Format(s) de message pris en charge",
+    "body_format": "Format de message pris en charge",
+    "body_formats": "Formats de message pris en charge",
     "default_body_format": "Par défaut",
     "default_limit_name": "Corps",
-    "build_url": "Créer votre URL Apprise",
-    "server_hint": "Gardez cette URL dans votre propre Apprise Server pour notifier par tag depuis n'importe quel appareil de votre réseau, ou pour lui envoyer des rappels planifiés.",
+    "build_url": "Créer l'URL",
     "sponsor_badge": "Ce prestataire soutient fièrement le développement open source d'Apprise."
   },
   "tables": {

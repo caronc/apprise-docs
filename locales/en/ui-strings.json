@@ -47,11 +47,11 @@
     "image_support": "Image Support",
     "attachment_support": "Attachment Support",
     "message_character_limits": "Message Character Limits",
-    "body_formats": "Supported Body Format(s)",
+    "body_format": "Supported Message Format",
+    "body_formats": "Supported Message Formats",
     "default_body_format": "Default",
     "default_limit_name": "Body",
-    "build_url": "Build Your Apprise URL",
-    "server_hint": "Keep this URL in your own Apprise Server to notify by tag from anything on your network, or to send it scheduled reminders.",
+    "build_url": "Build URL",
     "sponsor_badge": "This provider proudly supports Apprise open source development."
   },
   "tables": {
