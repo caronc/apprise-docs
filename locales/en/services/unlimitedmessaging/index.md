@@ -13,13 +13,18 @@ schemas:
 has_sms: true
 has_email: true
 has_chat: true
+has_attachments: true
+
+body_formats:
+  - text: default
+  - html
 
 sample_urls:
   - umsg://{token}/{target}
   - umsg://{account}@{token}/{target}
 
 limits:
-  max_chars: 4096
+  max_chars: 1600
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -31,7 +36,9 @@ Create an account at [Unlimited Messaging](https://unlimitedmessaging.app/) (the
 
 Then create an API token from the [API page](https://app.unlimitedmessaging.app/api) of the dashboard: this is your `{token}`.
 
-The target decides the channel: a phone number goes out on WhatsApp or SMS (whichever account is linked, or the one given as `{account}`), an email address goes out by email. With an email, the notification title becomes the subject; with a phone number, it is placed at the top of the message.
+The target decides the channel: a phone number goes out on WhatsApp or SMS (whichever account is linked, or the one given as `{account}`), an email address goes out by email. With an email, the notification title becomes the subject (a default subject is used when there is no title); with a phone number, it is placed at the top of the message. HTML content keeps its formatting in an email, while a phone number always receives plain text.
+
+Files can be attached when your [plan](https://unlimitedmessaging.app/pricing) includes them. An email carries every file; a phone number gets the first file with the message and each other file in a message of its own. If your plan does not include files, a message with text is still sent without them (a notification made only of files fails), and Apprise stops trying to send files for a day.
 
 ## Syntax
 
@@ -63,4 +70,11 @@ Send a WhatsApp or SMS message and an email at once:
 # Assuming we want to notify +33 6 12 34 56 78 and ops@example.com
 apprise -vv -t "Backup failed" -b "The nightly backup stopped at 03:12" \
    umsg://ak_abcd1234/+33612345678/ops@example.com
+```
+
+Send a photo along with the message:
+
+```bash
+apprise -vv -b "Someone is at the front door" --attach=/path/to/door.jpg \
+   umsg://ak_abcd1234/+33612345678
 ```

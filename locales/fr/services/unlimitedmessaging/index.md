@@ -13,13 +13,18 @@ schemas:
 has_sms: true
 has_email: true
 has_chat: true
+has_attachments: true
+
+body_formats:
+  - text: default
+  - html
 
 sample_urls:
   - umsg://{token}/{target}
   - umsg://{account}@{token}/{target}
 
 limits:
-  max_chars: 4096
+  max_chars: 1600
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -31,7 +36,9 @@ Créez un compte sur [Unlimited Messaging](https://unlimitedmessaging.app/fr) (l
 
 Créez ensuite un jeton d'API depuis la [page API](https://app.unlimitedmessaging.app/api) du tableau de bord : c'est votre `{token}`.
 
-La cible choisit le canal : un numéro de téléphone part sur WhatsApp ou par SMS (selon le compte lié, ou celui indiqué dans `{account}`), une adresse email part par email. Avec un email, le titre de la notification devient l'objet ; avec un numéro, il est placé en haut du message.
+La cible choisit le canal : un numéro de téléphone part sur WhatsApp ou par SMS (selon le compte lié, ou celui indiqué dans `{account}`), une adresse email part par email. Avec un email, le titre de la notification devient l'objet (un objet par défaut est utilisé s'il n'y a pas de titre) ; avec un numéro, il est placé en haut du message. Un contenu HTML garde sa mise en forme dans un email, tandis qu'un numéro reçoit toujours du texte brut.
+
+Des fichiers peuvent être joints lorsque votre [offre](https://unlimitedmessaging.app/pricing) les inclut. Un email emporte tous les fichiers ; un numéro reçoit le premier fichier avec le message, puis chaque autre fichier dans un message séparé. Si votre offre n'inclut pas les fichiers, un message avec du texte est tout de même envoyé sans eux (une notification composée uniquement de fichiers échoue), et Apprise cesse d'essayer d'envoyer des fichiers pendant une journée.
 
 ## Syntaxe
 
@@ -63,4 +70,11 @@ Envoyer en une fois un message WhatsApp ou SMS et un email :
 # En supposant que nous voulons notifier le +33 6 12 34 56 78 et ops@example.com
 apprise -vv -t "Sauvegarde échouée" -b "La sauvegarde de nuit s'est arrêtée à 03:12" \
    umsg://ak_abcd1234/+33612345678/ops@example.com
+```
+
+Envoyer une photo avec le message :
+
+```bash
+apprise -vv -b "Quelqu'un est à la porte d'entrée" --attach=/chemin/vers/porte.jpg \
+   umsg://ak_abcd1234/+33612345678
 ```
