@@ -1,6 +1,6 @@
 ---
 title: "WxPusher Notifications"
-description: "Send WxPusher notifications to individual users by their UID, to topics by number, or a mix of both, using the App Token from your WxPusher account."
+description: "Send a personal notification with a Simple Push Token, or notify users and topics with an App Token."
 sidebar:
   label: "WxPusher"
 
@@ -10,10 +10,12 @@ schemas:
   - wxpusher
 
 sample_urls:
-  - wxpusher://{app_token}@{userid}
-  - wxpusher://{app_token}@{userid1}/{userid2}/{useridN}
-  - wxpusher://{app_token}@{topic}
-  - wxpusher://{app_token}@{topic1}/{topic2}/{topicN}
+  - wxpusher://{spt}
+  - wxpusher://{spt1}/{spt2}/{sptN}
+  - wxpusher://{app_token}/{userid}
+  - wxpusher://{app_token}/{userid1}/{userid2}/{useridN}
+  - wxpusher://{app_token}/{topic}
+  - wxpusher://{app_token}/{topic1}/{topic2}/{topicN}
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -21,42 +23,61 @@ sample_urls:
 
 ## Account Setup
 
-1. [Create an account with WxPusher](https://wxpusher.zjiecode.com/).
-1. Acquire your App Token from your profile<br/><img width="1428" alt="appToken" src="./images/1cfd1232081adc73.png"/><br/>_Note: The above image was taken from [WxPusher's Help Page](https://wxpusher.zjiecode.com/docs/#/?id=%e8%8e%b7%e5%8f%96apptoken)_
+### Personal Notifications
 
-Targets can be either a User (`UID_DATA`) or a Topic (`<integer>`). i.e:
+Use a Simple Push Token (SPT) to send a notification to yourself. You do not need an application or a user ID.
 
-- `wxpusher://apptoken/123/343/UID_ABCD` would notify 2 topics (`123`, and `343`) plus one user `UID_DATA`)
+1. Open **Me → SPT** in the WxPusher client or follow the [Simple Push guide](https://wxpusher.zjiecode.com/docs/#/?id=spt).
+2. Copy the entire token, including the `SPT_` prefix, into your private Apprise configuration.
+3. Send a test notification and check the inbox for the same account.
+
+```text
+wxpusher://SPT_example
+```
+
+The token already identifies the recipient. To notify several people at once, such as family members, list their SPTs one after another in the path. Users and topics cannot be added to an SPT URL because they need an App Token. Keep the URL private because anyone with a token can send notifications to its owner.
+
+### Application Notifications
+
+1. Create an application in the [WxPusher console](https://wxpusher.zjiecode.com/admin/).
+2. Copy the App Token from the application settings.
+3. Add at least one subscribed user ID or numeric topic ID after the token.
+
+<img width="1428" alt="appToken" src="./images/1cfd1232081adc73.png"/>
 
 ## Syntax
 
-Valid syntax is as follows:
-
-- `wxpusher://{app_token}@{userid}`
-- `wxpusher://{app_token}@{userid1}/{userid2}/{useridN}`
-- `wxpusher://{app_token}@{topic}`
-- `wxpusher://{app_token}@{topic1}/{topic2}/{topicN}`
-
-You can also mix/match topic's and user ids:
-
-- `wxpusher://{app_token}@{topic1}/{userid1}/...`
+- `wxpusher://{spt}`
+- `wxpusher://{spt1}/{spt2}/{sptN}`
+- `wxpusher://{app_token}/{userid}`
+- `wxpusher://{app_token}/{topic}`
+- `wxpusher://{app_token}/{topic}/{userid}`
 
 ## Parameter Breakdown
 
-| Variable  | Required | Description                                                                                      |
-| --------- | -------- | ------------------------------------------------------------------------------------------------ |
-| app_token | **Yes**  | The App Token associated with your WxPusher account. It always starts with `AT_`                 |
-| userid    | \*No     | You must specify at least 1 (one) `userid` OR 1 (one) `topic`. A `userid` has a prefix of `UID_` |
-| topic     | \*No     | You must specify at least 1 (one) `userid` OR 1 (one) `topic`. A `topic` is an integer value     |
+| Variable  | Required         | Description                                         |
+| --------- | ---------------- | --------------------------------------------------- |
+| spt       | Personal only    | One or more Simple Push Tokens starting with `SPT_` |
+| app_token | Application only | App Token starting with `AT_`                       |
+| userid    | User or topic    | User ID starting with `UID_`                        |
+| topic     | User or topic    | Numeric topic ID                                    |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
 ## Examples
 
-Send a WxPusher notification using a topic a topic:
+Send a personal WxPusher notification to yourself and one other person.
 
 ```bash
-# Assuming our {app_key} is AT_12345
+# Assuming our {spt} values are SPT_abc123 and SPT_def456
+apprise -vv -t "Test Message Title" -b "Test Message Body" \
+   wxpusher://SPT_abc123/SPT_def456
+```
+
+Send a WxPusher notification using a topic.
+
+```bash
+# Assuming our {app_token} is AT_12345
 # Assuming our {topic} is 987
 apprise -vv -t "Test Message Title" -b "Test Message Body" -n failure  \
    wxpusher://AT_12345/987
@@ -65,16 +86,16 @@ apprise -vv -t "Test Message Title" -b "Test Message Body" -n failure  \
 Here is an example of notifying a user:
 
 ```bash
-# Assuming our {app_key} is AT_12345
+# Assuming our {app_token} is AT_12345
 # Assuming our {user} is UID_123
 apprise -vv -t "Test Message Title" -b "Test Message Body" -n failure  \
    wxpusher://AT_12345/UID_123
 ```
 
-We can notify a variety of users/topics by just specifying htem on the path:
+We can notify a variety of users/topics by listing them in the path.
 
 ```bash
-# Assuming our {app_key} is AT_12345
+# Assuming our {app_token} is AT_12345
 # Assuming our {user} is UID_123 and UID_456
 # Assuming our {topic} is 5555 and 4444
 apprise -vv -t "Test Message Title" -b "Test Message Body" -n failure  \
