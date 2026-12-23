@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Apprise Documentation",
+    "title": "Apprise",
     "description": "Apprise documentation. Send notifications to {template:service:count} services including email, chat platforms, and SMS providers, and schedule reminders with Apprise Mobile.",
     "logo": "Apprise"
   },
