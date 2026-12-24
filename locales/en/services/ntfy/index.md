@@ -22,7 +22,7 @@ sample_urls:
   - ntfy://{token}@{hostname}/{topics}
 
 limits:
-  max_chars: 7800
+  max_chars: 4095
 ---
 
 <!-- SPONSORS:BANNER -->
