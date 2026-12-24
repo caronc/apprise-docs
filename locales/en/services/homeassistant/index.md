@@ -82,7 +82,7 @@ Each target segment follows this grammar:
 | `domain.service:t1,t2` | `notify.notify_group:alice,bob` | Domain + sub-targets              |
 | `notify:service`       | `notify:mobile_app_phone`       | Same as `notify.mobile_app_phone` |
 
-Sub-targets are passed to Home Assistant as you typed them, so a phone number or an email address works when the service accepts one.
+Sub-targets are passed to Home Assistant as you typed them, so a phone number or an email address works when the service accepts one. Every comma after the `:` adds another sub-target, so start another service with a `/` instead.
 
 Multiple top-level targets are separated by `/` in the URL:
 

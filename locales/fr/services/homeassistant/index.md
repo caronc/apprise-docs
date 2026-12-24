@@ -83,7 +83,7 @@ Chaque segment cible suit cette grammaire :
 | `domain.service:t1,t2` | `notify.notify_group:alice,bob` | Domaine + sous-cibles                 |
 | `notify:service`       | `notify:mobile_app_phone`       | Identique à `notify.mobile_app_phone` |
 
-Les sous-cibles sont transmises à Home Assistant telles que vous les avez saisies : un numéro de téléphone ou une adresse e-mail fonctionne donc si le service l'accepte.
+Les sous-cibles sont transmises à Home Assistant telles que vous les avez saisies : un numéro de téléphone ou une adresse e-mail fonctionne donc si le service l'accepte. Chaque virgule après le `:` ajoute une sous-cible : pour appeler un autre service, utilisez plutôt un `/`.
 
 Plusieurs cibles de premier niveau sont séparées par `/` dans l'URL :
 
