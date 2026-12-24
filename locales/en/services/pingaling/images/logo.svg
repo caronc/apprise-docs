@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>pingaling</title>
+  <defs>
+    <!-- night sky -->
+    <radialGradient id="sky" cx="560" cy="500" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b2340"/>
+      <stop offset="0.45" stop-color="#0b1022"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </radialGradient>
+    <radialGradient id="haze" cx="560" cy="520" r="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a2266" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#3a2266" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#3a2266" stop-opacity="0"/>
+    </radialGradient>
+    <!-- signal trace color: periwinkle tail, lavender spike, teal into the dot -->
+    <linearGradient id="neon" x1="140" y1="0" x2="744" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9fb4ff"/>
+      <stop offset="0.5" stop-color="#c9a8ff"/>
+      <stop offset="1" stop-color="#8fe6d8"/>
+    </linearGradient>
+    <!-- the tail fades in, like a scope trace that is still being drawn -->
+    <linearGradient id="fadeGrad" x1="140" y1="0" x2="330" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e1e1e"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="url(#fadeGrad)"/>
+    </mask>
+    <!-- the green "alive" dot -->
+    <radialGradient id="orb" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#f0fff5"/>
+      <stop offset="0.3" stop-color="#9af5bb"/>
+      <stop offset="0.75" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#22b866"/>
+    </radialGradient>
+    <radialGradient id="orbHalo" cx="744" cy="540" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4ade80" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#4ade80" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="tight"/>
+      <feMerge>
+        <feMergeNode in="wide"/>
+        <feMergeNode in="tight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- one pulse: flat, small dip, tall spike, deep drop, rebound, flat into the dot -->
+    <path id="trace" d="M 140 540 L 268 540 L 306 596 L 376 236 L 452 800 L 512 462 L 548 540 L 744 540"/>
+  </defs>
+
+  <!-- background layer -->
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <rect width="1024" height="1024" fill="url(#haze)"/>
+  <g fill="#e8ecf8">
+    <circle cx="168" cy="176" r="4" opacity="0.7"/>
+    <circle cx="300" cy="104" r="2.5" opacity="0.5"/>
+    <circle cx="664" cy="150" r="3" opacity="0.55"/>
+    <circle cx="866" cy="214" r="4" opacity="0.6"/>
+    <circle cx="930" cy="404" r="2.2" opacity="0.4"/>
+    <circle cx="124" cy="860" r="3" opacity="0.5"/>
+    <circle cx="640" cy="904" r="2.2" opacity="0.4"/>
+    <circle cx="872" cy="852" r="4" opacity="0.55"/>
+  </g>
+
+  <g transform="translate(-30 0)">
+  <!-- foreground: the signal trace -->
+  <g mask="url(#fade)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <use href="#trace" stroke="url(#neon)" stroke-width="60"/>
+    </g>
+    <use href="#trace" fill="none" stroke="#f4f0ff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  </g>
+
+  <circle cx="744" cy="540" r="240" fill="url(#orbHalo)"/>
+  <g fill="none" stroke="#4ade80" stroke-linecap="round" filter="url(#glow)"><path stroke-width="12.1" opacity="0.45" d="M 601.5 476.5 A 156 156 0 0 1 886.5 476.5"/><path stroke-width="12.1" opacity="0.45" d="M 886.5 603.5 A 156 156 0 0 1 601.5 603.5"/><path stroke-width="6.3" opacity="0.6" d="M 627.2 483.0 A 130 130 0 0 1 860.8 483.0"/><path stroke-width="6.3" opacity="0.6" d="M 860.8 597.0 A 130 130 0 0 1 627.2 597.0"/><path stroke-width="16.7" opacity="0.9" d="M 647.6 501.0 A 104 104 0 0 1 840.4 501.0"/><path stroke-width="16.7" opacity="0.9" d="M 840.4 579.0 A 104 104 0 0 1 647.6 579.0"/></g><g filter="url(#glow)" opacity="0.85" fill="#4ade80"><circle cx="900" cy="540" r="12.1"/><circle cx="874" cy="540" r="5.6"/></g><g fill="url(#orb)"><circle cx="900" cy="540" r="12.1"/><circle cx="874" cy="540" r="5.6"/></g>
+  <circle cx="744" cy="540" r="64" fill="#4ade80" filter="url(#glow)" opacity="0.85"/>
+  <circle cx="744" cy="540" r="64" fill="url(#orb)"/>
+  </g>
+</svg>
