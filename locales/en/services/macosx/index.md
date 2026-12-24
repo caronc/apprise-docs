@@ -33,17 +33,17 @@ Valid syntax is as follows:
 
 You can also choose to set a sound to play (such as `default`):
 
-- `macosx://_/?sound=default`
+- `macosx://?sound=default`
 
 Set `sound` to any name listed in your Mac's _Sound Preferences_.
 
 `terminal-notifier` versions `2` and `3` use slightly different options. Apprise detects the installed version automatically. You can override it if needed:
 
-- `macosx://_/?version=3`
+- `macosx://?version=3`
 
 Version `2` uses a `sender` value to identify notifications. Apprise uses its `app_id` by default, but you can set your own:
 
-- `macosx://_/?sender=myapp`
+- `macosx://?sender=myapp`
 
 Version `3` does not support `sender`, so it ignores this option.
 
@@ -70,6 +70,7 @@ macOS asks for notification permission once, but an OS upgrade can reset it. The
 | click    | No       | A URL to open when the notification is clicked.                                                                                                                 |
 | sender   | No       | Identifies your script to `terminal-notifier`. Defaults to your Apprise `app_id` (`Apprise`, unless you've set your own). Only applies to `version=2`.          |
 | version  | No       | The `terminal-notifier` version you have installed: `2` or `3`. Detected from the program itself when you don't set it.                                         |
+| rto      | No       | Seconds Apprise waits for `terminal-notifier` to finish before giving up. Defaults to 30.                                                                       |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -84,14 +85,14 @@ apprise -vv -t "Test Message Title" -b "Test Message Body" \
 
 # Send ourselves a macOS desktop notification with the default sound
 apprise -vv -t "Test Message Title" -b "Test Message Body" \
-   "macosx://_/?sound=default"
+   "macosx://?sound=default"
 
 # Send ourselves a notification, identifying ourselves as "myapp"
 apprise -vv -t "Test Message Title" -b "Test Message Body" \
-   "macosx://_/?sender=myapp"
+   "macosx://?sender=myapp"
 
 # Send ourselves a notification, forcing terminal-notifier version 3
 apprise -vv -t "Test Message Title" -b "Test Message Body" \
-   "macosx://_/?version=3"
+   "macosx://?version=3"
 
 ```
