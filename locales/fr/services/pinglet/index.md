@@ -10,8 +10,6 @@ schemas:
   - pinglet: insecure
   - pinglets
 
-has_selfhosted: true
-
 sample_urls:
   - pinglets://{token}@{hostname}/{namespace}/{topic}
   - pinglets://{token}@{hostname}:{port}/{namespace}/{topic}
