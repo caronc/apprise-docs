@@ -35,6 +35,37 @@ Below is a chart of special characters and the value you should set them:
 | **:**       | **%3A**     | A colon will never need to be escaped unless it is found as part of a user/pass combination. Hence in a url `http://user:pass@host` you can see that a colon is already used to separate the _username_ from the _password_. Thus if your _{user}_ actually has a colon in it, it can confuse the parser into treating what follows as a password (and not the remaining of your username). This is a very rare case as most systems don't allow a colon in a username field. |
 | **;**       | **%3B**     | A semi-colon can cause issues as well if it exists in the URL. It's best to convert these as well ([see 1433](https://github.com/caronc/apprise/issues/1433))                                                                                                                                                                                                                                                                                                                 |
 
+## Signs of a Missed Character
+
+A character that was not encoded doesn't always cause an error. Apprise may load the URL but read it differently than you meant:
+
+| Password | Written as                     | What Apprise Reads                 | Encoded as                       |
+| -------- | ------------------------------ | ---------------------------------- | -------------------------------- |
+| `p@ss`   | `json://user:p@ss@example.com` | The password `p` and the host `ss` | `json://user:p%40ss@example.com` |
+| `p:ss`   | `json://user:p:ss@example.com` | The password `p`                   | `json://user:p%3Ass@example.com` |
+| `p/ss`   | `json://user:p/ss@example.com` | Nothing, as the URL is refused     | `json://user:p%2Fss@example.com` |
+
+If a login is refused, or Apprise can't reach a host you don't recognize, check your user name and password for these characters first.
+
+## Login Details as Options
+
+If you'd rather not encode your user name and password, leave them out of the front of the URL and add them to the end with `?user=` and `?pass=` instead:
+
+```text
+mailtos://example.com?user=joe@example.com&pass=p@ss:w/rd
+```
+
+Characters such as `@`, `:` and `/` can be written as they are here. Only `&` and `%` still need to be encoded (`%26` and `%25`).
+
+In a [YAML configuration file](/getting-started/configuration/), you can put them on their own lines instead. Keep them in quotes, and only `%` still needs to be encoded:
+
+```yaml
+urls:
+  - mailtos://example.com:
+      user: "joe@example.com"
+      pass: "p@ss:w/rd&more"
+```
+
 ## Apprise URLs on Command Line
 
 If you are passing a URL on the Command Line Interface (CLI) of your Linux/Windows/Mac shell, it is important that you surround the URL with "quotes". URL's leverage the `&` character which delimits one parameter from another (e.g. `schema://config?parm=value&parm2=value`).
