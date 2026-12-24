@@ -35,6 +35,37 @@ Voici ci-dessous un tableau des caractères spéciaux et de la valeur à utilise
 | **:**         | **%3A**      | Un deux-points n'a généralement jamais besoin d'être échappé, sauf s'il apparaît dans une combinaison utilisateur/mot de passe. Ainsi, dans l'URL `http://user:pass@host`, on voit qu'un deux-points sépare déjà le _nom d'utilisateur_ du _mot de passe_. Si votre _{user}_ contient lui-même un deux-points, le parseur peut interpréter ce qui suit comme un mot de passe et non comme la suite du nom d'utilisateur. C'est un cas très rare, car la plupart des systèmes n'autorisent pas `:` dans un nom d'utilisateur. |
 | **;**         | **%3B**      | Un point-virgule peut également poser problème s'il apparaît dans l'URL. Il vaut mieux le convertir lui aussi ([voir 1433](https://github.com/caronc/apprise/issues/1433)).                                                                                                                                                                                                                                                                                                                                                  |
 
+## Signes d'un Caractère Oublié
+
+Un caractère qui n'a pas été encodé ne provoque pas toujours une erreur. Apprise peut charger l'URL, mais la lire autrement que prévu :
+
+| Mot de passe | Écrit ainsi                    | Ce qu'Apprise lit                  | Encodé ainsi                     |
+| ------------ | ------------------------------ | ---------------------------------- | -------------------------------- |
+| `p@ss`       | `json://user:p@ss@example.com` | Le mot de passe `p` et l'hôte `ss` | `json://user:p%40ss@example.com` |
+| `p:ss`       | `json://user:p:ss@example.com` | Le mot de passe `p`                | `json://user:p%3Ass@example.com` |
+| `p/ss`       | `json://user:p/ss@example.com` | Rien, car l'URL est refusée        | `json://user:p%2Fss@example.com` |
+
+Si une connexion est refusée, ou si Apprise ne parvient pas à joindre un hôte que vous ne reconnaissez pas, vérifiez d'abord si votre nom d'utilisateur ou votre mot de passe contient ces caractères.
+
+## Identifiants en Options
+
+Si vous préférez ne pas encoder votre nom d'utilisateur et votre mot de passe, retirez-les du début de l'URL et ajoutez-les plutôt à la fin avec `?user=` et `?pass=` :
+
+```text
+mailtos://example.com?user=joe@example.com&pass=p@ss:w/rd
+```
+
+Les caractères comme `@`, `:` et `/` peuvent s'écrire tels quels à cet endroit. Seuls `&` et `%` doivent encore être encodés (`%26` et `%25`).
+
+Dans un [fichier de configuration YAML](/fr/getting-started/configuration/), vous pouvez plutôt les placer sur leurs propres lignes. Gardez-les entre guillemets, et seul `%` doit encore être encodé :
+
+```yaml
+urls:
+  - mailtos://example.com:
+      user: "joe@example.com"
+      pass: "p@ss:w/rd&more"
+```
+
 ## URL Apprise en Ligne de Commande
 
 Si vous passez une URL sur l'interface en ligne de commande (CLI) de votre shell Linux/Windows/Mac, il est important de l'entourer de guillemets. Les URL exploitent le caractère `&` pour séparer un paramètre d'un autre (par ex. `schema://config?parm=value&parm2=value`).
