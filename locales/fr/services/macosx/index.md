@@ -33,17 +33,17 @@ La syntaxe valide est la suivante :
 
 Vous pouvez aussi définir un son à jouer, par exemple `default` :
 
-- `macosx://_/?sound=default`
+- `macosx://?sound=default`
 
 Définissez `sound` sur un nom proposé dans les _Préférences Son_ de votre Mac.
 
 Les versions `2` et `3` de `terminal-notifier` utilisent des options légèrement différentes. Apprise détecte automatiquement la version installée. Vous pouvez la remplacer si nécessaire :
 
-- `macosx://_/?version=3`
+- `macosx://?version=3`
 
 La version `2` utilise une valeur `sender` pour identifier les notifications. Apprise utilise son `app_id` par défaut, mais vous pouvez définir le vôtre :
 
-- `macosx://_/?sender=myapp`
+- `macosx://?sender=myapp`
 
 La version `3` ne prend pas en charge `sender` et ignore donc cette option.
 
@@ -70,6 +70,7 @@ macOS ne demande l'autorisation de notification qu'une seule fois, mais une mise
 | click    | Non         | Une URL à ouvrir lorsque vous cliquez sur la notification.                                                                                                                        |
 | sender   | Non         | Identifie votre script auprès de `terminal-notifier`. Utilise votre `app_id` Apprise par défaut (`Apprise`, sauf si vous l'avez modifié). S'applique uniquement à la version `2`. |
 | version  | Non         | La version de `terminal-notifier` installée : `2` ou `3`. Apprise la détecte automatiquement si vous ne la définissez pas.                                                        |
+| rto      | Non         | Nombre de secondes pendant lesquelles Apprise attend la fin de `terminal-notifier` avant d'abandonner. La valeur par défaut est 30.                                               |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -84,14 +85,14 @@ apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
 
 # Nous envoyer une notification de bureau macOS avec le son par défaut
 apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
-   "macosx://_/?sound=default"
+   "macosx://?sound=default"
 
 # Nous envoyer une notification en nous identifiant comme "myapp"
 apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
-   "macosx://_/?sender=myapp"
+   "macosx://?sender=myapp"
 
 # Nous envoyer une notification en forçant la version 3 de terminal-notifier
 apprise -vv -t "Titre du Message de Test" -b "Corps du Message de Test" \
-   "macosx://_/?version=3"
+   "macosx://?version=3"
 
 ```
