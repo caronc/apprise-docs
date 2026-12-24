@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Notifications"
-description: "Post persistent notifications to your Home Assistant dashboard, or call any service such as mobile app push, TTS or media players."
+description: "Post persistent notifications to your Home Assistant dashboard, or call a service such as mobile app push, a notify group or a script."
 sidebar:
   label: "Home Assistant"
 
@@ -63,19 +63,26 @@ hassio://{host}/{access_token}?nid=myid
 
 ### Service Notification Mode
 
-Append one or more service targets after the access token to call any
+Append one or more service targets after the access token to call a
 Home Assistant service directly. This supports mobile app push
-notifications, TTS, media players, and any other HA service domain.
+notifications, any other `notify` service, and scripts.
+
+:::caution
+Apprise sends a title and a message, so the service must accept both. Home Assistant refuses them for services such as `tts` and `media_player` with a **400 Bad Request**. To use one of those, call a script that does the work.
+:::
 
 Each target segment follows this grammar:
 
-| Form                   | Example                    | Notes                                  |
-| ---------------------- | -------------------------- | -------------------------------------- |
-| `service`              | `mobile_app_phone`         | Domain defaults to `notify`            |
-| `domain.service`       | `media_player.living_room` | Explicit domain                        |
-| `service:target`       | `mobile_app_phone:user1`   | Single sub-target                      |
-| `service:t1,t2,t3`     | `notify_group:alice,bob`   | Comma (or space) separated sub-targets |
-| `domain.service:t1,t2` | `tts.google_say:en-US`     | Domain + sub-targets                   |
+| Form                   | Example                         | Notes                             |
+| ---------------------- | ------------------------------- | --------------------------------- |
+| `service`              | `mobile_app_phone`              | Domain defaults to `notify`       |
+| `domain.service`       | `script.announce`               | Explicit domain                   |
+| `service:target`       | `mobile_app_phone:user1`        | Single sub-target                 |
+| `service:t1,t2,t3`     | `notify_group:alice,bob`        | Comma-separated sub-targets       |
+| `domain.service:t1,t2` | `notify.notify_group:alice,bob` | Domain + sub-targets              |
+| `notify:service`       | `notify:mobile_app_phone`       | Same as `notify.mobile_app_phone` |
+
+Sub-targets are passed to Home Assistant as you typed them, so a phone number or an email address works when the service accepts one. Every comma after the `:` adds another sub-target, so start another service with a `/` instead.
 
 Multiple top-level targets are separated by `/` in the URL:
 
