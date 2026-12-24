@@ -1,16 +1,14 @@
 ---
 title: "Pinglet Notifications"
-description: "Publish notifications to a topic in a Pinglet namespace, hosted or self-hosted, with silent, normal or urgent priority, badges and extra metadata."
+description: "Publish notifications to a topic in a Pinglet namespace, with silent, normal or urgent priority, badges and extra metadata."
 sidebar:
   label: "Pinglet"
 
-source: https://pinglet.co.uk/
+source: https://pinglet.dev/
 
 schemas:
   - pinglet: insecure
   - pinglets
-
-has_selfhosted: true
 
 sample_urls:
   - pinglets://{token}@{hostname}/{namespace}/{topic}
@@ -28,7 +26,7 @@ limits:
 
 ## Account Setup
 
-Sign in to your [Pinglet](https://pinglet.co.uk/) account (or your self-hosted instance) and generate an API key from the account/API section.
+Sign in to your [Pinglet](https://pinglet.dev/) account and generate an API key from the account/API section.
 
 Notifications are published to a **topic** within a **namespace**. Both are created automatically the first time you publish to them, so there is nothing to set up in the dashboard ahead of time.
 
@@ -43,7 +41,7 @@ Valid syntax is as follows:
 - `pinglets://{token}@{hostname}:{port}/{namespace}/{topic}`
 - `pinglets://{token}@{hostname}{path}{namespace}/{topic}`
 
-The last form is for a self-hosted Pinglet server sitting behind a reverse-proxy path prefix, where `{path}` is the mount point (for example `/pinglet/`).
+The last form is for a Pinglet endpoint reached through a reverse-proxy path prefix, where `{path}` is the mount point (for example `/pinglet/`).
 
 ## Parameter Breakdown
 
@@ -70,19 +68,19 @@ Send a simple Pinglet notification:
 
 ```bash
 # Assuming our {token} is abc123
-# Assuming our {hostname} is app.pinglet.co.uk
+# Assuming our {hostname} is pinglet.dev
 apprise -vv -t "Deploy Complete" -b "Build #482 shipped to production" \
-   "pinglets://abc123@app.pinglet.co.uk/acme/deploys"
+   "pinglets://abc123@pinglet.dev/acme/deploys"
 ```
 
 Send with a priority, a badge, and metadata:
 
 ```bash
 apprise -vv -t "Deploy Complete" -b "Build #482 shipped to production" \
-   "pinglets://abc123@app.pinglet.co.uk/acme/deploys?priority=urgent&:Host=web-1&+region=eu-west"
+   "pinglets://abc123@pinglet.dev/acme/deploys?priority=urgent&:Host=web-1&+region=eu-west"
 ```
 
-Send to a self-hosted instance mounted behind a reverse-proxy path prefix:
+Send through a reverse-proxy path prefix:
 
 ```bash
 apprise -vv -t "Deploy Complete" -b "Build #482 shipped to production" \
