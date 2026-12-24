@@ -1,6 +1,6 @@
 ---
 title: "Notifications Home Assistant"
-description: "Publier des notifications persistantes sur le tableau de bord Home Assistant, ou appeler un service : push mobile, synthèse vocale, lecteur multimédia."
+description: "Publier des notifications persistantes sur le tableau de bord Home Assistant, ou appeler un service : push mobile, groupe notify ou script."
 sidebar:
   label: "Home Assistant"
 
@@ -64,19 +64,26 @@ hassio://{host}/{access_token}?nid=myid
 ### Mode Notification de Service
 
 Ajoutez une ou plusieurs cibles de service après le jeton d'accès pour
-appeler directement n'importe quel service Home Assistant. Cela prend en
-charge les notifications push de l'application mobile, le TTS, les lecteurs
-média et tout autre domaine de service HA.
+appeler directement un service Home Assistant. Cela prend en charge les
+notifications push de l'application mobile, tout autre service `notify` et
+les scripts.
+
+:::caution
+Apprise envoie un titre et un message, le service doit donc accepter les deux. Home Assistant les refuse pour des services comme `tts` et `media_player` avec une erreur **400 Bad Request**. Pour utiliser l'un d'eux, appelez un script qui s'en charge.
+:::
 
 Chaque segment cible suit cette grammaire :
 
-| Forme                  | Exemple                    | Remarques                                  |
-| ---------------------- | -------------------------- | ------------------------------------------ |
-| `service`              | `mobile_app_phone`         | Domaine par défaut : `notify`              |
-| `domain.service`       | `media_player.living_room` | Domaine explicite                          |
-| `service:target`       | `mobile_app_phone:user1`   | Sous-cible unique                          |
-| `service:t1,t2,t3`     | `notify_group:alice,bob`   | Sous-cibles séparées par virgule ou espace |
-| `domain.service:t1,t2` | `tts.google_say:en-US`     | Domaine + sous-cibles                      |
+| Forme                  | Exemple                         | Remarques                             |
+| ---------------------- | ------------------------------- | ------------------------------------- |
+| `service`              | `mobile_app_phone`              | Domaine par défaut : `notify`         |
+| `domain.service`       | `script.announce`               | Domaine explicite                     |
+| `service:target`       | `mobile_app_phone:user1`        | Sous-cible unique                     |
+| `service:t1,t2,t3`     | `notify_group:alice,bob`        | Sous-cibles séparées par des virgules |
+| `domain.service:t1,t2` | `notify.notify_group:alice,bob` | Domaine + sous-cibles                 |
+| `notify:service`       | `notify:mobile_app_phone`       | Identique à `notify.mobile_app_phone` |
+
+Les sous-cibles sont transmises à Home Assistant telles que vous les avez saisies : un numéro de téléphone ou une adresse e-mail fonctionne donc si le service l'accepte.
 
 Plusieurs cibles de premier niveau sont séparées par `/` dans l'URL :
 
