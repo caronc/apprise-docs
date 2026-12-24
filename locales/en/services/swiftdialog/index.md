@@ -28,17 +28,18 @@ Check that `/usr/local/bin/dialog --version` prints the installed version. For N
 ## Syntax
 
 - `swiftdialog://`
-- `swiftdialog://_/?timer=10`
-- `swiftdialog://_/?mode=notification`
+- `swiftdialog://?mode=dialog`
+- `swiftdialog://?mode=dialog&timer=10`
 
-A dialog shows an icon for the notification type. Apprise waits until you dismiss it or the timer expires. Both outcomes count as successful delivery. Choose `mode=notification` to send a macOS notification without waiting for dismissal.
+By default, Apprise posts the message to Notification Center and moves on. Choose `mode=dialog` to show a window with an icon for the notification type instead. Apprise then waits until you dismiss it or the timer expires. Both outcomes count as successful delivery.
 
 ## Parameter Breakdown
 
-| Variable | Required | Description                                                                                    |
-| -------- | -------- | ---------------------------------------------------------------------------------------------- |
-| mode     | No       | Use `dialog` (default) or `notification`.                                                      |
-| timer    | No       | Seconds before the dialog closes, from 1 to 300. Defaults to 15. Ignored in notification mode. |
+| Variable | Required | Description                                                                                        |
+| -------- | -------- | -------------------------------------------------------------------------------------------------- |
+| mode     | No       | Use `notification` (default) or `dialog`.                                                          |
+| timer    | No       | Seconds before the dialog closes, from 1 to 45. Defaults to 15. Only used by dialogs.              |
+| rto      | No       | Extra seconds Apprise waits for swiftDialog to finish, on top of the dialog timer. Defaults to 30. |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -47,15 +48,19 @@ A dialog shows an icon for the notification type. Apprise waits until you dismis
 Show a backup result for up to 10 seconds.
 
 ```bash
-apprise -n success -t "Backup complete" -b "All files were copied." 'swiftdialog://_/?timer=10'
+apprise -n success -t "Backup complete" -b "All files were copied." 'swiftdialog://?mode=dialog&timer=10'
 ```
 
 Send a short alert to Notification Center.
 
 ```bash
-apprise -t "Build finished" -b "Tests passed." 'swiftdialog://_/?mode=notification'
+apprise -t "Build finished" -b "Tests passed." swiftdialog://
 ```
 
 ## Troubleshooting
 
-The URL targets the local Mac. If Apprise runs on a Linux server, run a separate receiver on your Mac to display the alert. If a notification is missing, check notification permissions and Focus settings on that Mac.
+The URL targets the local Mac. If Apprise runs on another computer, run [Apprise Server](/services/apprise_api/) on your Mac with a `swiftdialog://` URL saved in it, then notify it with an `apprise://` URL. If a notification is missing, check notification permissions and Focus settings on that Mac.
+
+:::note
+Apprise Server turns this service off by default so that callers cannot open windows or alerts on the server's own desktop. Remove `swiftdialog` from `APPRISE_DENY_SERVICES` to use it there.
+:::
