@@ -74,6 +74,7 @@ Un id de destinataire n'est jamais obligatoire pour accompagner un e-mail ou un 
 | `from`     | Non    | Nom d'affichage de l'identité _From_ de l'e-mail.                                                                                                                                                                                          |
 | `cc`       | Non    | Liste d'adresses en copie, séparées par des virgules.                                                                                                                                                                                      |
 | `bcc`      | Non    | Liste d'adresses en copie cachée, séparées par des virgules.                                                                                                                                                                               |
+| `reply`    | Non    | Adresse e-mail à laquelle les réponses doivent être envoyées.                                                                                                                                                                              |
 | `:{key}`   | Non    | Jetons de paramètres dynamiques de modèle transmis à `parameters`, par exemple `:orderId=123`. Il est important de préfixer chacun avec un deux-points `:` pour qu'il soit correctement interprété. Utilisé uniquement si `mode=template`. |
 
 \* Obligatoire si la valeur n'est pas déjà définie dans le composant de chemin de l'URL.
