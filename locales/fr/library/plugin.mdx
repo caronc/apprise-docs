@@ -505,9 +505,9 @@ class NotifyMyService(NotifyBase):
         params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
 
         # Add key/value injections (optional)
-        params.update({f"+{k}": v for k, v in self.headers.items()})
-        params.update({f"-{k}": v for k, v in self.params.items()})
-        params.update({f":{k}": v for k, v in self.payload.items()})
+        params.update(self.url_kwargs("+", self.headers, privacy))
+        params.update(self.url_kwargs("-", self.params, privacy))
+        params.update(self.url_kwargs(":", self.payload, privacy))
 
         # Determine Authentication
         auth = self.url_auth(privacy)
@@ -700,6 +700,46 @@ def url(self, privacy=False, *args, **kwargs):
 Lorsque l'utilisateur et le mot de passe servent à l'authentification Basic, `self.url_auth(privacy)` masque déjà le mot de passe de cette façon. Voir [Authentification Basic](#authentification-basic).
 
 Marquez les mêmes valeurs avec `"private": True` dans `template_tokens` ou `template_args`. C'est ce qui indique au [Générateur d'URL](#limportance-du-flag-private) de les masquer, et les [tests unitaires](#tester-votre-plugin) vérifient que rien de ce qui est marqué privé n'apparaît dans l'URL de confidentialité.
+
+### En-têtes Personnalisés et Options Clé/Valeur
+
+Les utilisateurs choisissent les noms des options `+header`, `-param` et `:key` : votre plugin ne peut donc pas les marquer privées à l'avance. Ajoutez-les à votre URL avec `self.url_kwargs(prefix, values, privacy)` :
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    params = self.url_parameters(privacy=privacy, *args, **kwargs)
+    params.update(self.url_kwargs("+", self.headers, privacy))
+    params.update(self.url_kwargs(":", self.payload, privacy))
+```
+
+Avec `privacy=False`, chaque valeur est renvoyée telle quelle. Avec `privacy=True`, chacune est vérifiée :
+
+| Option                            | Affichée Comme | Raison                                                                          |
+| --------------------------------- | -------------- | ------------------------------------------------------------------------------- |
+| `+X-Mode=fast`                    | `fast`         | Un nom ordinaire avec une valeur simple.                                        |
+| `+X-Api-Key=abc123`               | `****`         | Le nom ressemble à celui d'un secret.                                           |
+| `+X-Custom=aB3dE5fG7hJ9kL1m`      | `a...m`        | La valeur ressemble à un secret.                                                |
+| Une liste, un objet ou des octets | `****`         | N'importe quelle partie peut être un secret. YAML et Python peuvent en fournir. |
+
+Un nom ressemble à celui d'un secret lorsqu'il :
+
+- est un mot comme `key`, `id`, `auth`, `pass` ou `pin`
+- contient `token`, `secret`, `password`, `apikey`, `authorization` ou `cookie`
+- se termine par `key`, `id`, `auth`, `pin` ou `pass` après un `-` ou un `_`, comme `client_id`
+
+### Secrets dans les Journaux
+
+- Ne placez jamais une valeur privée dans un avertissement, une erreur ou une exception, même si elle a été refusée. Écrivez `An invalid API key was specified.` sans l'afficher.
+- Limitez les avertissements à ce que votre plugin connaît, comme le statut HTTP ou un code d'erreur numérique. La réponse d'un service peut répéter le jeton : journalisez-la avec `self.logger.debug()`.
+- Masquez une adresse web ou un chemin de fichier fourni par l'utilisateur avec `cwe312_loggable()`. Cette fonction suit les mêmes règles que `url_kwargs()`, et affiche le texte tel quel lorsque `secure_logging` est désactivé :
+
+```python
+from ..utils.cwe312 import cwe312_loggable
+
+self.logger.warning(
+    "Could not read %s", cwe312_loggable(url, self.asset.secure_logging)
+)
+```
 
 ## Limites de Débit
 
@@ -1599,6 +1639,8 @@ template_kwargs = dict(
 ```
 
 Dans une URL, cela ressemble à : `?+X-Custom-Header=foo&-debug=1&:extra=bar`
+
+Réécrivez-les dans `url()` avec `self.url_kwargs()`, qui masque ceux qui ressemblent à un secret. Voir [En-têtes Personnalisés et Options Clé/Valeur](#en-têtes-personnalisés-et-options-clévaleur).
 
 ## Requirements Et Dépendances Optionnelles
 
