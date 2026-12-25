@@ -64,7 +64,7 @@ Définissez `alias` si vous voulez que vos alertes soient résolues. Sans lui, A
 
 ## Longueur du Message
 
-Un message Amonit peut compter jusqu'à 1 000 caractères. Apprise place le titre au-dessus du corps, car une alerte n'a pas de champ de titre séparé. Un message plus long est coupé à 1 000 caractères, afin que l'alerte soit tout de même envoyée.
+Un message Amonit peut compter jusqu'à 1 000 caractères. Apprise place le titre au-dessus du corps, car une alerte n'a pas de champ de titre séparé.
 
 ## Exemples
 
@@ -73,6 +73,13 @@ Déclencher une alerte :
 ```bash
 apprise -vv -t "Base de données hors service" -b "La base de données principale ne répond pas" \
    "amonit://4f7Kq2ZtXbN8sVw3@acme?priority=P1"
+```
+
+Envoyer un long message en plusieurs alertes :
+
+```bash
+apprise -vv -b "$(cat rapport.txt)" \
+   "amonit://4f7Kq2ZtXbN8sVw3@acme?overflow=split"
 ```
 
 Déclencher une alerte, puis la résoudre plus tard en envoyant une notification `success` avec le même alias :

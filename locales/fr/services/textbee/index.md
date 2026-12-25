@@ -72,7 +72,7 @@ Lorsque vous ajoutez `?retry=`, Apprise renvoie une requête qui a échoué. Cha
 
 ## Longueur du Message
 
-Un message peut contenir jusqu'à 1 500 caractères. Une notification plus longue est transmise telle quelle à textbee, qui la refuse si elle est trop grande. Ajoutez `?overflow=truncate` pour garder les 1 500 premiers caractères, ou `?overflow=split` pour l'envoyer en plusieurs messages.
+Un message peut contenir jusqu'à 1 500 caractères. textbee refuse une notification trop grande.
 
 Votre appareil envoie un long message en plusieurs parties SMS, qui arrivent réunies. Un message écrit avec l'alphabet SMS de base (GSM-7) tient 160 caractères dans une partie. Un seul caractère hors de cet alphabet, comme un emoji, envoie tout le message en UCS-2, qui ne tient que 70 caractères dans une partie. Votre opérateur peut compter chaque partie comme un SMS.
 

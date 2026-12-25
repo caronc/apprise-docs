@@ -64,7 +64,7 @@ Set `alias` if you want your alerts to be resolved. Without it, Amonit can only 
 
 ## Message Length
 
-An Amonit message can be up to 1,000 characters. Apprise places the title above the body, since an alert has no separate title field. A longer message is cut to 1,000 characters, so the alert is still sent.
+An Amonit message can be up to 1,000 characters. Apprise places the title above the body, since an alert has no separate title field.
 
 ## Examples
 
@@ -73,6 +73,13 @@ Trigger an alert:
 ```bash
 apprise -vv -t "Database down" -b "The primary database is not responding" \
    "amonit://4f7Kq2ZtXbN8sVw3@acme?priority=P1"
+```
+
+Send a long message as several alerts:
+
+```bash
+apprise -vv -b "$(cat report.txt)" \
+   "amonit://4f7Kq2ZtXbN8sVw3@acme?overflow=split"
 ```
 
 Trigger an alert, then resolve it later by sending a `success` notification with the same alias:

@@ -72,7 +72,7 @@ Encodez les caractères réservés de la clé d'API et de l'identifiant d'expéd
 
 EasySendSMS accepte jusqu'à cinq parties SMS par message. Cela représente 765 caractères de texte SMS de base, ou 335 caractères lorsque le message contient un emoji ou tout autre caractère hors de l'alphabet SMS de base. Certains symboles, comme `€`, `[` et `{`, comptent pour deux.
 
-Un message plus long est transmis tel quel, et EasySendSMS le refuse. Ajoutez `?overflow=truncate` ou `?overflow=split` pour le raccourcir ou le découper à 765 caractères. Pour les messages contenant des emojis ou d'autres caractères spéciaux, ajoutez aussi `?unicode=yes` afin que cela se fasse à 335 caractères.
+EasySendSMS refuse un message plus long. Ajoutez `?unicode=yes` lorsque vos messages contiennent des emojis ou d'autres caractères spéciaux, afin qu'Apprise utilise la limite de 335 caractères.
 
 ## Nouvelles Tentatives
 

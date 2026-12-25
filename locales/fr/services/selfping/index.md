@@ -45,7 +45,7 @@ Toute personne qui possède votre clé d'API peut envoyer des SMS sur votre tél
 
 Un message peut contenir jusqu'à 1 600 caractères. Apprise place le titre au-dessus du corps, car SelfPing n'a pas de champ de titre séparé.
 
-Par défaut, Apprise envoie un message plus long tel quel, et SelfPing le coupe à 1 600 caractères. Cela utilise tout de même un SMS. Ajoutez `?overflow=split` pour l'envoyer plutôt en plusieurs SMS, chacun utilisant un SMS de votre offre.
+SelfPing coupe un message plus long à 1 600 caractères.
 
 Une notification de 160 caractères ou moins tient dans un seul SMS, ce qui est le plus facile à lire sur un écran verrouillé.
 
@@ -80,7 +80,7 @@ apprise -vv -t "Sauvegarde" -b "La sauvegarde de la nuit est terminée." \
     selfping://abcdefghijklmnopqrstuv
 ```
 
-Envoyer une longue notification en plusieurs SMS :
+Envoyer une longue notification en plusieurs SMS, chacun utilisant un SMS de votre offre :
 
 ```bash
 apprise -vv -b "$(cat rapport.txt)" \
