@@ -20,7 +20,10 @@ sample_urls:
   - arabybot://{apikey}/{phone_no}?template={template}&:body=1
 
 limits:
-  max_chars: 4096
+  - name: "Free Text"
+    max_chars: 4096
+  - name: "Template"
+    max_chars: 1024
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -48,7 +51,7 @@ Every variable in the template needs a value. Write each one as `:{variable}={va
 - `:type=3` puts the notification type (`info`, `success`, `warning` or `failure`) in `{{3}}`.
 
 :::note
-A single template value holds up to 1024 characters. Attachments are not supported.
+A single template value holds up to 1024 characters and cannot contain line breaks, so Apprise places the title and message on one line. Attachments are not supported.
 :::
 
 ## Syntax

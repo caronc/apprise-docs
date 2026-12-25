@@ -20,13 +20,16 @@ sample_urls:
   - arabybot://{apikey}/{phone_no}?template={template}&:body=1
 
 limits:
-  max_chars: 4096
+  - name: "Texte Libre"
+    max_chars: 4096
+  - name: "Modèle"
+    max_chars: 1024
 ---
 
 <!-- SPONSORS:BANNER -->
 <!-- SERVICE:DETAILS -->
 
-## Configuration du compte
+## Configuration du Compte
 
 [ArabyBot](https://arabybot.com/?lang=fr) relie une entreprise à WhatsApp par l'API officielle de Meta. Apprise envoie depuis le numéro WhatsApp connecté à votre compte.
 
@@ -37,7 +40,7 @@ limits:
 Votre forfait ArabyBot doit inclure l'API d'envoi.
 :::
 
-### Texte libre ou modèle
+### Texte Libre ou Modèle
 
 WhatsApp ne remet un texte libre que dans les 24 heures qui suivent le dernier message envoyé par la personne à votre numéro. Pour notifier quelqu'un à un autre moment, utilisez un modèle approuvé par Meta pour votre compte et indiquez son nom avec `?template=`.
 
@@ -48,7 +51,7 @@ Chaque variable du modèle doit recevoir une valeur. Écrivez-les sous la forme 
 - `:type=3` place le type de notification (`info`, `success`, `warning` ou `failure`) dans `{{3}}`.
 
 :::note
-Une valeur de modèle contient jusqu'à 1024 caractères. Les pièces jointes ne sont pas prises en charge.
+Une valeur de modèle contient jusqu'à 1024 caractères et ne peut pas contenir de saut de ligne. Apprise place donc le titre et le message sur une seule ligne. Les pièces jointes ne sont pas prises en charge.
 :::
 
 ## Syntaxe
