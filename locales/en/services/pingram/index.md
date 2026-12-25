@@ -74,6 +74,7 @@ A recipient id is never required to accompany an email or phone number; a bare e
 | `from`     | No       | Display name for the email _From_ identity.                                                                                                                                                                                         |
 | `cc`       | No       | Comma‑separated list of CC addresses.                                                                                                                                                                                               |
 | `bcc`      | No       | Comma‑separated list of BCC addresses.                                                                                                                                                                                              |
+| `reply`    | No       | Email address that replies should go to.                                                                                                                                                                                            |
 | `:{key}`   | No       | Dynamic template parameter tokens passed to `parameters` (e.g., `:orderId=123`). It's important to prefix each one of these with a colon (`:`) for it to be correctly interpreted. This is only used if `mode` is set to `template` |
 
 \* Required when not already set in the URL path component.
