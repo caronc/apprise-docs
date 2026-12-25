@@ -50,7 +50,7 @@ A text succeeds when the phone was notified. If notifications are turned off for
 
 ## Message Length
 
-A message can be up to 2,000 characters. A longer message is refused. Add `?overflow=truncate` to keep the first 2,000 characters. With `?overflow=split` a long text is sent as several messages.
+A message can be up to 2,000 characters. A longer message is refused.
 
 CallMeMCP limits how often messages can be sent. When the limit is reached, Apprise reports error `429`.
 

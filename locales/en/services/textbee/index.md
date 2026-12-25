@@ -72,7 +72,7 @@ When you add `?retry=`, Apprise sends a request again if it failed. Each request
 
 ## Message Length
 
-A message can be up to 1,500 characters. A longer notification goes to textbee as it is, and textbee refuses it if it is too large. Add `?overflow=truncate` to keep the first 1,500 characters, or `?overflow=split` to send it as several messages.
+A message can be up to 1,500 characters. textbee refuses a notification that is too large.
 
 Your device sends a long message as several SMS parts, which arrive joined together. A message written in the basic SMS alphabet (GSM-7) fits 160 characters in one part. A single character outside it, such as an emoji, sends the whole message as UCS-2, which fits only 70 characters in one part. Your carrier may count each part as one SMS.
 

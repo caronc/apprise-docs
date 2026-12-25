@@ -45,7 +45,7 @@ Anyone who has your API key can send texts to your phone and use up your monthly
 
 A message can be up to 1,600 characters. Apprise places the title above the body, since SelfPing has no separate title field.
 
-By default Apprise sends a longer message as it is, and SelfPing trims it to 1,600 characters. That still uses one text. Add `?overflow=split` to send it as several texts instead, each of which uses a text from your plan.
+SelfPing trims a longer message to 1,600 characters.
 
 A notification of 160 characters or fewer fits in a single SMS, which is the easiest to read on a lock screen.
 
@@ -80,7 +80,7 @@ apprise -vv -t "Backup" -b "The nightly backup finished." \
     selfping://abcdefghijklmnopqrstuv
 ```
 
-Send a long notification as several texts:
+Send a long notification as several texts, each of which uses a text from your plan:
 
 ```bash
 apprise -vv -b "$(cat report.txt)" \

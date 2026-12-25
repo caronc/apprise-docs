@@ -50,7 +50,7 @@ Un message réussit lorsque le téléphone a été notifié. Si les notification
 
 ## Longueur des Messages
 
-Un message peut contenir jusqu'à 2 000 caractères. Un message plus long est refusé. Ajoutez `?overflow=truncate` pour conserver les 2 000 premiers caractères. Avec `?overflow=split`, un long message est envoyé en plusieurs fois.
+Un message peut contenir jusqu'à 2 000 caractères. Un message plus long est refusé.
 
 CallMeMCP limite la fréquence des envois. Lorsque la limite est atteinte, Apprise signale l'erreur `429`.
 

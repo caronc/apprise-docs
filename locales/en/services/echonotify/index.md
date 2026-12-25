@@ -46,7 +46,7 @@ Use the second form when the channel has request signing turned on. Keep these U
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
-By default, Apprise keeps the first 120 characters of the title and the first 4,000 characters of the message. When no title is given, `Apprise` is sent as the title.
+When no title is given, `Apprise` is sent as the title.
 
 ## Examples
 
@@ -67,6 +67,13 @@ Send a notification to a channel that has request signing turned on:
 #  - our {secret} is 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 apprise -vv -t "EchoNotify test" -b "Apprise sent this message." \
    "echonotify://DemoChannel_AbC-123/?secret=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+```
+
+Send a long message as several notifications:
+
+```bash
+apprise -vv -b "$(cat report.txt)" \
+   "echonotify://DemoChannel_AbC-123/?overflow=split"
 ```
 
 If Apprise reports success but you don't see a notification, open **Message Center** (消息中心) in the dashboard. Select the test message and check the delivery status for your device.
