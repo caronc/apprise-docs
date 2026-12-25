@@ -505,9 +505,9 @@ class NotifyMyService(NotifyBase):
         params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
 
         # Add key/value injections (optional)
-        params.update({f"+{k}": v for k, v in self.headers.items()})
-        params.update({f"-{k}": v for k, v in self.params.items()})
-        params.update({f":{k}": v for k, v in self.payload.items()})
+        params.update(self.url_kwargs("+", self.headers, privacy))
+        params.update(self.url_kwargs("-", self.params, privacy))
+        params.update(self.url_kwargs(":", self.payload, privacy))
 
         # Determine Authentication
         auth = self.url_auth(privacy)
@@ -700,6 +700,46 @@ def url(self, privacy=False, *args, **kwargs):
 When the user and password are Basic auth credentials, `self.url_auth(privacy)` already masks the password this way. See [Basic Authentication](#basic-authentication).
 
 Mark the same values with `"private": True` in `template_tokens` or `template_args`. That is what tells the [URL Builder](#private-flag-matters) to hide them, and the [unit tests](#testing-your-plugin) check that nothing marked private shows up in the privacy URL.
+
+### Custom Headers and Key/Value Options
+
+Users choose the names of `+header`, `-param` and `:key` options, so your plugin can't mark them private ahead of time. Add them to your URL with `self.url_kwargs(prefix, values, privacy)`:
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    params = self.url_parameters(privacy=privacy, *args, **kwargs)
+    params.update(self.url_kwargs("+", self.headers, privacy))
+    params.update(self.url_kwargs(":", self.payload, privacy))
+```
+
+With `privacy=False`, every value is returned as it is. With `privacy=True`, each one is checked:
+
+| Option                       | Shown As | Reason                                                              |
+| ---------------------------- | -------- | ------------------------------------------------------------------- |
+| `+X-Mode=fast`               | `fast`   | An ordinary name with a simple value.                               |
+| `+X-Api-Key=abc123`          | `****`   | The name looks like a secret.                                       |
+| `+X-Custom=aB3dE5fG7hJ9kL1m` | `a...m`  | The value looks like a secret.                                      |
+| A list, a mapping or bytes   | `****`   | Any part of it could be a secret. YAML and Python can supply these. |
+
+A name looks like a secret when it:
+
+- is a word such as `key`, `id`, `auth`, `pass` or `pin`
+- contains `token`, `secret`, `password`, `apikey` or `authorization`
+- ends in `key`, `id`, `auth`, `pin` or `pass` after a `-` or `_`, such as `client_id`
+
+### Secrets in Logs
+
+- Never put a private value in a warning, an error or an exception, even one that was refused. Say `An invalid API key was specified.` without showing it.
+- Keep warnings to what your plugin knows, such as the HTTP status or a numeric error code. A service's reply can repeat the token back, so log the reply with `self.logger.debug()`.
+- Mask a web address or file path that came from the user with `cwe312_loggable()`. It uses the same rules as `url_kwargs()`, and shows the text as written when `secure_logging` is off:
+
+```python
+from ..utils.cwe312 import cwe312_loggable
+
+self.logger.warning(
+    "Could not read %s", cwe312_loggable(url, self.asset.secure_logging)
+)
+```
 
 ## Rate Limits
 
@@ -1598,6 +1638,8 @@ template_kwargs = dict(
 ```
 
 In a URL these look like: `?+X-Custom-Header=foo&-debug=1&:extra=bar`
+
+Write them back in `url()` with `self.url_kwargs()`, which hides the ones that look like a secret. See [Custom Headers and Key/Value Options](#custom-headers-and-keyvalue-options).
 
 ## Requirements And Optional Dependencies
 
