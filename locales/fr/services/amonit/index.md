@@ -64,7 +64,7 @@ Définissez `alias` si vous voulez que vos alertes soient résolues. Sans lui, A
 
 ## Longueur du Message
 
-Un message Amonit peut compter jusqu'à 1 000 caractères. Apprise place le titre au-dessus du corps, car une alerte n'a pas de champ de titre séparé. Un message plus long est coupé à 1 000 caractères, afin que l'alerte soit tout de même envoyée.
+Un message Amonit peut compter jusqu'à 1 000 caractères. Apprise place le titre au-dessus du corps, car une alerte n'a pas de champ de titre séparé. Par défaut, un message plus long est envoyé tel quel et Amonit peut le refuser. Ajoutez `?overflow=truncate` à votre URL pour le couper à 1 000 caractères, afin que l'alerte soit tout de même envoyée.
 
 ## Exemples
 

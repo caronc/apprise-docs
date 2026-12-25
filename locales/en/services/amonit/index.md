@@ -64,7 +64,7 @@ Set `alias` if you want your alerts to be resolved. Without it, Amonit can only 
 
 ## Message Length
 
-An Amonit message can be up to 1,000 characters. Apprise places the title above the body, since an alert has no separate title field. A longer message is cut to 1,000 characters, so the alert is still sent.
+An Amonit message can be up to 1,000 characters. Apprise places the title above the body, since an alert has no separate title field. A longer message is sent as is by default, and Amonit may refuse it. Add `?overflow=truncate` to your URL to cut it to 1,000 characters, so the alert is still sent.
 
 ## Examples
 

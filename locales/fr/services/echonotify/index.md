@@ -46,7 +46,7 @@ Utilisez la seconde forme lorsque la signature des requêtes est activée sur le
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
-Par défaut, Apprise conserve les 120 premiers caractères du titre et les 4 000 premiers caractères du message. Lorsqu'aucun titre n'est fourni, `Apprise` est envoyé comme titre.
+Un titre peut compter jusqu'à 120 caractères et un message jusqu'à 4 000. Par défaut, un contenu plus long est envoyé tel quel et EchoNotify peut le refuser. Ajoutez `?overflow=truncate` à votre URL pour le couper à la bonne longueur. Lorsqu'aucun titre n'est fourni, `Apprise` est envoyé comme titre.
 
 ## Exemples
 
