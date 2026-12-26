@@ -303,7 +303,10 @@ Set `body_maxlen` and `title_maxlen` to the limits of your service. The user the
 
 ```python
 class NotifyExample(NotifyBase):
+    # The longest message body the service accepts
     body_maxlen = 4096
+
+    # The longest title the service accepts
     title_maxlen = 255
 ```
 
@@ -311,7 +314,7 @@ Apprise tries to keep declared Markdown readable when a split crosses formatting
 
 Leave the choice to the user:
 
-- Do not set `overflow_mode` in your plugin. Every plugin defaults to `UPSTREAM`.
+- Leave `overflow_mode` at its default, `UPSTREAM`. Only set it to `TRUNCATE` when the service refuses long messages, so the start of the message still gets through.
 - Do not shorten `title` or `body` in `send()`, and do not turn long text into an attachment. Send what you receive.
 
 ### Limits Counted in Bytes
@@ -330,8 +333,14 @@ A message that fits in characters can then still be too long for the service. Se
 ```python
 class NotifyExample(NotifyBase):
     # The service documents both limits in bytes
+
+    # The longest message body the service accepts
     body_maxlen = 4096
+
+    # The longest title the service accepts
     title_maxlen = 255
+
+    # Count both limits above in bytes instead of characters
     maxlen_in_bytes = True
 ```
 

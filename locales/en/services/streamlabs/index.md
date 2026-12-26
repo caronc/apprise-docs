@@ -74,7 +74,7 @@ Valid syntax is as follows:
 How your title and body are shown depends on the call type:
 
 - **Alerts**: the title is the main heading and the body appears below it. Without a title, the body becomes the main heading.
-- **Donations**: there is no title field, so the title is placed on the first line of the donation message. The whole message must be under 255 characters. Add `?overflow=truncate` to your URL to cut a longer one.
+- **Donations**: there is no title field, so the title is placed on the first line of the donation message. The whole message is kept under 255 characters.
 
   :::
 

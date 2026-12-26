@@ -304,7 +304,10 @@ Définissez `body_maxlen` et `title_maxlen` selon les limites de votre service. 
 
 ```python
 class NotifyExample(NotifyBase):
+    # Le corps de message le plus long que le service accepte
     body_maxlen = 4096
+
+    # Le titre le plus long que le service accepte
     title_maxlen = 255
 ```
 
@@ -312,7 +315,7 @@ Apprise essaie de préserver la lisibilité du Markdown déclaré lorsqu'une dé
 
 Laissez ce choix à l'utilisateur :
 
-- Ne définissez pas `overflow_mode` dans votre plugin. Tous les plugins utilisent `UPSTREAM` par défaut.
+- Laissez `overflow_mode` à sa valeur par défaut, `UPSTREAM`. Utilisez `TRUNCATE` seulement si le service refuse les longs messages, afin que le début du message soit tout de même livré.
 - Ne raccourcissez pas `title` ou `body` dans `send()`, et ne transformez pas un long texte en pièce jointe. Envoyez ce que vous recevez.
 
 ### Limites Comptées en Octets
@@ -331,8 +334,14 @@ Un message qui respecte la limite en caractères peut alors rester trop long pou
 ```python
 class NotifyExample(NotifyBase):
     # Le service exprime ses deux limites en octets
+
+    # Le corps de message le plus long que le service accepte
     body_maxlen = 4096
+
+    # Le titre le plus long que le service accepte
     title_maxlen = 255
+
+    # Compter les deux limites ci-dessus en octets plutôt qu'en caractères
     maxlen_in_bytes = True
 ```
 

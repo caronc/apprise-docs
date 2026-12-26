@@ -46,7 +46,7 @@ Use the second form when the channel has request signing turned on. Keep these U
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
-A title can be up to 120 characters and a message up to 4,000. A longer one is sent as is by default, and EchoNotify may refuse it. Add `?overflow=truncate` to your URL to cut it to fit. When no title is given, `Apprise` is sent as the title.
+By default, Apprise keeps the first 120 characters of the title and the first 4,000 characters of the message. When no title is given, `Apprise` is sent as the title.
 
 ## Examples
 
