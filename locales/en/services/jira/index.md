@@ -52,6 +52,11 @@ You can also mix/match the targets:
 
 - `jira://{apikey}/@{user}/#{team}/*{schedule}/^{escalation}`
 
+Names may contain spaces. Write each space as `%20`. Separate your targets with a `/`, or with a comma when using `to=`:
+
+- `jira://{apikey}/#Ops%20Team/@{user}`
+- `jira://{apikey}/?to=#Ops%20Team,@{user}`
+
 ## Parameter Breakdown
 
 | Variable   | Required | Description                                                                                                                                                                                                         |

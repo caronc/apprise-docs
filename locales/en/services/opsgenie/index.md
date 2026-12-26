@@ -63,6 +63,11 @@ You can also mix/match the targets:
 
 - `opsgenie://{apikey}/@{user}/#{team}/*{schedule}/^{escalation}`
 
+Names may contain spaces. Write each space as `%20`. Separate your targets with a `/`, or with a comma when using `to=`:
+
+- `opsgenie://{apikey}/#Ops%20Team/@{user}`
+- `opsgenie://{apikey}/?to=#Ops%20Team,@{user}`
+
 ## Parameter Breakdown
 
 | Variable   | Required | Description                                                                                                                                                                                                         |

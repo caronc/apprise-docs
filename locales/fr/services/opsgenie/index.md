@@ -63,6 +63,11 @@ Vous pouvez aussi melanger les cibles :
 
 - `opsgenie://{apikey}/@{user}/#{team}/*{schedule}/^{escalation}`
 
+Les noms peuvent contenir des espaces. Remplacez chaque espace par `%20`. Séparez vos cibles par un `/`, ou par une virgule avec `to=` :
+
+- `opsgenie://{apikey}/#Ops%20Team/@{user}`
+- `opsgenie://{apikey}/?to=#Ops%20Team,@{user}`
+
 ## Détail des Paramètres
 
 | Variable   | Obligatoire | Description                                                                                                                                                                                                                                     |
