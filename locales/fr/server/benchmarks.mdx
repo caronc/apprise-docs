@@ -1,32 +1,30 @@
 ---
-title: Mesures de Performance
-description: "Combien de rappels et de requêtes Apprise Server traite chaque seconde, mesuré sur un portable, et les réglages qui changent ces chiffres."
+title: Mesures de performance
+description: "Mesures de performance d'Apprise Server pour l'envoi des rappels, le parcours des rappels enregistrés et le traitement des requêtes web."
 sidebar:
   order: 6.8
 ---
 
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-Ces chiffres viennent d'Apprise Server sur un portable de 2019 : un Intel Core i7-9750H (6 cœurs, 12 threads), 32 Go de mémoire et un SSD NVMe. Les notifications allaient à un serveur web sur la même machine, donc les chiffres montrent ce qu'Apprise Server peut faire lui-même. Un vrai service ajoute sa propre attente à chaque envoi.
+Les tests ont été réalisés sur un portable de 2019 équipé d'un Intel Core i7-9750H (6 cœurs, 12 threads), de 32 Go de mémoire et d'un SSD NVMe. Apprise Server envoyait les notifications à un récepteur de test distinct sur le même portable. Pour les rappels, le temps de réponse de ce récepteur variait afin de simuler des services de notification plus lents.
 
 Pour la mémoire utilisée, voir [Utilisation des Ressources](/qa/resource-usage/).
 
-## En Bref
+## En bref
 
-- Tout cela a tourné sur un portable ordinaire de 2019, avec d'autres programmes ouverts. Un serveur dédié devrait faire aussi bien ou mieux.
-- Apprise Server a envoyé environ 1 000 notifications par seconde, et environ 750 par seconde par une configuration enregistrée.
+- Apprise Server a envoyé environ 1 000 notifications par seconde avec les URL fournies dans la requête, ou environ 750 par seconde avec une configuration enregistrée.
 - Il a répondu à plus de 4 000 vérifications de santé par seconde.
-- 1 000 rappels prévus à la même seconde sont tous partis en environ 15 secondes. Des services lents imposent un rythme plus lent, et plus de fils d'envoi le compensent.
-- Avec 100 000 rappels enregistrés, le planificateur les parcourt encore tous en moins d'une seconde.
-- Un serveur à la maison ou dans un petit bureau avec quelques centaines de rappels n'approche jamais ces limites.
+- Avec un serveur de réception rapide, 1 000 rappels prévus au même moment ont été envoyés en environ 15 secondes.
+- Dans les configurations testées, le planificateur a parcouru 100 000 rappels enregistrés en moins d'une seconde.
 
 :::note
-L'essentiel du temps d'une notification se passe à attendre la réponse du service, et la plupart des services n'acceptent que quelques messages par seconde par canal. Un serveur ou un langage de programmation plus rapide n'y change rien.
+Lorsqu'Apprise Server envoie une notification à un service de destination comme Discord, Slack ou ntfy, le temps de réponse de ce service et ses limites d'envoi par canal influent sur la vitesse d'envoi des notifications.
 :::
 
-## Envoi des Rappels
+## Envoi des rappels
 
-**Ce qui est mesuré :** 1 000 rappels ont été enregistrés pour partir à la même seconde. On compte combien Apprise Server en envoie chaque seconde, et combien un service lent le ralentit. Les fils d'envoi sont le nombre de rappels envoyés en même temps (`APPRISE_REMINDER_WORKERS`).
+Le test a planifié 1 000 rappels au même moment et mesuré le nombre d'envois par seconde pour plusieurs temps de réponse. Chaque fil d'envoi traite un rappel à la fois. Le réglage `APPRISE_REMINDER_WORKERS` définit le nombre de fils.
 
 <AppriseDiagram
   name="benchmark-sends"
@@ -41,20 +39,21 @@ Rappels envoyés par seconde, avec 1 000 rappels prévus à la même seconde :
 | En 0,2 seconde    | 14,4           | 35,8                        | 56,9            | 55,7            |
 | En 1 seconde      | 3,7            | 7,4                         | 14,7            | 55,0            |
 
-- Chaque fil d'envoi envoie un rappel à la fois, donc un service lent donne le rythme. Avec 8 fils et un service qui met 1 seconde, les 1 000 rappels ont mis environ 2 minutes à partir. Avec 64 fils, ils ont mis 18 secondes.
-- Quand les services répondent aussitôt, c'est le processeur qui limite : environ 60 à 70 par seconde, quel que soit le nombre de fils.
-- Augmentez `APPRISE_REMINDER_WORKERS` quand beaucoup de rappels tombent en même temps et que vos services tardent à répondre.
+- Avec un temps de réponse d'une seconde, l'envoi des 1 000 rappels a pris environ 2 minutes avec 8 fils et 18 secondes avec 64 fils.
+- Avec une réponse immédiate, le processeur a limité le débit à environ 60 à 70 rappels par seconde pour tous les nombres de fils testés.
 - Un rappel qui attend un fil libre est encore envoyé jusqu'à `APPRISE_REMINDER_GRACE` secondes en retard (1 heure par défaut).
 
 :::note
-Un fil d'envoi passe presque tout son temps à attendre la réponse du service, et attendre n'utilise pas le processeur. C'est pourquoi 64 fils d'envoi fonctionnent bien sur un portable à 12 threads. Plus de fils d'envoi aident quand les services sont lents. Plus de cœurs n'aident pas, car le planificateur utilise environ un cœur.
+Les fils d'envoi passent une grande partie de leur temps à attendre les réponses. Le serveur peut donc utiliser plus de fils d'envoi que le processeur n'a de threads matériels. Le planificateur a utilisé environ un cœur pendant ces tests.
 :::
 
-**En clair :** quelques rappels prévus à la même minute partent tous en moins d'une seconde. 1 000 rappels à la fois partent en environ 15 secondes quand les services répondent vite. Des services lents prennent plus de temps, sauf si vous ajoutez des fils d'envoi.
+:::tip[Résumé]
+Avec un serveur de réception rapide, quelques rappels ont été envoyés en moins d'une seconde et un lot de 1 000 en environ 15 secondes. Ajouter des fils d'envoi a surtout aidé lorsque le serveur de réception répondait lentement.
+:::
 
-## Analyse des Rappels
+## Analyse des rappels
 
-**Ce qui est mesuré :** avant de s'endormir, le planificateur analyse tous les rappels enregistrés pour trouver le prochain à envoyer, et sait ainsi quand se réveiller. Il le fait au démarrage, quand un rappel est enregistré, modifié ou supprimé, et quand un rappel arrive à échéance. Plus il y a de rappels enregistrés, plus une analyse prend de temps.
+Le planificateur parcourt les rappels enregistrés pour trouver le prochain envoi. Il le fait au démarrage, lorsqu'un rappel est ajouté, modifié ou supprimé, et lorsqu'un rappel arrive à échéance. Le tableau indique la durée d'un parcours complet.
 
 <AppriseDiagram
   name="benchmark-scan"
@@ -67,14 +66,15 @@ Un fil d'envoi passe presque tout son temps à attendre la réponse du service, 
 | 1 000     | 0,045 s         | 0,091 s           | 0,51 s             |
 | 10 000    | 0,44 s          | 0,87 s            | 5,4 s              |
 
-- Jusqu'à environ 100 000 rappels en tout, une analyse prend une seconde ou moins.
-- Quand plus de rappels sont dus que les fils d'envoi ne peuvent en prendre, chaque fil qui se libère fait relire au planificateur seulement les fichiers encore en attente. Une fois tous les fils occupés, il cesse de lire jusqu'à ce qu'un fil se libère. Avec 100 000 autres rappels enregistrés, 1 000 rappels dus sont partis presque aussi vite que sans eux, qu'ils soient dans 100 Config ID ou dans 1 000 : 30 à 35 par seconde avec 8 fils et des services qui répondent en 0,2 seconde.
+Lorsque tous les fils d'envoi sont occupés, le planificateur attend que l'un d'eux se libère et relit uniquement les fichiers encore en attente. Avec 100 000 autres rappels enregistrés, les 1 000 rappels arrivés à échéance ont été envoyés à un débit de 30 à 35 par seconde, presque aussi vite qu'en l'absence d'autres rappels. Ce résultat vaut pour 100 comme pour 1 000 Config ID, avec 8 fils d'envoi et un temps de réponse de 0,2 seconde.
 
-**En clair :** un serveur qui garde des dizaines de milliers de rappels les vérifie tous en bien moins d'une seconde. Ce n'est qu'au-delà d'environ 100 000 rappels qu'une vérification dure assez longtemps pour retarder les rappels de quelques secondes.
+:::tip[Résumé]
+Un parcours complet a pris moins d'une seconde pour 100 000 rappels enregistrés et 5,4 secondes pour un million. Un parcours de plusieurs secondes peut retarder un rappel arrivé à échéance.
+:::
 
-## Requêtes Web
+## Requêtes web
 
-**Ce qui est mesuré :** combien de requêtes Apprise Server traite chaque seconde quand des scripts, Home Assistant et d'autres outils l'appellent. Les workers Gunicorn sont les processus qui répondent aux requêtes (`APPRISE_WORKER_COUNT`).
+Le test a mesuré le nombre de requêtes API traitées par seconde avec 4 et 12 processus Gunicorn (workers).
 
 <AppriseDiagram
   name="benchmark-http"
@@ -100,18 +100,20 @@ Gunicorn tournait avec des workers gevent, comme dans le conteneur, et traitait 
 - Enregistrer, modifier et supprimer des configurations et des rappels partagent un même verrou, donc plus de workers ne les accélèrent pas.
 - Aucune requête n'a échoué, et chaque notification est arrivée au serveur web.
 
-**En clair :** 12 workers, la valeur par défaut sur ce portable, ont envoyé les notifications jusqu'à presque deux fois plus vite que 4. Enregistrer et supprimer se fait à 130 à 340 par seconde quel que soit le nombre de workers, bien plus que ce qu'on fait à la main.
+:::tip[Résumé]
+Avec 12 workers, le débit d'envoi est passé de 560 à 1 004 requêtes par seconde avec les URL fournies dans la requête, et de 517 à 757 avec des configurations enregistrées. Les opérations d'écriture sont restées dans la même plage avec 4 ou 12 workers, soit environ 130 à 340 requêtes par seconde.
+:::
 
 Voir [Variables d'Environnement](/server/reference/environment/) pour chaque réglage nommé sur cette page.
 
-## Méthode de Mesure
+## Méthode de mesure
 
 - **Logiciels** : Apprise 2.5.0 avec l'Apprise Server correspondant, sur Python 3.14 avec Gunicorn 27 et gevent.
 - **Rappels** : les fichiers de rappels ont été écrits d'abord, puis le code du planificateur a tourné comme dans le conteneur jusqu'à l'envoi de chaque rappel. Pour le tableau des envois, les 1 000 rappels dus étaient dans 100 Config ID, 10 chacun.
 - **Requêtes web** : `ab` (ApacheBench) envoyait les vérifications de santé et les notifications, 64 à la fois. Pour les enregistrements, 64 Config ID ont chacun enregistré leur configuration 100 fois et ajouté 100 rappels, tous en même temps. `curl` a ensuite modifié et supprimé ces 6 400 rappels, puis enregistré et supprimé 1 000 autres Config ID, 64 à la fois.
-- Tous les tableaux de cette page ont été mesurés d'une traite. Les résultats ont varié d'environ 10 % d'une mesure à l'autre, et jusqu'à la moitié un autre jour, car le portable servait au quotidien avec d'autres programmes ouverts. Un serveur qui ne fait rien d'autre devrait faire aussi bien ou mieux.
+- Toutes les mesures des tableaux ont été prises au cours d'une même session, avec d'autres programmes ouverts sur le portable. Les résultats ont varié d'environ 10 % entre les essais et jusqu'à 50 % un autre jour.
 
-## Faire ces Mesures Vous-Même
+## Faire ces mesures vous-même
 
 Vous pouvez mesurer votre propre serveur avec `curl`, `jq` et `ab` (ApacheBench, dans le paquet `httpd-tools` ou `apache2-utils`). Utilisez un serveur de test : ces mesures enregistrent et suppriment un Config ID et envoient des milliers de notifications. Elles couvrent les requêtes web et le délai d'envoi des rappels dus. Le tableau d'analyse demande d'écrire les fichiers de rappels directement sur le disque, il n'est donc pas couvert ici.
 

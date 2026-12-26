@@ -41,7 +41,7 @@ if result.status == AppriseResultStatus.NOMATCH:      # Remplace `result is None
 
 :::
 
-## La Version Courte
+## Lire le résultat d'une notification
 
 ```python
 result = apobj.notify(body="Sauvegarde nocturne terminée")
@@ -353,7 +353,7 @@ Quelques points à connaître :
 - **Il doit être synchrone.** Apprise n'exécute pas les callbacks asynchrones. Planifiez le travail asynchrone depuis un callback synchrone, comme ci-dessus.
 - **Si votre callback lève une exception, notify() continue quand même.** L'erreur est journalisée, pas relancée vers vous -- un bug dans `on_log()` ne devrait jamais pouvoir casser une notification réelle.
 
-## Compter les Choses
+## Compter les résultats par service
 
 ```python
 result = apobj.notify(body="Diffusion sur tous les canaux", tag="all")

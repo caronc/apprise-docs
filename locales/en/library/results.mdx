@@ -41,7 +41,7 @@ if result.status == AppriseResultStatus.NOMATCH:      # Replaces `result is None
 
 :::
 
-## The Short Version
+## Reading a Notification Result
 
 ```python
 result = apobj.notify(body="Nightly backup finished")
@@ -351,7 +351,7 @@ A few things worth knowing:
 - **It must be synchronous.** Apprise does not run async callbacks. Schedule async work from a synchronous callback, as shown above.
 - **If your callback raises, notify() keeps going.** The error is logged, not raised back at you -- a bug in `on_log()` should never be able to break a real notification.
 
-## Counting Things Up
+## Counting Service Outcomes
 
 ```python
 result = apobj.notify(body="Broadcast to all channels", tag="all")

@@ -14,7 +14,7 @@ Par exemple, dans une URL, **&**, **/** et **%** ont tous des significations tr�
 Il existe heureusement une solution : vous pouvez remplacer ces caractères par des valeurs spéciales de type **%XX** (encodage URL). Ces caractères encodés évitent que l'URL soit mal interprétée, ce qui vous permet d'envoyer vos notifications correctement.
 
 :::tip[Besoin d'aide pour construire l'URL ?]
-Si vous préférez ne pas échapper les caractères spéciaux à la main, essayez le [Générateur d'URL Apprise](../url-builder/). Il vous aide à construire des URL Apprise partageables tout en gardant les champs sensibles hors du lien généré.
+Si vous préférez ne pas échapper les caractères spéciaux à la main, essayez le [Générateur d'URL Apprise](/url-builder/). Il vous aide à construire des URL Apprise partageables tout en gardant les champs sensibles hors du lien généré.
 :::
 
 Voici ci-dessous un tableau des caractères spéciaux et de la valeur à utiliser :

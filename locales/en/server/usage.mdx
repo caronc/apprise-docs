@@ -149,7 +149,7 @@ Any caller allowed to send through a saved configuration may supply its declared
 `X-Apprise-Log-Level: debug` (or `trace`) may expose a saved configuration, so it requires administrator privileges or `user` access. Calls using `locked`, `public`, or `disabled` access receive no more than `info`.
 :::
 
-### Seeing What a Configuration Needs
+### Listing Template Variables in a Configuration
 
 `GET /json/urls/{KEY}` lists each saved URL together with the template names it uses:
 

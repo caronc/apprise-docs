@@ -402,7 +402,7 @@ This repository uses automated checks to ensure:
 
 Linting exists to **help contributors**, not to block them. Most failures are formatting or unsupported metadata issues and are easy to fix.
 
-## How You Can Help
+## Documentation Improvements
 
 - Improve documentation for a service you use
 - Clarify confusing sections

@@ -216,11 +216,13 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-**Apprise Server** (formerly Apprise API) is a self-hosted notification hub. Keep every notification URL in one private place, on a server you run, and let all your tools send through it. It can also send reminders for you, once or on a schedule.
+**Apprise Server** is the self-hosted server for Apprise. Store your notification URLs on a server you run so your tools can send through it. You can also schedule one-time or recurring reminders.
 
 Anything that can make an HTTP request can notify through it: Home Assistant, cron jobs, CI pipelines, monitoring tools, and shell scripts. They do not need Python or the Apprise CLI, and they never see the credentials of the services behind it.
 
-It is the middle box in the picture below: everything on the left hands it a message, and it takes care of delivering to everything on the right.
+## Apprise Server in the Apprise Ecosystem
+
+Apprise Server is highlighted between the tools that submit notifications and the services it delivers them to. Select a section in the diagram to explore it.
 
 <AppriseOverview
   highlight="server"
@@ -294,19 +296,18 @@ Machines that run Apprise themselves can read the server's configuration with on
 
 ## Features
 
-- **One endpoint for everything.** Your scripts, containers, and applications all post to the same place instead of each carrying their own credentials.
-- **Send later, or on a schedule.** Save a [reminder](/server/reminders/) and the server sends it once, on a repeating schedule, or on a public holiday. Nothing else has to stay running to send it.
-- **Keep your URLs in one spot.** Save a set of destinations under a key such as `my-alerts`, then send to that key. Change who gets notified without touching anything that calls you.
-- **Or store nothing at all.** Send the destination URLs with each request instead, which suits short-lived containers and sidecars. One server does both.
-- **No Python required.** Anything that can make an HTTP request can send a notification, including tools and appliances that have no scripting at all.
-- **A web interface included.** Manage saved configurations and send test notifications from your browser. It follows your browser language, and you can turn it off with `APPRISE_API_ONLY=yes`.
-- **Logins when you need them.** Turn on [authentication](/server/deployment/#authentication-and-access-control) to give each Config ID its own login, with an administrator who can manage them all.
-- **Values filled in at send time.** Saved URLs can hold `${NAME}` markers that each request [fills in](/server/usage/#supplying-template-values).
-- **Runs anywhere.** A small container that is at home under Docker, Docker Compose, or Kubernetes.
+- **HTTP API.** Scripts, containers, and applications can send notifications with an HTTP request. With a saved configuration, callers use the configuration key and the notification service credentials stay on the server.
+- **Scheduled reminders.** Save a [reminder](/server/reminders/) for the server to send once, on a repeating schedule, or on a public holiday.
+- **Saved configurations.** Store destinations under a key such as `my-alerts`. Update the destinations on the server while callers keep using the same key.
+- **Stateless requests.** Supply destination URLs in each request, for example from short-lived containers or sidecars.
+- **Web interface.** Manage saved configurations and send test notifications from your browser. Set `APPRISE_API_ONLY=yes` to run the API on its own.
+- **Configuration logins.** Enable [authentication](/server/deployment/#authentication-and-access-control) to give each Config ID its own login. An administrator can manage all configurations.
+- **Template variables.** Use `${NAME}` markers in saved URLs and [supply their values](/server/usage/#supplying-template-values) when sending.
+- **Container deployment.** Run Apprise Server with Docker, Docker Compose, or Kubernetes.
 
 ## Optional Web Interface
 
-Everything above works through plain HTTP requests, and that is what most people use the server for. If you would rather click than script, the server also includes a web interface at `http://localhost:8000` where you can save your URLs, check what loaded, and send a test. Only need the API? Turn it off with `APPRISE_API_ONLY=yes`.
+In a local setup, open `http://localhost:8000` to save your URLs, review the loaded configuration, and send a test notification. The interface follows your browser language.
 
 <Tabs>
 <TabItem label="Configure">
@@ -365,29 +366,29 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
       </span>
       <div class="api-mobile-callout__title">
         <span class="api-mobile-callout__eyebrow">Android / iOS App</span>
-        <strong>Add Your Phone to the Picture</strong>
+        <strong>Use Apprise Server from Your Phone</strong>
       </div>
     </div>
     <p>
-      Apprise Mobile is the official companion app for your Apprise Server. Scan
-      the QR code in the web interface to connect, then:
+      Apprise Mobile requires a running Apprise Server. Scan the QR code in the
+      server's web interface to connect the app.
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
-        <b>Every server in one place.</b> See all your servers and Config IDs on
-        one dashboard, each with a health light.
+        <b>Manage multiple servers.</b> View your servers, Config IDs, and their
+        status on one dashboard.
       </li>
       <li>
-        <b>Send in seconds.</b> Tap a tag, swipe a service, or share a photo
-        straight from your camera.
+        <b>Send from your phone.</b> Choose a tag or service and attach a photo
+        if needed. Your server delivers the notification.
       </li>
       <li>
-        <b>No signal? Send anyway.</b> Messages wait on your phone and go out by
-        themselves once you are back online.
+        <b>Queue messages offline.</b> The app submits queued messages to your
+        server once the connection returns.
       </li>
       <li>
-        <b>Reminders on the go.</b> Plan messages your server sends later, even
-        with your phone switched off.
+        <b>Schedule reminders.</b> Your server saves the reminder and sends it
+        at the scheduled time, even if your phone is off.
       </li>
     </ul>
     <a class="api-mobile-cta" href="/mobile/">

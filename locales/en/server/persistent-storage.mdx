@@ -1,46 +1,45 @@
 ---
 title: Persistent Storage
-description: "What Apprise Server keeps on disk for services between sends, why folders can be shared between Config IDs, and how to keep it safe and clean it up."
+description: "How Apprise Server stores notification service data, shares it across configurations, and manages access and retention."
 sidebar:
   order: 6.5
 ---
 
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-Some services make Apprise sign in or look something up before it can send. Apprise Server keeps those answers on disk, such as a sign-in token the service handed out, so later sends reuse them instead of asking again. The result is fewer web requests between the server and each service, and quicker sends. It is on by default, and it holds real secrets, such as sign-in tokens and private keys.
+Apprise Server uses persistent storage to reuse data from notification services across sends. For example, it can reuse a sign-in token or a saved lookup, reducing the number of requests it makes to the service. Persistent storage is enabled by default for notifications sent through saved configurations and for reminders.
 
 <AppriseDiagram
   name="server-storage"
   alt="Two Config IDs, home and office. Their Telegram URLs use the same bot token, so both land in folder fe159d5d in /config/store. The Matrix login is kept in 06d5258f and a second bot in ac0c9f8f."
 />
 
-## What Is Kept
+## Stored Data
 
-- Notifications sent with a saved configuration, and reminders, use it.
-- Stateless notifications, which send their URLs with the request, keep nothing unless `APPRISE_STATELESS_STORAGE=yes`.
-- What each service keeps is listed in [Services That Use It](/cli/persistent-storage/#services-that-use-it). It includes Matrix logins, Office 365 sign-in tokens and the private keys made for PGP email and Web Push.
+The data depends on the service. Examples include Matrix logins, Office 365 sign-in tokens, and private keys for PGP email and Web Push. See the [service-by-service list](/cli/persistent-storage/#services-that-use-it).
 
-## Shared Between Config IDs
+Stateless requests supply their destination URLs with each request. To enable persistent storage for those requests, set `APPRISE_STATELESS_STORAGE=yes`.
 
-Each folder is named from the login in a URL, not from the Config ID.
+## Storage Sharing Across Config IDs
 
-- The same login in two Config IDs shares one folder, as the same bot token does above.
-- A different token, user or password always gets its own folder.
-- What a shared folder holds belongs to that same account, so it only reaches someone who already has that login.
+Apprise derives the folder ID from the notification service credentials in the URL. URLs for the same service with matching credentials can share a folder across Config IDs. In the diagram, two configurations use the same Telegram bot token and share one folder. URLs that use different tokens, usernames, or passwords have separate folders.
 
-## Where It Is Kept
+## Storage Location
 
-The container keeps it in `/config/store`, inside the `/config` volume. Without the container, it is in `APPRISE_STORAGE_DIR`, which is `store` inside `APPRISE_CONFIG_DIR` by default.
+The default location is the `store` subdirectory of `APPRISE_CONFIG_DIR`. In the container, that is `/config/store` inside the `/config` volume. Set `APPRISE_STORAGE_DIR` to use a different location.
 
-## Keeping It Safe
+## Protecting Stored Credentials
 
-- Treat `/config` like a password file: only the server should be able to read it.
-- Backups of `/config` carry these tokens and keys too. Keep them as safe as the server.
-- A saved configuration can never point an attachment or file at these folders. The server refuses its own folders.
-- To keep nothing on disk, set `APPRISE_STORAGE_MODE=memory`. Services then sign in again on every send.
+- Limit read access to the account running Apprise Server. Apply this to `/config` and to the persistent storage directory if you configured a separate location.
+- Apply the same access restrictions to backups that contain stored tokens or private keys.
+- Apprise Server blocks saved configurations from referencing files in its storage directories as attachments.
+
+## In-Memory Storage
+
+Set `APPRISE_STORAGE_MODE=memory` to keep notification service data in memory for each send. When a service requires authentication, Apprise signs in again on the next send.
 
 :::note
-To keep one URL out of persistent storage, add `?store=no` to it (or `&store=no` if the URL already has a `?`). Nothing is read from or written to disk for that URL; what it needs stays in memory for that send only. Every other URL keeps working as before.
+To use in-memory storage for an individual URL, add `?store=no` or append `&store=no` if the URL already has query parameters. Apprise holds the service data for that URL in memory for the current send.
 
 ```text
 tgram://bot_token/chat_id?store=no
@@ -48,22 +47,22 @@ tgram://bot_token/chat_id?store=no
 
 :::
 
-## Cleaning Up
+## Retention and Pruning
 
-Removing a URL or a Config ID leaves its folder in place. The daily cleanup removes data older than 30 days (see [Pruning](/server/deployment/#pruning)). To remove everything now:
+Removing a URL or a Config ID leaves its storage folder in place. The [daily pruning job](/server/deployment/#pruning) removes persistent notification data older than 30 days by default.
+
+To clear all persistent notification data in a container named `apprise`, run the following command. Services that need the data will authenticate or repeat the lookup on the next send.
 
 ```bash
 docker exec -it apprise python manage.py storeprune --days 0
 ```
 
-Each service signs in or looks things up again on its next send.
-
 ## Settings
 
-| Variable                     | Default         | What It Does                                                                              |
-| :--------------------------- | :-------------- | :---------------------------------------------------------------------------------------- |
-| `APPRISE_STORAGE_DIR`        | `/config/store` | Where the folders are kept                                                                |
-| `APPRISE_STORAGE_MODE`       | `auto`          | `auto`, `flush` or `memory` (see [Storage Modes](/cli/persistent-storage/#storage-modes)) |
-| `APPRISE_STORAGE_PRUNE_DAYS` | `30`            | The age at which the daily cleanup removes data                                           |
-| `APPRISE_STORAGE_UID_LENGTH` | `8`             | How many characters each folder's ID has                                                  |
-| `APPRISE_STATELESS_STORAGE`  | `no`            | Lets stateless notifications use it too                                                   |
+| Variable                     | Default                      | Description                                                                               |
+| :--------------------------- | :--------------------------- | :---------------------------------------------------------------------------------------- |
+| `APPRISE_STORAGE_DIR`        | `<APPRISE_CONFIG_DIR>/store` | Directory for persistent notification data                                                |
+| `APPRISE_STORAGE_MODE`       | `auto`                       | `auto`, `flush` or `memory` (see [Storage Modes](/cli/persistent-storage/#storage-modes)) |
+| `APPRISE_STORAGE_PRUNE_DAYS` | `30`                         | Age threshold in days for pruning persistent data                                         |
+| `APPRISE_STORAGE_UID_LENGTH` | `8`                          | Length of the folder ID in characters                                                     |
+| `APPRISE_STATELESS_STORAGE`  | `no`                         | Enables persistent storage for stateless requests when set to `yes`                       |

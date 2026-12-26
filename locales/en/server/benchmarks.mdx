@@ -1,32 +1,30 @@
 ---
 title: Benchmarks
-description: "How many reminders and requests Apprise Server handles each second, measured on a laptop, and the settings that change it."
+description: "Apprise Server benchmarks for sending reminders, scanning saved reminders, and handling web requests."
 sidebar:
   order: 6.8
 ---
 
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-These numbers come from Apprise Server on a 2019 laptop: an Intel Core i7-9750H (6 cores, 12 threads), 32 GB of memory and an NVMe SSD. Notifications went to a web server on the same machine, so the numbers show what Apprise Server itself can do. A real service adds its own wait to every send.
+The tests ran on a 2019 laptop with an Intel Core i7-9750H (6 cores, 12 threads), 32 GB of memory, and an NVMe SSD. Apprise Server sent notifications to a separate test receiver on the same laptop. The reminder tests varied how long that receiver took to respond to simulate slower notification services.
 
 For memory use, see [Resource Usage](/qa/resource-usage/).
 
 ## At a Glance
 
-- All of this ran on an ordinary 2019 laptop with other programs open. A dedicated server should do as well or better.
-- Apprise Server sent about 1,000 notifications a second, and about 750 a second through a saved configuration.
+- Apprise Server sent about 1,000 notifications per second using URLs in the request, or about 750 per second using a saved configuration.
 - It answered more than 4,000 health checks a second.
-- 1,000 reminders due at the same second all went out in about 15 seconds. Slow services set a slower pace, and more send threads make up for it.
-- With 100,000 reminders saved, the scheduler still looks through all of them in under a second.
-- A home or small office server with a few hundred reminders never comes near these limits.
+- With a fast receiver, 1,000 reminders due at the same time went out in about 15 seconds.
+- In the tested configurations, the scheduler scanned 100,000 saved reminders in under a second.
 
 :::note
-Most of the time a notification takes is spent waiting for the service to answer, and most services allow only a few messages a second per channel. A faster server or programming language does not change that.
+When Apprise Server sends a notification to an upstream service such as Discord, Slack, or ntfy, that service's response time and per-channel rate limits affect how quickly notifications can be sent.
 :::
 
 ## Sending Reminders
 
-**What this tests:** 1,000 reminders were saved to go out at the same second. This counts how many Apprise Server sends each second, and how much a slow service holds it up. Send threads are how many reminders go out at the same time (`APPRISE_REMINDER_WORKERS`).
+The test scheduled 1,000 reminders for the same time and measured how many went out per second at different response times. Each send thread handles one reminder at a time. Set the thread count with `APPRISE_REMINDER_WORKERS`.
 
 <AppriseDiagram
   name="benchmark-sends"
@@ -41,20 +39,21 @@ Reminders sent per second, with 1,000 due at the same second:
 | In 0.2 seconds  | 14.4           | 35.8                     | 56.9            | 55.7            |
 | In 1 second     | 3.7            | 7.4                      | 14.7            | 55.0            |
 
-- Each send thread sends one reminder at a time, so a slow service sets the pace. With 8 threads and a service that takes 1 second, the 1,000 reminders took about 2 minutes to go out. With 64 threads they took 18 seconds.
-- When services answer at once, the processor is the limit: about 60 to 70 a second, however many threads there are.
-- Raise `APPRISE_REMINDER_WORKERS` when many reminders fall due together and your services are slow to answer.
+- With a 1-second response time, 1,000 reminders took about 2 minutes with 8 threads and 18 seconds with 64.
+- With an immediate response, the processor limited throughput to about 60 to 70 reminders per second across the tested thread counts.
 - A reminder waiting for a free thread is still sent up to `APPRISE_REMINDER_GRACE` seconds late (1 hour by default).
 
 :::note
-A send thread spends nearly all its time waiting for the service to answer, and waiting uses no processor time. That is why 64 send threads work well on a laptop with 12 threads. More send threads help when services are slow. More processor cores do not, as the scheduler uses about one core.
+Send threads spend much of their time waiting for responses, so the server can run more send threads than the CPU has hardware threads. The scheduler used about one CPU core in these tests.
 :::
 
-**In plain words:** a handful of reminders set for the same minute all go out within a second. 1,000 reminders at once go out in about 15 seconds when the services answer quickly. Slow services take longer, unless you add send threads.
+:::tip[Summary]
+With a fast receiver, a small batch went out within a second and 1,000 reminders took about 15 seconds. More send threads helped most when the receiver was slow.
+:::
 
 ## Scanning Reminders
 
-**What this tests:** before it sleeps, the scheduler scans every saved reminder to find the one due next, so it knows when to wake up. It scans when it starts, when a reminder is saved, changed or removed, and when one falls due. The more reminders are stored, the longer a scan takes.
+The scheduler scans saved reminders to find the next one due. It scans at startup, when a reminder is added, changed, or removed, and when a reminder comes due. The table shows how long a full scan took.
 
 <AppriseDiagram
   name="benchmark-scan"
@@ -67,14 +66,15 @@ A send thread spends nearly all its time waiting for the service to answer, and 
 | 1,000      | 0.045 s         | 0.091 s           | 0.51 s             |
 | 10,000     | 0.44 s          | 0.87 s            | 5.4 s              |
 
-- Up to about 100,000 reminders in all, one scan takes a second or less.
-- When more reminders are due than the send threads can take, each thread that frees up makes the scheduler read again only the files still waiting. Once every thread is busy, it stops reading until one frees up. With 100,000 other reminders stored, 1,000 due reminders went out nearly as fast as with none, whether they were in 100 Config IDs or 1,000: 30 to 35 a second with 8 threads and services answering in 0.2 seconds.
+When all send threads are busy, the scheduler waits for one to free up and rereads only the files still waiting. With 100,000 other reminders stored, 1,000 due reminders still went out at 30 to 35 per second, nearly the same rate as with no other reminders. This held with the due reminders spread across either 100 or 1,000 Config IDs, using 8 threads and a 0.2-second response time.
 
-**In plain words:** a server holding tens of thousands of reminders still checks them all in well under a second. Only past about 100,000 reminders does each check take long enough to make reminders a few seconds late.
+:::tip[Summary]
+A full scan took under a second with 100,000 saved reminders and 5.4 seconds with 1 million. A scan that takes several seconds can delay a reminder that's due.
+:::
 
 ## Web Requests
 
-**What this tests:** how many requests Apprise Server answers each second when scripts, Home Assistant and other tools call it. Gunicorn workers are the processes that answer requests (`APPRISE_WORKER_COUNT`).
+The test measured how many API requests Apprise Server handled per second with 4 and 12 Gunicorn worker processes.
 
 <AppriseDiagram
   name="benchmark-http"
@@ -100,7 +100,9 @@ Gunicorn ran with gevent workers, as in the container, answering 64 requests at 
 - Saving, changing and removing configurations and reminders share one lock, so more workers do not make them faster.
 - No request failed, and every notification reached the web server.
 
-**In plain words:** 12 workers, the default on this laptop, sent notifications up to almost twice as fast as 4. Saving and removing runs at 130 to 340 a second whatever the number of workers, far more than people make by hand.
+:::tip[Summary]
+With 12 workers, notification throughput rose from 560 to 1,004 requests per second for URLs supplied in the request, and from 517 to 757 for saved configurations. Writes stayed in roughly the same range with both worker counts, at 130 to 340 requests per second.
+:::
 
 See [Environment Variables](/server/reference/environment/) for every setting named on this page.
 
@@ -109,7 +111,7 @@ See [Environment Variables](/server/reference/environment/) for every setting na
 - **Software**: Apprise 2.5.0 with its matching Apprise Server, on Python 3.14 with Gunicorn 27 and gevent.
 - **Reminders**: the reminder files were written first, then the scheduler code ran as it does in the container until every reminder was sent. For the send table, the 1,000 due reminders were in 100 Config IDs, 10 each.
 - **Web requests**: `ab` (ApacheBench) sent the health checks and notifications, 64 at a time. For saves, 64 Config IDs each saved their configuration 100 times and added 100 reminders, all at once. `curl` then changed and removed those 6,400 reminders, and saved and removed 1,000 more Config IDs, 64 at a time.
-- Every table on this page was taken in one sitting. Results moved by about 10% from one run to the next, and by up to half on another day, as the laptop was in everyday use with other programs open. A server that does nothing else should do as well or better.
+- All tables come from one session with other programs open on the laptop. Results varied by about 10% between runs and by up to 50% on another day.
 
 ## Running These Tests Yourself
 

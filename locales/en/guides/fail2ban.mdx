@@ -348,9 +348,9 @@ apprise -vv --tag fail2ban --config /etc/fail2ban/apprise.conf \
 
 Confirm Apprise URLs independently before debugging Fail2ban.
 
-## Useful Tips
+## Checking Jails and Removing Bans
 
-Fail2ban is amazing, but it can be tedious to use at times. Sometimes it helps to have a few handy notes on the side to troubleshoot with:
+Use `fail2ban-client` to list jails, inspect a specific jail, or remove a ban.
 
 ```bash
 # See all jails:

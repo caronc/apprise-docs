@@ -1,46 +1,45 @@
 ---
-title: Stockage Persistant
-description: "Ce qu'Apprise Server garde sur disque pour les services entre deux envois, pourquoi des dossiers peuvent être partagés entre ID de configuration, et comment le protéger et le nettoyer."
+title: Stockage persistant
+description: "Comment Apprise Server conserve les données des services de notification, les partage entre configurations et gère leur accès et leur durée de conservation."
 sidebar:
   order: 6.5
 ---
 
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-Certains services obligent Apprise à se connecter ou à chercher une information avant de pouvoir envoyer. Apprise Server garde ces réponses sur le disque, comme un jeton de connexion donné par le service, pour que les envois suivants les réutilisent au lieu de les redemander. Résultat : moins de requêtes web entre le serveur et chaque service, et des envois plus rapides. Il est activé par défaut et contient de vrais secrets, comme des jetons de connexion et des clés privées.
+Apprise Server utilise le stockage persistant pour réutiliser les données des services de notification d'un envoi à l'autre. Il peut, par exemple, réutiliser un jeton de connexion ou le résultat d'une recherche et ainsi réduire le nombre de requêtes envoyées au service. Le stockage persistant est activé par défaut pour les rappels et les notifications envoyées à partir d'une configuration enregistrée.
 
 <AppriseDiagram
   name="server-storage"
   alt="Deux ID de configuration, maison et bureau. Leurs URL Telegram utilisent le même jeton de bot, donc elles arrivent toutes deux dans le dossier fe159d5d de /config/store. La connexion Matrix est gardée dans 06d5258f et un second bot dans ac0c9f8f."
 />
 
-## Ce Qui Est Gardé
+## Données conservées
 
-- Les notifications envoyées avec une configuration enregistrée, et les rappels, l'utilisent.
-- Les notifications sans état, qui envoient leurs URL avec la requête, ne gardent rien sauf si `APPRISE_STATELESS_STORAGE=yes`.
-- Ce que garde chaque service est listé dans [Services Qui l'Utilisent](/cli/persistent-storage/#services-qui-lutilisent). Cela comprend les connexions Matrix, les jetons de connexion Office 365 et les clés privées créées pour l'e-mail PGP et Web Push.
+Les données conservées varient selon le service. Il peut s'agir de données de connexion à Matrix, de jetons de connexion à Office 365 ou de clés privées pour les e-mails chiffrés avec PGP et pour Web Push. Consultez la [liste des données par service](/cli/persistent-storage/#services-qui-lutilisent).
 
-## Partagé Entre ID de Configuration
+Les requêtes sans état fournissent leurs URL de destination à chaque envoi. Pour activer le stockage persistant pour ces requêtes, définissez `APPRISE_STATELESS_STORAGE=yes`.
 
-Chaque dossier est nommé à partir de la connexion d'une URL, pas de l'ID de configuration.
+## Partage du stockage entre configurations
 
-- La même connexion dans deux ID de configuration partage un dossier, comme le même jeton de bot ci-dessus.
-- Un autre jeton, utilisateur ou mot de passe a toujours son propre dossier.
-- Ce que contient un dossier partagé appartient à ce même compte : il n'atteint donc que quelqu'un qui a déjà cette connexion.
+Apprise calcule l'identifiant du dossier à partir des paramètres de connexion du service de notification présents dans l'URL. Les URL qui utilisent les mêmes paramètres pour un même service peuvent partager un dossier entre plusieurs configurations. Dans le schéma, deux configurations utilisent le même jeton de bot Telegram et partagent un dossier. Les URL avec des jetons, des noms d'utilisateur ou des mots de passe différents utilisent des dossiers distincts.
 
-## Où Il Est Gardé
+## Emplacement du stockage
 
-Le conteneur le garde dans `/config/store`, dans le volume `/config`. Sans le conteneur, il est dans `APPRISE_STORAGE_DIR`, qui vaut par défaut `store` dans `APPRISE_CONFIG_DIR`.
+Par défaut, les données sont stockées dans le sous-répertoire `store` de `APPRISE_CONFIG_DIR`. Dans le conteneur, il s'agit de `/config/store`, dans le volume `/config`. Définissez `APPRISE_STORAGE_DIR` pour changer cet emplacement.
 
-## Le Protéger
+## Protection des identifiants stockés
 
-- Traitez `/config` comme un fichier de mots de passe : seul le serveur doit pouvoir le lire.
-- Les sauvegardes de `/config` contiennent aussi ces jetons et ces clés. Gardez-les aussi bien que le serveur.
-- Une configuration enregistrée ne peut jamais diriger une pièce jointe ou un fichier vers ces dossiers. Le serveur refuse ses propres dossiers.
-- Pour ne rien garder sur le disque, définissez `APPRISE_STORAGE_MODE=memory`. Les services se reconnectent alors à chaque envoi.
+- Réservez l'accès en lecture au compte qui exécute Apprise Server. Appliquez cette restriction à `/config` et au répertoire de stockage persistant si vous avez choisi un emplacement distinct.
+- Appliquez les mêmes restrictions d'accès aux sauvegardes qui contiennent des jetons ou des clés privées.
+- Apprise Server empêche les configurations enregistrées de joindre des fichiers issus de ses répertoires de stockage.
+
+## Stockage en mémoire
+
+Définissez `APPRISE_STORAGE_MODE=memory` pour conserver les données des services de notification en mémoire le temps de chaque envoi. Lorsqu'un service exige une authentification, Apprise s'authentifie de nouveau au prochain envoi.
 
 :::note
-Pour tenir une URL à l'écart du stockage persistant, ajoutez-y `?store=no` (ou `&store=no` si l'URL contient déjà un `?`). Rien n'est lu ni écrit sur le disque pour cette URL : ce dont elle a besoin reste en mémoire, le temps de l'envoi. Les autres URL fonctionnent comme avant.
+Pour utiliser le stockage en mémoire avec une seule URL, ajoutez `?store=no` ou utilisez `&store=no` si l'URL contient déjà des paramètres. Apprise conserve les données du service associé à cette URL en mémoire le temps de l'envoi.
 
 ```text
 tgram://bot_token/chat_id?store=no
@@ -48,22 +47,22 @@ tgram://bot_token/chat_id?store=no
 
 :::
 
-## Nettoyage
+## Conservation et suppression des données
 
-Retirer une URL ou un ID de configuration laisse son dossier en place. Le nettoyage quotidien supprime les données de plus de 30 jours (voir [Élagage](/server/deployment/#élagage)). Pour tout supprimer tout de suite :
+Quand vous retirez une URL ou un ID de configuration, son dossier reste en place. Par défaut, l'[élagage quotidien](/server/deployment/#élagage) supprime les données persistantes des services de notification datant de plus de 30 jours.
+
+Pour supprimer toutes ces données dans un conteneur nommé `apprise`, exécutez la commande suivante. Lors du prochain envoi, Apprise s'authentifiera ou répétera la recherche pour les services qui en ont besoin.
 
 ```bash
 docker exec -it apprise python manage.py storeprune --days 0
 ```
 
-Chaque service se reconnecte ou cherche de nouveau au prochain envoi.
-
 ## Réglages
 
-| Variable                     | Par Défaut      | Ce Qu'elle Fait                                                                                    |
-| :--------------------------- | :-------------- | :------------------------------------------------------------------------------------------------- |
-| `APPRISE_STORAGE_DIR`        | `/config/store` | L'endroit où les dossiers sont gardés                                                              |
-| `APPRISE_STORAGE_MODE`       | `auto`          | `auto`, `flush` ou `memory` (voir [Modes de Stockage](/cli/persistent-storage/#modes-de-stockage)) |
-| `APPRISE_STORAGE_PRUNE_DAYS` | `30`            | L'âge à partir duquel le nettoyage quotidien supprime les données                                  |
-| `APPRISE_STORAGE_UID_LENGTH` | `8`             | Le nombre de caractères de l'ID de chaque dossier                                                  |
-| `APPRISE_STATELESS_STORAGE`  | `no`            | Permet aussi aux notifications sans état de l'utiliser                                             |
+| Variable                     | Par défaut                   | Description                                                                                        |
+| :--------------------------- | :--------------------------- | :------------------------------------------------------------------------------------------------- |
+| `APPRISE_STORAGE_DIR`        | `<APPRISE_CONFIG_DIR>/store` | Répertoire des données persistantes des services de notification                                   |
+| `APPRISE_STORAGE_MODE`       | `auto`                       | `auto`, `flush` ou `memory` (voir [Modes de stockage](/cli/persistent-storage/#modes-de-stockage)) |
+| `APPRISE_STORAGE_PRUNE_DAYS` | `30`                         | Âge en jours à partir duquel les données persistantes sont supprimées                              |
+| `APPRISE_STORAGE_UID_LENGTH` | `8`                          | Nombre de caractères dans l'identifiant du dossier                                                 |
+| `APPRISE_STATELESS_STORAGE`  | `no`                         | Active le stockage persistant pour les requêtes sans état avec la valeur `yes`                     |

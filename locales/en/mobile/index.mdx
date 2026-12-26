@@ -1,6 +1,6 @@
 ---
 title: Apprise Mobile
-description: Send notifications and attachments from anywhere with your self-hosted Apprise Server, and schedule reminders your server sends later.
+description: The phone and tablet client for your self-hosted Apprise Server. Send notifications now or schedule reminders for the server to send later.
 tableOfContents: false
 sidebar:
   label: Introduction
@@ -28,29 +28,33 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <section class="mobile-hero">
     <MobileHeroPhone />
     <div class="mobile-hero-copy">
-      <span class="mobile-app-label">Android and iOS App</span>
-      <h2>Your Notifications, Wherever You Are</h2>
+      <span class="mobile-app-label">Android and iOS Client for Apprise Server</span>
+      <h2>Send Notifications from Your Phone</h2>
       <p>
-        Send a message or a photo you just took to one destination, a group, or every destination
-        you have configured. Apprise Mobile connects your phone or tablet to
-        <!-- SERVICES:COUNT --> supported services through your self-hosted Apprise Server.
+        Apprise Mobile is the phone and tablet client for your self-hosted
+        Apprise Server. Write a message, attach a photo or file, choose one or
+        more configured destinations, and have your server send it through any
+        of the <!-- SERVICES:COUNT --> services supported by Apprise.
       </p>
       <p>
-        Not ready to send yet? Set a <a href="/mobile/usage/reminders/">reminder</a> and your server sends it later, once or on a repeating schedule, even with your phone switched off.
+        You can also schedule a <a href="/mobile/usage/reminders/">reminder</a>
+        for your server to send once or on a repeating schedule. The server
+        handles the reminder, so your phone does not need to stay on.
       </p>
       <p>
-        Requires a running <a href="/server/deployment/">Apprise Server</a>. Apprise Mobile is a
-        client for your server, not a notification service on its own.
+        A running <a href="/server/deployment/">Apprise Server</a> is required.
+        Apprise Mobile does not send notifications on its own.
       </p>
       <MobileStoreLinks lang="en" />
     </div>
   </section>
 
 <section class="mobile-preview">
-  <h2>Where Apprise Mobile Fits</h2>
+  <h2>Apprise Mobile in the Apprise Ecosystem</h2>
   <p>
-    Apprise Mobile is a client for a server you run. It talks to your Apprise
-    Server, which does the delivering.
+    Apprise Mobile is highlighted as a way to send notifications and schedule
+    reminders through your Apprise Server. Select a section in the diagram to
+    explore it.
   </p>
   <AppriseOverview
     highlight="mobile"
@@ -59,7 +63,7 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 </section>
 
 <section class="mobile-preview">
-  <h2>Send It Now or Save It for Later</h2>
+  <h2>Sending and Scheduling Notifications</h2>
   <Tabs>
     <TabItem label="Send Now">
       <AppriseDiagram
@@ -67,13 +71,13 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
         alt="The Apprise app on a phone sends Dinner's ready! to the family tag through the home server. Apprise Server passes it on to the kids' Discord, your partner's email, the living room speaker and Grandma's Signal, and the app shows it was sent to 4 services."
       />
     </TabItem>
-    <TabItem label="Every Server">
+    <TabItem label="Multiple Servers">
       <AppriseDiagram
         name="mobile"
         alt="A phone running Apprise sends a beach photo to the family on the home server, plans a reminder that turns the cottage heating on every Friday, and tells the staff on the work server that the office is closed. Each server passes its message on: Signal and email for the family, Home Assistant for the cottage and Slack for the team."
       />
     </TabItem>
-    <TabItem label="Save for Later">
+    <TabItem label="Reminders">
       <AppriseDiagram
         name="mobile-reminders"
         alt="A phone running Apprise plans four reminders: Mom's birthday every March 14 for the family, a doctor's appointment on Tuesday, garbage night every Wednesday, and a team lunch on Friday. The home server keeps the first three and sends them to the family's Signal chat, a phone through ntfy and the kitchen speaker in Home Assistant. The work server keeps the team lunch and sends it to Slack."
@@ -83,46 +87,48 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
   <ul>
     <li>
-      <strong>Schedule reminders.</strong> Save a notification for your server
-      to send later, once or on a repeating schedule, even with your phone
-      switched off. See <a href="/mobile/usage/reminders/">Reminders</a>.
+      <strong>Schedule reminders.</strong> Choose when your server sends a
+      notification, either once or on a repeating schedule. See
+      <a href="/mobile/usage/reminders/">Reminders</a>.
     </li>
     <li>
-      <strong>Send from anywhere.</strong> Reach the people, apps, and services
-      that matter from your phone.
+      <strong>Send notifications.</strong> Choose a destination, a group, or
+      every destination in a configuration, then send from your phone or
+      tablet.
     </li>
     <li>
-      <strong>Every server in one place.</strong> See all your Apprise Servers
-      and Configuration IDs on one dashboard, each with a health light.
+      <strong>Manage multiple servers.</strong> Keep your Apprise Servers and
+      Configuration IDs on one dashboard, with a status indicator for each.
     </li>
     <li>
-      <strong>No signal? Send anyway.</strong> A message sent offline waits on
-      your phone and goes out by itself once you are back online. See
+      <strong>Queue messages while offline.</strong> The app keeps an offline
+      message on your device and sends it when the connection returns. See
       <a href="/mobile/usage/tasks/#sending-without-a-connection">Tasks</a>.
     </li>
     <li>
-      <strong>Share photos and files.</strong> Take a photo or choose a file,
-      share it to Apprise Mobile, select your targets, and send.
+      <strong>Attach photos and files.</strong> Take a photo or choose a file,
+      select the destinations, and send it with your notification.
     </li>
     <li>
-      <strong>Reuse your messages.</strong> Save common messages and their
-      targets as templates, then send them again on demand.
+      <strong>Create reusable templates.</strong> Save a message and its
+      destinations, then send it again when needed.
     </li>
     <li>
-      <strong>Connect quickly.</strong> Scan a QR code from the Apprise Server
-      web interface to add a server and its configuration.
+      <strong>Add servers with a QR code.</strong> Scan a code from the Apprise
+      Server web interface to add a server and its configuration.
     </li>
     <li>
-      <strong>Edit when needed.</strong> Work with remote configurations in Text
-      or YAML using formatting, error hints, undo, and local conversion.
+      <strong>Edit remote configurations.</strong> Work in Text or YAML with
+      formatting, error hints, undo, and local conversion.
     </li>
   </ul>
 </section>
 
   <section class="mobile-preview">
-    <h2>Everything in One Place</h2>
+    <h2>App Screens</h2>
     <p>
-      Manage your servers, plan reminders, build service URLs, and follow every send through its delivery report.
+      The dashboard, reminder calendar, URL builder, and delivery reports are
+      all available in the app.
     </p>
 
     <div class="mobile-screenshots">
