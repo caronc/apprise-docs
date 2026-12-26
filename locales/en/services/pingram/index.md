@@ -52,14 +52,17 @@ Valid syntax is as follows:
 
 - a user id (`userid` or `@userid`), always optional
 - an email (`name@example.com`)
-- an E.164 phone number (`+15551234567`)
+- an E.164 phone number (`+15551234567`). The `+` is optional, and a number given without it is sent to Pingram without it.
 
-A recipient id is never required to accompany an email or phone number; a bare email or phone number is enough on its own to identify a new recipient. If you supply one anyway, it is paired with the very next email/phone number in the path:
+A recipient id is never required. An email or phone number is enough on its own. An id, an email and a phone number that follow each other describe the same recipient. A new recipient starts when one of these is given a second time:
 
 - `test@example.com`: email only, no id
 - `userid/test@example.com`: id + email
 - `userid/+15551234567`: id + SMS
-- `+15551234567/test@example.com`: two separate recipients (SMS, then email)
+- `+15551234567/test@example.com`: one recipient with a phone number and an email
+- `+15551234567/+15557654321`: two separate recipients
+
+A recipient with both a phone number and an email is only notified on the channel of the first target in the path. Add `?channels=sms,email` to use both.
 
 ## Parameter Breakdown
 
@@ -113,7 +116,7 @@ Send the same notification to multiple recipients using path segments:
 
 ```bash
 apprise -vv -t "Status" -b "Processing complete." \
-   pingram://order_tracking@API_KEY/user@example.com/+15552341234/alice_123
+   pingram://order_tracking@API_KEY/user@example.com/alice@example.com
 ```
 
 Force the SMS channel and set the region to Canada:

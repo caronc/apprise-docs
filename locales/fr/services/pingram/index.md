@@ -52,14 +52,17 @@ Les **cibles** peuvent être combinées dans un seul chemin. Chaque segment `{Ta
 
 - un identifiant utilisateur (`userid` ou `@userid`), toujours facultatif
 - une adresse e-mail (`name@example.com`)
-- un numéro de téléphone au format E.164 (`+15551234567`)
+- un numéro de téléphone au format E.164 (`+15551234567`). Le `+` est facultatif, et un numéro donné sans lui est envoyé à Pingram sans lui.
 
-Un id de destinataire n'est jamais obligatoire pour accompagner un e-mail ou un numéro de téléphone ; un e-mail ou un numéro seul suffit à identifier un nouveau destinataire. Si vous en fournissez un malgré tout, il est associé au prochain e-mail/numéro rencontré dans le chemin :
+Un id de destinataire n'est jamais obligatoire. Un e-mail ou un numéro de téléphone suffit à lui seul. Un id, un e-mail et un numéro qui se suivent décrivent le même destinataire. Un nouveau destinataire commence lorsque l'un d'eux est donné une deuxième fois :
 
 - `test@example.com`: e-mail seul, sans id
 - `userid/test@example.com`: id + email
 - `userid/+15551234567`: id + SMS
-- `+15551234567/test@example.com`: deux destinataires distincts (SMS, puis email)
+- `+15551234567/test@example.com`: un seul destinataire avec un numéro et un e-mail
+- `+15551234567/+15557654321`: deux destinataires distincts
+
+Un destinataire ayant à la fois un numéro et un e-mail n'est notifié que sur le canal de la première cible du chemin. Ajoutez `?channels=sms,email` pour utiliser les deux.
 
 ## Détail des Paramètres
 
@@ -113,7 +116,7 @@ Envoyer la même notification à plusieurs destinataires à l'aide de segments d
 
 ```bash
 apprise -vv -t "Statut" -b "Traitement termine." \
-   pingram://order_tracking@API_KEY/user@example.com/+15552341234/alice_123
+   pingram://order_tracking@API_KEY/user@example.com/alice@example.com
 ```
 
 Forcer le canal SMS et définir la région sur le Canada :
