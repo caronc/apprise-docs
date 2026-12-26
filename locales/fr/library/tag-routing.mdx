@@ -139,6 +139,57 @@ Lorsque `notify(tag="abc")` est appelé avec la configuration ci-dessus :
 
 Les tags sans préfixe ayant par défaut la priorité **0**, les définitions `abc` et `0:abc` sont entièrement équivalentes dans une configuration de service. Toutes deux placent le service dans le groupe de priorité 0, et un filtre `"abc"` comme un filtre `"0:abc"` correspondent aux services définis avec l'une ou l'autre forme. Si les deux formes figurent dans le même fichier de configuration, ces services seront toujours distribués ensemble comme un groupe unique.
 
+### Priorités dans les Groupes de Tags
+
+Un [groupe de tags](../../getting-started/configuration/) inclut tous les services qui portent l'un de ses tags, quelle que soit la priorité de ce tag. La priorité appartient au tag sur lequel elle est écrite ; elle n'est donc pas transmise au groupe. Pour qu'un groupe escalade, donnez une priorité au groupe lui-même.
+
+<Tabs syncKey="config-format">
+<TabItem label="TEXT">
+
+```apache
+# Tous les services 'alerts', notifiés ensemble
+team = alerts
+
+# Les services 'alerts' d'abord, puis 'managers' en cas d'échec
+1:oncall = alerts
+2:oncall = managers
+
+1:alerts=slack://tokenA/tokenB/tokenC
+5:alerts=mailto://user:pass@example.com
+managers=discord://webhook_id/webhook_token
+```
+
+</TabItem>
+<TabItem label="YAML">
+
+```yaml
+version: 1
+groups:
+  # Tous les services 'alerts', notifiés ensemble
+  - team: alerts
+
+  # Les services 'alerts' d'abord, puis 'managers' en cas d'échec
+  - 1:oncall: alerts
+  - 2:oncall: managers
+
+urls:
+  - slack://tokenA/tokenB/tokenC:
+      tag: 1:alerts
+
+  - mailto://user:pass@example.com:
+      tag: 5:alerts
+
+  - discord://webhook_id/webhook_token:
+      tag: managers
+```
+
+</TabItem>
+</Tabs>
+
+- `alerts` notifie Slack en premier, et l'e-mail seulement si Slack échoue.
+- `team` notifie Slack et l'e-mail en même temps.
+- `oncall` notifie Slack et l'e-mail en premier, et Discord seulement si l'un des deux échoue.
+
 ### Mode Exclusif
 
 Lorsque vous spécifiez un **préfixe** de priorité dans le filtre, Apprise ignore la chaîne d'escalade et ne notifie que les services dont le tag correspondant porte **exactement** cette priorité.

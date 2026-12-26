@@ -141,6 +141,57 @@ When `notify(tag="abc")` is called against the above:
 
 Because tags without a prefix default to priority **0**, the service definitions `abc` and `0:abc` are fully equivalent. Both place the service in priority group 0, and a filter of either `"abc"` or `"0:abc"` will match services tagged with either form. If both forms appear in the same configuration file, those services will always be dispatched together as a single group.
 
+### Priorities in Tag Groups
+
+A [tag group](../../getting-started/configuration/) includes every service that carries one of its tags, whatever priority that tag has. The priority belongs to the tag it is written on, so it is not passed on to the group. To make a group escalate, give the group itself a priority.
+
+<Tabs syncKey="config-format">
+<TabItem label="TEXT">
+
+```apache
+# Everyone tagged 'alerts', all notified together
+team = alerts
+
+# Everyone tagged 'alerts' first, then 'managers' if that fails
+1:oncall = alerts
+2:oncall = managers
+
+1:alerts=slack://tokenA/tokenB/tokenC
+5:alerts=mailto://user:pass@example.com
+managers=discord://webhook_id/webhook_token
+```
+
+</TabItem>
+<TabItem label="YAML">
+
+```yaml
+version: 1
+groups:
+  # Everyone tagged 'alerts', all notified together
+  - team: alerts
+
+  # Everyone tagged 'alerts' first, then 'managers' if that fails
+  - 1:oncall: alerts
+  - 2:oncall: managers
+
+urls:
+  - slack://tokenA/tokenB/tokenC:
+      tag: 1:alerts
+
+  - mailto://user:pass@example.com:
+      tag: 5:alerts
+
+  - discord://webhook_id/webhook_token:
+      tag: managers
+```
+
+</TabItem>
+</Tabs>
+
+- `alerts` notifies Slack first, and the email only if Slack fails.
+- `team` notifies Slack and the email at the same time.
+- `oncall` notifies Slack and the email first, and Discord only if one of them fails.
+
 ### Exclusive Mode
 
 When you specify a priority **prefix** in the filter, Apprise skips the escalation chain and notifies only the services whose matching tag carries **exactly** that priority.
