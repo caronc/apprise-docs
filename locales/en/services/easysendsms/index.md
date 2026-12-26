@@ -75,7 +75,7 @@ URL-encode reserved characters in the API key and sender ID. For example, a lite
 
 EasySendSMS accepts up to five SMS parts for each message. That is 765 characters of basic SMS text, or 335 characters when the message holds an emoji or any other character outside the basic SMS alphabet. Some symbols, such as `€`, `[` and `{`, count as two.
 
-A longer message is passed along as is, and EasySendSMS refuses it. Add `?overflow=truncate` or `?overflow=split` to shorten or split it at 765 characters. For messages with emoji or other special characters, also add `?unicode=yes` so that this happens at 335 characters instead.
+EasySendSMS refuses a longer message. Add `?unicode=yes` when your messages hold emoji or other special characters, so Apprise uses the 335 character limit.
 
 ## Retries
 

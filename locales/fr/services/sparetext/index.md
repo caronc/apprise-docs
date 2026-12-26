@@ -64,7 +64,7 @@ Les pièces jointes JPEG, PNG et GIF sont envoyées comme images (MMS), jusqu'à
 
 ## Longueur du Message
 
-Un SMS peut compter jusqu'à 1 600 caractères. Sparetext refuse une notification plus longue, sauf si vous ajoutez `?overflow=truncate` (pour garder les 1 600 premiers caractères) ou `?overflow=split` (pour l'envoyer en plusieurs SMS).
+Un SMS peut compter jusqu'à 1 600 caractères. Sparetext refuse une notification plus longue.
 
 Votre téléphone envoie un long SMS en plusieurs parties, qui arrivent réunies. Un texte écrit avec l'alphabet SMS de base (GSM-7) tient 160 caractères dans une partie. Un seul caractère hors de cet alphabet, comme un emoji (🔴 ou ✅) ou un guillemet typographique, envoie tout le texte en UCS-2, qui ne tient que 70 caractères dans une partie. Votre opérateur peut compter chaque partie comme un SMS.
 

@@ -38,7 +38,7 @@ Pour utiliser ce plugin, vous devez disposer d'un compte [PushWard](https://push
 Cette clé unique est tout ce dont Apprise a besoin.
 
 :::note
-PushWard transmet une notification Apple Push unique. Apple limite la charge utile totale à 4 Ko, partagés entre le titre et le corps. Les messages très longs peuvent être fractionnés avec `?overflow=split`.
+PushWard transmet une notification Apple Push unique. Apple limite la charge utile totale à 4 Ko, partagés entre le titre et le corps.
 :::
 
 ## Syntaxe
@@ -156,6 +156,13 @@ Proposer des boutons de rappel et regrouper les notifications :
 ```bash
 apprise -vv -t "Sauvegarde terminée" -b "La sauvegarde nocturne est terminée." \
    "pushward://hlk_xxxxxxxxxxxx?snooze=15,60&thread=backups"
+```
+
+Envoyer un long message en plusieurs notifications :
+
+```bash
+apprise -vv -b "$(cat rapport.txt)" \
+   "pushward://hlk_xxxxxxxxxxxx?overflow=split"
 ```
 
 Exemple de configuration YAML :

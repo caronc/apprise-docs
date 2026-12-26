@@ -38,7 +38,7 @@ To use this plugin you need a [PushWard](https://pushward.app/) account and an i
 That single key is all Apprise needs.
 
 :::note
-PushWard delivers a single Apple push, which Apple caps at a 4 KB total payload. The title and body share that budget, so very long messages are best split (`?overflow=split`).
+PushWard delivers a single Apple push, which Apple caps at a 4 KB total payload. The title and body share that budget.
 :::
 
 ## Syntax
@@ -156,6 +156,13 @@ Offer snooze buttons and group the notifications together:
 ```bash
 apprise -vv -t "Backup Done" -b "Nightly backup finished." \
    "pushward://hlk_xxxxxxxxxxxx?snooze=15,60&thread=backups"
+```
+
+Send a long message as several notifications:
+
+```bash
+apprise -vv -b "$(cat report.txt)" \
+   "pushward://hlk_xxxxxxxxxxxx?overflow=split"
 ```
 
 Example YAML configuration:

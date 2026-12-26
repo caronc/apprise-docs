@@ -46,7 +46,7 @@ Utilisez la seconde forme lorsque la signature des requêtes est activée sur le
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
-Par défaut, Apprise conserve les 120 premiers caractères du titre et les 4 000 premiers caractères du message. Lorsqu'aucun titre n'est fourni, `Apprise` est envoyé comme titre.
+Lorsqu'aucun titre n'est fourni, `Apprise` est envoyé comme titre.
 
 ## Exemples
 
@@ -67,6 +67,13 @@ Envoyer une notification vers un canal dont la signature des requêtes est activ
 #  - notre {secret} soit 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 apprise -vv -t "Test EchoNotify" -b "Message envoyé par Apprise." \
    "echonotify://DemoChannel_AbC-123/?secret=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+```
+
+Envoyer un long message en plusieurs notifications :
+
+```bash
+apprise -vv -b "$(cat rapport.txt)" \
+   "echonotify://DemoChannel_AbC-123/?overflow=split"
 ```
 
 Si Apprise indique un succès mais que la notification n'apparaît pas, ouvrez **Message Center** (消息中心) dans le tableau de bord. Sélectionnez le message de test et vérifiez son état de distribution pour votre appareil.

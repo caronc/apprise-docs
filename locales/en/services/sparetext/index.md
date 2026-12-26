@@ -64,7 +64,7 @@ JPEG, PNG and GIF attachments are sent as pictures (MMS), up to 5 MB each. Every
 
 ## Message Length
 
-A text can be up to 1,600 characters. Sparetext refuses a longer notification, unless you add `?overflow=truncate` (to keep the first 1,600 characters) or `?overflow=split` (to send it as several texts).
+A text can be up to 1,600 characters. Sparetext refuses a longer notification.
 
 Your phone sends a long text as several SMS parts, which arrive joined together. A text written in the basic SMS alphabet (GSM-7) fits 160 characters in one part. A single character outside it, such as an emoji (🔴 or ✅) or a curly quote, sends the whole text as UCS-2, which fits only 70 characters in one part. Your carrier may count each part as one SMS.
 
