@@ -52,6 +52,11 @@ Vous pouvez aussi melanger les cibles :
 
 - `jira://{apikey}/@{user}/#{team}/*{schedule}/^{escalation}`
 
+Les noms peuvent contenir des espaces. Remplacez chaque espace par `%20`. Séparez vos cibles par un `/`, ou par une virgule avec `to=` :
+
+- `jira://{apikey}/#Ops%20Team/@{user}`
+- `jira://{apikey}/?to=#Ops%20Team,@{user}`
+
 ## Détail des Paramètres
 
 | Variable   | Obligatoire | Description                                                                                                                                                                                                                                 |
