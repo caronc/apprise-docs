@@ -1,74 +1,76 @@
 ---
 title: Rappels
-description: "Des rappels auto-hébergés pour votre famille et votre maison : planifiez une notification une fois, et Apprise Server l'envoie à l'heure, une fois ou de façon répétée, vers les téléphones, les groupes et les enceintes via ntfy, Telegram, Signal, l'e-mail et plus de 200 autres services."
+description: "Planifiez des notifications ponctuelles ou récurrentes avec Apprise Server. Envoyez des rappels sur votre téléphone, dans une conversation de groupe ou vers un autre service que vous utilisez déjà."
 sidebar:
   order: 1.5
 head:
   - tag: title
-    content: "Rappels auto-hébergés : notifications push récurrentes | Documentation Apprise"
+    content: "Rappels auto-hébergés et notifications planifiées | Documentation Apprise"
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 import WebGuideShot from "~/components/WebGuideShot.astro";
 
-Apprise Server se souvient des choses pour vous. Planifiez un rappel une fois et votre serveur l'envoie au bon moment, à chaque fois : sur votre téléphone, celui de votre conjoint, le groupe de la famille ou l'enceinte de la cuisine. Vos rappels vivent sur un serveur que vous gérez, alors ils partent même quand votre téléphone est éteint.
+Planifiez l'envoi d'une notification à une date précise ou à intervalles réguliers. Apprise Server enregistre le rappel et l'envoie aux destinations de votre choix, par exemple votre téléphone, une conversation de groupe familiale ou une enceinte reliée à Home Assistant. Une fois le rappel enregistré, le serveur se charge de l'envoi même si l'appareil utilisé pour le créer est éteint.
 
 <AppriseDiagram
   name="server-reminders"
   alt="Quatre rappels de famille sont enregistrés sur un Apprise Server : la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac de Danny pour dormir chez un ami, et partir tôt pour la coupe de Tim. Le serveur envoie chacun à son heure vers ntfy, Signal, Telegram et une enceinte Home Assistant."
 />
 
-## De Quoi se Souvenir
+## Exemples
 
 - **La vie de famille :** la soirée en amoureux chaque vendredi, Kelly à chercher au ballet les mardis et jeudis, le sac pour la nuit avant une soirée chez un ami.
-- **Les rendez-vous :** le coiffeur, le dentiste ou une réunion à l'école, assez tôt pour éviter les bouchons.
+- **Les rendez-vous :** un rappel pour partir chez le coiffeur, chez le dentiste ou à une réunion à l'école.
 - **Les tâches et les factures :** les poubelles chaque mercredi soir, le loyer le 1er du mois.
 - **La santé :** un médicament à la même heure chaque jour.
 - **Les jours fériés :** un mot le jour de l'An, envoyé chaque année.
 - **Vos serveurs :** renouveler un certificat, tester les sauvegardes chaque mois.
 
-## Quand Il Part
+## Options de planification
 
 - **Une fois**, à une date et une heure.
-- **De façon répétée :** toutes les quelques minutes, heures, jours, semaines, mois ou années. Choisissez les jours de la semaine ou les mois, et quand il s'arrête.
-- **Selon un calendrier cron**, pour les cas plus particuliers.
-- **Lors d'un jour férié**, chaque année, pour votre pays et votre région.
+- **À intervalles réguliers**, en minutes, heures, jours, semaines, mois ou années. Choisissez les jours de la semaine ou les mois concernés et indiquez quand les envois doivent s'arrêter.
+- **Selon une expression cron** pour définir des horaires plus précis.
+- **Lors d'un jour férié** chaque année, selon votre pays et votre région.
 
-## Qui le Reçoit
+## Destinations et pièces jointes
 
-Un rappel part vers une étiquette de votre configuration enregistrée, comme tout message que vous envoyez. Chaque personne qui a cette étiquette le reçoit, dans l'application qu'elle utilise déjà : ntfy, Telegram, Signal, l'e-mail, Discord, Home Assistant ou l'un des [plus de 200 services](/services/) pris en charge par Apprise. Une photo ou un fichier peut l'accompagner, et une adresse web est téléchargée à chaque envoi : l'image d'une caméra est donc toujours la plus récente.
+Choisissez les étiquettes d'une configuration enregistrée, comme pour un envoi immédiat. Apprise Server envoie le rappel aux destinations associées à ces étiquettes, par exemple ntfy, Signal ou une adresse e-mail. Consultez la liste des [services pris en charge](/services/) pour les autres options.
 
-## Trois Façons d'en Créer Un
+Vous pouvez joindre une photo ou un fichier. Si vous joignez un fichier à l'aide de son URL, le serveur le télécharge à chaque envoi. Cela permet, par exemple, de joindre une image récente provenant d'une caméra.
+
+## Créer un rappel
 
 <Tabs>
-<TabItem label="Interface Web">
+<TabItem label="Interface web">
 
-Dans l'onglet **Notifications**, écrivez le message et choisissez les étiquettes. Remplissez ensuite le rappel juste en dessous :
+Dans l'onglet **Notifications**, rédigez votre message et choisissez les étiquettes. Le formulaire sous le message permet de planifier l'envoi.
 
 <WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1441} alt="Le formulaire de rappel sous un message, avec sept repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois listés.">
 
-1. **Rappel** : s'ouvre sous votre message.
-2. **Nom** : son nom dans l'onglet Rappels.
-3. **Début** : la première fois qu'il est envoyé.
-4. **Rendre récurrent** : le répète.
-5. **Tous les** : la fréquence. Ici, chaque semaine le vendredi.
-6. **À venir** : les prochains envois, à vérifier avant d'enregistrer.
-7. **Ajouter un rappel** : l'enregistre. Le serveur l'envoie à l'heure, même page fermée.
+1. Ouvrez **Rappel** sous le message.
+2. Saisissez un **Nom** pour retrouver le rappel dans l'onglet **Rappels**.
+3. Indiquez la date et l'heure du premier envoi dans **Début**.
+4. Sélectionnez **Rendre récurrent** si le rappel doit se répéter.
+5. Réglez la fréquence sous **Tous les**. Dans cet exemple, le rappel est envoyé chaque vendredi.
+6. Vérifiez les prochains envois sous **À venir**.
+7. Sélectionnez **Ajouter un rappel** pour enregistrer la planification.
 
 </WebGuideShot>
 
-L'onglet **Rappels** affiche un calendrier de ce qui s'en vient, où vous pouvez mettre en pause, modifier, tester ou supprimer chacun d'eux. Voir [Rappels](/server/usage/#rappels) dans le guide d'utilisation.
+L'onglet **Rappels** affiche les prochains rappels dans un calendrier. Vous pouvez aussi les mettre en pause, les modifier, les tester ou les supprimer. Voir [Rappels](/server/usage/#rappels) dans le guide d'utilisation.
 
 </TabItem>
-<TabItem label="Application Mobile">
+<TabItem label="Application mobile">
 
-L'application Apprise pour Android et iOS planifie des rappels sur votre Apprise Server depuis votre téléphone, avec un calendrier de tout ce qui s'en vient. Voir [Rappels](/mobile/usage/reminders/) dans le guide de l'application.
+Avec Apprise Mobile pour Android ou iOS, vous pouvez créer des rappels et les consulter dans un calendrier. L'application nécessite une instance d'Apprise Server en service pour enregistrer et envoyer les rappels. Voir [Rappels](/mobile/usage/reminders/) dans le guide de l'application.
 
 </TabItem>
-<TabItem label="Ligne de Commande">
+<TabItem label="Ligne de commande">
 
-Tout ce qui peut faire une requête web peut ajouter un rappel. Ici, `maison` est votre configuration enregistrée et `tz` votre fuseau horaire :
+Utilisez `curl` pour ajouter des rappels via l'API d'Apprise Server. Dans ces exemples, `maison` identifie la configuration enregistrée et `tz` définit le fuseau horaire.
 
 ```bash
 # Soirée en amoureux, chaque vendredi à 17 h
@@ -87,6 +89,8 @@ Voir [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour tou
 </TabItem>
 </Tabs>
 
-## Pour Commencer
+## Pour commencer
 
-Les rappels sont fournis avec Apprise Server et fonctionnent dès qu'il garde des configurations enregistrées. Le [démarrage rapide avec Docker](/server/deployment/#démarrage-rapide) met cela en place en une commande. Si un rappel n'est pas parti comme prévu, les [Diagnostics des Rappels](/server/reference/reminder-diagnostics/) expliquent pourquoi.
+Les rappels utilisent des configurations enregistrées et nécessitent un planificateur en service. Le [démarrage rapide avec Docker](/server/deployment/#démarrage-rapide) montre comment lancer Apprise Server avec un espace de stockage pour vos configurations. Pour les autres déploiements, suivez les instructions du guide de déploiement qui concernent le planificateur.
+
+Si un rappel n'a pas été envoyé comme prévu, consultez le [diagnostic des rappels](/server/reference/reminder-diagnostics/).

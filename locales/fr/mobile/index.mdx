@@ -1,6 +1,6 @@
 ---
 title: Apprise Mobile
-description: "Envoyez des notifications et des pièces jointes où que vous soyez avec votre Apprise Server auto-hébergé, et planifiez des rappels envoyés par votre serveur."
+description: "Le client pour téléphone et tablette de votre Apprise Server auto-hébergé. Envoyez des notifications immédiatement ou planifiez les rappels que le serveur enverra plus tard."
 tableOfContents: false
 sidebar:
   label: Introduction
@@ -28,29 +28,35 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
   <section class="mobile-hero">
     <MobileHeroPhone />
     <div class="mobile-hero-copy">
-      <span class="mobile-app-label">Application Android et iOS</span>
-      <h2>Vos Notifications, Où que Vous Soyez</h2>
+      <span class="mobile-app-label">Client Android et iOS pour Apprise Server</span>
+      <h2>Envoyez des notifications depuis votre téléphone</h2>
       <p>
-        Envoyez un message ou une photo que vous venez de prendre vers une destination, un groupe
-        ou toutes les destinations configurées. Apprise Mobile relie votre téléphone ou votre tablette à
-        <!-- SERVICES:COUNT --> services pris en charge grâce à votre Apprise Server auto-hébergé.
+        Apprise Mobile est le client pour téléphone et tablette de votre
+        Apprise Server auto-hébergé. Rédigez un message, joignez une photo ou
+        un fichier, choisissez une ou plusieurs destinations configurées, puis
+        laissez votre serveur l'envoyer par l'intermédiaire de l'un des
+        <!-- SERVICES:COUNT --> services pris en charge par Apprise.
       </p>
       <p>
-        Pas encore le moment d'envoyer ? Créez un <a href="./usage/reminders/">rappel</a> et votre serveur l'enverra plus tard, une seule fois ou de façon répétée, même si votre téléphone est éteint.
+        Vous pouvez aussi planifier un <a href="./usage/reminders/">rappel</a>
+        que votre serveur enverra une fois ou de façon répétée. Le serveur se
+        charge du rappel : votre téléphone n'a pas besoin de rester allumé.
       </p>
       <p>
-        Nécessite un <a href="../server/deployment/">Apprise Server</a> en cours d'exécution.
-        Apprise Mobile est un client pour votre serveur, pas un service de notification à lui seul.
+        Un <a href="../server/deployment/">Apprise Server</a> en cours
+        d'exécution est nécessaire. Apprise Mobile n'envoie pas de
+        notifications de façon autonome.
       </p>
       <MobileStoreLinks lang="fr" />
     </div>
   </section>
 
 <section class="mobile-preview">
-  <h2>Où se Place Apprise Mobile</h2>
+  <h2>La place d'Apprise Mobile dans l'écosystème Apprise</h2>
   <p>
-    Apprise Mobile est un client pour un serveur que vous hébergez. Il dialogue
-    avec votre Apprise Server, qui se charge de la remise.
+    Le schéma met en évidence Apprise Mobile, qui permet d'envoyer des
+    notifications et de planifier des rappels via votre Apprise Server.
+    Sélectionnez une section du schéma pour en savoir plus.
   </p>
   <AppriseOverview
     highlight="mobile"
@@ -59,21 +65,21 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 </section>
 
 <section class="mobile-preview">
-  <h2>Envoyez Maintenant ou Gardez pour Plus Tard</h2>
+  <h2>Envoi et planification des notifications</h2>
   <Tabs>
-    <TabItem label="Envoyer Maintenant">
+    <TabItem label="Envoyer maintenant">
       <AppriseDiagram
         name="mobile-send"
         alt="L'appli Apprise sur un téléphone envoie Le dîner est prêt! à l'étiquette famille via le serveur maison. Apprise Server le transmet au Discord des enfants, à l'e-mail de votre partenaire, à l'enceinte du salon et au Signal de mamie, et l'appli indique qu'il a été envoyé à 4 services."
       />
     </TabItem>
-    <TabItem label="Tous Vos Serveurs">
+    <TabItem label="Plusieurs serveurs">
       <AppriseDiagram
         name="mobile"
         alt="Un téléphone avec Apprise envoie une photo de plage à la famille sur le serveur maison, planifie un rappel qui allume le chauffage du chalet chaque vendredi, et prévient l'équipe sur le serveur du bureau qu'il est fermé. Chaque serveur transmet son message : Signal et e-mail pour la famille, Home Assistant pour le chalet et Slack pour l'équipe."
       />
     </TabItem>
-    <TabItem label="Garder pour Plus Tard">
+    <TabItem label="Rappels">
       <AppriseDiagram
         name="mobile-reminders"
         alt="Un téléphone avec Apprise planifie quatre rappels : la fête de maman chaque 14 mars pour la famille, un rendez-vous chez le médecin mardi, les poubelles chaque mercredi et un lunch d'équipe vendredi. Le serveur maison garde les trois premiers et les envoie au groupe Signal de la famille, à un téléphone avec ntfy et à l'enceinte de la cuisine dans Home Assistant. Le serveur du bureau garde le lunch d'équipe et l'envoie à Slack."
@@ -83,53 +89,53 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
 
   <ul>
     <li>
-      <strong>Planifiez des rappels.</strong> Enregistrez une notification que
-      votre serveur enverra plus tard, une fois ou de façon répétée, même
-      téléphone éteint. Voir <a href="./usage/reminders/">Rappels</a>.
+      <strong>Planifiez des rappels.</strong> Choisissez quand votre serveur
+      enverra une notification, une fois ou de façon répétée. Voir
+      <a href="./usage/reminders/">Rappels</a>.
     </li>
     <li>
-      <strong>Envoyez où que vous soyez.</strong> Contactez les personnes, les
-      applications et les services qui comptent depuis votre téléphone.
+      <strong>Envoyez des notifications.</strong> Choisissez une destination,
+      un groupe ou toutes les destinations d'une configuration, puis envoyez
+      depuis votre téléphone ou votre tablette.
     </li>
     <li>
-      <strong>Tous vos serveurs au même endroit.</strong> Retrouvez tous vos
-      Apprise Server et identifiants de configuration sur un seul tableau de
-      bord, chacun avec son voyant d'état.
+      <strong>Gérez plusieurs serveurs.</strong> Retrouvez vos Apprise Server
+      et identifiants de configuration sur un seul tableau de bord, avec un
+      indicateur d'état pour chacun.
     </li>
     <li>
-      <strong>Pas de réseau ? Envoyez quand même.</strong> Un message envoyé
-      hors ligne attend sur votre téléphone et part de lui-même dès que vous
-      êtes de nouveau en ligne. Voir
+      <strong>Mettez les messages en attente hors ligne.</strong> L'application
+      conserve un message hors ligne sur votre appareil et l'envoie dès que la
+      connexion est rétablie. Voir
       <a href="./usage/tasks/#envoyer-sans-connexion">Tâches</a>.
     </li>
     <li>
-      <strong>Partagez des photos et des fichiers.</strong> Prenez une photo ou
-      choisissez un fichier, partagez-le avec Apprise Mobile, sélectionnez vos
-      destinataires et envoyez.
+      <strong>Joignez des photos et des fichiers.</strong> Prenez une photo ou
+      choisissez un fichier, sélectionnez les destinations, puis envoyez-le
+      avec votre notification.
     </li>
     <li>
-      <strong>Réutilisez vos messages.</strong> Enregistrez vos messages
-      courants et leurs destinataires comme modèles, puis renvoyez-les à la
-      demande.
+      <strong>Créez des modèles réutilisables.</strong> Enregistrez un message
+      et ses destinations, puis renvoyez-le au besoin.
     </li>
     <li>
-      <strong>Connectez-vous rapidement.</strong> Scannez un code QR depuis
-      l'interface web d'Apprise Server pour ajouter un serveur et sa
+      <strong>Ajoutez des serveurs avec un code QR.</strong> Scannez un code
+      depuis l'interface web d'Apprise Server pour ajouter un serveur et sa
       configuration.
     </li>
     <li>
-      <strong>Modifiez au besoin.</strong> Travaillez sur les configurations
-      distantes en Texte ou YAML avec le formatage, le signalement des erreurs,
-      les actions Annuler et Rétablir, ainsi que la conversion locale.
+      <strong>Modifiez les configurations distantes.</strong> Travaillez en
+      texte ou en YAML avec le formatage, le signalement des erreurs,
+      l'annulation et la conversion locale.
     </li>
   </ul>
 </section>
 
   <section class="mobile-preview">
-    <h2>Tout au Même Endroit</h2>
+    <h2>Écrans de l'application</h2>
     <p>
-      Gérez vos serveurs, planifiez des rappels, créez des URL de service et suivez chaque envoi
-      jusqu'à son rapport de livraison.
+      Le tableau de bord, le calendrier des rappels, le générateur d'URL et les
+      rapports de livraison sont tous accessibles dans l'application.
     </p>
 
     <div class="mobile-screenshots">
@@ -150,7 +156,7 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
           height="968"
           loading="lazy"
         />
-        <figcaption>Tableau de Bord</figcaption>
+        <figcaption>Tableau de bord</figcaption>
       </figure>
       <figure>
         <img
@@ -207,14 +213,14 @@ import MobileHeroPhone from "~/components/MobileHeroPhone.astro";
           height="968"
           loading="lazy"
         />
-        <figcaption>Rapport de Livraison</figcaption>
+        <figcaption>Rapport de livraison</figcaption>
       </figure>
     </div>
 
   </section>
 
 <section class="mobile-get">
-  <h2>Connectez Votre Téléphone ou Votre Tablette</h2>
+  <h2>Connectez votre téléphone ou votre tablette</h2>
   <p>
     Disponible pour Android 8.0 ou version ultérieure et pour iPhone ou iPad
     avec iOS 17.2 ou version ultérieure. Installez l'application depuis l'une

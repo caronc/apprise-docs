@@ -350,9 +350,9 @@ apprise -vv --tag fail2ban --config /etc/fail2ban/apprise.conf \
 
 Vérifiez les URL Apprise séparément avant de déboguer Fail2ban.
 
-## Conseils Utiles
+## Vérifier les prisons et lever les bannissements
 
-Fail2ban est formidable, mais peut parfois être fastidieux à utiliser. Avoir quelques pense-bêtes sous la main peut aider au dépannage :
+Utilisez `fail2ban-client` pour lister les prisons, vérifier l'état d'une prison ou lever un bannissement.
 
 ```bash
 # See all jails:

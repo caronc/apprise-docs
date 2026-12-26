@@ -402,7 +402,7 @@ Ce dépôt utilise des vérifications automatiques pour garantir :
 
 Le lint existe pour **aider les contributeurs**, pas pour les bloquer. La plupart des échecs concernent le formatage ou des métadonnées non prises en charge et sont faciles à corriger.
 
-## Comment Vous Pouvez Aider
+## Améliorations de la documentation
 
 - Améliorer la documentation d'un service que vous utilisez
 - Clarifier les sections confuses

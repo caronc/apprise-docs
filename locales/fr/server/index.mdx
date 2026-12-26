@@ -216,11 +216,13 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-**Apprise Server** (anciennement Apprise API) est un hub de notification auto-hébergé. Gardez toutes vos URL de notification en un seul lieu privé, sur un serveur que vous gérez, et laissez tous vos outils envoyer par son intermédiaire. Il peut aussi envoyer vos rappels, une fois ou de façon planifiée.
+**Apprise Server** est le serveur auto-hébergé d'Apprise. Enregistrez vos URL de notification sur un serveur que vous gérez pour que vos outils puissent envoyer des notifications par son intermédiaire. Vous pouvez aussi planifier des rappels ponctuels ou récurrents.
 
 Tout ce qui sait faire une requête HTTP peut notifier par son intermédiaire : Home Assistant, tâches cron, pipelines CI, outils de supervision et scripts shell. Ils n'ont besoin ni de Python ni de la CLI Apprise, et ne voient jamais les identifiants des services situés derrière.
 
-C'est la boîte centrale du schéma ci-dessous : tout ce qui se trouve à gauche lui confie un message, et il se charge de la remise vers tout ce qui se trouve à droite.
+## La place d'Apprise Server dans l'écosystème Apprise
+
+Le schéma met en évidence Apprise Server entre les outils qui lui transmettent les notifications et les services auxquels il les envoie. Sélectionnez une section du schéma pour en savoir plus.
 
 <AppriseOverview
   highlight="server"
@@ -294,19 +296,18 @@ Les machines qui font tourner Apprise elles-mêmes peuvent lire la configuration
 
 ## Fonctionnalités
 
-- **Un seul point d'entrée.** Vos scripts, conteneurs et applications envoient tous au même endroit, au lieu de transporter chacun ses propres identifiants.
-- **Envoyer plus tard, ou selon un calendrier.** Enregistrez un [rappel](/server/reminders/) et le serveur l'envoie une fois, de façon répétée ou lors d'un jour férié. Rien d'autre n'a besoin de rester en marche pour l'envoyer.
-- **Vos URL au même endroit.** Enregistrez un ensemble de destinations sous une clé comme `my-alerts`, puis envoyez à cette clé. Changez les destinataires sans toucher à ce qui vous appelle.
-- **Ou ne rien stocker du tout.** Envoyez plutôt les URL de destination avec chaque requête, ce qui convient aux conteneurs éphémères. Un même serveur fait les deux.
-- **Python n'est pas requis.** Tout ce qui sait faire une requête HTTP peut envoyer une notification, y compris des outils et des équipements sans aucun langage de script.
-- **Une interface web incluse.** Gérez les configurations enregistrées et envoyez des tests depuis votre navigateur. Elle suit la langue de votre navigateur et se désactive avec `APPRISE_API_ONLY=yes`.
-- **Des connexions si besoin.** Activez l'[authentification](./deployment/#authentification-et-contrôle-daccès) pour donner à chaque ID de configuration sa propre connexion, avec un administrateur qui les gère toutes.
-- **Des valeurs fournies à l'envoi.** Les URL enregistrées peuvent contenir des marqueurs `${NAME}` que chaque requête [renseigne](./usage/#fournir-des-valeurs-de-substitution).
-- **S'exécute partout.** Un petit conteneur à l'aise sous Docker, Docker Compose ou Kubernetes.
+- **API HTTP.** Les scripts, conteneurs et applications peuvent envoyer des notifications par requête HTTP. Avec une configuration enregistrée, ils utilisent la clé de configuration et les identifiants des services de notification restent sur le serveur.
+- **Rappels planifiés.** Enregistrez un [rappel](/server/reminders/) que le serveur enverra une fois, de façon répétée ou lors d'un jour férié.
+- **Configurations enregistrées.** Associez des destinations à une clé comme `my-alerts`. Modifiez ces destinations sur le serveur et continuez à utiliser la même clé dans vos requêtes.
+- **Requêtes sans état.** Fournissez les URL de destination dans chaque requête, par exemple depuis un conteneur éphémère ou auxiliaire.
+- **Interface web.** Gérez vos configurations et envoyez des notifications de test depuis votre navigateur. Définissez `APPRISE_API_ONLY=yes` pour utiliser uniquement l'API.
+- **Identifiants par configuration.** Activez l'[authentification](./deployment/#authentification-et-contrôle-daccès) pour attribuer des identifiants à chaque ID de configuration. Un administrateur peut gérer toutes les configurations.
+- **Variables de modèle.** Utilisez des marqueurs `${NAME}` dans les URL enregistrées et [fournissez leurs valeurs](./usage/#fournir-des-valeurs-de-substitution) à l'envoi.
+- **Déploiement en conteneur.** Exécutez Apprise Server avec Docker, Docker Compose ou Kubernetes.
 
 ## Interface Web Optionnelle
 
-Tout ce qui précède fonctionne avec de simples requêtes HTTP, et c'est l'usage principal du serveur. Si vous préférez cliquer plutôt qu'écrire un script, le serveur inclut aussi une interface web à l'adresse `http://localhost:8000` pour enregistrer vos URL, vérifier ce qui a été chargé et envoyer un test. Vous n'utilisez que l'API ? Désactivez l'interface avec `APPRISE_API_ONLY=yes`.
+Sur une installation locale, ouvrez `http://localhost:8000` pour enregistrer vos URL, vérifier la configuration chargée et envoyer une notification de test. L'interface utilise la langue de votre navigateur.
 
 <Tabs>
 <TabItem label="Configurer">
@@ -367,31 +368,30 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
         <span class="api-mobile-callout__eyebrow">
           Application Android / iOS
         </span>
-        <strong>Ajoutez votre téléphone au tableau</strong>
+        <strong>Utiliser Apprise Server depuis votre téléphone</strong>
       </div>
     </div>
     <p>
-      Apprise Mobile est l'application compagnon officielle de votre Apprise
-      Server. Scannez le code QR de l'interface web pour vous connecter, puis :
+      Apprise Mobile nécessite une instance d'Apprise Server en service. Scannez
+      le code QR de l'interface web du serveur pour connecter l'application.
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
-        <b>Tous vos serveurs au même endroit.</b> Retrouvez tous vos serveurs et
-        identifiants de configuration sur un seul tableau de bord, chacun avec
-        son voyant d'état.
+        <b>Gérez plusieurs serveurs.</b> Consultez vos serveurs, vos
+        identifiants de configuration et leur état sur un même tableau de bord.
       </li>
       <li>
-        <b>Envoyez en quelques secondes.</b> Touchez une étiquette, faites
-        glisser un service ou partagez une photo depuis votre appareil photo.
+        <b>Envoyez depuis votre téléphone.</b> Choisissez une étiquette ou un
+        service et joignez une photo au besoin. Votre serveur envoie la
+        notification.
       </li>
       <li>
-        <b>Pas de réseau ? Envoyez quand même.</b> Les messages attendent sur
-        votre téléphone et partent d'eux-mêmes dès que vous êtes de nouveau en
-        ligne.
+        <b>Mettez les messages en attente hors ligne.</b> L'application les
+        transmet au serveur dès que la connexion est rétablie.
       </li>
       <li>
-        <b>Des rappels partout.</b> Planifiez des messages que votre serveur
-        envoie plus tard, même téléphone éteint.
+        <b>Planifiez des rappels.</b> Votre serveur enregistre le rappel et
+        l'envoie à l'heure prévue, même si votre téléphone est éteint.
       </li>
     </ul>
     <a class="api-mobile-cta" href="/fr/mobile/">

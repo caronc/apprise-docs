@@ -113,15 +113,17 @@ The name **Apprise** (/əˈpraɪz/) is pronounced like "uh-prise", similar to _s
 
 Apprise doesn't replace your chat app, email or alerting tools. It gives you one way to reach all of them.
 
-## How Apprise Fits Together
+## The Apprise Ecosystem
+
+The diagram shows how apps and tools send notifications through Apprise to the services you use. Select a section in the diagram to explore it.
 
 <AppriseOverview alt="Sources on the left send through Apprise Server or the core library in the middle, which deliver to notification services on the right." />
 
 Because the URL format is the same everywhere, a URL you test on the command line works unchanged in a script, on your Apprise Server, or on your phone.
 
-## What It Looks Like
+## Send a Notification
 
-The same message, sent three ways. Point it at a different service and only the URL changes.
+Each example sends the same notification using a different tool.
 
 <Tabs>
 <TabItem label="Command Line">
@@ -160,9 +162,9 @@ curl -d tag=admin -d "title=Backup Complete" \
 </TabItem>
 </Tabs>
 
-## One URL for Every Service
+## Notification URL Format
 
-Every service, from Discord to email to SMS, is set up with one kind of address: the **Universal Notification URL**. It has four parts:
+Apprise uses the same URL structure for services such as Discord, email, and SMS. A notification URL has four parts.
 
 <div class="url-anatomy">
   <p class="url-anatomy__url">

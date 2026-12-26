@@ -113,15 +113,17 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
 
 Apprise ne remplace ni votre messagerie, ni vos e-mails, ni vos outils d'alerte. Il vous donne une seule façon de les joindre tous.
 
-## Comment Apprise s'Articule
+## L'écosystème Apprise
+
+Le schéma montre comment les applications et les outils envoient des notifications via Apprise aux services que vous utilisez. Sélectionnez une section du schéma pour en savoir plus.
 
 <AppriseOverview alt="Les sources à gauche passent par Apprise Server ou la bibliothèque au centre, qui distribuent vers les services de notification à droite." />
 
 Comme le format d'URL est le même partout, une URL testée en ligne de commande fonctionne telle quelle dans un script, sur votre Apprise Server ou sur votre téléphone.
 
-## À Quoi Ça Ressemble
+## Envoyer une notification
 
-Le même message, envoyé de trois façons. Pour viser un autre service, seule l'URL change.
+Chaque exemple utilise un outil différent pour envoyer la même notification.
 
 <Tabs>
 <TabItem label="Ligne de Commande">
@@ -160,9 +162,9 @@ curl -d tag=admin -d "title=Sauvegarde terminée" \
 </TabItem>
 </Tabs>
 
-## Une URL pour Chaque Service
+## Format des URL de notification
 
-Chaque service, de Discord à l'e-mail en passant par les SMS, se configure avec un seul type d'adresse : l'**URL Universelle de Notification**. Elle a quatre parties :
+Apprise utilise la même structure d'URL pour des services comme Discord, l'e-mail et les SMS. Une URL de notification comporte quatre parties.
 
 <div class="url-anatomy">
   <p class="url-anatomy__url">

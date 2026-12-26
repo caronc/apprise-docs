@@ -29,7 +29,7 @@ The server starts open so it is easy to try on a home network. Before other peop
   Once it is set, `APPRISE_DENY_SERVICES` is not used. Without it, `APPRISE_DENY_SERVICES` blocks services that reach into the server itself, such as `dbus`, `syslog` and `cups`. See [Security & Access](/server/reference/environment/#security--access).
 
 - **Limit reminders.** Review `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` and `APPRISE_REMINDER_ATTACH_QUOTA`, and set `APPRISE_REMINDER_STORE_MAX` to cap the disk space stored reminder attachments may take together. It applies to configuration logins and callers without a login; files the administrator uploads are not held to it. Web addresses are downloaded each time a reminder is sent and do not count. See [Additional Apprise Server Settings](/server/reference/environment/#additional-apprise-server-settings).
-- **Keep `/config` private.** Besides your configurations, it holds the sign-in tokens and keys services save between sends. See [Persistent Storage](/server/persistent-storage/#keeping-it-safe).
+- **Keep `/config` private.** Besides your configurations, it holds the sign-in tokens and keys services save between sends. See [Protecting Stored Credentials](/server/persistent-storage/#protecting-stored-credentials).
 - **Use HTTPS and strict routing.** Put the server behind a reverse proxy with HTTPS, and use `STRICT_MODE=yes` (see the **Deployment Behind a Proxy** tab in [Deployment](/server/deployment/#quick-start)).
 - **Ban repeat offenders.** Use Fail2ban to block clients that keep failing to log in or probing for routes. See [Protecting Apprise Server with Fail2ban](/guides/fail2ban/).
 
