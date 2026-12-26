@@ -225,7 +225,7 @@ La plupart des plugins n'ont pas besoin de suivre cette information séparément
 Au moment où `send()` s'exécute, Apprise a préparé les valeurs suivantes :
 
 - **`body`** : converti et dimensionné selon `overflow_mode`. Apprise peut ajouter des caractères Markdown de fermeture lorsqu'il découpe du texte mis en forme.
-- **`title`** : tronqué à `title_maxlen` caractères. Lorsque `title_maxlen <= 0`, le titre a été fusionné dans `body` par la classe de base et arrive sous forme de chaîne vide.
+- **`title`** : tronqué à `title_maxlen` dans les modes `SPLIT` et `TRUNCATE`. Lorsque `title_maxlen <= 0`, le titre a été fusionné dans `body` par la classe de base et arrive sous forme de chaîne vide.
 - **`body_format`** : le format de `body`, par exemple `NotifyFormat.HTML` ; il n'est jamais `None` à ce stade.
 - **`body_passthrough`** : `True` lorsqu'aucun format d'entrée n'a été déclaré et que la conversion automatique a été ignorée. Le traitement normal du titre et du dépassement s'applique toujours.
 
@@ -294,7 +294,7 @@ Ce choix dépend du service. Apprise sélectionne le format principal ; le plugi
 
 ## Gestion du Dépassement Avant l'Adaptation au Service
 
-Définissez `overflow_mode` pour choisir le comportement appliqué lorsque le contenu dépasse `body_maxlen` ou `title_maxlen`. Apprise s'en charge avant l'exécution de `send()`.
+Définissez `body_maxlen` et `title_maxlen` selon les limites de votre service. L'utilisateur choisit ensuite ce qu'il advient d'un contenu plus long avec le paramètre URL `?overflow=`. Apprise s'en charge avant l'exécution de `send()`.
 
 | Mode                | Appels à `send()` | Garantie sur le corps                  |
 | ------------------- | ----------------- | -------------------------------------- |
@@ -303,17 +303,49 @@ Définissez `overflow_mode` pour choisir le comportement appliqué lorsque le co
 | `SPLIT`             | Un par bloc       | Au mieux près de `body_maxlen`         |
 
 ```python
-from apprise.common import OverflowMode
-
 class NotifyExample(NotifyBase):
+    # Le corps de message le plus long que le service accepte
     body_maxlen = 4096
+
+    # Le titre le plus long que le service accepte
     title_maxlen = 255
-    overflow_mode = OverflowMode.SPLIT
 ```
 
 Apprise essaie de préserver la lisibilité du Markdown déclaré lorsqu'une découpe traverse sa mise en forme. L'échappement propre au service peut ensuite ajouter des caractères ; `SPLIT` et `TRUNCATE` vérifient donc de nouveau la taille après `dialect_convert()`. `UPSTREAM` n'impose pas la limite : le service reçoit le corps complet et le gère lui-même.
 
-Le paramètre URL `?overflow=` permet de changer le mode pour une seule URL de plugin. La valeur par défaut de la classe doit correspondre aux capacités du service.
+Laissez ce choix à l'utilisateur :
+
+- Laissez `overflow_mode` à sa valeur par défaut, `UPSTREAM`. Utilisez `TRUNCATE` seulement si le service refuse les longs messages, afin que le début du message soit tout de même livré.
+- Ne raccourcissez pas `title` ou `body` dans `send()`, et ne transformez pas un long texte en pièce jointe. Envoyez ce que vous recevez.
+
+### Limites Comptées en Octets
+
+Apprise compte les caractères par défaut. Certains services comptent plutôt les octets UTF-8, où un seul caractère peut en occuper jusqu'à quatre :
+
+| Caractère             | Octets |
+| --------------------- | ------ |
+| Lettre anglaise       | 1      |
+| Lettre cyrillique     | 2      |
+| Caractère chinois     | 3      |
+| La plupart des emojis | 4      |
+
+Un message qui respecte la limite en caractères peut alors rester trop long pour le service. Définissez `maxlen_in_bytes` lorsque le service exprime ses limites en octets :
+
+```python
+class NotifyExample(NotifyBase):
+    # Le service exprime ses deux limites en octets
+
+    # Le corps de message le plus long que le service accepte
+    body_maxlen = 4096
+
+    # Le titre le plus long que le service accepte
+    title_maxlen = 255
+
+    # Compter les deux limites ci-dessus en octets plutôt qu'en caractères
+    maxlen_in_bytes = True
+```
+
+Ce réglage s'applique à la fois à `body_maxlen` et à `title_maxlen`, dans les modes `SPLIT` et `TRUNCATE`. Tout le reste fonctionne de la même façon, et un caractère n'est jamais coupé en deux. Votre plugin n'a rien à mesurer ni à couper lui-même.
 
 ### Connaître Sa Position Parmi Plusieurs Appels à `send()`
 

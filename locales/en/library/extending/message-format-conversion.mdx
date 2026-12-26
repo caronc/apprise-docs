@@ -225,7 +225,7 @@ Most plugins do not need to track this separately.
 By the time `send()` runs, Apprise has prepared these values:
 
 - **`body`**: converted and sized according to `overflow_mode`. Apprise may add closing Markdown characters when it splits formatted text.
-- **`title`**: truncated to `title_maxlen` characters. When `title_maxlen <= 0`, the title has been folded into `body` by the base class and arrives as an empty string.
+- **`title`**: truncated to `title_maxlen` in the `SPLIT` and `TRUNCATE` modes. When `title_maxlen <= 0`, the title has been folded into `body` by the base class and arrives as an empty string.
 - **`body_format`**: the format of `body`, such as `NotifyFormat.HTML`; it is never `None` here.
 - **`body_passthrough`**: `True` when no input format was declared and automatic format conversion was skipped. Normal title and overflow handling still applies.
 
@@ -293,7 +293,7 @@ This is a service decision. Apprise selects the primary format; the plugin decid
 
 ## Overflow Handling Before Service Adaptation
 
-Set `overflow_mode` to choose what happens when content exceeds `body_maxlen` or `title_maxlen`. Apprise handles it before `send()` runs.
+Set `body_maxlen` and `title_maxlen` to the limits of your service. The user then chooses what happens to longer content with the `?overflow=` URL parameter. Apprise handles it before `send()` runs.
 
 | Mode                 | `send()` calls | Body guarantee                       |
 | -------------------- | -------------- | ------------------------------------ |
@@ -302,17 +302,49 @@ Set `overflow_mode` to choose what happens when content exceeds `body_maxlen` or
 | `SPLIT`              | One per chunk  | Best effort near `body_maxlen`       |
 
 ```python
-from apprise.common import OverflowMode
-
 class NotifyExample(NotifyBase):
+    # The longest message body the service accepts
     body_maxlen = 4096
+
+    # The longest title the service accepts
     title_maxlen = 255
-    overflow_mode = OverflowMode.SPLIT
 ```
 
 Apprise tries to keep declared Markdown readable when a split crosses formatting. Service-specific escaping can add characters afterward, so `SPLIT` and `TRUNCATE` check the size again after `dialect_convert()`. `UPSTREAM` does not enforce the limit; the service handles the full body.
 
-The `?overflow=` URL parameter lets users change the mode for one plugin URL. The class default should match what the service accepts.
+Leave the choice to the user:
+
+- Leave `overflow_mode` at its default, `UPSTREAM`. Only set it to `TRUNCATE` when the service refuses long messages, so the start of the message still gets through.
+- Do not shorten `title` or `body` in `send()`, and do not turn long text into an attachment. Send what you receive.
+
+### Limits Counted in Bytes
+
+Apprise counts characters by default. Some services count UTF-8 bytes instead, where one character can take up to four:
+
+| Character         | Bytes |
+| ----------------- | ----- |
+| English letter    | 1     |
+| Cyrillic letter   | 2     |
+| Chinese character | 3     |
+| Most emoji        | 4     |
+
+A message that fits in characters can then still be too long for the service. Set `maxlen_in_bytes` when the service documents its limits in bytes:
+
+```python
+class NotifyExample(NotifyBase):
+    # The service documents both limits in bytes
+
+    # The longest message body the service accepts
+    body_maxlen = 4096
+
+    # The longest title the service accepts
+    title_maxlen = 255
+
+    # Count both limits above in bytes instead of characters
+    maxlen_in_bytes = True
+```
+
+It applies to `body_maxlen` and `title_maxlen` together, in the `SPLIT` and `TRUNCATE` modes. Everything else works the same way, and a character is never cut in half. Your plugin does not need to measure or cut anything itself.
 
 ### Knowing Your Position Among Multiple `send()` Calls
 
