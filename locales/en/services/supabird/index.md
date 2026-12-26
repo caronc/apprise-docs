@@ -30,7 +30,7 @@ limits:
 This is useful for things you may want to post about, such as a new release, a new blog entry or a milestone.
 
 :::note
-The SupaBird API needs a SupaBird **Pro** or trial account.
+SupaBird is a **paid** app with a free trial; there is no free plan.
 :::
 
 ## Account Setup
