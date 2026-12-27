@@ -90,6 +90,7 @@ Two machines with different versions can work out different times, such as after
 | `tag`                  | Which of the configuration's services it sends to. Missing or `null` beside `urls` means it sends to its own URLs alone; `""` means the configuration's untagged services. |
 | `urls`                 | The URLs of its own it sends to, with their passwords and tokens hidden.                                                                                                   |
 | `attach`               | Its attachments: a stored file's `filename` and `size`, or a web address with its password, tokens and other secrets hidden.                                               |
+| `nudges`               | Its nudges, each with its `offset`, `type`, `tag`, `urls`, `next` and `last`. See [Nudges](/server/endpoints/#nudges).                                                     |
 
 ### Troubleshooting
 

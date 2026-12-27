@@ -2,7 +2,7 @@
 title: Reminders
 description: "Schedule one-time or recurring notifications with Apprise Server. Send reminders to your phone, a group chat, or another service you already use."
 sidebar:
-  order: 1.5
+  order: 2.5
 head:
   - tag: title
     content: "Self-Hosted Reminders and Scheduled Notifications | Apprise Documentation"
@@ -35,6 +35,18 @@ Schedule a notification for later or set it to repeat. Apprise Server stores the
 - **On a cron schedule** for more specific timing.
 - **On a public holiday** each year, based on your country and region.
 
+## Nudges
+
+A reminder can also send up to 10 nudges: short messages before or after it. For example, a reminder for a vacation can nudge you a week before and the day before, and one for a birthday can nudge you 10 days later to ask about the gift.
+
+- A nudge goes to the same destinations as its reminder and its title starts with how far off it is, such as "[In 1 day] Vacation". Through the API, it can have its own message and destinations.
+- That title is written in the reminder's **Language**, which starts as the language you use the web interface in.
+- Nudges follow their reminder. Change its time and they move with it; pause or delete it and they stop too.
+- On a repeating reminder, they are sent around every occurrence.
+- Attachments are not sent with a nudge.
+
+Add them in the [web interface](/server/usage/#add-a-reminder) or through the [API](/server/endpoints/#nudges).
+
 ## Destinations and Attachments
 
 Choose tags from a saved configuration as you would for an immediate notification. Apprise Server sends the reminder to the destinations that match those tags, such as ntfy, Signal, or email. See the [supported services](/services/) for more options.
@@ -48,15 +60,30 @@ You can attach a photo or file. If you attach a file by URL, the server download
 
 On the **Notifications** tab, write your message and choose the tags. Use the reminder form below the message to set the schedule.
 
-<WebGuideShot name="remind" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1441} alt="The reminder form under a message, with seven numbered marks: Date Night every Friday at 5:00 PM, with the next send times listed.">
+<WebGuideShot name="remind" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1521} alt="The reminder form under a message, with nine numbered marks: Date Night every Friday at 5:00 PM, with the next send times and the suggested nudges.">
 
 1. Open **Reminder** below the message.
 2. Enter a **Name** to identify it on the **Reminders** tab.
-3. Set **Starts** to the first scheduled send time.
-4. Select **Make recurring** if the reminder should repeat.
-5. Set the interval under **Every**. This example repeats every Friday.
-6. Check the next send times under **Upcoming**.
-7. Select **Add Reminder** to save the schedule.
+3. Choose the **Language** for the titles Apprise writes on its nudges.
+4. Set **Starts** to the first scheduled send time.
+5. Select **Make recurring** if the reminder should repeat.
+6. Set the interval under **Every**. This example repeats every Friday.
+7. Check the next send times under **Upcoming**.
+8. Add any [nudges](#nudges) you want before or after it.
+9. Select **Add Reminder** to save the schedule.
+
+</WebGuideShot>
+
+The **Nudges** section sets the messages sent before or after the reminder. This example sends one a day before and another two hours before.
+
+<WebGuideShot name="nudges" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={499} alt="The Nudges section of the reminder form, with six numbered marks: one nudge 1 day before the reminder and one 2 hours before.">
+
+1. Select **Nudges** to open or close the section.
+2. Pick a suggested time to add it. Pick it again to remove it.
+3. Select **Add Nudge** for a time of your own.
+4. Set how far from the reminder it is sent.
+5. Choose **Before** or **After**.
+6. Select **Add Reminder** to save the reminder and its nudges.
 
 </WebGuideShot>
 
@@ -84,7 +111,7 @@ curl -d "name=Tim's haircut" -d "body=It's at 3:30. Traffic will be bad, so leav
   http://localhost:8000/reminder/home
 ```
 
-See [Reminders](/server/endpoints/#reminders) in the API reference for every option.
+See [Reminder Examples](/server/usage/#reminder-examples) for holidays, attachments and nudges, and [Reminders](/server/endpoints/#reminders) in the API reference for every option.
 
 </TabItem>
 </Tabs>

@@ -169,7 +169,7 @@ apobj.notify(
 **Key Behaviours:**
 
 - The download is stored in a temporary file and cleaned up automatically when the attachment is invalidated or goes out of scope.
-- A per-URL cache applies (default 600 seconds). Use `cache=no` to always re-fetch, or `cache=<seconds>` for a custom TTL.
+- A per-URL cache applies (default 600 seconds). Use `cache=no` to fetch a new copy for each notification, or `cache=<seconds>` for a custom TTL.
 - SSL verification is on by default; set `verify=no` for trusted internal endpoints only.
 - `cto=` and `rto=` control connection and read timeouts respectively.
 
@@ -227,8 +227,12 @@ This also covers a server, or a proxy, that sends its response headers a byte at
 Controls how long a downloaded attachment is considered valid before it is re-fetched. This is useful for things like security cameras where if your application is holding onto an AppriseAttachment object for a long time, you can always be guaranteed a fresh update.
 
 - `cache=yes` caches indefinitely
-- `cache=no` disables caching (hosted URLs are fetched every time)
-- `cache=<seconds>` caches for the specified duration (time to live in seconds); default is 600.
+- `cache=no` disables caching: a new copy is fetched when the file is next used. A copy is still kept for 5 seconds, so that sending it to several services at once does not download it each time.
+- `cache=<seconds>` caches for the specified duration (time to live in seconds); default is 600. Anything under 5 seconds is treated as 5.
+
+:::caution
+With `cache=no`, every notification can download the file again. Only use it with sources you trust, and avoid it when the address comes from somebody else. If your application needs a new copy on every single use, set `min_cache_age = 0` on the attachment object.
+:::
 
 :::note
 Cache is always deleted from the filesystem once the AppriseAttachment instance goes out of scope or the object is deleted.
