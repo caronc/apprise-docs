@@ -187,7 +187,200 @@ Dans l'onglet **Notifications**, rédigez le message et sélectionnez **Ajouter 
 
 Sélectionnez **Rendre récurrent** pour répéter le rappel par secondes, minutes, heures, jours, semaines, mois ou années. Vous pouvez limiter la planification à certains jours de la semaine ou certains mois, et ajouter une date de fin. Le **Décalage** déplace chaque heure planifiée vers plus tard ou, avec une valeur négative, vers plus tôt.
 
+Utilisez **Petits rappels** pour envoyer jusqu'à 10 courts messages avant ou après le rappel. Sélectionnez une suggestion à côté du titre, comme **1 jour avant**, pour l'ajouter, et sélectionnez-la de nouveau pour la retirer. Pour tout autre moment, ouvrez **Petits rappels** et sélectionnez **Ajouter un petit rappel**, indiquez l'écart, puis choisissez **Avant** ou **Après**. Ils sont affichés dans l'ordre d'envoi. Leurs titres sont dans la **Langue** du rappel, choisie à côté de son nom. Pour donner à un petit rappel son propre message ou ses propres services, utilisez l'[API](/server/endpoints/#petits-rappels).
+
 Les fichiers téléversés sont enregistrés avec le rappel. Les adresses web sont téléchargées au moment de l'envoi : un lien vers un fichier qui change, comme une capture de caméra, récupère ainsi son contenu actuel.
+
+#### Exemples de Rappels
+
+Ces exemples ajoutent un rappel à la configuration enregistrée sous la clé `my-alerts`.
+
+<Tabs>
+<TabItem label="Une fois">
+
+```bash
+# En JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Dentiste",
+    "body": "Rendez-vous à 15 h 30.",
+    "tag": "famille",
+    "when": {"at": "2027-06-15 14:30", "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+
+# En champs de formulaire
+curl -X POST \
+  -d "title=Dentiste" \
+  -d "body=Rendez-vous à 15 h 30." \
+  -d "tag=famille" \
+  -d "at=2027-06-15 14:30" \
+  -d "tz=America/Toronto" \
+  http://localhost:8000/reminder/my-alerts
+```
+
+</TabItem>
+<TabItem label="Récurrent">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Collecte des ordures",
+    "body": "Sortez les bacs.",
+    "tag": "famille",
+    "when": {
+      "at": "2027-06-15 19:00",
+      "every": {"unit": "weeks", "days": ["Tue"]},
+      "tz": "America/Toronto"
+    }
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+Il est envoyé chaque mardi à 19 h, à partir du 15 juin.
+
+</TabItem>
+<TabItem label="Cron">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Mêlée quotidienne",
+    "body": "La réunion commence.",
+    "tag": "devops",
+    "when": {"cron": "0 9 * * Mon-Fri", "isc": true, "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+Il est envoyé à 9 h en semaine. `isc` lit `cron` comme une entrée crontab à 5 champs.
+
+</TabItem>
+<TabItem label="Jour férié">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Noël",
+    "body": "Mettez la dinde au four.",
+    "tag": "famille",
+    "start": "09:00",
+    "when": {
+      "holiday": {"country": "CA", "region": "ON", "name": "Christmas Day"},
+      "tz": "America/Toronto"
+    }
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+Il est envoyé chaque année à 9 h. `GET /reminder/my-alerts/holidays` liste les pays, les régions et les noms.
+
+</TabItem>
+<TabItem label="Pièces jointes">
+
+```bash
+# Téléverser un fichier local
+curl -X POST \
+  -F "title=Concert" \
+  -F "body=Ouverture des portes à 19 h." \
+  -F "tag=famille" \
+  -F "at=2027-06-15 17:00" \
+  -F "tz=America/Toronto" \
+  -F "attach=@/path/to/tickets.pdf" \
+  http://localhost:8000/reminder/my-alerts
+
+# Télécharger un fichier à chaque envoi du rappel
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "body": "Le stationnement ce matin.",
+    "tag": "famille",
+    "attach": "https://example.com/driveway.jpg",
+    "when": {"cron": "0 7 * * *", "isc": true, "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+</TabItem>
+<TabItem label="Petits rappels">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacances",
+    "body": "Le vol AC123 part à 9 h.",
+    "tag": "famille",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -604800},
+      {"offset": -86400},
+      {"offset": 86400}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+`offset` est en secondes : une semaine avant, un jour avant et un jour après. Chaque petit rappel envoie le message du rappel aux mêmes destinations, avec un titre comme `[Dans 1 jour] Vacances`.
+
+</TabItem>
+<TabItem label="Messages des petits rappels">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacances",
+    "body": "Le vol AC123 part à 9 h.",
+    "tag": "famille",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -86400, "body": "Préparez les passeports."},
+      {"offset": -14400, "title": "En route pour le vol", "type": "warning"},
+      {"offset": 86400, "title": "Photos", "body": "Envoyez les photos à tout le monde."}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+Un `title` ou un `body` remplace celui du rappel pour ce petit rappel. `type` vaut `info` sauf si le petit rappel en précise un.
+
+</TabItem>
+<TabItem label="Destinations des petits rappels">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacances",
+    "body": "Le vol AC123 part à 9 h.",
+    "tag": "famille",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -604800, "tag": "devops"},
+      {"offset": -86400, "urls": "mailto://user:pass@example.com"},
+      {"offset": -14400, "tag": "famille", "urls": "mailto://user:pass@example.com"},
+      {"offset": 86400, "tag": ""}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+Un petit rappel avec un `tag` ou des `urls` est envoyé uniquement à ces destinations, et non à celles du rappel. Dans l'ordre, ceux-ci vont :
+
+1. Aux services portant l'étiquette `devops`.
+2. À l'adresse e-mail seule.
+3. Aux services portant l'étiquette `famille` et à l'adresse e-mail.
+4. Aux services sans étiquette.
+
+</TabItem>
+</Tabs>
+
+Voir [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.
 
 #### Afficher et Gérer les Rappels
 
@@ -196,9 +389,11 @@ L'onglet **Rappels** propose une vue calendrier et une vue **Tous**. Dans les de
 - mettre un rappel en pause ou le reprendre ;
 - le modifier, le copier, le tester ou le supprimer ;
 - modifier une seule occurrence ou toute la série lorsqu'il se répète ;
-- choisir le fuseau horaire utilisé pour afficher les dates sans changer l'heure d'envoi.
+- choisir le fuseau horaire utilisé pour afficher les dates sans changer l'heure d'envoi. Un rappel garde son propre fuseau horaire, affiché lorsque vous le modifiez.
 
-Les rappels en pause restent visibles. Les rappels terminés restent dans la vue **Tous** jusqu'à leur suppression. Sélectionner un jour vide du calendrier commence un rappel à cette date.
+Les rappels en pause restent visibles. Les rappels terminés restent dans la vue **Tous** jusqu'à leur suppression. Dans toutes les vues, le menu **Statut**, à côté de la recherche, n'affiche que les rappels dans un état donné, comme **Actif** ou **Échec**. Un rappel qui a des petits rappels affiche leur nombre et l'heure du prochain envoi. Chaque rappel affiche aussi, à côté de son statut, un code comme **FR** pour la langue de ses petits rappels.
+
+Pendant la modification d'un rappel, **Enregistrer le rappel** devient orange lorsqu'il reste des modifications non enregistrées. Sélectionner un jour vide du calendrier commence un rappel à cette date. Sélectionner un rappel dans une liste, ou sa carte dans **Tous**, l'ouvre pour le modifier.
 
 L'onglet est accessible à l'administrateur et à l'identifiant d'une configuration tant que son accès est `user`. Lorsque `APPRISE_ADMIN` est activé en mode avec état simple, la **Liste des rappels** affiche les rappels de chaque Config ID.
 

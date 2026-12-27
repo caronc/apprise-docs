@@ -90,6 +90,7 @@ Deux machines aux versions différentes peuvent calculer des heures différentes
 | `tag`                  | Les services de la configuration auxquels il envoie. Absent ou `null` à côté de `urls` signifie qu'il n'envoie qu'à ses propres URL ; `""` désigne les services sans tag de la configuration.          |
 | `urls`                 | Ses propres URL, avec leurs mots de passe et jetons masqués.                                                                                                                                           |
 | `attach`               | Ses pièces jointes : le `filename` et la `size` d'un fichier enregistré, ou une adresse web avec son mot de passe, ses jetons et autres secrets masqués.                                               |
+| `nudges`               | Ses petits rappels, chacun avec ses `offset`, `type`, `tag`, `urls`, `next` et `last`. Voir [Petits Rappels](/server/endpoints/#petits-rappels).                                                       |
 
 ### Dépannage
 

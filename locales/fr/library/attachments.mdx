@@ -169,7 +169,7 @@ apobj.notify(
 **Comportements Clés :**
 
 - Le téléchargement est stocké dans un fichier temporaire et nettoyé automatiquement lorsque la pièce jointe est invalidée ou sort de portée.
-- Un cache par URL s'applique (600 secondes par défaut). Utilisez `cache=no` pour retélécharger à chaque fois, ou `cache=<seconds>` pour définir un TTL personnalisé.
+- Un cache par URL s'applique (600 secondes par défaut). Utilisez `cache=no` pour récupérer une nouvelle copie à chaque notification, ou `cache=<seconds>` pour définir un TTL personnalisé.
 - La vérification SSL est activée par défaut ; définissez `verify=no` uniquement pour des endpoints internes de confiance.
 - `cto=` et `rto=` contrôlent respectivement les timeouts de connexion et de lecture.
 
@@ -227,8 +227,12 @@ Cela couvre aussi un serveur, ou un proxy, qui envoie ses en-têtes de réponse 
 Définit pendant combien de temps une pièce jointe téléchargée est considérée comme valide avant d'être retéléchargée. C'est utile pour des cas comme les caméras de sécurité : si votre application conserve un objet `AppriseAttachment` longtemps, vous pouvez toujours garantir une version fraîche.
 
 - `cache=yes` met en cache indéfiniment ;
-- `cache=no` désactive le cache (les URL hébergées sont récupérées à chaque fois) ;
-- `cache=<seconds>` met en cache pendant la durée indiquée (TTL en secondes) ; la valeur par défaut est 600.
+- `cache=no` désactive le cache : une nouvelle copie est récupérée à la prochaine utilisation du fichier. Une copie est tout de même conservée pendant 5 secondes, afin qu'un envoi simultané à plusieurs services ne la télécharge pas à chaque fois ;
+- `cache=<seconds>` met en cache pendant la durée indiquée (TTL en secondes) ; la valeur par défaut est 600. Toute durée inférieure à 5 secondes est ramenée à 5.
+
+:::caution
+Avec `cache=no`, chaque notification peut télécharger le fichier à nouveau. Ne l'utilisez qu'avec des sources de confiance, et évitez-le lorsque l'adresse est fournie par quelqu'un d'autre. Si votre application a besoin d'une nouvelle copie à chaque utilisation, définissez `min_cache_age = 0` sur l'objet de la pièce jointe.
+:::
 
 :::note
 Le cache est toujours supprimé du système de fichiers dès que l'instance `AppriseAttachment` sort de portée ou que l'objet est supprimé.

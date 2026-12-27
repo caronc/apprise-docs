@@ -2,7 +2,7 @@
 title: Rappels
 description: "Planifiez des notifications ponctuelles ou récurrentes avec Apprise Server. Envoyez des rappels sur votre téléphone, dans une conversation de groupe ou vers un autre service que vous utilisez déjà."
 sidebar:
-  order: 1.5
+  order: 2.5
 head:
   - tag: title
     content: "Rappels auto-hébergés et notifications planifiées | Documentation Apprise"
@@ -35,6 +35,18 @@ Planifiez l'envoi d'une notification à une date précise ou à intervalles rég
 - **Selon une expression cron** pour définir des horaires plus précis.
 - **Lors d'un jour férié** chaque année, selon votre pays et votre région.
 
+## Petits rappels
+
+Un rappel peut aussi envoyer jusqu'à 10 petits rappels : de courts messages avant ou après lui. Par exemple, un rappel de vacances peut vous prévenir une semaine avant puis la veille, et un rappel d'anniversaire peut vous relancer 10 jours plus tard pour demander si le cadeau a plu.
+
+- Un petit rappel est envoyé aux mêmes destinations que son rappel et son titre commence par l'écart, par exemple « [Dans 1 jour] Vacances ». Avec l'API, il peut avoir son propre message et ses propres destinations.
+- Ce titre est écrit dans la **Langue** du rappel. Au départ, c'est celle dans laquelle vous utilisez l'interface web.
+- Les petits rappels suivent leur rappel. Si vous changez son heure, ils se déplacent avec lui ; si vous le mettez en pause ou le supprimez, ils s'arrêtent aussi.
+- Pour un rappel récurrent, ils sont envoyés autour de chaque occurrence.
+- Les pièces jointes ne sont pas envoyées avec un petit rappel.
+
+Ajoutez-les dans l'[interface web](/server/usage/#ajouter-un-rappel) ou avec l'[API](/server/endpoints/#petits-rappels).
+
 ## Destinations et pièces jointes
 
 Choisissez les étiquettes d'une configuration enregistrée, comme pour un envoi immédiat. Apprise Server envoie le rappel aux destinations associées à ces étiquettes, par exemple ntfy, Signal ou une adresse e-mail. Consultez la liste des [services pris en charge](/services/) pour les autres options.
@@ -48,15 +60,30 @@ Vous pouvez joindre une photo ou un fichier. Si vous joignez un fichier à l'aid
 
 Dans l'onglet **Notifications**, rédigez votre message et choisissez les étiquettes. Le formulaire sous le message permet de planifier l'envoi.
 
-<WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1441} alt="Le formulaire de rappel sous un message, avec sept repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois listés.">
+<WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1575} alt="Le formulaire de rappel sous un message, avec neuf repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois et les petits rappels suggérés.">
 
 1. Ouvrez **Rappel** sous le message.
 2. Saisissez un **Nom** pour retrouver le rappel dans l'onglet **Rappels**.
-3. Indiquez la date et l'heure du premier envoi dans **Début**.
-4. Sélectionnez **Rendre récurrent** si le rappel doit se répéter.
-5. Réglez la fréquence sous **Tous les**. Dans cet exemple, le rappel est envoyé chaque vendredi.
-6. Vérifiez les prochains envois sous **À venir**.
-7. Sélectionnez **Ajouter un rappel** pour enregistrer la planification.
+3. Choisissez la **Langue** des titres qu'Apprise écrit pour ses petits rappels.
+4. Indiquez la date et l'heure du premier envoi dans **Début**.
+5. Sélectionnez **Rendre récurrent** si le rappel doit se répéter.
+6. Réglez la fréquence sous **Tous les**. Dans cet exemple, le rappel est envoyé chaque vendredi.
+7. Vérifiez les prochains envois sous **À venir**.
+8. Ajoutez les [petits rappels](#petits-rappels) voulus avant ou après.
+9. Sélectionnez **Ajouter un rappel** pour enregistrer la planification.
+
+</WebGuideShot>
+
+La section **Petits rappels** définit les messages envoyés avant ou après le rappel. Cet exemple en envoie un la veille et un autre deux heures avant.
+
+<WebGuideShot name="nudges" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={499} alt="La section Petits rappels du formulaire, avec six repères numérotés : un petit rappel 1 jour avant le rappel et un autre 2 heures avant.">
+
+1. Sélectionnez **Petits rappels** pour ouvrir ou fermer la section.
+2. Choisissez un moment suggéré pour l'ajouter. Choisissez-le de nouveau pour le retirer.
+3. Sélectionnez **Ajouter un petit rappel** pour un moment de votre choix.
+4. Réglez l'écart avec le rappel.
+5. Choisissez **Avant** ou **Après**.
+6. Sélectionnez **Ajouter un rappel** pour enregistrer le rappel et ses petits rappels.
 
 </WebGuideShot>
 
@@ -84,7 +111,7 @@ curl -d "name=Coupe de Tim" -d "body=C'est à 15 h 30. Il y aura des bouchons, p
   http://localhost:8000/reminder/maison
 ```
 
-Voir [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.
+Voir [Exemples de Rappels](/server/usage/#exemples-de-rappels) pour les jours fériés, les pièces jointes et les petits rappels, et [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.
 
 </TabItem>
 </Tabs>

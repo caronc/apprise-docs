@@ -34,6 +34,19 @@ tox -e runserver
 # visiter : http://localhost:8000/
 ```
 
+Pour tester l'interface web avec des configurations enregistrées et une connexion administrateur, exécutez cette commande depuis le dépôt local d'Apprise Server :
+
+```bash
+APPRISE_STATEFUL_MODE=simple \
+  APPRISE_AUTH_REQUIRED=yes \
+  APPRISE_USER=admin \
+  APPRISE_PASSWORD=changeme \
+  APPRISE_WORKER_COUNT=1 \
+  tox -e runserver -- 127.0.0.1:8000
+```
+
+Ouvrez [http://127.0.0.1:8000/cfg](http://127.0.0.1:8000/cfg), connectez-vous avec le nom d'utilisateur `admin` et le mot de passe `changeme`, puis créez une configuration de test. Réservez ces identifiants au développement local. L'environnement `runserver` lance Django et le planificateur de rappels. `APPRISE_WORKER_COUNT=1` fixe le nombre de processus de travail pour les déploiements avec Gunicorn. Le serveur de développement Django gère lui-même le traitement des requêtes.
+
 Vous pouvez aussi vous binder sur une autre adresse ou un autre port :
 
 ```bash

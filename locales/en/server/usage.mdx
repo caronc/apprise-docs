@@ -187,7 +187,200 @@ On the **Notifications** tab, write the message and select **Add Reminder**. Cho
 
 Select **Make recurring** to repeat by seconds, minutes, hours, days, weeks, months, or years. You can limit the schedule to selected weekdays or months and add an end date. **Drift** moves each scheduled time later, or earlier when you enter a negative value.
 
+Use **Nudges** to send up to 10 short messages before or after the reminder. Select a suggestion beside the heading, such as **1 day before**, to add it, and select it again to remove it. For any other time, open **Nudges** and select **Add Nudge**, enter how far off it is, then choose **Before** or **After**. They are listed in the order they are sent. Their titles are in the reminder's **Language**, chosen beside its name. To give a nudge its own message or services, use the [API](/server/endpoints/#nudges).
+
 Uploaded files are stored with the reminder. Web addresses are downloaded at send time, so a link to a changing file, such as a camera snapshot, retrieves its current content.
+
+#### Reminder Examples
+
+These examples add a reminder to the configuration saved under the key `my-alerts`.
+
+<Tabs>
+<TabItem label="One time">
+
+```bash
+# As JSON
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Dentist",
+    "body": "Appointment at 3:30 PM.",
+    "tag": "family",
+    "when": {"at": "2027-06-15 14:30", "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+
+# As form fields
+curl -X POST \
+  -d "title=Dentist" \
+  -d "body=Appointment at 3:30 PM." \
+  -d "tag=family" \
+  -d "at=2027-06-15 14:30" \
+  -d "tz=America/Toronto" \
+  http://localhost:8000/reminder/my-alerts
+```
+
+</TabItem>
+<TabItem label="Repeating">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Garbage Night",
+    "body": "Take the bins to the curb.",
+    "tag": "family",
+    "when": {
+      "at": "2027-06-15 19:00",
+      "every": {"unit": "weeks", "days": ["Tue"]},
+      "tz": "America/Toronto"
+    }
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+It is sent every Tuesday at 7 PM, starting June 15.
+
+</TabItem>
+<TabItem label="Cron">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Standup",
+    "body": "Time to meet.",
+    "tag": "devops",
+    "when": {"cron": "0 9 * * Mon-Fri", "isc": true, "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+It is sent at 9 AM on weekdays. `isc` reads `cron` as a 5-field crontab entry.
+
+</TabItem>
+<TabItem label="Public holiday">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Christmas Day",
+    "body": "Put the turkey in the oven.",
+    "tag": "family",
+    "start": "09:00",
+    "when": {
+      "holiday": {"country": "CA", "region": "ON", "name": "Christmas Day"},
+      "tz": "America/Toronto"
+    }
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+It is sent every year at 9 AM. `GET /reminder/my-alerts/holidays` lists the countries, regions and names.
+
+</TabItem>
+<TabItem label="Attachments">
+
+```bash
+# Upload a local file
+curl -X POST \
+  -F "title=Concert" \
+  -F "body=Doors open at 7 PM." \
+  -F "tag=family" \
+  -F "at=2027-06-15 17:00" \
+  -F "tz=America/Toronto" \
+  -F "attach=@/path/to/tickets.pdf" \
+  http://localhost:8000/reminder/my-alerts
+
+# Download a file each time the reminder is sent
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "body": "The driveway this morning.",
+    "tag": "family",
+    "attach": "https://example.com/driveway.jpg",
+    "when": {"cron": "0 7 * * *", "isc": true, "tz": "America/Toronto"}
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+</TabItem>
+<TabItem label="Nudges">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacation",
+    "body": "Flight AC123 leaves at 9 AM.",
+    "tag": "family",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -604800},
+      {"offset": -86400},
+      {"offset": 86400}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+`offset` is in seconds: a week before, a day before and a day after. Each nudge sends the reminder's message to the same destinations, with a title such as `[In 1 day] Vacation`.
+
+</TabItem>
+<TabItem label="Nudge messages">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacation",
+    "body": "Flight AC123 leaves at 9 AM.",
+    "tag": "family",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -86400, "body": "Pack the passports."},
+      {"offset": -14400, "title": "Leave for the airport", "type": "warning"},
+      {"offset": 86400, "title": "Photos", "body": "Send everyone the photos."}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+A `title` or `body` replaces the reminder's for that nudge. `type` is `info` unless the nudge sets its own.
+
+</TabItem>
+<TabItem label="Nudge destinations">
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Vacation",
+    "body": "Flight AC123 leaves at 9 AM.",
+    "tag": "family",
+    "when": {"at": "2027-06-15 09:00", "tz": "America/Toronto"},
+    "nudges": [
+      {"offset": -604800, "tag": "devops"},
+      {"offset": -86400, "urls": "mailto://user:pass@example.com"},
+      {"offset": -14400, "tag": "family", "urls": "mailto://user:pass@example.com"},
+      {"offset": 86400, "tag": ""}
+    ]
+  }' \
+  http://localhost:8000/reminder/my-alerts
+```
+
+A nudge with a `tag` or `urls` is sent only where they say, not to the reminder's destinations. In order, these go to:
+
+1. The services tagged `devops`.
+2. The email address alone.
+3. The services tagged `family` and the email address.
+4. The services without a tag.
+
+</TabItem>
+</Tabs>
+
+See [Reminders](/server/endpoints/#reminders) in the API reference for every option.
 
 #### View and Manage Reminders
 
@@ -196,9 +389,11 @@ The **Reminders** tab provides calendar and **All** views. From either view, you
 - pause or resume a reminder;
 - edit, copy, test, or delete it;
 - change one occurrence or the whole series when it repeats; and
-- choose the timezone used to display dates without changing when reminders are sent.
+- choose the timezone used to display dates without changing when reminders are sent. A reminder keeps its own timezone, which is shown when you edit it.
 
-Paused reminders remain visible. Finished reminders stay in the **All** view until they are removed. Selecting an empty calendar day starts a reminder for that date.
+Paused reminders remain visible. Finished reminders stay in the **All** view until they are removed. In every view, the **Status** menu beside the search lists only the reminders in one state, such as **Active** or **Failed**. A reminder with nudges shows how many it has and when the next one is sent. Every reminder also shows a code such as **EN** beside its status, for the language its nudges are written in.
+
+While you edit a reminder, **Save Reminder** turns amber when there are unsaved changes. Selecting an empty calendar day starts a reminder for that date. Selecting a reminder in a list, or its card in **All**, opens it for editing.
 
 The tab is available to the administrator and to a configuration login while its access is `user`. When `APPRISE_ADMIN` is enabled in simple stateful mode, **Reminder List** shows reminders from every Config ID.
 
