@@ -66,7 +66,7 @@ The Apprise notification type decides the color of the card:
 
 | Type      | Card                                                                    |
 | --------- | ----------------------------------------------------------------------- |
-| `info`    | No color                                                                |
+| `info`    | No color, or red when the priority is `high`                            |
 | `success` | Green. It arrives without a sound unless you set the priority to `high` |
 | `warning` | Amber                                                                   |
 | `failure` | Red                                                                     |
@@ -78,6 +78,7 @@ Beepo shows a picture on the card, and any other file as a download.
 - The first file is placed on the same card as your message. A message of more than one line is sent as a card of its own, followed by the file.
 - Every other file becomes its own card, which arrives without a sound.
 - The largest file is 5 MB on the free plan and 25 MB on the paid plans.
+- If Beepo refuses a file, Apprise reports the notification as failed. A one-line message sent with that file may not arrive either.
 
 ## Examples
 
