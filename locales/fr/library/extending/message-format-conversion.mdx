@@ -225,7 +225,7 @@ La plupart des plugins n'ont pas besoin de suivre cette information séparément
 Au moment où `send()` s'exécute, Apprise a préparé les valeurs suivantes :
 
 - **`body`** : converti et dimensionné selon `overflow_mode`. Apprise peut ajouter des caractères Markdown de fermeture lorsqu'il découpe du texte mis en forme.
-- **`title`** : tronqué à `title_maxlen` dans les modes `SPLIT` et `TRUNCATE`. Lorsque `title_maxlen <= 0`, le titre a été fusionné dans `body` par la classe de base et arrive sous forme de chaîne vide.
+- **`title`** : tronqué à `title_maxlen` dans les modes `SPLIT`, `TRUNCATE` et `ATTACH`. Lorsque `title_maxlen <= 0`, le titre a été fusionné dans `body` par la classe de base et arrive sous forme de chaîne vide.
 - **`body_format`** : le format de `body`, par exemple `NotifyFormat.HTML` ; il n'est jamais `None` à ce stade.
 - **`body_passthrough`** : `True` lorsqu'aucun format d'entrée n'a été déclaré et que la conversion automatique a été ignorée. Le traitement normal du titre et du dépassement s'applique toujours.
 
@@ -296,11 +296,12 @@ Ce choix dépend du service. Apprise sélectionne le format principal ; le plugi
 
 Définissez `body_maxlen` et `title_maxlen` selon les limites de votre service. L'utilisateur choisit ensuite ce qu'il advient d'un contenu plus long avec le paramètre URL `?overflow=`. Apprise s'en charge avant l'exécution de `send()`.
 
-| Mode                | Appels à `send()` | Garantie sur le corps                  |
-| ------------------- | ----------------- | -------------------------------------- |
-| `UPSTREAM` (défaut) | Un seul           | Inchangé ; peut dépasser `body_maxlen` |
-| `TRUNCATE`          | Un seul           | Au mieux près de `body_maxlen`         |
-| `SPLIT`             | Un par bloc       | Au mieux près de `body_maxlen`         |
+| Mode                | Appels à `send()` | Garantie sur le corps                                        |
+| ------------------- | ----------------- | ------------------------------------------------------------ |
+| `UPSTREAM` (défaut) | Un seul           | Inchangé ; peut dépasser `body_maxlen`                       |
+| `TRUNCATE`          | Un seul           | Au mieux près de `body_maxlen`                               |
+| `SPLIT`             | Un par bloc       | Au mieux près de `body_maxlen`                               |
+| `ATTACH`            | Un seul           | Vide si trop long ; le texte arrive en premier dans `attach` |
 
 ```python
 class NotifyExample(NotifyBase):
@@ -311,7 +312,7 @@ class NotifyExample(NotifyBase):
     title_maxlen = 255
 ```
 
-Apprise essaie de préserver la lisibilité du Markdown déclaré lorsqu'une découpe traverse sa mise en forme. L'échappement propre au service peut ensuite ajouter des caractères ; `SPLIT` et `TRUNCATE` vérifient donc de nouveau la taille après `dialect_convert()`. `UPSTREAM` n'impose pas la limite : le service reçoit le corps complet et le gère lui-même.
+Apprise essaie de préserver la lisibilité du Markdown déclaré lorsqu'une découpe traverse sa mise en forme. L'échappement propre au service peut ensuite ajouter des caractères ; `SPLIT`, `TRUNCATE` et `ATTACH` vérifient donc de nouveau la taille après `dialect_convert()`. `UPSTREAM` n'impose pas la limite : le service reçoit le corps complet et le gère lui-même.
 
 Laissez ce choix à l'utilisateur :
 
@@ -345,7 +346,7 @@ class NotifyExample(NotifyBase):
     maxlen_in_bytes = True
 ```
 
-Ce réglage s'applique à la fois à `body_maxlen` et à `title_maxlen`, dans les modes `SPLIT` et `TRUNCATE`. Tout le reste fonctionne de la même façon, et un caractère n'est jamais coupé en deux. Votre plugin n'a rien à mesurer ni à couper lui-même.
+Ce réglage s'applique à la fois à `body_maxlen` et à `title_maxlen`, dans les modes `SPLIT`, `TRUNCATE` et `ATTACH`. Tout le reste fonctionne de la même façon, et un caractère n'est jamais coupé en deux. Votre plugin n'a rien à mesurer ni à couper lui-même.
 
 ### Connaître Sa Position Parmi Plusieurs Appels à `send()`
 

@@ -258,7 +258,7 @@ endif
 Tag your URLs to match in `~/apprise.yaml`. Mail for an address with no matching URL is returned to its sender (see [When a Service Is Down](#when-a-service-is-down)).
 
 :::tip[Long Emails]
-Cron output can be longer than a service accepts. Add `?overflow=split` to a URL to send it as several messages, or `?overflow=truncate` to cut it short. Otherwise the service may refuse it, and the mail server keeps retrying for days. See [Data Overflow](/qa/data-overflow/).
+Cron output can be longer than a service accepts. Add `?overflow=split` to a URL to send it as several messages, `?overflow=truncate` to cut it short, or `?overflow=attach` to send it as a file. Otherwise the service may refuse it, and the mail server keeps retrying for days. See [Data Overflow](/qa/data-overflow/).
 :::
 
 ## Test It

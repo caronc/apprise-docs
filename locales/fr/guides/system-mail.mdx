@@ -258,7 +258,7 @@ endif
 Donnez les tags correspondants à vos URL dans `~/apprise.yaml`. Le courrier pour une adresse sans URL correspondante est renvoyé à son expéditeur (voir [Quand un Service Est Indisponible](#quand-un-service-est-indisponible)).
 
 :::tip[E-mails Longs]
-La sortie de cron peut dépasser ce qu'un service accepte. Ajoutez `?overflow=split` à une URL pour l'envoyer en plusieurs messages, ou `?overflow=truncate` pour la couper. Sinon, le service peut la refuser, et le serveur de messagerie réessaie pendant des jours. Voir [Débordement de Données](/qa/data-overflow/).
+La sortie de cron peut dépasser ce qu'un service accepte. Ajoutez `?overflow=split` à une URL pour l'envoyer en plusieurs messages, `?overflow=truncate` pour la couper, ou `?overflow=attach` pour l'envoyer sous forme de fichier. Sinon, le service peut la refuser, et le serveur de messagerie réessaie pendant des jours. Voir [Débordement de Données](/qa/data-overflow/).
 :::
 
 ## Tester

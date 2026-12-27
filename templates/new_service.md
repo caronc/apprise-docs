@@ -72,8 +72,8 @@ has_selfhosted: false
 # keywords: "alias, legacy-name"
 
 # Define any message limits. Only applicable when the user specifies
-# ?overflow=truncate or ?overflow=split; otherwise the upstream service handles
-# content beyond these values.  Remove this block entirely if the service has no
+# ?overflow=truncate, ?overflow=split or ?overflow=attach; otherwise the
+# upstream service handles content beyond these values.  Remove this block entirely if the service has no
 # known limits.
 #
 # limits:

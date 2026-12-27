@@ -1732,7 +1732,7 @@ Both should always be set. Generic or local-only plugins (e.g. MQTT, Windows not
 
 During delivery, `body_format` is the resolved format the plugin must send. `body_passthrough=True` means the caller did not declare a source format, so Apprise skipped source-format conversion and dialect repair. It does not disable message limits, overflow handling, escaping, transport encoding, or payload assembly.
 
-The framework handles ordinary character limits and the `upstream`, `truncate`, and `split` modes. A plugin with byte-based limits, escaping, multiple body representations, or encryption overhead should calculate its final budget from the payload it will actually send and verify the result after conversion.
+The framework handles ordinary character limits and the `upstream`, `truncate`, `split`, and `attach` modes. A plugin with byte-based limits, escaping, multiple body representations, or encryption overhead should calculate its final budget from the payload it will actually send and verify the result after conversion.
 
 Do not assume arbitrary pass-through content can be split safely. JSON documents, ciphertext, signatures, and unknown markup may become invalid when divided. Honour the requested overflow mode, but treat splitting as best effort and avoid format-specific repair when `body_passthrough` is true.
 

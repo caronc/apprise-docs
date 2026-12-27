@@ -398,6 +398,18 @@ apprise \
   "discord://..."
 ```
 
+### Messages Longs
+
+Ajoutez `?overflow=` à une URL pour choisir ce qui se passe lorsqu'un message est trop long pour le service. Par exemple, `attach` envoie le texte sous forme de fichier :
+
+```bash
+# Envoyer le journal en fichier s'il ne tient pas dans un message
+cat backup.log | apprise -t "Sauvegarde nocturne" \
+    "ntfy://ntfy.sh/mytopic?overflow=attach"
+```
+
+Vous pouvez aussi utiliser `split`, `truncate` ou `upstream`. Voir [Débordement de Données](/qa/data-overflow/) pour le rôle de chacun.
+
 ## Utiliser Apprise Server
 
 Si vous exécutez un [Apprise Server](../server/) auto-hébergé, vous pouvez utiliser la CLI pour le déclencher avec le schéma `apprise://`. Cela vous permet de centraliser votre configuration côté serveur et de garder vos clients locaux très simples.

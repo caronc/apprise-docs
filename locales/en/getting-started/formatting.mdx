@@ -74,6 +74,7 @@ The URL's `overflow` setting still applies when no input format is declared:
 - `upstream` sends one message without splitting or truncating it for the service's documented limit.
 - `truncate` keeps the portion that fits and discards the rest.
 - `split` prefers readable breaks such as newlines or spaces, then uses a hard boundary when needed and sends every part in order.
+- `attach` sends text that is too long as a file, unchanged, to services that accept attachments.
 
 With an unknown source format, splitting is best effort. Apprise cannot reliably repair HTML, Markdown, JSON, ciphertext, signatures, or other structured content it was not asked to interpret. Use `overflow=upstream` when a message must remain one intact document, or declare the input format when you want format-aware handling.
 

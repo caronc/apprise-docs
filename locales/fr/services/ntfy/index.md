@@ -97,6 +97,10 @@ Si votre serveur Ntfy est heberge derriere une configuration HTTPS securisee, ut
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
+## Longueur du Message
+
+Le titre et le message peuvent occuper 4 095 octets ensemble. Un message plus long est envoyé en fichier par défaut, le serveur ntfy doit donc accepter les pièces jointes.
+
 ## Tags Ntfy vs Tags Apprise
 
 Le parametre `xtags=` ci-dessus fait reference **uniquement aux tags de message ntfy**, envoyes dans l'en-tete `X-Tags`.

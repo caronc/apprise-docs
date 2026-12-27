@@ -133,9 +133,9 @@ indique le format fourni par l'appelant, ou `TEXT` si aucun format n'a été
 précisé.
 
 Le mode pass-through ne contourne pas le traitement normal de remise. Le corps
-peut déjà avoir été découpé ou tronqué selon le mode de dépassement choisi, et
-le wrapper peut encore devoir l'échapper ou l'emballer pour sa destination.
-Utilisez `body_passthrough` pour éviter toute supposition sur le format source.
+peut déjà avoir été découpé, tronqué ou déplacé dans `attach` selon le mode de
+dépassement choisi, et le wrapper peut encore devoir l'échapper ou l'emballer
+pour sa destination. Utilisez `body_passthrough` pour éviter toute supposition sur le format source.
 
 Un wrapper minimal peut ressembler à ceci :
 

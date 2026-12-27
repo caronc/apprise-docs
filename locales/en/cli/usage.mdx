@@ -399,6 +399,18 @@ apprise \
   "discord://..."
 ```
 
+### Long Messages
+
+Add `?overflow=` to a URL to choose what happens when a message is too long for the service. For example, `attach` sends the text as a file:
+
+```bash
+# Send the log as a file when it does not fit in a message
+cat backup.log | apprise -t "Nightly Backup" \
+    "ntfy://ntfy.sh/mytopic?overflow=attach"
+```
+
+You can also use `split`, `truncate` or `upstream`. See [Data Overflow](/qa/data-overflow/) for what each one does.
+
 ## Using Apprise Server
 
 If you are running a self-hosted [Apprise Server](/server/), you can use the CLI to trigger it using the `apprise://` schema. This allows you to centralize your configuration on the server and keep your local clients simple.

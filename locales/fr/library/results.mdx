@@ -85,7 +85,7 @@ if result.status == AppriseResultStatus.NOMATCH:
 
 1. **Tout le monde a réussi ?** `SUCCESS`.
 2. **Sinon, au moins un service a-t-il vraiment envoyé la notification ?** `PARTIAL` -- certains sont passés, d'autres non.
-3. **Sinon (rien n'a été envoyé), au moins un service a-t-il échoué ?** `FAILURE` -- un échec clair est plus utile que de résumer tout l'appel comme un simple dépassement de délai.
+3. **Sinon (rien n'a été envoyé), au moins un service a-t-il échoué ou signalé `UNSUPPORTED` ?** `FAILURE` -- un échec clair est plus utile que de résumer tout l'appel comme un simple dépassement de délai.
 4. **Sinon**, rien n'a été envoyé, mais le seul problème était le temps : `TIMEOUT`.
 
 ```python
@@ -118,21 +118,39 @@ for service in result:
 
 Champs utiles sur chaque `NotifyResult` :
 
-| Champ          | Description                                                                                                                                                                                                                                               |
-| :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`         | Le nom affiché du service, par ex. `"Slack"`.                                                                                                                                                                                                             |
-| `url`          | L'URL masquée (confidentialité) qui a été contactée.                                                                                                                                                                                                      |
-| `url_id`       | Un identifiant stable pour cette URL qui ne révèle pas ses identifiants.                                                                                                                                                                                  |
-| `tag`          | Tous les tags configurés sur ce service, triés par ordre alphabétique (pas seulement celui du filtre qui l'a fait correspondre cette fois-ci).                                                                                                            |
-| `status`       | `SUCCESS`, `FAILURE` ou `TIMEOUT` pour ce seul service -- jamais `NOMATCH` ni `PARTIAL`, qui ne décrivent tous deux que le lot entier (voir [Résultats mixtes par service](#résultats-mixtes-par-service) ci-dessus), pas un service isolé.               |
-| `optional`     | Si ce service est marqué `optional=yes` (voir [Services Optionnels](/library/tag-routing/#services-optionnels)).                                                                                                                                          |
-| `weight`       | Le nombre d'appels sous-jacents que ce service est configuré pour effectuer par tentative : son nombre de cibles multiplié par `retry + 1` (par ex. une URL SMS avec 50 numéros et sans nouvelle tentative a un poids de 50 ; avec `retry=2`, c'est 150). |
-| `max_attempts` | Combien de tentatives étaient autorisées (`retry` + 1).                                                                                                                                                                                                   |
-| `elapsed`      | Secondes entre la première et la dernière tentative de ce service (`start_time` et `end_time` sont les horodatages sous-jacents).                                                                                                                         |
+| Champ          | Description                                                                                                                                                                                                                                                                                                                 |
+| :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | Le nom affiché du service, par ex. `"Slack"`.                                                                                                                                                                                                                                                                               |
+| `url`          | L'URL masquée (confidentialité) qui a été contactée.                                                                                                                                                                                                                                                                        |
+| `url_id`       | Un identifiant stable pour cette URL qui ne révèle pas ses identifiants.                                                                                                                                                                                                                                                    |
+| `tag`          | Tous les tags configurés sur ce service, triés par ordre alphabétique (pas seulement celui du filtre qui l'a fait correspondre cette fois-ci).                                                                                                                                                                              |
+| `status`       | `SUCCESS`, `FAILURE`, `TIMEOUT` ou `UNSUPPORTED` (voir [Contenu Non Pris en Charge](#contenu-non-pris-en-charge)) pour ce seul service -- jamais `NOMATCH` ni `PARTIAL`, qui ne décrivent tous deux que le lot entier (voir [Résultats mixtes par service](#résultats-mixtes-par-service) ci-dessus), pas un service isolé. |
+| `optional`     | Si ce service est marqué `optional=yes` (voir [Services Optionnels](/library/tag-routing/#services-optionnels)).                                                                                                                                                                                                            |
+| `weight`       | Le nombre d'appels sous-jacents que ce service est configuré pour effectuer par tentative : son nombre de cibles multiplié par `retry + 1` (par ex. une URL SMS avec 50 numéros et sans nouvelle tentative a un poids de 50 ; avec `retry=2`, c'est 150).                                                                   |
+| `max_attempts` | Combien de tentatives étaient autorisées (`retry` + 1).                                                                                                                                                                                                                                                                     |
+| `elapsed`      | Secondes entre la première et la dernière tentative de ce service (`start_time` et `end_time` sont les horodatages sous-jacents).                                                                                                                                                                                           |
 
 :::note
 Si un service est `optional=yes`, son `status` se lit comme `SUCCESS` même si la livraison réelle a échoué ou dépassé le délai -- c'est le comportement prévu de `optional`. Cela signifie aussi qu'il est compté dans `result.success_count` (et exclu de `result.timeout_count`, même si la tentative sous-jacente a effectivement expiré). Regardez les tentatives brutes (ci-dessous) si vous voulez savoir ce qui s'est _réellement_ passé.
 :::
+
+### Contenu Non Pris en Charge
+
+`UNSUPPORTED` signifie que le service ne peut pas livrer ce type de contenu, par exemple un fichier envoyé à un service qui n'accepte pas les pièces jointes. Rien n'est en panne, ce n'est donc pas signalé comme un `FAILURE` :
+
+- Il n'apparaît que sur un service ou une tentative, jamais sur le `result.status` global.
+- `bool(service)` vaut `False`, et le service est compté dans `result.failed_count`.
+- Apprise ne réessaie pas, car une nouvelle tentative finirait de la même façon.
+
+```python
+from apprise import AppriseResultStatus
+
+result = apobj.notify(body="", attach="/var/log/backup.log")
+
+for service in result:
+    if service.status == AppriseResultStatus.UNSUPPORTED:
+        print(f"{service.name} ne peut pas recevoir de fichiers")
+```
 
 ## Détail par Tentative
 
@@ -151,7 +169,7 @@ for service in result:
         print(" ", attempt.status.name, f"{attempt.elapsed:.2f}s")
 ```
 
-Contrairement à `service.status`, le `status` d'une tentative est toujours le résultat d'origine -- `SUCCESS`, `FAILURE` ou `TIMEOUT` -- jamais ajusté pour `optional`. Chaque tentative a aussi son propre `start_time` et `end_time`.
+Contrairement à `service.status`, le `status` d'une tentative est toujours le résultat d'origine -- `SUCCESS`, `FAILURE`, `TIMEOUT` ou `UNSUPPORTED` -- jamais ajusté pour `optional`. Chaque tentative a aussi son propre `start_time` et `end_time`.
 
 :::note
 Une tentative `TIMEOUT` ne représente pas forcément un appel réellement effectué. Quand le délai global expire avant qu'une nouvelle tentative n'ait pu démarrer, Apprise enregistre une tentative `TIMEOUT` à durée nulle pour marquer cette décision, plutôt que de la faire disparaître silencieusement -- donc « chaque tentative est enregistrée » inclut des tentatives qui ont été sautées, pas seulement celles qui ont réellement atteint le service.

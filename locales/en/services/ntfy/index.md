@@ -97,6 +97,10 @@ If your Ntfy server is behind an HTTPS (Secure) hosted setup, then you simply us
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
+## Message Length
+
+The title and message can be up to 4,095 bytes together. A longer message is sent as a file by default, so the ntfy server must accept attachments.
+
 ## Ntfy Tags vs Apprise Tags
 
 The `xtags=` parameter above refers to **ntfy message tags only** (sent as the `X-Tags` header).

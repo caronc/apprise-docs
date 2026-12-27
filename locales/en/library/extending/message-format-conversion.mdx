@@ -225,7 +225,7 @@ Most plugins do not need to track this separately.
 By the time `send()` runs, Apprise has prepared these values:
 
 - **`body`**: converted and sized according to `overflow_mode`. Apprise may add closing Markdown characters when it splits formatted text.
-- **`title`**: truncated to `title_maxlen` in the `SPLIT` and `TRUNCATE` modes. When `title_maxlen <= 0`, the title has been folded into `body` by the base class and arrives as an empty string.
+- **`title`**: truncated to `title_maxlen` in the `SPLIT`, `TRUNCATE` and `ATTACH` modes. When `title_maxlen <= 0`, the title has been folded into `body` by the base class and arrives as an empty string.
 - **`body_format`**: the format of `body`, such as `NotifyFormat.HTML`; it is never `None` here.
 - **`body_passthrough`**: `True` when no input format was declared and automatic format conversion was skipped. Normal title and overflow handling still applies.
 
@@ -295,11 +295,12 @@ This is a service decision. Apprise selects the primary format; the plugin decid
 
 Set `body_maxlen` and `title_maxlen` to the limits of your service. The user then chooses what happens to longer content with the `?overflow=` URL parameter. Apprise handles it before `send()` runs.
 
-| Mode                 | `send()` calls | Body guarantee                       |
-| -------------------- | -------------- | ------------------------------------ |
-| `UPSTREAM` (default) | One            | Unmodified; may exceed `body_maxlen` |
-| `TRUNCATE`           | One            | Best effort near `body_maxlen`       |
-| `SPLIT`              | One per chunk  | Best effort near `body_maxlen`       |
+| Mode                 | `send()` calls | Body guarantee                                                       |
+| -------------------- | -------------- | -------------------------------------------------------------------- |
+| `UPSTREAM` (default) | One            | Unmodified; may exceed `body_maxlen`                                 |
+| `TRUNCATE`           | One            | Best effort near `body_maxlen`                                       |
+| `SPLIT`              | One per chunk  | Best effort near `body_maxlen`                                       |
+| `ATTACH`             | One            | Empty when too long; the text arrives as the first entry in `attach` |
 
 ```python
 class NotifyExample(NotifyBase):
@@ -310,7 +311,7 @@ class NotifyExample(NotifyBase):
     title_maxlen = 255
 ```
 
-Apprise tries to keep declared Markdown readable when a split crosses formatting. Service-specific escaping can add characters afterward, so `SPLIT` and `TRUNCATE` check the size again after `dialect_convert()`. `UPSTREAM` does not enforce the limit; the service handles the full body.
+Apprise tries to keep declared Markdown readable when a split crosses formatting. Service-specific escaping can add characters afterward, so `SPLIT`, `TRUNCATE` and `ATTACH` check the size again after `dialect_convert()`. `UPSTREAM` does not enforce the limit; the service handles the full body.
 
 Leave the choice to the user:
 
@@ -344,7 +345,7 @@ class NotifyExample(NotifyBase):
     maxlen_in_bytes = True
 ```
 
-It applies to `body_maxlen` and `title_maxlen` together, in the `SPLIT` and `TRUNCATE` modes. Everything else works the same way, and a character is never cut in half. Your plugin does not need to measure or cut anything itself.
+It applies to `body_maxlen` and `title_maxlen` together, in the `SPLIT`, `TRUNCATE` and `ATTACH` modes. Everything else works the same way, and a character is never cut in half. Your plugin does not need to measure or cut anything itself.
 
 ### Knowing Your Position Among Multiple `send()` Calls
 

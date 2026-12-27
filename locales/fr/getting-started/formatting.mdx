@@ -73,7 +73,8 @@ Le réglage `overflow` de l'URL s'applique même si aucun format d'entrée n'est
 
 - `upstream` envoie un seul message sans le découper ni le tronquer selon la limite documentée du service ;
 - `truncate` conserve la partie qui tient dans la limite et supprime le reste ;
-- `split` privilégie les coupures lisibles comme les retours à la ligne ou les espaces, puis utilise une coupure stricte si nécessaire et envoie toutes les parties dans l'ordre.
+- `split` privilégie les coupures lisibles comme les retours à la ligne ou les espaces, puis utilise une coupure stricte si nécessaire et envoie toutes les parties dans l'ordre ;
+- `attach` envoie un texte trop long sous forme de fichier, sans le modifier, aux services qui acceptent les pièces jointes.
 
 Avec un format source inconnu, le découpage reste une solution au mieux. Apprise ne peut pas réparer de manière fiable du HTML, du Markdown, du JSON, du texte chiffré, une signature ou un autre contenu structuré qu'il ne doit pas interpréter. Utilisez `overflow=upstream` si le message doit rester intact, ou déclarez son format pour obtenir un traitement adapté.
 

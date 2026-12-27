@@ -85,7 +85,7 @@ if result.status == AppriseResultStatus.NOMATCH:
 
 1. **Everyone succeeded?** `SUCCESS`.
 2. **Otherwise, did at least one service really deliver?** `PARTIAL` -- some got through, some did not.
-3. **Otherwise (nothing delivered at all), did at least one service fail?** `FAILURE` -- a clear failure is more useful than calling the whole run a timeout.
+3. **Otherwise (nothing delivered at all), did at least one service fail, or report `UNSUPPORTED`?** `FAILURE` -- a clear failure is more useful than calling the whole run a timeout.
 4. **Otherwise**, nothing delivered, but the only problem was time: `TIMEOUT`.
 
 ```python
@@ -118,21 +118,39 @@ for service in result:
 
 Useful fields on each `NotifyResult`:
 
-| Field          | Description                                                                                                                                                                                                                             |
-| :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`         | The service's display name, e.g. `"Slack"`.                                                                                                                                                                                             |
-| `url`          | The privacy-masked URL that was contacted.                                                                                                                                                                                              |
-| `url_id`       | A stable, short identifier for this URL that does not reveal its credentials.                                                                                                                                                           |
-| `tag`          | Every tag configured on this service, alphabetically sorted (not just whichever tag/priority token in your filter caused it to be matched this time).                                                                                   |
-| `status`       | `SUCCESS`, `FAILURE`, or `TIMEOUT` for just this one service -- never `NOMATCH` or `PARTIAL`, both of which only ever describe the whole batch (see [Mixed Service Results](#mixed-service-results) above), not one service on its own. |
-| `optional`     | Whether this service is marked `optional=yes` (see [Optional Services](/library/tag-routing/#optional-services)).                                                                                                                       |
-| `weight`       | The number of underlying calls this service is configured to make per attempt: its target count multiplied by `retry + 1` (e.g. one SMS URL with 50 phone numbers and no retry has a weight of 50; with `retry=2` it's 150).            |
-| `max_attempts` | How many tries were allowed (`retry` + 1).                                                                                                                                                                                              |
-| `elapsed`      | Seconds between this service's first and last attempt (`start_time` and `end_time` are the underlying timestamps).                                                                                                                      |
+| Field          | Description                                                                                                                                                                                                                                                                                              |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | The service's display name, e.g. `"Slack"`.                                                                                                                                                                                                                                                              |
+| `url`          | The privacy-masked URL that was contacted.                                                                                                                                                                                                                                                               |
+| `url_id`       | A stable, short identifier for this URL that does not reveal its credentials.                                                                                                                                                                                                                            |
+| `tag`          | Every tag configured on this service, alphabetically sorted (not just whichever tag/priority token in your filter caused it to be matched this time).                                                                                                                                                    |
+| `status`       | `SUCCESS`, `FAILURE`, `TIMEOUT`, or `UNSUPPORTED` (see [Unsupported Content](#unsupported-content)) for just this one service -- never `NOMATCH` or `PARTIAL`, both of which only ever describe the whole batch (see [Mixed Service Results](#mixed-service-results) above), not one service on its own. |
+| `optional`     | Whether this service is marked `optional=yes` (see [Optional Services](/library/tag-routing/#optional-services)).                                                                                                                                                                                        |
+| `weight`       | The number of underlying calls this service is configured to make per attempt: its target count multiplied by `retry + 1` (e.g. one SMS URL with 50 phone numbers and no retry has a weight of 50; with `retry=2` it's 150).                                                                             |
+| `max_attempts` | How many tries were allowed (`retry` + 1).                                                                                                                                                                                                                                                               |
+| `elapsed`      | Seconds between this service's first and last attempt (`start_time` and `end_time` are the underlying timestamps).                                                                                                                                                                                       |
 
 :::note
 If a service is `optional=yes`, its `status` reads as `SUCCESS` even when the real delivery failed or timed out -- that's the whole point of `optional`. This also means it's counted in `result.success_count` (and excluded from `result.timeout_count`, even if the underlying attempt did time out). Look at the raw attempts (below) if you want to know what _actually_ happened underneath.
 :::
+
+### Unsupported Content
+
+`UNSUPPORTED` means the service can't deliver this kind of content, such as a file sent to a service without attachment support. Nothing is broken, so it is not reported as a `FAILURE`:
+
+- It only appears on a service or an attempt, never on the overall `result.status`.
+- `bool(service)` is `False`, and the service counts towards `result.failed_count`.
+- Apprise does not retry it, since another try would end the same way.
+
+```python
+from apprise import AppriseResultStatus
+
+result = apobj.notify(body="", attach="/var/log/backup.log")
+
+for service in result:
+    if service.status == AppriseResultStatus.UNSUPPORTED:
+        print(f"{service.name} can't receive files")
+```
 
 ## Per-Attempt Detail
 
@@ -151,7 +169,7 @@ for service in result:
         print(" ", attempt.status.name, f"{attempt.elapsed:.2f}s")
 ```
 
-Unlike `service.status`, an attempt's `status` is always the original result -- `SUCCESS`, `FAILURE`, or `TIMEOUT` -- never adjusted for `optional`. Each attempt also has its own `start_time` and `end_time`.
+Unlike `service.status`, an attempt's `status` is always the original result -- `SUCCESS`, `FAILURE`, `TIMEOUT`, or `UNSUPPORTED` -- never adjusted for `optional`. Each attempt also has its own `start_time` and `end_time`.
 
 :::note
 Not every `TIMEOUT` attempt represents a call that was actually made. When the overall deadline passes before a retry would have started, Apprise records a zero-elapsed `TIMEOUT` attempt to mark that decision, rather than silently dropping it -- so "every attempt is recorded" includes attempts that were skipped, not only ones that actually reached the service.
