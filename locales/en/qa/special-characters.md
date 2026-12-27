@@ -57,7 +57,7 @@ mailtos://example.com?user=joe@example.com&pass=p@ss:w/rd
 
 Characters such as `@`, `:` and `/` can be written as they are here. Only `&` and `%` still need to be encoded (`%26` and `%25`).
 
-In a [YAML configuration file](/getting-started/configuration/), you can put them on their own lines instead. Keep them in quotes, and only `%` still needs to be encoded:
+In a [YAML configuration file](/getting-started/configuration/), you can put them on their own lines instead. Keep them in quotes and write them exactly as they are. Nothing needs to be encoded, not even `%`:
 
 ```yaml
 urls:
