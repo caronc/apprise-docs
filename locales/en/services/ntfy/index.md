@@ -99,7 +99,7 @@ If your Ntfy server is behind an HTTPS (Secure) hosted setup, then you simply us
 
 ## Message Length
 
-The title and message can be up to 4,095 bytes together. A longer message is sent as a file by default, so the ntfy server must accept attachments.
+The message can be up to 4,095 bytes, and the title up to 1,024. A longer message is sent as a file by default, so the ntfy server must accept attachments.
 
 ## Ntfy Tags vs Apprise Tags
 

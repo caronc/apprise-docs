@@ -99,7 +99,7 @@ Si votre serveur Ntfy est heberge derriere une configuration HTTPS securisee, ut
 
 ## Longueur du Message
 
-Le titre et le message peuvent occuper 4 095 octets ensemble. Un message plus long est envoyé en fichier par défaut, le serveur ntfy doit donc accepter les pièces jointes.
+Le message peut occuper jusqu'à 4 095 octets, et le titre jusqu'à 1 024. Un message plus long est envoyé en fichier par défaut, le serveur ntfy doit donc accepter les pièces jointes.
 
 ## Tags Ntfy vs Tags Apprise
 
