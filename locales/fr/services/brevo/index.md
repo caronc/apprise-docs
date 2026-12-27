@@ -61,18 +61,31 @@ Le modèle d'URL du plugin est :
 - `brevo://{apikey}:{from_email}`
 - `brevo://{apikey}:{from_email}/{targets}`
 
+## Format des Adresses E-mail
+
+Les adresses `FromEmail` et `reply` peuvent être écrites comme suit :
+
+- `user@example.com`
+- `Display Name<user@example.com>`
+
+Si vous avez besoin d'espaces dans une URL, encodez-les en `%20`. Pour une URL avec `FromEmail` intégré, utilisez la forme abrégée sans `>` final :
+
+```text
+Display%20Name<user@example.com
+```
+
 ## Détail des Paramètres
 
-| Variable    | Requis | Description                                                                                                |
-| ----------- | ------ | ---------------------------------------------------------------------------------------------------------- |
-| `APIToken`  | Oui    | Clé API transactionnelle Brevo, valeur de l'en-tête `api-key`.                                             |
-| `FromEmail` | Oui    | Adresse e-mail d'expéditeur vérifiée dans Brevo, `sender.email`.                                           |
-| `ToEmail`   | Non    | Une ou plusieurs adresses e-mail destinataires dans le chemin URL.                                         |
-| `to`        | Non    | Destinataires supplémentaires sous forme de liste séparée par des virgules dans la chaîne de requête.      |
-| `cc`        | Non    | Destinataires en copie, séparés par des virgules.                                                          |
-| `bcc`       | Non    | Destinataires en copie cachée, séparés par des virgules.                                                   |
-| `reply`     | Non    | En-tête Reply-To, facultativement avec un nom d'affichage.                                                 |
-| `format`    | Non    | Brevo envoie du HTML par défaut. Définissez cette valeur sur `text` pour envoyer un message en texte brut. |
+| Variable    | Requis | Description                                                                                                                                      |
+| ----------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `APIToken`  | Oui    | Clé API transactionnelle Brevo, valeur de l'en-tête `api-key`.                                                                                   |
+| `FromEmail` | Oui    | Adresse e-mail d'expéditeur vérifiée dans Brevo (`sender.email`). Accepte un nom d'affichage facultatif (`sender.name`), limité à 70 caractères. |
+| `ToEmail`   | Non    | Une ou plusieurs adresses e-mail destinataires dans le chemin URL.                                                                               |
+| `to`        | Non    | Destinataires supplémentaires sous forme de liste séparée par des virgules dans la chaîne de requête.                                            |
+| `cc`        | Non    | Destinataires en copie, séparés par des virgules.                                                                                                |
+| `bcc`       | Non    | Destinataires en copie cachée, séparés par des virgules.                                                                                         |
+| `reply`     | Non    | En-tête Reply-To, facultativement avec un nom d'affichage. Les noms d'affichage sont limités à 70 caractères.                                    |
+| `format`    | Non    | Brevo envoie du HTML par défaut. Définissez cette valeur sur `text` pour envoyer un message en texte brut.                                       |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -90,6 +103,13 @@ Envoyer un e-mail de `user@example.com` à un destinataire unique :
 ```bash
 apprise -vv -t "Deploiement Termine" -b "La publication s'est terminee avec succes." \
     brevo://APIToken:user@example.com/ops@example.com
+```
+
+Envoyer un e-mail avec un nom d'affichage pour l'expéditeur :
+
+```bash
+apprise -vv -t "Deploiement Termine" -b "La publication s'est terminee avec succes." \
+    "brevo://APIToken:Nom%20affiché<user@example.com/ops@example.com"
 ```
 
 Envoyer à plusieurs destinataires avec CC, BCC et un en-tête Reply-To :

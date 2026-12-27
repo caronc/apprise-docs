@@ -61,18 +61,31 @@ The plugin URL template is:
 - `brevo://{apikey}:{from_email}`
 - `brevo://{apikey}:{from_email}/{targets}`
 
+## Email Address Formatting
+
+The `FromEmail` and `reply` addresses may be written as:
+
+- `user@example.com`
+- `Dsiplay Name<user@example.com>`
+
+If you need spaces inside a URL, encode them as `%20`. For an inline `FromEmail` URL, use the shorthand without a closing `>`:
+
+```text
+Dsiplay%20Name<user@example.com
+```
+
 ## Parameter Breakdown
 
-| Variable    | Required | Description                                                                           |
-| ----------- | -------- | ------------------------------------------------------------------------------------- |
-| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                            |
-| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`).                              |
-| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                |
-| `to`        | No       | Additional recipients as a comma-separated list in the query string.                  |
-| `cc`        | No       | Carbon-copy recipients, comma-separated.                                              |
-| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                        |
-| `reply`     | No       | Reply-To header, optionally including a display name.                                 |
-| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead. |
+| Variable    | Required | Description                                                                                                                          |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                                                                           |
+| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`). Accepts an optional display name (`sender.name`), limited to 70 characters. |
+| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                                                               |
+| `to`        | No       | Additional recipients as a comma-separated list in the query string.                                                                 |
+| `cc`        | No       | Carbon-copy recipients, comma-separated.                                                                                             |
+| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                                                                       |
+| `reply`     | No       | Reply-To header, optionally including a display name. Display names are limited to 70 characters.                                    |
+| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead.                                                |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -90,6 +103,13 @@ Send an email from `user@example.com` to a single recipient:
 ```bash
 apprise -vv -t "Deployment Complete" -b "The release finished successfully." \
     brevo://APIToken:user@example.com/ops@example.com
+```
+
+Send an email with a sender display name:
+
+```bash
+apprise -vv -t "Deployment Complete" -b "The release finished successfully." \
+    "brevo://APIToken:Display%20Name<user@example.com/ops@example.com"
 ```
 
 Send to multiple recipients with CC, BCC and a Reply-To header:
