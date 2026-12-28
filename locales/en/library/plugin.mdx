@@ -608,6 +608,43 @@ Usually the first call made in your `parse_url()` function is to call the parent
 
 A key rule that the unit tests enforce is that your template metadata must map cleanly to `__init__()` arguments, either directly (same name) or through `map_to`.
 
+### Encoding and Decoding Values
+
+Each value should be encoded once in `url()` and decoded once in `parse_url()`. Otherwise a password such as `5%20off` comes back as `5 off`.
+
+**In `parse_url()`**, call `unquote()` on each value you read:
+
+- `host`, `user` and `password` are decoded by `unquote()`.
+- `?key=value` options in `results["qsd"]` are already decoded. `unquote()` knows this and returns them unchanged, so it is safe to call it on every value.
+- `split_path()` and `parse_list()` decode for you, but only when the value still needs it. Give them the original value, such as `parse_list(results["qsd"]["to"])`, and do not call `unquote()` on it first.
+- Call `unquote()` before you change a value, such as `unquote(value).lower()`. Once changed, it is a normal string that `unquote()` would decode again.
+
+**In `url()`**, how you write a value depends on where it goes:
+
+| Where It Goes                 | What to Use                                                     |
+| ----------------------------- | --------------------------------------------------------------- |
+| Host, user, password or path  | `quote(value, safe="")`, or `pprint(value, privacy, safe="")`   |
+| A `?key=value` option         | The value as it is; `urlencode()` encodes it                    |
+| A private `?key=value` option | `pprint(value, privacy, quote=False)`; `urlencode()` encodes it |
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    params = {
+        # urlencode() encodes these; do not call quote() on them first
+        "sound": self.sound,
+        "key": self.pprint(self.key, privacy, quote=False),
+    }
+    params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
+
+    return "{schema}://{token}/?{params}".format(
+        schema=self.secure_protocol,
+        token=self.pprint(self.token, privacy, safe=""),
+        params=self.urlencode(params),
+    )
+```
+
+A new plugin should not need `unquote(value, normalize=True)`. It is for the few existing options that `url()` encodes twice, or did in an older release, so that URLs people have already saved still work. It has to guess whether a value was encoded twice, so do not use it anywhere else.
+
 ### Throttling, Verification, Redirects, and Timeouts
 
 `URLBase` defines common SSL verification, redirect behaviour, and socket timeouts as URL arguments. Always pass the corresponding attributes into every `requests.*` call your plugin makes:
@@ -672,7 +709,7 @@ Every plugin's `url()` method takes a `privacy` flag. When it is `True`, the URL
 | `PrivacyMode.Tail`            | `...oken`                                | Values people recognize by their last digits, such as phone or account numbers. |
 | `PrivacyMode.Secret`          | `****`                                   | Passwords. Nothing is shown, not even the length.                               |
 
-With `privacy=False`, `pprint()` returns the value URL-encoded instead, the same as `self.quote()`. Pass `safe=""` for values that sit in the URL path so a `/` inside them is encoded too. An empty value comes back as an empty string in `Outer` and `Tail` mode, while `Secret` always returns `****`.
+With `privacy=False`, `pprint()` returns the value URL-encoded instead, the same as `self.quote()`. Pass `safe=""` for values that sit in the URL path so a `/` inside them is encoded too. Pass `quote=False` for a `?key=value` option, because `urlencode()` [encodes it](#encoding-and-decoding-values). An empty value comes back as an empty string in `Outer` and `Tail` mode, while `Secret` always returns `****`.
 
 ```python
 from ..url import PrivacyMode

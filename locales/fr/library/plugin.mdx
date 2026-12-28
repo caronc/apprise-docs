@@ -608,6 +608,43 @@ En général, le premier appel effectué dans votre fonction `parse_url()` consi
 
 Une règle importante, vérifiée par les tests unitaires, est que les métadonnées de vos templates doivent correspondre proprement aux arguments de `__init__()`, soit directement (même nom), soit via `map_to`.
 
+### Encoder et Décoder les Valeurs
+
+Chaque valeur doit être encodée une seule fois dans `url()` et décodée une seule fois dans `parse_url()`. Sinon, un mot de passe comme `5%20off` revient sous la forme `5 off`.
+
+**Dans `parse_url()`**, appelez `unquote()` sur chaque valeur que vous lisez :
+
+- `host`, `user` et `password` sont décodés par `unquote()`.
+- Les options `?clé=valeur` de `results["qsd"]` sont déjà décodées. `unquote()` le sait et les renvoie telles quelles ; vous pouvez donc l'appeler sans risque sur chaque valeur.
+- `split_path()` et `parse_list()` décodent pour vous, mais seulement si la valeur en a encore besoin. Donnez-leur la valeur d'origine, comme `parse_list(results["qsd"]["to"])`, sans appeler `unquote()` dessus auparavant.
+- Appelez `unquote()` avant de modifier une valeur, comme `unquote(value).lower()`. Une fois modifiée, c'est une chaîne ordinaire que `unquote()` décoderait de nouveau.
+
+**Dans `url()`**, la façon d'écrire une valeur dépend de son emplacement :
+
+| Emplacement                               | À Utiliser                                                     |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| Hôte, utilisateur, mot de passe ou chemin | `quote(value, safe="")`, ou `pprint(value, privacy, safe="")`  |
+| Une option `?clé=valeur`                  | La valeur telle quelle ; `urlencode()` l'encode                |
+| Une option `?clé=valeur` privée           | `pprint(value, privacy, quote=False)` ; `urlencode()` l'encode |
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    params = {
+        # urlencode() les encode ; n'appelez pas quote() dessus avant
+        "sound": self.sound,
+        "key": self.pprint(self.key, privacy, quote=False),
+    }
+    params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
+
+    return "{schema}://{token}/?{params}".format(
+        schema=self.secure_protocol,
+        token=self.pprint(self.token, privacy, safe=""),
+        params=self.urlencode(params),
+    )
+```
+
+Un nouveau plugin ne devrait pas avoir besoin de `unquote(value, normalize=True)`. Ce réglage sert aux quelques options existantes que `url()` encode deux fois, ou encodait deux fois dans une ancienne version, afin que les URL déjà enregistrées fonctionnent toujours. Il doit deviner si une valeur a été encodée deux fois ; ne l'utilisez donc nulle part ailleurs.
+
 ### Limitation de Débit, Vérification, Redirections et Timeouts
 
 `URLBase` définit la vérification SSL, le comportement des redirections et les timeouts socket communs en tant qu'arguments d'URL. Passez toujours les attributs correspondants dans chaque appel `requests.*` de votre plugin :
@@ -672,7 +709,7 @@ La méthode `url()` de chaque plugin reçoit un indicateur `privacy`. Lorsqu'il 
 | `PrivacyMode.Tail`           | `...oken`                                 | Valeurs reconnues à leurs derniers chiffres, comme un numéro de téléphone ou de compte.   |
 | `PrivacyMode.Secret`         | `****`                                    | Mots de passe. Rien n'est affiché, pas même la longueur.                                  |
 
-Avec `privacy=False`, `pprint()` renvoie la valeur encodée pour l'URL, comme `self.quote()`. Passez `safe=""` pour les valeurs placées dans le chemin de l'URL, afin qu'un `/` qu'elles contiennent soit lui aussi encodé. Une valeur vide renvoie une chaîne vide en mode `Outer` et `Tail`, tandis que `Secret` renvoie toujours `****`.
+Avec `privacy=False`, `pprint()` renvoie la valeur encodée pour l'URL, comme `self.quote()`. Passez `safe=""` pour les valeurs placées dans le chemin de l'URL, afin qu'un `/` qu'elles contiennent soit lui aussi encodé. Passez `quote=False` pour une option `?clé=valeur`, car `urlencode()` [l'encode](#encoder-et-décoder-les-valeurs). Une valeur vide renvoie une chaîne vide en mode `Outer` et `Tail`, tandis que `Secret` renvoie toujours `****`.
 
 ```python
 from ..url import PrivacyMode

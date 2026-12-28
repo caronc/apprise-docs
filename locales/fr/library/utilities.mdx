@@ -242,6 +242,12 @@ targets = parse_list(qsd.get("to"), cast=str, allow_whitespace=False)
 - `sort` contrôle si le résultat est normalisé en liste triée unique (`True`)
   ou renvoyé dans l'ordre d'analyse (`False`).
 
+Cette fonction ne fait que découper ; elle ne décode jamais les codes `%xx`.
+Dans la méthode `parse_url()` d'un plugin, utilisez plutôt la version du plugin,
+comme `NotifyMyService.parse_list(results["qsd"]["to"])`. Elle décode aussi les
+entrées
+[lorsqu'elles en ont encore besoin](/fr/library/plugin/#encoder-et-décoder-les-valeurs).
+
 ### `parse_emails()` et `is_email()`
 
 Ces helpers sont couramment utilisés dans les intégrations de type email et
