@@ -9,6 +9,8 @@ source: https://www.threeluckystars.com/pingaling
 schemas:
   - pingaling
 
+has_selfhosted: true
+
 body_formats:
   - text
 
@@ -45,10 +47,6 @@ You can also change `https://` to `pingaling://` in the link you copied:
 
 - `pingaling://{host}/in/{token}`
 
-If the link's hostname ends in `workers.dev`, `fly.dev` or `ts.net`, you can paste the link into Apprise as it is:
-
-- `https://{host}/in/{token}`
-
 A watcher on Docker answers only inside your tailnet, so Apprise has to run on a device in the same tailnet.
 
 ## Parameter Breakdown
@@ -68,11 +66,13 @@ A watcher on Docker answers only inside your tailnet, so Apprise has to run on a
 | `success`                    | Delivered quietly, as good news. |
 | `info`, `warning`, `failure` | Delivered as an alert.           |
 
-`info` is what Apprise uses when no type is given, so pingaling treats it as an alert.
+`info` is what Apprise uses when no type is given, so it is sent as an alert too.
 
 ## Limits
 
 One link takes up to 10 notifications an hour. All of a watcher's links together take up to 20 an hour and 50 a day. After that, the watcher refuses the notification and Apprise reports that it failed.
+
+A message keeps its first 4 lines. Emoji are removed, because pingaling adds its own.
 
 ## Examples
 
@@ -85,11 +85,11 @@ apprise -vv -n failure -t "Backup failed" -b "Disk full on nas-garage" \
    pingaling://pingaling.example.workers.dev/aB3dE6gH9jK2mN5pQ8sT1vW4
 ```
 
-Paste the link from the app, here for a watcher on Docker:
+Use the link from the app with `https://` changed to `pingaling://`, here for a watcher on Docker:
 
 ```bash
 # Assuming our {host} is pingaling.example.ts.net
 # Assuming our {token} is aB3dE6gH9jK2mN5pQ8sT1vW4
 apprise -vv -n success -t "Backup finished" -b "42 GB in 12 minutes" \
-   https://pingaling.example.ts.net/in/aB3dE6gH9jK2mN5pQ8sT1vW4
+   pingaling://pingaling.example.ts.net/in/aB3dE6gH9jK2mN5pQ8sT1vW4
 ```
