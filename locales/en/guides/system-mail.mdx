@@ -25,7 +25,7 @@ This guide hands those emails to Apprise, so they reach you on any of the <!-- S
 - Files in the email are sent along as attachments, up to 50 per email. `--email-attach-max` changes that, and `--email-attach-max=0` sends none.
 
 :::note[Nothing Sent?]
-If Apprise could not send a notification, the mail server keeps the email and tries again later. See [When a Service Is Down](#when-a-service-is-down).
+If Apprise could not send a notification, the mail server keeps the email and tries again later. See [Service Outages](#service-outages).
 :::
 
 This guide assumes a single Linux server where you can use `sudo`. The examples use the user name `user`; use your own.
@@ -255,7 +255,7 @@ endif
 </TabItem>
 </Tabs>
 
-Tag your URLs to match in `~/apprise.yaml`. Mail for an address with no matching URL is returned to its sender (see [When a Service Is Down](#when-a-service-is-down)).
+Tag your URLs to match in `~/apprise.yaml`. Mail for an address with no matching URL is returned to its sender (see [Service Outages](#service-outages)).
 
 :::tip[Long Emails]
 Cron output can be longer than a service accepts. Add `?overflow=split` to a URL to send it as several messages, `?overflow=truncate` to cut it short, or `?overflow=attach` to send it as a file. Otherwise the service may refuse it, and the mail server keeps retrying for days. See [Data Overflow](/qa/data-overflow/).
@@ -270,7 +270,7 @@ printf 'Subject: Hello from %s\n\nSystem mail now reaches Apprise.\n' \
 
 Replace `root` with your user name, or with `disk`, to test those routes. The notification should arrive within a few seconds.
 
-## When a Service Is Down
+## Service Outages
 
 Apprise tells the mail server what happened:
 

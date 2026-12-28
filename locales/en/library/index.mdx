@@ -18,11 +18,11 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
   }
 `}</style>
 
-The Apprise library allows you to send notifications to almost all of the most popular notification services available today (Telegram, Discord, Slack, Email, etc.) using a single, unified Python API.
+The Apprise core library provides a common Python interface for sending notifications to [supported services](/services/), including Telegram, Discord, Slack, and email.
 
 ## The Core Library in the Apprise Ecosystem
 
-The core library is highlighted as the Python library that powers the CLI and Apprise Server. Apprise Mobile uses it through Apprise Server. Select a section in the diagram to explore it.
+Apprise CLI and Apprise Server use the core library directly. Apprise Mobile sends requests to Apprise Server.
 
 <AppriseOverview
   highlight="library"
@@ -30,6 +30,25 @@ The core library is highlighted as the Python library that powers the CLI and Ap
 />
 
 For common helpers used across plugins, see the [Utilities Reference](./utilities/).
+
+## Choosing an Integration
+
+For applications that send notifications on behalf of users, we recommend [Apprise Server with a saved configuration](/server/integrations/#stateless-or-stateful). Users enter their notification URLs directly on the server. The application sends a message and a tag using the configuration ID. It can send notifications without collecting service passwords, API keys, or webhook tokens.
+
+Use the core library directly when the application needs to manage destinations itself. In this case, the application handles the full notification URLs, which may contain credentials.
+
+### Handling Notification URLs in Python
+
+- Encrypt stored URLs and exclude them from logs, exports, error messages, and support files.
+- Use `privacy=True` when displaying a saved URL. By default, `url()` and `urls()` return unmasked values. Generate the masked version before returning it to a browser.
+
+  ```python
+  for url in apobj.urls(privacy=True):
+      print(url)
+  ```
+
+- Prompt for a new credential when it changes. A masked URL cannot restore the original credential.
+- If users supply URLs, restrict the available plugins with [`enable_only()`](/library/extending/notification-manager/#enable_only). Some plugins can access local resources.
 
 ## Installation
 

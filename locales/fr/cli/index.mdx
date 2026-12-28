@@ -86,7 +86,7 @@ Ajouter `-v` (mode verbeux) est utile pour le débogage. Cela affiche l'état de
 
 ## Lecture Depuis l'Entrée Standard (`stdin`)
 
-La CLI fonctionne naturellement avec l'entrée standard (`stdin`). Si vous ne spécifiez pas de corps (`-b`), Apprise lit ce qui arrive par le pipe. C'est idéal pour surveiller des journaux ou capturer la sortie d'une commande.
+Si vous omettez `--body` (`-b`), Apprise lit le message sur l'entrée standard (`stdin`). Vous pouvez ainsi transmettre la sortie d'une autre commande à Apprise.
 
 ```bash
 # Envoyer le contenu d'un fichier

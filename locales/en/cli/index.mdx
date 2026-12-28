@@ -86,7 +86,7 @@ Adding `-v` (verbose) is useful for debugging. It prints delivery status and dia
 
 ## Piping Input (stdin)
 
-The CLI works seamlessly with standard input (`stdin`). If you do not specify a body (`-b`), Apprise listens for input from the pipe. This makes it perfect for monitoring logs or capturing command output.
+If you omit `--body` (`-b`), Apprise reads the message from standard input (`stdin`). This allows you to pipe the output of another command into Apprise.
 
 ```bash
 # Send the contents of a file

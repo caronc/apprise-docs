@@ -42,6 +42,8 @@ Un rappel peut aussi envoyer jusqu'à 10 petits rappels : de courts messages ava
 - Un petit rappel est envoyé aux mêmes destinations que son rappel et son titre commence par l'écart, par exemple « [Dans 1 jour] Vacances ». Avec l'API, il peut avoir son propre message et ses propres destinations.
 - Ce titre est écrit dans la **Langue** du rappel. Au départ, c'est celle dans laquelle vous utilisez l'interface web.
 - Les petits rappels suivent leur rappel. Si vous changez son heure, ils se déplacent avec lui ; si vous le mettez en pause ou le supprimez, ils s'arrêtent aussi.
+- Un petit rappel qui ne tient pas entre deux envois d'un rappel récurrent, comme 3 jours avant un rappel quotidien, est enregistré mais n'est pas envoyé. Le formulaire le signale, et il est de nouveau envoyé dès que vous le modifiez, ou modifiez la planification, pour qu'il convienne.
+- Un petit rappel peut être envoyé jusqu'à 10 ans après son rappel.
 - Pour un rappel récurrent, ils sont envoyés autour de chaque occurrence.
 - Les pièces jointes ne sont pas envoyées avec un petit rappel.
 
@@ -60,7 +62,7 @@ Vous pouvez joindre une photo ou un fichier. Si vous joignez un fichier à l'aid
 
 Dans l'onglet **Notifications**, rédigez votre message et choisissez les étiquettes. Le formulaire sous le message permet de planifier l'envoi.
 
-<WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1575} alt="Le formulaire de rappel sous un message, avec neuf repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois et les petits rappels suggérés.">
+<WebGuideShot name="remind" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1525} alt="Le formulaire de rappel sous un message, avec neuf repères numérotés : une soirée en amoureux chaque vendredi à 17 h, avec les prochains envois et les petits rappels suggérés.">
 
 1. Ouvrez **Rappel** sous le message.
 2. Saisissez un **Nom** pour retrouver le rappel dans l'onglet **Rappels**.
@@ -74,9 +76,16 @@ Dans l'onglet **Notifications**, rédigez votre message et choisissez les étiqu
 
 </WebGuideShot>
 
+Pour l'envoyer un jour férié, il suffit de connaître l'année :
+
+1. Réglez **Quand envoyer** sur **Un jour férié**.
+2. Choisissez le **Pays**, la **Région** s'il y en a une, et le **Jour férié**. Sa date est remplie pour vous.
+3. Utilisez les flèches à côté de la date pour changer d'année, et réglez l'heure.
+4. Sélectionnez **Rendre récurrent** pour l'envoyer chaque année, ou laissez l'option désactivée pour l'envoyer une seule fois.
+
 La section **Petits rappels** définit les messages envoyés avant ou après le rappel. Cet exemple en envoie un la veille et un autre deux heures avant.
 
-<WebGuideShot name="nudges" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={499} alt="La section Petits rappels du formulaire, avec six repères numérotés : un petit rappel 1 jour avant le rappel et un autre 2 heures avant.">
+<WebGuideShot name="nudges" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={505} alt="La section Petits rappels du formulaire, avec six repères numérotés : un petit rappel 1 jour avant le rappel et un autre 2 heures avant.">
 
 1. Sélectionnez **Petits rappels** pour ouvrir ou fermer la section.
 2. Choisissez un moment suggéré pour l'ajouter. Choisissez-le de nouveau pour le retirer.
@@ -89,10 +98,21 @@ La section **Petits rappels** définit les messages envoyés avant ou après le 
 
 L'onglet **Rappels** affiche les prochains rappels dans un calendrier. Vous pouvez aussi les mettre en pause, les modifier, les tester ou les supprimer. Voir [Rappels](/server/usage/#rappels) dans le guide d'utilisation.
 
+<WebGuideShot name="reminders" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1066} alt="La liste de l'onglet Rappels, avec six repères numérotés : un jour passé réduit, un jour ouvert avec un rappel actif, un autre en pause et un avec un petit rappel, puis un jour suivant réduit.">
+
+1. Passez d'une vue à l'autre : **Planning**, **Semaine**, **Mois** ou **Tous**.
+2. Choisissez un **Statut** pour n'afficher que les rappels dans cet état.
+3. Réduisez ou développez tous les jours à la fois.
+4. Sélectionnez un jour pour l'ouvrir ou le fermer. Les jours passés sont réduits au départ.
+5. Vérifiez combien de rappels du jour sont actifs, en pause ou dans un autre état.
+6. Mettez un rappel en pause, modifiez-le, clonez-le, envoyez-le, testez-le ou supprimez-le.
+
+</WebGuideShot>
+
 </TabItem>
 <TabItem label="Application mobile">
 
-Avec Apprise Mobile pour Android ou iOS, vous pouvez créer des rappels et les consulter dans un calendrier. L'application nécessite une instance d'Apprise Server en service pour enregistrer et envoyer les rappels. Voir [Rappels](/mobile/usage/reminders/) dans le guide de l'application.
+Avec [Apprise Mobile](../../mobile/) sur Android ou iOS, vous pouvez [planifier des rappels et les consulter dans un calendrier](../../mobile/usage/reminders/). Votre instance d’Apprise Server enregistre et envoie les rappels, même lorsque votre téléphone est éteint.
 
 </TabItem>
 <TabItem label="Ligne de commande">
@@ -109,6 +129,14 @@ curl -d "name=Soirée en amoureux" -d "body=Réservez la table et appelez la gar
 curl -d "name=Coupe de Tim" -d "body=C'est à 15 h 30. Il y aura des bouchons, partez tôt." \
   -d tag=moi -d "at=2027-01-11 14:30" -d tz=America/Toronto \
   http://localhost:8000/reminder/maison
+
+# L'Action de grâce, chaque année à 9 h
+curl -d "name=Action de grâce" -d "body=Mettez la dinde au four." \
+  -d tag=nous -d "holiday=Thanksgiving Day" -d country=CA -d region=ON \
+  -d start=09:00 -d tz=America/Toronto http://localhost:8000/reminder/maison
+
+# Trouver le nom d'un jour férié pour une année
+curl "http://localhost:8000/reminder/maison/holidays?country=CA&region=ON&year=2028"
 ```
 
 Voir [Exemples de Rappels](/server/usage/#exemples-de-rappels) pour les jours fériés, les pièces jointes et les petits rappels, et [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.

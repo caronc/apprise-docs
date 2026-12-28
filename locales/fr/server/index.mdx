@@ -1,6 +1,6 @@
 ---
 title: Apprise Server
-description: "Apprise Server est un hub de notification auto-hébergé : vos URL de notification en un lieu privé, des envois via HTTP et des rappels planifiés."
+description: "Apprise Server reçoit les requêtes HTTP, transmet les notifications aux services configurés et planifie les rappels."
 sidebar:
   label: "Introduction"
   order: 1
@@ -216,9 +216,9 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-**Apprise Server** est le serveur auto-hébergé d'Apprise. Enregistrez vos URL de notification sur un serveur que vous gérez pour que vos outils puissent envoyer des notifications par son intermédiaire. Vous pouvez aussi planifier des rappels ponctuels ou récurrents.
+**Apprise Server** est une application auto-hébergée qui reçoit des notifications par HTTP et les transmet à un ou plusieurs services. Elle prend aussi en charge les rappels ponctuels et récurrents.
 
-Tout ce qui sait faire une requête HTTP peut notifier par son intermédiaire : Home Assistant, tâches cron, pipelines CI, outils de supervision et scripts shell. Ils n'ont besoin ni de Python ni de la CLI Apprise, et ne voient jamais les identifiants des services situés derrière.
+Les scripts, les outils de supervision et les autres applications peuvent utiliser une [configuration enregistrée](./integrations/) pour envoyer des messages sans manipuler les identifiants des services. Les clients peuvent aussi fournir les URL de notification à chaque requête.
 
 ## La place d'Apprise Server dans l'écosystème Apprise
 
@@ -234,7 +234,7 @@ Le schéma met en évidence Apprise Server entre les outils qui lui transmettent
 <Tabs>
 <TabItem label="Un Message">
 
-Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et comment les joindre.
+Un tag permet de sélectionner les destinations du message.
 
 <AppriseDiagram
   name="server-family"
@@ -244,7 +244,7 @@ Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et commen
 </TabItem>
 <TabItem label="Mobile">
 
-Écrivez un message sur votre téléphone avec [Apprise Mobile](/mobile/), et votre serveur le transmet à tous ceux qui ont l'étiquette.
+[Apprise Mobile](/mobile/) transmet le message et les tags sélectionnés à votre instance auto-hébergée d’Apprise Server, qui se charge de l’envoi.
 
 <AppriseDiagram
   name="mobile-send"
@@ -254,7 +254,7 @@ Envoyez une fois à une étiquette. Le serveur sait qui en fait partie et commen
 </TabItem>
 <TabItem label="Rappels">
 
-Créez un [rappel](/server/reminders/), une fois ou répété, et le serveur l'envoie à l'heure à tous ceux qui en ont besoin.
+Le serveur peut aussi envoyer des [rappels](/server/reminders/), ponctuels ou récurrents.
 
 <AppriseDiagram
   name="server-reminders"
@@ -312,14 +312,14 @@ Sur une installation locale, ouvrez `http://localhost:8000` pour enregistrer vos
 <Tabs>
 <TabItem label="Configurer">
 
-Choisissez un ID de configuration, saisissez vos URL au format TEXT ou YAML, puis enregistrez. Le bouton Générateur d'URL vous aide si vous ne savez pas comment en écrire une.
+Apprise Server accepte les configurations aux formats TEXT et YAML. L’exemple ci-dessous utilise le format TEXT.
 
 <WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1363} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
 
 1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
 2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
-3. **Ajoutez vos URL, une par ligne** : les tags se placent avant le `=`. Une ligne comme `famille=moi,conjoint,enfants` permet à un nom d'en regrouper plusieurs autres.
-4. **Besoin d'aide ? Construisez une URL ici** : le Générateur d'URL Apprise demande chaque partie et écrit l'URL pour vous.
+3. **Ajoutez vos URL** à raison d’une par ligne au format TEXT. Placez les tags avant le signe `=`. Consultez les [services pris en charge](../services/) pour connaître le format d’URL de chaque service.
+4. **Utilisez le [générateur d’URL Apprise](../url-builder/)** si vous avez besoin d’aide pour composer une URL. Il peut aussi générer une configuration complète au format TEXT ou YAML pour le service choisi.
 5. **Enregistrez** : la configuration est conservée sur le serveur.
 
 </WebGuideShot>
@@ -377,8 +377,9 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
-        <b>Gérez plusieurs serveurs.</b> Consultez vos serveurs, vos
-        identifiants de configuration et leur état sur un même tableau de bord.
+        <b>Gérez plusieurs serveurs.</b> Avec la version complète, consultez
+        l’état de vos serveurs à la maison et au bureau sur le même tableau de
+        bord.
       </li>
       <li>
         <b>Envoyez depuis votre téléphone.</b> Choisissez une étiquette ou un
@@ -418,10 +419,10 @@ Le [Guide de Démarrage Rapide](/getting-started/quick-start/) présente ces éc
   </div>
 </div>
 
-## Étapes Suivantes
+## Démarrage Rapide
 
 - **[Lancez le Serveur](./deployment/) :** choisissez Docker, Docker Compose ou Kubernetes, puis démarrez votre serveur.
-- **[Planifiez des Rappels](./reminders/) :** laissez le serveur envoyer un message plus tard, une fois ou de façon répétée.
+- **[Planifiez des Rappels](./reminders/) :** laissez le serveur envoyer un message plus tard, une fois ou de façon récurrente.
 - **[Ciblez les Destinations](./usage/) :** utilisez une clé de configuration enregistrée, fournissez les URL de notification avec chaque requête ou combinez les deux approches.
 - **[Envoyez Votre Première Notification](./endpoints/) :** choisissez l'endpoint adapté à votre application et effectuez une requête HTTP standard.
 - **[Sécurisez le Serveur](./security/) :** renforcez votre instance avec la liste de contrôle de sécurité.

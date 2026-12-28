@@ -333,6 +333,10 @@ pas à analyser votre URL correctement, encodez d'abord le jeton sur
 - `=` -> `%3D`
 - `/` -> `%2F`
 
+Un `+` dans les options `to`, `cc`, `bcc` et `reply_to` est lu comme une espace.
+Écrivez-le `%2B` lorsqu'il fait partie d'une adresse e-mail, par exemple
+`?to=sam%2Balerts@example.com`.
+
 :::
 
 ## Exemples personnels
@@ -551,6 +555,9 @@ deux acceptés :
   - `?` -> `%3F`
   - `@` -> `%40`
   - `/` -> `%2F`
+- Un `+` dans les options `to`, `cc`, `bcc` et `reply_to` est lu comme une
+  espace. Écrivez-le `%2B` lorsqu'il fait partie d'une adresse e-mail, par
+  exemple `?to=sam%2Balerts@example.com`.
 
 :::
 

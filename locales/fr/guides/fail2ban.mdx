@@ -92,7 +92,7 @@ Donnez le tag `fail2ban` aux URL enregistrées sur votre Apprise Server.
 </TabItem>
 <TabItem label="Envoyer Par Apprise Server">
 
-Laissez votre Apprise Server envoyer les alertes. C'est pratique quand cette machine ne peut pas joindre vos services elle-même, ou pour faire passer toutes les alertes par un seul endroit :
+Fail2Ban peut transmettre les alertes via Apprise Server si l'hôte ne peut pas joindre directement les services de notification ou si plusieurs hôtes partagent une configuration.
 
 ```ini
 # /etc/fail2ban/apprise.conf

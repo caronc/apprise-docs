@@ -106,7 +106,7 @@ With 12 workers, notification throughput rose from 560 to 1,004 requests per sec
 
 See [Environment Variables](/server/reference/environment/) for every setting named on this page.
 
-## How These Were Measured
+## Test Method
 
 - **Software**: Apprise 2.5.0 with its matching Apprise Server, on Python 3.14 with Gunicorn 27 and gevent.
 - **Reminders**: the reminder files were written first, then the scheduler code ran as it does in the container until every reminder was sent. For the send table, the 1,000 due reminders were in 100 Config IDs, 10 each.

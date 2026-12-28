@@ -12,7 +12,7 @@
   <title
      id="title">Apps and your phone send through one Apprise Server, which also sends reminders</title>
   <desc
-     id="desc">Home Assistant, your own scripts and Apprise Mobile each send a message to Apprise Server, which also sends a reminder set for Friday at 5:00 PM. Credentials stay on the server, and it delivers to services such as Discord, email, Telegram, Signal and ntfy, out of over <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END -->.</desc>
+     id="desc">Home Assistant, your own scripts and Apprise Mobile each send a message to Apprise Server, which also sends a reminder set for Friday at 5:00 PM. Credentials stay on the server, and it delivers to services such as Discord, email, Telegram, Signal and ntfy, out of over <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END -->.</desc>
   <defs
      id="defs4">
     <filter
@@ -3173,5 +3173,5 @@
        keyTimes="0;0.8438;0.8562;0.9323;0.9583;1"
        values="0;0;1;1;0;0" />
   </rect>
-<text x="930.0" y="560.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#148c80" text-anchor="middle">Over <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END --> services</text>
+<text x="930.0" y="560.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#148c80" text-anchor="middle">Over <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END --> services</text>
 </svg>

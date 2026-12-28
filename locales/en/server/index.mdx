@@ -1,6 +1,6 @@
 ---
 title: Apprise Server
-description: "Apprise Server is a self-hosted notification hub. Keep every notification URL in one private place, notify from any tool over HTTP, and schedule reminders."
+description: "Apprise Server accepts HTTP requests, routes notifications to configured services, and schedules reminders."
 sidebar:
   label: "Introduction"
   order: 1
@@ -216,9 +216,9 @@ import WebGuideShot from "~/components/WebGuideShot.astro";
 
 `}</style>
 
-**Apprise Server** is the self-hosted server for Apprise. Store your notification URLs on a server you run so your tools can send through it. You can also schedule one-time or recurring reminders.
+**Apprise Server** is a self-hosted application that accepts notifications over HTTP and delivers them to one or more services. It also supports one-time and recurring reminders.
 
-Anything that can make an HTTP request can notify through it: Home Assistant, cron jobs, CI pipelines, monitoring tools, and shell scripts. They do not need Python or the Apprise CLI, and they never see the credentials of the services behind it.
+Scripts, monitoring tools, and other applications can use a [saved configuration](./integrations/) to send messages without handling service credentials. Clients can also supply notification URLs with each request.
 
 ## Apprise Server in the Apprise Ecosystem
 
@@ -234,7 +234,7 @@ Apprise Server is highlighted between the tools that submit notifications and th
 <Tabs>
 <TabItem label="One Message">
 
-Send once to a tag. The server knows who is in it and how to reach them.
+A tag selects the destinations that receive a message.
 
 <AppriseDiagram
   name="server-family"
@@ -244,7 +244,7 @@ Send once to a tag. The server knows who is in it and how to reach them.
 </TabItem>
 <TabItem label="Mobile">
 
-Write a message on your phone with [Apprise Mobile](/mobile/), and your server passes it on to everyone on the tag.
+[Apprise Mobile](/mobile/) sends the message and selected tags to your hosted Apprise Server for delivery.
 
 <AppriseDiagram
   name="mobile-send"
@@ -254,7 +254,7 @@ Write a message on your phone with [Apprise Mobile](/mobile/), and your server p
 </TabItem>
 <TabItem label="Reminders">
 
-Set a [reminder](/server/reminders/) once or on a repeat, and the server delivers it on time to everyone who needs it.
+The server can also send [reminders](/server/reminders/), once or recurring.
 
 <AppriseDiagram
   name="server-reminders"
@@ -312,14 +312,14 @@ In a local setup, open `http://localhost:8000` to save your URLs, review the loa
 <Tabs>
 <TabItem label="Configure">
 
-Pick a Config ID, enter your URLs in TEXT or YAML format, and save.
+Apprise Server supports both TEXT and YAML configurations. The example below uses TEXT.
 
 <WebGuideShot name="config" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1363} alt="The Configuration tab with five numbered marks, from the Config ID at the top to the Save Configuration button.">
 
 1. **Pick a Config ID**: the name your settings are saved under, such as `my-alerts`.
 2. **Open the Configuration tab**: this is where you write and save your URLs.
-3. **Add your URLs, one per line**: tags go before the `=`. A line such as `family=me,partner,kids` lets one name stand for several others.
-4. **Not sure how? Build a URL here**: the Apprise URL Builder asks for each part and writes the URL for you.
+3. **Add your URLs** one per line in TEXT format. Put tags before the `=` sign. See [Supported Services](../services/) for each service’s URL format.
+4. **Use the [Apprise URL Builder](../url-builder/)** if you need help assembling a URL. It can also generate a complete TEXT or YAML configuration for the selected service.
 5. **Save**: store the configuration on the server.
 
 </WebGuideShot>
@@ -375,8 +375,8 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
     </p>
     <ul class="api-mobile-callout__reasons">
       <li>
-        <b>Manage multiple servers.</b> View your servers, Config IDs, and their
-        status on one dashboard.
+        <b>Manage multiple servers.</b> With the Full Version, you can check the
+        status of your home and work servers on the same dashboard.
       </li>
       <li>
         <b>Send from your phone.</b> Choose a tag or service and attach a photo
@@ -415,10 +415,10 @@ The [Quick Start Guide](/getting-started/quick-start/) walks through these scree
   </div>
 </div>
 
-## Next Steps
+## Quick Start
 
 - **[Run the Server](/server/deployment/):** Choose Docker, Docker Compose, or Kubernetes and bring up your server.
-- **[Plan Reminders](/server/reminders/):** Have the server send a message later, once or on a repeat.
+- **[Plan Reminders](/server/reminders/):** Have the server send a message later, once or recurring.
 - **[Address Destinations](/server/usage/):** Use a saved configuration key, provide notification URLs with each request, or combine the two approaches.
 - **[Send Your First Notification](/server/endpoints/):** Pick the endpoint that fits your application and make a standard HTTP request.
 - **[Secure the Server](/server/security/):** Harden your instance with the security checklist.

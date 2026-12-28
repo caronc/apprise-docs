@@ -1547,11 +1547,15 @@ Old locks without configuration are removed after `APPRISE_AUTH_PRUNE_SECONDS` (
 
 ### Browser Origin Checks
 
-Browsers add an `Origin` header when a page changes data. The server checks this header and rejects changes sent from another website. Requests from the same site are allowed.
+For requests that change data, Apprise Server checks the `Origin` header against its own host and port. Requests without this header, including most calls from `curl` and mobile apps, skip this check. No Django CSRF token is required.
 
-The server does not require Django's CSRF token exchange. Direct calls from `curl`, mobile apps, and other programs normally omit `Origin` and continue to work.
+Behind a reverse proxy, set `APPRISE_TRUSTED_ORIGINS` to the server’s public origin, including the scheme and any nonstandard port. When set, only listed origins pass the check.
 
-For an HTTPS site behind a reverse proxy, set `APPRISE_TRUSTED_ORIGINS` to the full public address, such as `https://apprise.example.com`. Separate multiple addresses with commas.
+By default, only pages on the same origin can embed the web interface in an `iframe`. To embed it in a dashboard on another origin, list both origins. This also allows the dashboard to submit changes.
+
+```bash
+APPRISE_TRUSTED_ORIGINS="https://apprise.example.com,https://dashboard.example.com"
+```
 
 For defense in depth, you can add controls outside the application:
 
@@ -1655,7 +1659,7 @@ docker run -d \
 
 In Docker Compose, use `user: "1000:1000"` in place of `PUID` and `PGID`. The folders must belong to the user you choose. There is no need to turn SELinux off.
 
-## Next Steps
+## Related Pages
 
 - **[Address Destinations](/server/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.
 - **[Send Notifications](/server/endpoints/):** Use `/notify` or `/notify/{KEY}` from any HTTP client.

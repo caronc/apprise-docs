@@ -12,7 +12,7 @@
   <title
      id="title">Applications et téléphone envoient par un seul Apprise Server, qui envoie aussi les rappels</title>
   <desc
-     id="desc">Home Assistant, vos scripts et Apprise Mobile envoient chacun un message à Apprise Server, qui envoie aussi un rappel prévu vendredi à 17 h. Les identifiants restent sur le serveur, qui livre à des services comme Discord, l'e-mail, Telegram, Signal et ntfy, parmi plus de <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END -->.</desc>
+     id="desc">Home Assistant, vos scripts et Apprise Mobile envoient chacun un message à Apprise Server, qui envoie aussi un rappel prévu vendredi à 17 h. Les identifiants restent sur le serveur, qui livre à des services comme Discord, l'e-mail, Telegram, Signal et ntfy, parmi plus de <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END -->.</desc>
   <defs
      id="defs4">
     <filter
@@ -3178,5 +3178,5 @@
        keyTimes="0;0.8438;0.8562;0.9323;0.9583;1"
        values="0;0;1;1;0;0" />
   </rect>
-<text x="930.0" y="560.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#148c80" text-anchor="middle">Plus de <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END --> services</text>
+<text x="930.0" y="560.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#148c80" text-anchor="middle">Plus de <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END --> services</text>
 </svg>

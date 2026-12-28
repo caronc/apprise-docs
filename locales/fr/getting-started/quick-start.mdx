@@ -52,14 +52,14 @@ Assurez-vous que votre Apprise Server tourne (voir [Installation](/getting-start
 
 ### Étape 1 : Enregistrer une Configuration
 
-Choisissez un **ID de configuration**, un nom comme `mes-alertes` sous lequel vos réglages sont enregistrés. Ouvrez l'onglet **Configuration**, saisissez vos URL Apprise (au format TEXT ou YAML), puis cliquez sur **Enregistrer la configuration**. Vous ne savez pas comment écrire une URL ? Le bouton **Générateur d'URL Apprise** la construit pour vous.
+Apprise Server accepte les configurations aux formats TEXT et YAML. L’exemple ci-dessous utilise le format TEXT.
 
 <WebGuideShot name="config" lang="fr" url="localhost:8000/cfg/mes-alertes" width={1400} height={1363} alt="L'onglet Configuration avec cinq repères numérotés, de l'ID de configuration en haut jusqu'au bouton Enregistrer la configuration.">
 
 1. **Choisissez un ID de configuration** : le nom sous lequel vos réglages sont enregistrés, comme `mes-alertes`.
 2. **Ouvrez l'onglet Configuration** : c'est ici que vous écrivez et enregistrez vos URL.
-3. **Ajoutez vos URL, une par ligne** : les tags se placent avant le `=`. Une ligne comme `famille=moi,conjoint,enfants` permet à un nom d'en regrouper plusieurs autres.
-4. **Besoin d'aide ? Construisez une URL ici** : le Générateur d'URL Apprise demande chaque partie et écrit l'URL pour vous.
+3. **Ajoutez vos URL** à raison d’une par ligne au format TEXT. Placez les tags avant le signe `=`. Consultez les [services pris en charge](../../services/) pour connaître le format d’URL de chaque service.
+4. **Utilisez le [générateur d’URL Apprise](../../url-builder/)** si vous avez besoin d’aide pour composer une URL. Il peut aussi générer une configuration complète au format TEXT ou YAML pour le service choisi.
 5. **Enregistrez** : la configuration est conservée sur le serveur.
 
 </WebGuideShot>
@@ -91,7 +91,9 @@ Passez à l'onglet **Notifications**. Les tags choisis sont déjà renseignés, 
 
 </WebGuideShot>
 
-### Étape 4 : Envoyer Depuis N'importe Quelle Appli
+Pour utiliser les mêmes tags depuis votre téléphone, scannez le code QR de l’interface web de votre serveur avec [Apprise Mobile](../../mobile/getting-started/). Ouvrez l’interface web avec un nom d’hôte ou une adresse IP accessible depuis le téléphone. Sur votre téléphone, `localhost` désigne le téléphone lui-même.
+
+### Étape 4 : Envoyer depuis une autre application
 
 Tout ce qui peut faire une requête web peut maintenant envoyer via votre configuration enregistrée. Ceci envoie à tous les services avec le tag `alertes` :
 
@@ -128,16 +130,16 @@ moi=ntfys://mon-sujet
 
 ### Étape 3 : Envoyer par Étiquette
 
-Apprise lit ce fichier pour vous, vous n'avez plus jamais à taper une URL :
+Apprise lit les destinations du tag `famille` dans le fichier de configuration.
 
 ```bash
 apprise --tag famille \
     -t "Le dîner est prêt!" -b "Descendez quand vous pouvez."
 ```
 
-### Étape 4 : Partager les URL de Votre Serveur
+### Étape 4 : Charger une configuration distante
 
-Vous avez déjà Apprise Server ? Une ligne `include` charge les URL qui y sont enregistrées, pour que toutes vos machines utilisent la même liste :
+La directive `include` ci-dessous télécharge la configuration enregistrée sur Apprise Server. La CLI reçoit les URL de notification, y compris les identifiants éventuels, et contacte directement les services.
 
 ```ini
 # ~/.config/apprise/apprise.conf
@@ -161,7 +163,7 @@ apobj.notify(title="Bonjour", body="Monde")
 
 ### Étape 2 : Charger Vos URL et Envoyer par Étiquette
 
-Chargez le même fichier que la CLI, ou les URL enregistrées sur votre Apprise Server, puis envoyez par étiquette :
+Cet exemple charge les URL de notification dans le processus Python. Pour envoyer un message sans récupérer les identifiants des services, utilisez les [notifications avec état sur Apprise Server](../../server/integrations/) avec `POST /notify/{KEY}`.
 
 ```python
 import apprise
@@ -179,7 +181,7 @@ apobj.notify(
 )
 ```
 
-## Pour Aller Plus Loin
+## Pages associées
 
 <div class="apprise-pick apprise-pick--grid not-content">
   <a class="apprise-pick__card" href="/getting-started/universal-syntax/">
@@ -209,8 +211,7 @@ apobj.notify(
     <FeatureIcon name="apps" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Services pris en charge</span>
     <span class="apprise-pick__text">
-      Tous les services vers lesquels Apprise peut envoyer, et comment
-      configurer chacun.
+      Instructions de configuration pour chaque service de notification.
     </span>
   </a>
   <a class="apprise-pick__card" href="/url-builder/">
@@ -230,7 +231,7 @@ apobj.notify(
     <FeatureIcon name="clock" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Rappels</span>
     <span class="apprise-pick__text">
-      Créez un rappel et laissez votre serveur l'envoyer à l'heure.
+      Planifiez des notifications ponctuelles ou récurrentes.
     </span>
   </a>
   <a class="apprise-pick__card" href="/mobile/">

@@ -187,7 +187,9 @@ Dans l'onglet **Notifications**, rédigez le message et sélectionnez **Ajouter 
 
 Sélectionnez **Rendre récurrent** pour répéter le rappel par secondes, minutes, heures, jours, semaines, mois ou années. Vous pouvez limiter la planification à certains jours de la semaine ou certains mois, et ajouter une date de fin. Le **Décalage** déplace chaque heure planifiée vers plus tard ou, avec une valeur négative, vers plus tôt.
 
-Utilisez **Petits rappels** pour envoyer jusqu'à 10 courts messages avant ou après le rappel. Sélectionnez une suggestion à côté du titre, comme **1 jour avant**, pour l'ajouter, et sélectionnez-la de nouveau pour la retirer. Pour tout autre moment, ouvrez **Petits rappels** et sélectionnez **Ajouter un petit rappel**, indiquez l'écart, puis choisissez **Avant** ou **Après**. Ils sont affichés dans l'ordre d'envoi. Leurs titres sont dans la **Langue** du rappel, choisie à côté de son nom. Pour donner à un petit rappel son propre message ou ses propres services, utilisez l'[API](/server/endpoints/#petits-rappels).
+Utilisez **Petits rappels** pour être averti jusqu'à 10 fois avant ou après le rappel. Sélectionnez une suggestion à côté du titre, comme **1 jour avant**, pour l'ajouter, et sélectionnez-la de nouveau pour la retirer. Pour tout autre moment, ouvrez **Petits rappels** et sélectionnez **Ajouter un petit rappel**, indiquez l'écart, puis choisissez **Avant** ou **Après**. Ils sont affichés dans l'ordre d'envoi. Leurs titres sont dans la **Langue** du rappel, choisie à côté de son nom. Pour donner à un petit rappel son propre message ou ses propres services, utilisez l'[API](/server/endpoints/#petits-rappels).
+
+Désactivez **Activé** dans l'en-tête **Rappel** pour enregistrer un rappel en pause. Ses petits rappels sont aussi en pause.
 
 Les fichiers téléversés sont enregistrés avec le rappel. Les adresses web sont téléchargées au moment de l'envoi : un lien vers un fichier qui change, comme une capture de caméra, récupère ainsi son contenu actuel.
 
@@ -277,7 +279,20 @@ curl -X POST \
   http://localhost:8000/reminder/my-alerts
 ```
 
-Il est envoyé chaque année à 9 h. `GET /reminder/my-alerts/holidays` liste les pays, les régions et les noms.
+Il est envoyé chaque année à 9 h. Vous n'avez pas besoin de connaître la date : le jour férié fixe le mois et le jour.
+
+Pour l'envoyer une seule année, indiquez dans `start` n'importe quelle date de cette année et ajoutez `"count": 1` :
+
+```json
+"start": "2028-01-01 09:00",
+"count": 1,
+```
+
+Pour trouver le `name` d'un jour férié, listez ceux d'un pays et d'une région pour une année. Retirez tout ce qui suit `?` pour lister les pays et les régions.
+
+```bash
+curl "http://localhost:8000/reminder/my-alerts/holidays?country=CA&region=ON&year=2028"
+```
 
 </TabItem>
 <TabItem label="Pièces jointes">
@@ -380,6 +395,8 @@ Un petit rappel avec un `tag` ou des `urls` est envoyé uniquement à ces destin
 </TabItem>
 </Tabs>
 
+La réponse contient l'`id` du nouveau rappel, que vous pouvez conserver pour le modifier ou le supprimer plus tard. Il se trouve dans `reminder.id` si vous envoyez du JSON, et toujours dans l'en-tête `X-Apprise-Reminder-ID`.
+
 Voir [Rappels](/server/endpoints/#rappels) dans la référence de l'API pour toutes les options.
 
 #### Afficher et Gérer les Rappels
@@ -393,7 +410,9 @@ L'onglet **Rappels** propose une vue calendrier et une vue **Tous**. Dans les de
 
 Les rappels en pause restent visibles. Les rappels terminés restent dans la vue **Tous** jusqu'à leur suppression. Dans toutes les vues, le menu **Statut**, à côté de la recherche, n'affiche que les rappels dans un état donné, comme **Actif** ou **Échec**. Un rappel qui a des petits rappels affiche leur nombre et l'heure du prochain envoi. Chaque rappel affiche aussi, à côté de son statut, un code comme **FR** pour la langue de ses petits rappels.
 
-Pendant la modification d'un rappel, **Enregistrer le rappel** devient orange lorsqu'il reste des modifications non enregistrées. Sélectionner un jour vide du calendrier commence un rappel à cette date. Sélectionner un rappel dans une liste, ou sa carte dans **Tous**, l'ouvre pour le modifier.
+Dans la liste du calendrier, sélectionnez l'en-tête d'un jour pour le réduire ou le développer, ou utilisez le bouton à côté de **Statut** pour tous les jours à la fois. L'en-tête compte les rappels du jour dans chaque état, comme actif ou en pause. Les jours passés sont réduits au départ. Filtrer par **Statut** développe tous les jours ; effacer le filtre les rétablit, sauf ceux que vous avez réduits ou développés pendant le filtrage.
+
+Pendant la modification d'un rappel, **Enregistrer le rappel** devient orange lorsqu'il reste des modifications non enregistrées. Utilisez la corbeille en haut de la page pour le supprimer. Sélectionner un jour vide du calendrier commence un rappel à cette date. Sélectionner un rappel dans une liste, ou sa carte dans **Tous**, l'ouvre pour le modifier.
 
 L'onglet est accessible à l'administrateur et à l'identifiant d'une configuration tant que son accès est `user`. Lorsque `APPRISE_ADMIN` est activé en mode avec état simple, la **Liste des rappels** affiche les rappels de chaque Config ID.
 
@@ -918,6 +937,15 @@ Les clés de mapping passent dans la chaîne de requête et doivent être encod�
 curl -X POST \
   -d '{"message": "Server Down", "severity": "high"}' \
   "http://localhost:8000/notify/my-alerts?:message=body&:severity=type"
+```
+
+Envoyez une valeur privée, comme l'URL signée d'une pièce jointe, dans le corps du POST et faites correspondre son champ. Les proxys journalisent souvent les chaînes de requête. Le nginx du conteneur les retire de son journal d'accès pour les notifications, mais son journal d'erreurs les affiche encore lorsqu'une requête échoue :
+
+```bash
+curl -X POST \
+  -F "body=Server Down" \
+  -F "image=https://example.com/graph.png?signature=abc123" \
+  "http://localhost:8000/notify/my-alerts?:image=attachment"
 ```
 
 ### Mapping de Champs Imbriqués

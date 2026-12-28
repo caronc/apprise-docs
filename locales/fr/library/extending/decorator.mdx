@@ -176,6 +176,8 @@ Exemple de structure :
 
 Seuls les champs présents dans l'URL sont inclus. Au minimum, `schema`, `url`, `verify`, `asset` et `tag` sont toujours présents.
 
+Les valeurs de `host`, `user`, `password` et `qsd` sont déjà décodées : un mot de passe écrit `p%40ss` dans l'URL devient donc `p@ss`. Les valeurs de `url`, `path`, `fullpath` et `query` restent encodées comme elles le seraient dans une URL.
+
 Les options d'URL courantes fonctionnent de la même façon que pour tout autre service, et leurs valeurs apparaissent aussi dans `meta`. Cela comprend `user=`, `pass=`, `verify=`, `redirect=`, `rto=`, `cto=`, `format=`, `overflow=`, `emojis=`, `tz=`, `store=`, `retry=`, `wait=` et `optional=`. Par exemple, `foobar://host?retry=2` appelle votre fonction jusqu'à trois fois tant qu'elle renvoie `False`. Le décorateur reçoit le même `meta`, que l'URL soit ajoutée directement, chargée depuis une configuration TEXT ou chargée depuis une configuration YAML.
 
 Dans une configuration YAML, les paramètres écrits sous l'URL apparaissent aussi dans `meta`, tout comme les [variables de substitution](../../getting-started/template/) une fois fournies :

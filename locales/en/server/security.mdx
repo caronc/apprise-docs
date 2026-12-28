@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-The server starts open so it is easy to try on a home network. Before other people or the Internet can reach it, work through this page.
+By default, Apprise Server accepts requests without authentication. Configure access controls before making the server available on a shared network or the Internet.
 
 ## Checklist
 
@@ -31,6 +31,7 @@ The server starts open so it is easy to try on a home network. Before other peop
 - **Limit reminders.** Review `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` and `APPRISE_REMINDER_ATTACH_QUOTA`, and set `APPRISE_REMINDER_STORE_MAX` to cap the disk space stored reminder attachments may take together. It applies to configuration logins and callers without a login; files the administrator uploads are not held to it. Web addresses are downloaded each time a reminder is sent and do not count. See [Additional Apprise Server Settings](/server/reference/environment/#additional-apprise-server-settings).
 - **Keep `/config` private.** Besides your configurations, it holds the sign-in tokens and keys services save between sends. See [Protecting Stored Credentials](/server/persistent-storage/#protecting-stored-credentials).
 - **Use HTTPS and strict routing.** Put the server behind a reverse proxy with HTTPS, and use `STRICT_MODE=yes` (see the **Deployment Behind a Proxy** tab in [Deployment](/server/deployment/#quick-start)).
+- **Restrict trusted origins.** Include the server’s public origin in `APPRISE_TRUSTED_ORIGINS`. Add other sites only if you trust them to submit changes and embed the web interface. See [Browser Origin Checks](/server/deployment/#browser-origin-checks).
 - **Pass on real client addresses.** Behind a proxy, tell the server which address to trust, so rate limits and logs apply to each visitor rather than to the proxy. See [Real Client Addresses](/server/deployment/#real-client-addresses).
 - **Ban repeat offenders.** Use Fail2ban to block clients that keep failing to log in or probing for routes. See [Protecting Apprise Server with Fail2ban](/guides/fail2ban/).
 

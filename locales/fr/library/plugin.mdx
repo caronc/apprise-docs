@@ -51,11 +51,8 @@ class NotifyDemo(NotifyBase):
     )
 
     def url(self, *args, **kwargs):
-        params = self.url_parameters(*args, **kwargs)
-        return "{schema}://?{params}".format(
-            schema=self.protocol,
-            params=self.urlencode(params),
-        )
+        # Return our constructed URL (there is nothing of our own to add)
+        return self.construct_url(host="")
 
     def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
         self.throttle()
@@ -86,7 +83,6 @@ import requests
 
 from ..common import NotifyType
 from ..exception import AppriseImproperlyConfigured
-from ..utils import parse_bool
 from ..locale import gettext_lazy as _
 from .base import NotifyBase
 
@@ -168,26 +164,11 @@ class NotifyDemoHTTP(NotifyBase):
         )
 
     def url(self, privacy=False, *args, **kwargs):
-        params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-        # Determine Authentication
-        auth = self.url_auth(privacy)
-
-        default_port = 443 if self.secure else 80
-        schema = self.secure_protocol if self.secure else self.protocol
-        port = (
-            ""
-            if self.port is None or self.port == default_port
-            else f":{self.port}"
-        )
-
-        return "{schema}://{auth}{hostname}{port}/{apikey}?{params}".format(
-            schema=schema,
-            auth=auth,
-            hostname=self.host,
-            port=port,
-            apikey=self.quote(self.apikey, safe=""),
-            params=self.urlencode(params),
+        # Return our constructed URL
+        return self.construct_url(
+            # Our user, password, host and port are added for us
+            targets=self.pprint(self.apikey, privacy, quote=False),
+            privacy=privacy,
         )
 
     def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
@@ -205,12 +186,15 @@ class NotifyDemoHTTP(NotifyBase):
 
         self.throttle()
 
+        # Use https:// when the URL started with demos://
+        schema = "https" if self.secure else "http"
+
         # prepare our port formatting
         port = f":{self.port}" if self.port else ""
 
         try:
             r = requests.post(
-                f"http://{self.host}{port}",
+                f"{schema}://{self.host}{port}",
                 data=json.dumps(payload),
                 headers=headers,
                 verify=self.verify_certificate,
@@ -320,15 +304,12 @@ class NotifyDemoTargets(NotifyBase):
         return not has_error
 
     def url(self, privacy=False, *args, **kwargs):
-        return "{schema}://{token}/{targets}?{params}".format(
-            schema=self.secure_protocol,
-            token=self.pprint(self.token, privacy, safe=""),
-            targets="/".join(
-                NotifyDemoTargets.quote(x, safe="") for x in self.targets
-            ),
-            params=NotifyDemoTargets.urlencode(
-                self.url_parameters(privacy=privacy, *args, **kwargs)
-            ),
+        # Return our constructed URL
+        return self.construct_url(
+            # Our token is in place of the host
+            host=self.pprint(self.token, privacy, quote=False),
+            targets=self.targets,
+            privacy=privacy,
         )
 
     def __len__(self):
@@ -340,7 +321,7 @@ class NotifyDemoTargets(NotifyBase):
         if not results:
             return results
 
-        results["token"] = NotifyDemoTargets.unquote(results["host"])
+        results["token"] = results["host"]
         results["targets"] = NotifyDemoTargets.split_path(
             results["fullpath"]
         )
@@ -365,6 +346,7 @@ from ..common import NotifyType
 from ..exception import AppriseImproperlyConfigured
 from ..locale import gettext_lazy as _
 from ..url import PrivacyMode
+from ..utils.parse import parse_bool
 from .base import NotifyBase
 
 
@@ -501,32 +483,20 @@ class NotifyMyService(NotifyBase):
             "batch": "yes" if self.batch else "no",
         }
 
-        # Add common URL parameters (format, overflow, emojis, store, tz, verify, rto, cto, etc.)
-        params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
-
         # Add key/value injections (optional)
         params.update(self.url_kwargs("+", self.headers, privacy))
         params.update(self.url_kwargs("-", self.params, privacy))
         params.update(self.url_kwargs(":", self.payload, privacy))
 
-        # Determine Authentication
-        auth = self.url_auth(privacy)
-
-        default_port = 443 if self.secure else 80
-        schema = self.secure_protocol if self.secure else self.protocol
-        port = (
-            ""
-            if self.port is None or self.port == default_port
-            else f":{self.port}"
-        )
-
-        return "{schema}://{auth}{host}{port}/{token}?{params}".format(
-            schema=schema,
-            auth=auth,
-            host=self.host,
-            port=port,
-            token=self.pprint(self.token, privacy, mode=PrivacyMode.Secret, safe=""),
-            params=self.urlencode(params),
+        # Return our constructed URL
+        return self.construct_url(
+            # The user, password, host, port and common parameters (format,
+            # overflow, verify, rto, cto, etc.) are added for us
+            targets=self.pprint(
+                self.token, privacy, mode=PrivacyMode.Secret, quote=False
+            ),
+            params=params,
+            privacy=privacy,
         )
 
     def send(
@@ -567,36 +537,36 @@ class NotifyMyService(NotifyBase):
         # Example: consume query string args
         qsd = results.get("qsd", {})
         if "mode" in qsd:
-            results["mode"] = NotifyMyService.unquote(qsd.get("mode"))
+            results["mode"] = qsd.get("mode")
 
         if "batch" in qsd:
             results["batch"] = parse_bool(qsd.get("batch"))
 
-      # We allow for 't=' as defined in our kwargs as a token
+        # We allow for 't=' as defined in our kwargs as a token
         # The general rule of thumb is kwargs trump everything - always
         # so even if a token is defined above, we'll over-ride it now
         if "t" in qsd:
-            results["token"] = NotifyMyService.unquote(qsd.get("t"))
+            results["token"] = qsd.get("t")
 
         # Consume key/value injections, if you support them
-        results["headers"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd+", {}).items()
-        }
-        results["params"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd-", {}).items()
-        }
-        results["payload"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd:", {}).items()
-        }
+        results["headers"] = results.get("qsd+", {})
+        results["params"] = results.get("qsd-", {})
+        results["payload"] = results.get("qsd:", {})
 
         return results
 ```
 
 </TabItem>
 </Tabs>
+
+:::note
+`parse_url()` décode tout pour vous, sauf le chemin :
+
+- `host`, `user`, `password` et toutes les valeurs de `qsd` sont prêts à l'emploi. Par exemple, `p%40ss` dans l'URL devient `p@ss`.
+- `fullpath`, `path` et `query` restent encodés, afin qu'une barre oblique à l'intérieur d'un élément (`%2F`) ne soit pas prise pour le début du suivant. Utilisez `split_path()`, qui découpe le chemin et décode chaque élément.
+
+Les méthodes `unquote()`, `parse_list()` et `parse_phone_no()` dont héritent les plugins sont obsolètes. Les plugins qui les appellent encore continuent de fonctionner, et un texte déjà décodé n'est pas décodé deux fois. Dans du nouveau code, importez plutôt `parse_list()` et `parse_phone_no()` depuis `apprise.utils.parse`. Pour un texte que vous lisez vous-même dans une URL, le même module fournit `url_decode()`. La méthode `url_auth()` est également obsolète, car `construct_url()` écrit lui-même l'utilisateur et le mot de passe.
+:::
 
 ## Vue d'Ensemble du Modèle
 
@@ -659,17 +629,17 @@ Un nouveau plugin ne devrait pas avoir besoin de `unquote(value, normalize=True)
 Lorsque votre service utilise le `user` et le `password` de l'URL comme identifiants HTTP Basic, laissez `URLBase` gérer les deux sens au lieu de les construire vous-même :
 
 - Passez `auth=self.request_auth` à chaque appel `requests.*`. Il vaut `None` lorsque l'URL ne contient aucun identifiant.
-- Dans `url()`, réécrivez-les avec `self.url_auth(privacy)`. Cette méthode renvoie la partie `user:password@`, avec le mot de passe masqué lorsque `privacy=True`, ou une chaîne vide.
+- Dans `url()`, `self.construct_url()` les réécrit pour vous, avec le mot de passe masqué lorsque `privacy=True`.
 
 Les deux suivent la [RFC 7617](https://www.rfc-editor.org/rfc/rfc7617), où l'utilisateur ou le mot de passe peut être vide :
 
-| URL              | Envoyé en Basic Auth | Réécrit par `url_auth()` |
-| ---------------- | -------------------- | ------------------------ |
-| `user:pass@host` | `user:pass`          | `user:pass@`             |
-| `user@host`      | `user:`              | `user@`                  |
-| `user:@host`     | `user:`              | `user@`                  |
-| `:pass@host`     | `:pass`              | `:pass@`                 |
-| `host`           | rien                 | une chaîne vide          |
+| URL              | Envoyé en Basic Auth | Réécrit par `construct_url()` |
+| ---------------- | -------------------- | ----------------------------- |
+| `user:pass@host` | `user:pass`          | `user:pass@`                  |
+| `user@host`      | `user:`              | `user@`                       |
+| `user:@host`     | `user:`              | `user:@`                      |
+| `:pass@host`     | `:pass`              | `:pass@`                      |
+| `host`           | rien                 | rien                          |
 
 ```python
 def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
@@ -685,19 +655,87 @@ def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
 
 
 def url(self, privacy=False, *args, **kwargs):
-    params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-    return "{schema}://{auth}{host}/?{params}".format(
-        schema=self.secure_protocol,
-        auth=self.url_auth(privacy),
-        host=self.host,
-        params=self.urlencode(params),
-    )
+    # Return our constructed URL (our user, password, host and port are
+    # added for us)
+    return self.construct_url(privacy=privacy)
 ```
 
 :::caution
 N'utilisez pas ces aides lorsque le mot de passe de l'URL contient autre chose, comme une clé d'API, ou lorsque votre plugin définit son propre en-tête `Authorization`. `requests` remplace cet en-tête par l'authentification Basic dès que `auth=` est défini.
 :::
+
+## Réécrire l'URL dans `url()`
+
+`url()` doit renvoyer une URL qui recharge le même plugin. Dans la plupart des cas, `self.construct_url()` s'en charge pour vous :
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    # Return our constructed URL
+    return self.construct_url(
+        targets=self.targets,
+        params={"mode": self.mode},
+        privacy=privacy,
+    )
+```
+
+Passez chaque valeur en texte brut, ou sous forme de nombre. Une valeur peut contenir un caractère qui a un sens dans une URL, comme `@`, `#` ou `/`, et chacune est encodée pour vous.
+
+Ce que vous omettez est repris du plugin. Utilisez `""` pour une valeur qui ne doit pas être écrite du tout.
+
+| Argument           | Quand Vous l'Omettez                                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema`           | `secure_protocol` ou `protocol`, selon `self.secure`. S'il y en a plusieurs, le premier est pris.                                              |
+| `user`, `password` | `self.user` et `self.password`. Le mot de passe est masqué quand `privacy` est activé.                                                         |
+| `host`, `port`     | `self.host` et `self.port`. Un port est écrit dès qu'il y en a un, même `0`. Seul `None` signifie qu'il n'y en a pas.                          |
+| `path`             | Rien n'est écrit. Indiquez un chemin sur le serveur, qui conserve ses barres obliques.                                                         |
+| `fullpath`         | Rien n'est écrit. Indiquez un chemin encore encodé, comme `self.fullpath`. Il est écrit tel quel, donc `/hook` et `/hook/` restent différents. |
+| `targets`          | Rien n'est écrit. Indiquez une cible ou une liste de cibles.                                                                                   |
+| `params`           | Seulement les options communes, comme `overflow` et `retry`. Elles sont toujours ajoutées.                                                     |
+| `privacy`          | Rien n'est masqué. Transmettez toujours ce que `url()` a reçu.                                                                                 |
+| `password_privacy` | `PrivacyMode.Secret`, qui masque tout le mot de passe.                                                                                         |
+| `target_privacy`   | Les cibles restent visibles. Indiquez un `PrivacyMode` quand chaque cible est un secret.                                                       |
+
+- Quand vous indiquez vous-même `host`, par exemple un jeton, `self.user`, `self.password` et `self.port` n'y sont pas ajoutés.
+- Quand les cibles viennent en premier, comme dans `myservice://cible1/cible2`, indiquez `host=""`. La première cible prend sa place.
+- Quand un jeton contient un deux-points, comme `123:abc`, passez-le avec `host="123"` et `port="abc"` pour que le deux-points reste lisible.
+- Les symboles courants dans les cibles, comme `@`, `+`, `-`, `:` et un `#` en tête, restent tels quels. Un `#` placé plus loin est encodé, car il terminerait l'URL.
+- Les cibles sont séparées par un `/`. Une barre oblique à l'intérieur d'une cible est encodée, donc `a/b` reste une seule cible à la relecture.
+- Masquez vous-même un jeton avec `self.pprint(self.token, privacy, quote=False)`. Si chaque cible est un secret, indiquez plutôt `target_privacy=PrivacyMode.Outer`. Voir [Masquer les Secrets](#masquer-les-secrets-dans-url).
+
+Si votre URL demande une autre disposition, assemblez-la vous-même et encodez chaque partie :
+
+| Ce Que Vous Écrivez         | Utilisez                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------- |
+| Hôte                        | `self.quote(self.host, safe="")`                                                        |
+| Utilisateur                 | `self.quote(self.user, safe="")`                                                        |
+| Jeton ou mot de passe       | `self.pprint(self.token, privacy, safe="")`                                             |
+| Cible ou autre valeur seule | `self.quote(target, safe="")`                                                           |
+| Chemin encore encodé        | `self.quote(self.fullpath, safe=URL_ENCODED_PATH_SAFE_CHARS)`, de `apprise.utils.parse` |
+| Options après le `?`        | `self.urlencode(params)`, qui encode chaque valeur                                      |
+
+### Conserver un Chemin sur le Serveur
+
+Quand une partie du chemin appartient au serveur, `join_path()` rassemble les éléments restants. C'est l'inverse de `split_path()` :
+
+```python
+@staticmethod
+def parse_url(url):
+    results = NotifyBase.parse_url(url)
+    if not results:
+        return results
+
+    # myservice://localhost/a/path/token
+    entries = NotifyMyService.split_path(results["fullpath"])
+
+    # The token is the last entry
+    results["token"] = entries.pop() if entries else None
+
+    # What is left is the path on the server: /a/path/
+    results["fullpath"] = NotifyMyService.join_path(entries)
+    return results
+```
+
+Les éléments sont déjà décodés, donc ne construisez pas ce chemin avec `"/".join()`. Le résultat serait décodé une seconde fois.
 
 ## Masquer les Secrets dans `url()`
 
@@ -716,16 +754,17 @@ from ..url import PrivacyMode
 
 
 def url(self, privacy=False, *args, **kwargs):
-    params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-    return "{schema}://{user}:{password}@{token}/?{params}".format(
-        schema=self.secure_protocol,
-        user=self.quote(self.user, safe=""),
-        password=self.pprint(
-            self.password, privacy, mode=PrivacyMode.Secret, safe=""
+    # Return our constructed URL
+    return self.construct_url(
+        user=self.user,
+        # The password is always hidden for us
+        password=self.password,
+        # Our token is in place of the host
+        host=self.pprint(self.token, privacy, quote=False),
+        targets=self.pprint(
+            self.secret, privacy, mode=PrivacyMode.Secret, quote=False
         ),
-        token=self.pprint(self.token, privacy, safe=""),
-        params=self.urlencode(params),
+        privacy=privacy,
     )
 ```
 
@@ -734,7 +773,7 @@ def url(self, privacy=False, *args, **kwargs):
 | `url()`             | `myservice://joe:pass123@abcdef1234/?...` |
 | `url(privacy=True)` | `myservice://joe:****@a...4/?...`         |
 
-Lorsque l'utilisateur et le mot de passe servent à l'authentification Basic, `self.url_auth(privacy)` masque déjà le mot de passe de cette façon. Voir [Authentification Basic](#authentification-basic).
+Lorsque l'utilisateur et le mot de passe servent à l'authentification Basic, `self.construct_url()` masque déjà le mot de passe de cette façon. Voir [Authentification Basic](#authentification-basic).
 
 Marquez les mêmes valeurs avec `"private": True` dans `template_tokens` ou `template_args`. C'est ce qui indique au [Générateur d'URL](#limportance-du-flag-private) de les masquer, et les [tests unitaires](#tester-votre-plugin) vérifient que rien de ce qui est marqué privé n'apparaît dans l'URL de confidentialité.
 
@@ -1360,7 +1399,7 @@ Si vous définissez un `template_token`, `template_arg` ou `template_kwarg`, vou
 ```python
 import re
 
-from apprise.utils import parse_bool  # example helper
+from apprise.utils.parse import parse_bool  # example helper
 
 class MyPlugin(NotifyBase):
     ## Plugin variables here (intentionally omitted)
@@ -1403,7 +1442,7 @@ class MyPlugin(NotifyBase):
         results = NotifyBase.parse_url(url, verify_host=False)
 
         # Token is in the host position in this example
-        results["token"] = MyPlugin.unquote(results["host"])
+        results["token"] = results["host"]
 
         results["include_image"] = parse_bool(results["qsd"].get(
             "image", MyPlugin.template_args['image']['default']))
@@ -1417,9 +1456,7 @@ class MyPlugin(NotifyBase):
 Plusieurs noms de jetons peuvent pointer vers le même argument `__init__()` via `map_to`. Les tests vérifient que toutes les valeurs de `map_to` correspondent à des arguments valides de `__init__()` ou à l'un des mots-clés reconnus par le framework.
 
 ```python
-import re
-
-from apprise.utils import parse_bool  # example helper
+from apprise.utils.parse import parse_list
 
 class MyPlugin(NotifyBase):
     ## Plugin variables here (intentionally omitted)
@@ -1466,18 +1503,16 @@ class MyPlugin(NotifyBase):
     def parse_url(url):
         results = NotifyBase.parse_url(url, verify_host=False)
 
+        if not results:
+            return results
+
         # Store our targets
-        results["targets"] = [MyPlugin.unquote(results["host"])]
+        results["targets"] = [results["host"]]
         results["targets"].extend(MyPlugin.split_path(results["fullpath"]))
 
         # Support an alias that is easier to express in YAML
         if "to" in results["qsd"] and len(results["qsd"]["to"]):
-            results["targets"] += list(
-                filter(
-                    bool,
-                    re.split(r"[ \t\r\n,#\\/]+", MyPlugin.unquote(results["qsd"]["to"])),
-                )
-            )
+            results["targets"] += parse_list(results["qsd"]["to"])
 
         return results
 ```

@@ -42,6 +42,8 @@ A reminder can also send up to 10 nudges: short messages before or after it. For
 - A nudge goes to the same destinations as its reminder and its title starts with how far off it is, such as "[In 1 day] Vacation". Through the API, it can have its own message and destinations.
 - That title is written in the reminder's **Language**, which starts as the language you use the web interface in.
 - Nudges follow their reminder. Change its time and they move with it; pause or delete it and they stop too.
+- A nudge that does not fit between two sends of a repeating reminder, such as 3 days before a daily one, is saved but not sent. The form marks it, and it is sent again once you change it or the schedule so that it fits.
+- A nudge can be sent up to 10 years after its reminder.
 - On a repeating reminder, they are sent around every occurrence.
 - Attachments are not sent with a nudge.
 
@@ -60,7 +62,7 @@ You can attach a photo or file. If you attach a file by URL, the server download
 
 On the **Notifications** tab, write your message and choose the tags. Use the reminder form below the message to set the schedule.
 
-<WebGuideShot name="remind" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1521} alt="The reminder form under a message, with nine numbered marks: Date Night every Friday at 5:00 PM, with the next send times and the suggested nudges.">
+<WebGuideShot name="remind" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1471} alt="The reminder form under a message, with nine numbered marks: Date Night every Friday at 5:00 PM, with the next send times and the suggested nudges.">
 
 1. Open **Reminder** below the message.
 2. Enter a **Name** to identify it on the **Reminders** tab.
@@ -74,9 +76,16 @@ On the **Notifications** tab, write your message and choose the tags. Use the re
 
 </WebGuideShot>
 
+To send it on a public holiday, you only need to know the year:
+
+1. Set **Send on** to **A holiday**.
+2. Choose the **Country**, the **Region** if there is one, and the **Holiday**. Its date is filled in for you.
+3. Use the arrows beside the date to pick another year, and set the time of day.
+4. Select **Make recurring** to send it every year, or leave it off to send it once.
+
 The **Nudges** section sets the messages sent before or after the reminder. This example sends one a day before and another two hours before.
 
-<WebGuideShot name="nudges" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={499} alt="The Nudges section of the reminder form, with six numbered marks: one nudge 1 day before the reminder and one 2 hours before.">
+<WebGuideShot name="nudges" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={506} alt="The Nudges section of the reminder form, with six numbered marks: one nudge 1 day before the reminder and one 2 hours before.">
 
 1. Select **Nudges** to open or close the section.
 2. Pick a suggested time to add it. Pick it again to remove it.
@@ -89,10 +98,21 @@ The **Nudges** section sets the messages sent before or after the reminder. This
 
 Open the **Reminders** tab to view upcoming reminders on a calendar and pause, edit, test, or remove them. See [Reminders](/server/usage/#reminders) in the usage guide.
 
+<WebGuideShot name="reminders" lang="en" url="localhost:8000/cfg/my-alerts" width={1400} height={1066} alt="The list on the Reminders tab, with six numbered marks: a past day collapsed, a day open with an active reminder, a paused one and one with a nudge, and a later day collapsed.">
+
+1. Switch between the **List**, **Week**, **Month**, and **All** views.
+2. Choose a **Status** to see only the reminders in that state.
+3. Collapse or expand every day at once.
+4. Select a day to open or close it. Past days start collapsed.
+5. Check how many of the day's reminders are active, paused, or in another state.
+6. Pause, edit, clone, send, test, or delete a reminder.
+
+</WebGuideShot>
+
 </TabItem>
 <TabItem label="Mobile App">
 
-Use Apprise Mobile for Android or iOS to create reminders on your Apprise Server and view them on a calendar. The app requires a running Apprise Server, which stores and sends the reminders. See [Reminders](/mobile/usage/reminders/) in the app guide.
+Use [Apprise Mobile](../../mobile/) on Android or iOS to [schedule reminders and view them on a calendar](../../mobile/usage/reminders/). Your Apprise Server stores and sends the reminders, even when your phone is off.
 
 </TabItem>
 <TabItem label="Command Line">
@@ -109,6 +129,14 @@ curl -d "name=Date Night" -d "body=Book the table and call the sitter." \
 curl -d "name=Tim's haircut" -d "body=It's at 3:30. Traffic will be bad, so leave early." \
   -d tag=me -d "at=2027-01-11 14:30" -d tz=America/Toronto \
   http://localhost:8000/reminder/home
+
+# Thanksgiving, every year at 9 AM
+curl -d "name=Thanksgiving" -d "body=Put the turkey in the oven." \
+  -d tag=us -d "holiday=Thanksgiving Day" -d country=CA -d region=ON \
+  -d start=09:00 -d tz=America/Toronto http://localhost:8000/reminder/home
+
+# Find the name of a holiday in a year
+curl "http://localhost:8000/reminder/home/holidays?country=CA&region=ON&year=2028"
 ```
 
 See [Reminder Examples](/server/usage/#reminder-examples) for holidays, attachments and nudges, and [Reminders](/server/endpoints/#reminders) in the API reference for every option.

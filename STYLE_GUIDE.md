@@ -50,18 +50,11 @@ Do not assume prior knowledge of Apprise unless stated.
 
 ### Optional End-of-Page Navigation
 
-When a page ends by directing readers to related tasks, use one consistent
-pattern:
+Use a heading that describes the linked material, such as
+`Configuration Examples` or `Related Commands`. Use `Related Topics` for a
+mixed list. Omit the section if the links already appear in context.
 
-```md
-## Next Steps
-
-- **[Action Label](path/):** One short explanation of what the reader will do.
-- **[Another Action](path/):** One short explanation of the next option.
-```
-
-- Use the translated equivalent of `Next Steps` on localized pages.
-- Keep each destination in a single bullet and link the action label only.
+- Use the destination title as the link text and explain its relevance briefly.
 - Use ordinary Markdown bullets. Do not add buttons, custom components, or
   decorative numbering.
 - Use a numbered list only when readers must complete steps in order.
@@ -86,7 +79,10 @@ Avoid:
 
 ## Terminology
 
-- Use consistent terminology across pages
+- Use Apprise for the project. Distinguish the Apprise core library, Apprise
+  CLI, Apprise Server, and Apprise Mobile when their roles matter.
+- Use Apprise Server for the self-hosted application. Use HTTP API or REST
+  API for its interface. Preserve repository names and code identifiers.
 - Prefer "notification service" over shorthand
 - Avoid abbreviations unless commonly understood
 

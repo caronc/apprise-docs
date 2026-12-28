@@ -1547,11 +1547,15 @@ Les anciens verrous sans configuration sont supprimés après `APPRISE_AUTH_PRUN
 
 ### Vérification de l'Origine du Navigateur
 
-Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. Le serveur vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
+Pour les requêtes qui modifient des données, Apprise Server compare l’hôte et le port de l’en-tête `Origin` aux siens. Cette vérification ne s’applique pas aux requêtes sans cet en-tête, comme la plupart des appels de `curl` et des applications mobiles. Aucun jeton CSRF de Django n’est requis.
 
-Le serveur n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
+Derrière un proxy inverse, définissez `APPRISE_TRUSTED_ORIGINS` sur l’origine publique du serveur, en précisant le protocole et tout port non standard. Seules les origines indiquées passent alors la vérification.
 
-Pour un site HTTPS derrière un proxy inverse, définissez `APPRISE_TRUSTED_ORIGINS` avec l'adresse publique complète, par exemple `https://apprise.example.com`. Séparez plusieurs adresses par des virgules.
+Par défaut, seules les pages de même origine peuvent intégrer l’interface web dans une `iframe`. Pour l’intégrer à un tableau de bord d’une autre origine, indiquez les deux origines. Le tableau de bord pourra aussi soumettre des modifications.
+
+```bash
+APPRISE_TRUSTED_ORIGINS="https://apprise.example.com,https://dashboard.example.com"
+```
 
 Pour une défense en profondeur, vous pouvez ajouter des protections en dehors de l'application :
 
@@ -1655,7 +1659,7 @@ docker run -d \
 
 Avec Docker Compose, utilisez `user: "1000:1000"` à la place de `PUID` et `PGID`. Les dossiers doivent appartenir à l'utilisateur choisi. Il n'est pas nécessaire de désactiver SELinux.
 
-## Étapes Suivantes
+## Pages Associées
 
 - **[Ciblez les Destinations](../usage/) :** enregistrez des clés de configuration via l'interface web ou fournissez les URL de notification avec chaque requête.
 - **[Envoyez des Notifications](../endpoints/) :** utilisez `/notify` ou `/notify/{KEY}` depuis n'importe quel client HTTP.

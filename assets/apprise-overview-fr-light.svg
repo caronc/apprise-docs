@@ -12,7 +12,7 @@
   <title
      id="title">Comment Apprise s'assemble</title>
   <desc
-     id="desc">À gauche, ce qui envoie un message : Apprise Mobile, tout ce qui appelle une adresse web, les logiciels avec Apprise intégré, qui envoient via Apprise Server ou par eux-mêmes, et la CLI Apprise. Au centre, Apprise Server, votre hub de notifications auto-hébergé, qui garde vos identifiants privés, achemine vos notifications et envoie les rappels planifiés. Il repose sur la bibliothèque Apprise, le moteur Python de notifications derrière Apprise. À droite, les services où ils livrent, comme Discord, Telegram, Slack, Signal, WhatsApp et l'e-mail, parmi plus de <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END -->.</desc>
+     id="desc">À gauche, ce qui envoie un message : Apprise Mobile, tout ce qui appelle une adresse web, les logiciels avec Apprise intégré, qui envoient via Apprise Server ou par eux-mêmes, et la CLI Apprise. Au centre, Apprise Server, votre hub de notifications auto-hébergé, qui garde vos identifiants privés, achemine vos notifications et envoie les rappels planifiés. Il repose sur la bibliothèque Apprise, le moteur Python de notifications derrière Apprise. À droite, les services où ils livrent, comme Discord, Telegram, Slack, Signal, WhatsApp et l'e-mail, parmi plus de <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END -->.</desc>
   <defs
      id="defs4">
     <filter
@@ -3399,5 +3399,5 @@
        keyTimes="0;0.7963;0.8519;1"
        values="5;5;18;18" />
   </circle>
-<text x="1360.0" y="743.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">Plus de <!-- SERVICES:COUNT:BEGIN -->210<!-- SERVICES:COUNT:END --> services</text>
+<text x="1360.0" y="743.0" font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">Plus de <!-- SERVICES:COUNT:BEGIN -->220<!-- SERVICES:COUNT:END --> services</text>
 </svg>

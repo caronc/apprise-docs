@@ -1,6 +1,6 @@
 ---
 title: "Reminders"
-description: "Have your Apprise Server send a message later with Apprise Mobile: once, on a repeat, or on a public holiday."
+description: "Schedule one-time, recurring, and public holiday reminders with Apprise Mobile. Your Apprise Server sends them."
 sidebar:
   label: "Reminders"
   order: 5
@@ -9,10 +9,10 @@ sidebar:
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import MobileGuideShot from "~/components/MobileGuideShot.astro";
 
-A reminder is a message your Apprise Server sends later: once, on a repeat (every day, every second Tuesday, the first of each month), or on a public holiday each year.
+A reminder is a message your Apprise Server sends later. It can be sent once, or be a recurring reminder. You can set a recurring reminder to repeat every day, every second Tuesday, on the first of each month, or on a public holiday each year.
 
-- Reminders live on your server, so they are sent on time even with your phone switched off.
-- Not available? See [What Your Server Needs](#what-your-server-needs).
+- The free version lets you manage the three oldest unfinished reminders, including paused reminders and those created in the web interface. Additional reminders appear in gray. Your server continues to follow their schedules.
+- Not available? See [Server Requirements](#server-requirements).
 
 ## The Reminders Screen
 
@@ -22,16 +22,18 @@ Both views list the reminders from every server together.
 
 <TabItem label="Agenda">
 
-<MobileGuideShot name="reminders" lang="en" alt="The Reminders screen in the Agenda view, with eight numbered marks.">
+<MobileGuideShot name="reminders" lang="en" alt="The Reminders screen in the Agenda view, with ten numbered marks.">
 
 1. **Agenda or All**: a month calendar, or one card per reminder.
-2. **The month**: **Today** comes back to this month.
-3. **A day**: a dot marks days with something due. Tap a day to list only that day, and again for the whole month. **Schedule** then starts on that day.
-4. **One time it is sent**: a loop icon beside the name marks a repeating reminder.
-5. **How it went**: Sent, Failed, or Not sent, once the time has passed.
-6. **Where it lives**: its Configuration ID.
-7. **Menu**: see [The Reminder Menu](#the-reminder-menu).
-8. **Schedule**: write a new reminder.
+2. **Status**: list only the reminders in one state, such as **Paused** or **Failed**. **Skipped** means its time passed before it could be sent.
+3. **The month**: **Today** comes back to this month.
+4. **A day**: a dot marks days with something due. Tap a day to list only that day, and again for the whole month. **Schedule** then starts on that day.
+5. **One time it is sent**: a loop icon beside the name marks a repeating reminder.
+6. **Result**: Sent, Failed, or Not sent, once the time has passed.
+7. **Configuration ID**: the configuration the reminder is saved in.
+8. **A bell**: this reminder has [nudges](#nudges).
+9. **Menu**: see [The Reminder Menu](#the-reminder-menu).
+10. **Schedule**: write a new reminder.
 
 </MobileGuideShot>
 
@@ -112,12 +114,12 @@ Tap **Schedule**, or switch on **Reminder** while writing any message.
 <MobileGuideShot name="reminder-new" lang="en" alt="The Compose Reminder screen with nine numbered marks, from the Reminder switch to the Schedule button.">
 
 1. **Reminder**: saves the message for later instead of sending it now.
-2. **Where it is saved**: one reminder on each Configuration ID the message goes to.
+2. **Routes**: one reminder is saved on each Configuration ID the message goes to. Tap one to leave it out.
 3. **Name**: left empty, the title or first line of the message is used. A name alone is enough; it is then sent as the message.
 4. **Send on**: a date, or a [public holiday](#holidays).
 5. **Time zone**: starts as the one you last picked, or else your phone's.
 6. **Date and time**: a new reminder starts at the next full hour more than 15 minutes away.
-7. **Make recurring**: [repeat it](#repeating-reminders).
+7. **Make recurring**: [repeat it](#recurring-reminders).
 8. **Upcoming**: the next times your server will send it.
 9. **Schedule**: save it on your server.
 
@@ -126,7 +128,7 @@ Tap **Schedule**, or switch on **Reminder** while writing any message.
 - When the clocks go forward, a skipped time (02:30) is sent once they have (03:30).
 - When the clocks go back, a time that happens twice is sent the first time.
 
-## Repeating Reminders
+## Recurring Reminders
 
 With **Make recurring** on, the date becomes the **Starts** day, which can stay as **Today**.
 
@@ -160,6 +162,35 @@ Set **Send on** to **A holiday** to send it on a public holiday, every year or o
 - With **Make recurring** on, it is sent on that holiday every year.
 - Add a **Drift** to send it before or after the day.
 
+## Nudges
+
+Nudges are short messages sent before or after a reminder. For example, you can send a notice the day before an appointment. Setting up nudges in Apprise Mobile requires the Full Version.
+
+<MobileGuideShot name="reminder-nudges" lang="en" alt="A saved reminder opened at its Nudges section, with four numbered marks.">
+
+1. **Nudges**: the last part of the **Reminder** card.
+2. **A time**: tap it to turn it on, and again to turn it off.
+3. **A time that is on**: press and hold it to change it.
+4. **Add Nudge**: add a time of your own. A reminder holds up to 10.
+
+</MobileGuideShot>
+
+### Changing a Nudge
+
+<MobileGuideShot name="nudge" lang="en" alt="The Edit Nudge page with three numbered marks.">
+
+1. **When**: how far from the reminder it is sent, before or after.
+2. **The slider**: drag it to set the same time.
+3. **Same as the reminder**: sends the reminder's own message. Switch it off to write a different one.
+
+</MobileGuideShot>
+
+- Its title says how far off the reminder is, such as `[In 1 day] Vacation`.
+- **Send To**, further down, picks who gets this nudge. It starts with everyone the reminder goes to.
+- **Language**, beside the name, is the language that title is written in. It starts as the app's language.
+- On a repeating reminder, every time it is sent has its own nudges.
+- With an older Apprise Server, the Nudges section is hidden.
+
 ## Changing a Reminder
 
 In the Agenda, tapping one time of a repeating reminder asks which you mean.
@@ -176,7 +207,7 @@ Any message you were writing is put aside and comes back when you save or cancel
 <MobileGuideShot name="reminder-edit" lang="en" alt="The Edit Reminder screen with nine numbered marks.">
 
 1. **Edit Reminder**: changes save to this reminder on its server.
-2. **What you are changing**: the whole series, or one time.
+2. **Scope**: the whole series, or one time.
 3. **Targets**: only this Configuration ID's tags, URLs, and Local URLs. A URL that only the reminder holds is marked **Only in this reminder**. Changes here affect only the reminder.
 4. **Attachments**: saved files and web addresses are listed by name (**Saved with the reminder**) without downloading them. New ones upload when you tap **Save**.
 5. **Duplicate**: start a new reminder copied from this one.
@@ -189,7 +220,7 @@ Any message you were writing is put aside and comes back when you save or cancel
 
 - A reminder with its own URLs and no tags can also go to the Configuration ID's untagged services (**Also send to untagged services**).
 - The start date can be in the past, so an older reminder can be saved as it is.
-- A one-off whose time has passed is not sent; a repeating one carries on from its next time.
+- A one-off whose time has passed is not sent, but its nudges still to come are; a repeating one carries on from its next time.
 - The end date can't be before the start.
 
 ### The Reminder Menu
@@ -239,14 +270,14 @@ A reminder belongs to one Configuration ID, so a message to several saves a remi
 - Opening a scheduled task offers **Schedule Again**, with the same schedule.
 - To turn a sent message into a reminder, open it in **Tasks** and tap the alarm button at the top.
 
-## When a Server Can't Be Reached
+## Unreachable Servers
 
 - Its reminders show faded and can't be changed; their menu says why.
 - A server that answers with an error (a refused login, say) is named in a notice at the top.
 - With no network at all (airplane mode, say), no notice shows and every reminder shows faded, as loaded previously.
 - Back online, they reload by themselves while the Reminders screen is open.
 
-## What Your Server Needs
+## Server Requirements
 
 - An Apprise Server version with reminders turned on (`APPRISE_REMINDER_ENABLED`, on by default) and stateful mode available.
 - The reminder scheduler running. If it is stopped, reminders still save but are not sent, and the app warns you.
@@ -256,6 +287,6 @@ A reminder belongs to one Configuration ID, so a message to several saves a remi
 
 ## Troubleshooting
 
-- **Reminders aren't available.** Check [What Your Server Needs](#what-your-server-needs), then pull down to refresh.
+- **Reminders aren't available.** Check [Server Requirements](#server-requirements), then pull down to refresh.
 - **A scheduler warning shows.** Reminders are saved but not sent until the scheduler on that server is started.
 - **The Upcoming list shows an error.** The server can't work out times for the schedule (an end date before the start, say). Fix the fields the message names.
