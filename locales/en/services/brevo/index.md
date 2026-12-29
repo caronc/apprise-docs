@@ -54,6 +54,7 @@ Valid syntax is as follows:
   - `?to=extra1@example.com,extra2@example.com`
   - `?cc=cc1@example.com,cc2@example.com`
   - `?bcc=bcc1@example.com,bcc2@example.com`
+  - `?name=Display Name`
   - `?reply=Reply Name <reply@example.com>`
 
 The plugin URL template is:
@@ -61,18 +62,34 @@ The plugin URL template is:
 - `brevo://{apikey}:{from_email}`
 - `brevo://{apikey}:{from_email}/{targets}`
 
+## Email Address Formatting
+
+The `FromEmail` and `reply` addresses may be written as:
+
+- `user@example.com`
+- `Display Name<user@example.com>`
+
+If you need spaces inside a URL, encode them as `%20`. For an inline `FromEmail` URL, use the shorthand without a closing `>`:
+
+```text
+Display%20Name<user@example.com
+```
+
+The sender's name can also be set with `?name=`, which accepts any character once it is URL encoded.
+
 ## Parameter Breakdown
 
-| Variable    | Required | Description                                                                           |
-| ----------- | -------- | ------------------------------------------------------------------------------------- |
-| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                            |
-| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`).                              |
-| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                |
-| `to`        | No       | Additional recipients as a comma-separated list in the query string.                  |
-| `cc`        | No       | Carbon-copy recipients, comma-separated.                                              |
-| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                        |
-| `reply`     | No       | Reply-To header, optionally including a display name.                                 |
-| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead. |
+| Variable    | Required | Description                                                                                                                                      |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                                                                                       |
+| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`). Accepts an optional display name (`sender.name`), for example `Alice<user@example.com`. |
+| `name`      | No       | Display name for the sender (`?name=Alice`). It is used over a name given in `FromEmail`. Only the first 70 characters are sent.                 |
+| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                                                                           |
+| `to`        | No       | Additional recipients as a comma-separated list in the query string.                                                                             |
+| `cc`        | No       | Carbon-copy recipients, comma-separated.                                                                                                         |
+| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                                                                                   |
+| `reply`     | No       | Reply-To header, optionally including a display name. Only the first 70 characters of the name are sent.                                         |
+| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead.                                                            |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
@@ -90,6 +107,13 @@ Send an email from `user@example.com` to a single recipient:
 ```bash
 apprise -vv -t "Deployment Complete" -b "The release finished successfully." \
     brevo://APIToken:user@example.com/ops@example.com
+```
+
+Send an email with a sender display name:
+
+```bash
+apprise -vv -t "Deployment Complete" -b "The release finished successfully." \
+    "brevo://APIToken:Display%20Name<user@example.com/ops@example.com"
 ```
 
 Send to multiple recipients with CC, BCC and a Reply-To header:
