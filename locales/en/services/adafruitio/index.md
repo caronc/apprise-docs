@@ -57,7 +57,7 @@ Valid syntax is as follows:
 
 ## Limits
 
-- A feed accepts 1 KB per value while its history is turned on, and 100 KB when it is turned off. The limit is counted in bytes, so accented letters and emoji use more room.
+- A feed accepts 1 KB per value while its history is turned on, and 512 KB when it is turned off. The limit is counted in bytes, so accented letters and emoji use more room.
 - A free account can write 30 values a minute, and a paid (IO+) account can write 60. Every feed you list counts as one value.
 
 ## Examples

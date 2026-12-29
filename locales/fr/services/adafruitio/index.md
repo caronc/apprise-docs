@@ -57,7 +57,7 @@ La syntaxe valide est la suivante :
 
 ## Limites
 
-- Un feed accepte 1 Ko par valeur lorsque son historique est activé, et 100 Ko lorsqu'il est désactivé. La limite est comptée en octets, donc les lettres accentuées et les emojis prennent plus de place.
+- Un feed accepte 1 Ko par valeur lorsque son historique est activé, et 512 Ko lorsqu'il est désactivé. La limite est comptée en octets, donc les lettres accentuées et les emojis prennent plus de place.
 - Un compte gratuit peut écrire 30 valeurs par minute, et un compte payant (IO+) peut en écrire 60. Chaque feed indiqué compte pour une valeur.
 
 ## Exemples
