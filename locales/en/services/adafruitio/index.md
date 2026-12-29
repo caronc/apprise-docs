@@ -1,6 +1,6 @@
 ---
 title: "Adafruit IO Notifications"
-description: "Publish notification text or severity to an existing Adafruit IO feed."
+description: "Write notification text or severity to Adafruit IO feeds for your dashboards and devices."
 sidebar:
   label: "Adafruit IO"
 
@@ -14,7 +14,11 @@ body_formats:
 
 sample_urls:
   - adafruitio://{username}:{io_key}@{feed_key}
+  - adafruitio://{username}:{io_key}@{feed_key1}/{feed_key2}/{feed_keyN}
   - adafruitio://{username}:{io_key}@{feed_key}?mode=severity
+
+limits:
+  max_chars: 1024
 ---
 
 <!-- SPONSORS:BANNER -->
@@ -22,29 +26,68 @@ sample_urls:
 
 ## Account Setup
 
-1. Sign in to [Adafruit IO](https://io.adafruit.com/) and create a private feed for notifications.
-2. Copy its **feed key** from the feed details. For a grouped feed, use the full key, such as `lab.alerts`.
-3. Obtain your Adafruit IO username and active IO key. Keep the complete Apprise URL in a secret manager.
+1. Sign in to [Adafruit IO](https://io.adafruit.com/) and create a private feed for your notifications.
+2. Copy the **feed key** from the feed's details. When the feed is in a group, place the group key in front of it, such as `lab.alerts`.
+3. Click the key icon to find your **Username** and **Active Key**. Treat the key like a password.
 
-## Choose a Value
+:::note
+Each notification adds one value to the feed. Check for any automations that react to new data before you test.
+:::
 
-Each notification writes one data point to the feed over HTTPS. A dashboard or a subscribed device can display the latest value. Check for automations that respond to new data before testing.
+## Syntax
 
-- **Text** is the default. A notification titled `Server` with body `Online` writes `Server: Online`. Without a title, only the body is stored.
-- **Severity** writes the Apprise notification type, such as `success` or `failure`. Use this mode to drive a status indicator without storing message text.
+Valid syntax is as follows:
+
+- `adafruitio://{username}:{io_key}@{feed_key}`
+- `adafruitio://{username}:{io_key}@{feed_key1}/{feed_key2}/{feed_keyN}`
+- `adafruitio://{username}:{io_key}@{feed_key}?mode={mode}`
+
+## Parameter Breakdown
+
+| Variable | Required | Description                                                                                                                                                                                              |
+| -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| username | Yes      | Your Adafruit IO username.                                                                                                                                                                               |
+| io_key   | Yes      | Your Adafruit IO Active Key.                                                                                                                                                                             |
+| feed_key | Yes      | The key of a feed to write to. List as many as you like. Use `group_key.feed_key` for a feed in a group.                                                                                                 |
+| to       | No       | An alias for `feed_key`. Separate more than one with a comma.                                                                                                                                            |
+| mode     | No       | `text` writes the title and body, such as `Server: Online`. `severity` writes only the notification type (`info`, `success`, `warning` or `failure`), which suits a status light. The default is `text`. |
+
+<!-- TEMPLATE:SERVICE-PARAMS -->
+
+## Limits
+
+- A feed accepts 1 KB per value while its history is turned on, and 100 KB when it is turned off. The limit is counted in bytes, so accented letters and emoji use more room.
+- A free account can write 30 values a minute. Every feed you list counts as one value.
 
 ## Examples
 
-Publish a message to the feed:
+Write a message to a feed:
 
-```text
-adafruitio://{username}:{io_key}@home-it
+```bash
+# Assuming our {username} is demo
+# Assuming our {io_key} is aio_DemoKey123
+# Assuming our {feed_key} is home-it
+apprise -vv -t "Server" -b "Online" \
+   "adafruitio://demo:aio_DemoKey123@home-it"
 ```
 
-Publish only the severity:
+Write only the severity to a feed:
 
-```text
-adafruitio://{username}:{io_key}@home-it?mode=severity
+```bash
+apprise -vv -n success -b "Online" \
+   "adafruitio://demo:aio_DemoKey123@home-it?mode=severity"
 ```
 
-The plugin rejects values over 1,024 UTF-8 bytes, including the title and separator. See the [Adafruit IO HTTP API](https://io.adafruit.com/api/docs/) for account limits and API details.
+Write to a feed and to another one inside a group:
+
+```bash
+apprise -vv -t "Server" -b "Online" \
+   "adafruitio://demo:aio_DemoKey123@home-it/lab.alerts"
+```
+
+Write a long message as several values:
+
+```bash
+apprise -vv -b "$(cat report.txt)" \
+   "adafruitio://demo:aio_DemoKey123@home-it?overflow=split"
+```
