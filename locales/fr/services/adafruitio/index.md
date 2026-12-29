@@ -51,13 +51,14 @@ La syntaxe valide est la suivante :
 | feed_key | Oui         | La clé d'un feed dans lequel écrire. Indiquez-en autant que vous le souhaitez. Utilisez `group_key.feed_key` pour un feed placé dans un groupe.                                                                                     |
 | to       | Non         | Un alias de `feed_key`. Séparez plusieurs clés par une virgule.                                                                                                                                                                     |
 | mode     | Non         | `text` écrit le titre et le corps, comme `Serveur: En ligne`. `severity` écrit uniquement le type de notification (`info`, `success`, `warning` ou `failure`), ce qui convient à un voyant d'état. La valeur par défaut est `text`. |
+| paid     | Non         | Indiquez `yes` si vous avez un compte payant (IO+), afin qu'Apprise attende 1 seconde entre chaque valeur au lieu de 2. La valeur par défaut est `no`.                                                                              |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
 ## Limites
 
 - Un feed accepte 1 Ko par valeur lorsque son historique est activé, et 100 Ko lorsqu'il est désactivé. La limite est comptée en octets, donc les lettres accentuées et les emojis prennent plus de place.
-- Un compte gratuit peut écrire 30 valeurs par minute. Chaque feed indiqué compte pour une valeur.
+- Un compte gratuit peut écrire 30 valeurs par minute, et un compte payant (IO+) peut en écrire 60. Chaque feed indiqué compte pour une valeur.
 
 ## Exemples
 
@@ -83,6 +84,13 @@ apprise -vv -n success -b "En ligne" \
 ```bash
 apprise -vv -t "Serveur" -b "En ligne" \
    "adafruitio://demo:aio_DemoKey123@home-it/lab.alerts"
+```
+
+Écrire dans plusieurs feeds avec un compte payant (IO+) :
+
+```bash
+apprise -vv -t "Serveur" -b "En ligne" \
+   "adafruitio://demo:aio_DemoKey123@home-it/lab.alerts?paid=yes"
 ```
 
 Écrire un long message en plusieurs valeurs :

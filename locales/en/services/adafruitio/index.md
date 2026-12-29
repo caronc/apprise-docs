@@ -51,13 +51,14 @@ Valid syntax is as follows:
 | feed_key | Yes      | The key of a feed to write to. List as many as you like. Use `group_key.feed_key` for a feed in a group.                                                                                                 |
 | to       | No       | An alias for `feed_key`. Separate more than one with a comma.                                                                                                                                            |
 | mode     | No       | `text` writes the title and body, such as `Server: Online`. `severity` writes only the notification type (`info`, `success`, `warning` or `failure`), which suits a status light. The default is `text`. |
+| paid     | No       | Set to `yes` when you have a paid (IO+) account, so Apprise waits 1 second between values instead of 2. The default is `no`.                                                                             |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
 ## Limits
 
 - A feed accepts 1 KB per value while its history is turned on, and 100 KB when it is turned off. The limit is counted in bytes, so accented letters and emoji use more room.
-- A free account can write 30 values a minute. Every feed you list counts as one value.
+- A free account can write 30 values a minute, and a paid (IO+) account can write 60. Every feed you list counts as one value.
 
 ## Examples
 
@@ -83,6 +84,13 @@ Write to a feed and to another one inside a group:
 ```bash
 apprise -vv -t "Server" -b "Online" \
    "adafruitio://demo:aio_DemoKey123@home-it/lab.alerts"
+```
+
+Write to several feeds with a paid (IO+) account:
+
+```bash
+apprise -vv -t "Server" -b "Online" \
+   "adafruitio://demo:aio_DemoKey123@home-it/lab.alerts?paid=yes"
 ```
 
 Write a long message as several values:
