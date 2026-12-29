@@ -142,34 +142,38 @@ instead of falling back to the default English route.
 
 ### Quick Start
 
-1. Install dependencies:
+1. [Fork this repository](https://github.com/caronc/apprise-docs/fork), then clone your fork and create a branch:
+
+   ```bash
+   git clone https://github.com/<your-username>/apprise-docs.git
+   cd apprise-docs
+   git checkout -b my-change
+   ```
+
+2. Install the tools:
 
    ```bash
    pnpm install
    ```
 
-2. Make your documentation changes  
-   Add, edit, or improve any Markdown file.
+3. Add, edit or improve any page. Skim [`STYLE_GUIDE.md`](STYLE_GUIDE.md) first. It covers headings, frontmatter and formatting rules.
 
-3. Run validation:
-
-   ```bash
-   pnpm lint
-   ```
-
-   Most formatting issues can be fixed automatically with:
+4. Tidy up the formatting, then check that nothing is left to fix:
 
    ```bash
    pnpm lint:fix
+   pnpm lint
    ```
 
-4. Open a pull request 🎉
+5. Commit and push your branch, then open a pull request:
 
-> If linting fails, it will tell you exactly what needs attention.
+   ```bash
+   git add locales
+   git commit -m "Describe your change"
+   git push -u origin my-change
+   ```
 
-Before writing new content, skim [`STYLE_GUIDE.md`](STYLE_GUIDE.md). It
-covers heading conventions, frontmatter requirements, and Markdown formatting
-rules used across the project.
+If linting fails, it tells you exactly what needs attention.
 
 ## Adding or Improving a Service
 

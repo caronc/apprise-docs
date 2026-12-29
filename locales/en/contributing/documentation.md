@@ -11,10 +11,12 @@ We welcome documentation improvements! Please follow the guidelines below to hel
 
 ## Retrieve from GitHub
 
-```bash
-# Acquire the documentation source from its official resting spot on GitHub
-git clone git@github.com:caronc/apprise-docs.git
+[Fork the repository](https://github.com/caronc/apprise-docs/fork) on GitHub, then clone your fork and create a branch for your change:
 
+```bash
+git clone https://github.com/<your-username>/apprise-docs.git
+cd apprise-docs
+git checkout -b my-change
 ```
 
 ## Repository Layout
@@ -26,16 +28,19 @@ Each locale mirrors the same structure so navigation remains predictable across 
 ```text
 locales/
   <locale>/
-    index.md
+    index.mdx
     getting-started/
     guides/
     services/
       <service>/
         index.md
         images/       # optional logos: logo.svg, logo-dark.svg, etc.
-    config/
+    server/
+    cli/
+    library/
+    mobile/
     qa/
-    dev/
+    tools/
     contributing/
     assets/
 sponsorships/
@@ -46,21 +51,20 @@ sponsorships/
 
 ### Directory Guide
 
-- **Getting Started** (`getting-started/`) Introductory material for new users
+| Folder             | What it holds                                                 |
+| ------------------ | ------------------------------------------------------------- |
+| `getting-started/` | Introductory material for new users                           |
+| `guides/`          | How-to articles, workflows and best practices                 |
+| `services/`        | One folder per notification service, with its URL and options |
+| `server/`          | Apprise Server, including deployment and its API              |
+| `cli/`             | The `apprise` command                                         |
+| `library/`         | Using and extending Apprise from Python                       |
+| `mobile/`          | The Android and iOS app                                       |
+| `qa/`              | Troubleshooting, diagnostics and FAQs                         |
+| `tools/`           | Content for the URL Builder                                   |
+| `contributing/`    | How to help improve Apprise and its ecosystem                 |
 
-- **Guides** (`guides/`) How-to articles, workflows, best practices, and troubleshooting patterns
-
-- **Config** (`config/`) Configuration syntax and reference material
-
-- **QA** (`qa/`) Troubleshooting, diagnostics, and FAQs
-
-- **Dev** (`dev/`) Developer-focused documentation and internals
-
-- **Contributing** (`contributing/`) How to help improve Apprise and its ecosystem
-
-- **Services** (`services/`) Documentation specific to a notification service, including URL syntax, configuration options, and examples
-
-- **Sponsorships** (`sponsorships/`) Company-level sponsor entries, each containing a `meta.json` and optional logo files. This directory is **maintainer-managed**. Do not add or modify entries unless you have been asked to do so. See `sponsorships/README.md` for the full schema and logo naming conventions.
+The `sponsorships/` folder is **maintainer-managed**. Do not add or modify entries unless you have been asked to do so.
 
 ## Getting Started as a Contributor
 
@@ -72,29 +76,41 @@ sponsorships/
 
 ### Quick Start
 
-1. Install dependencies:
+You do not need to build the website to contribute. The checks below are all it takes.
+
+1. Install the tools from the root of your clone:
 
    ```bash
    pnpm install
    ```
 
-2. Make your documentation changes Add, edit, or improve any Markdown file.
+2. Add, edit or improve any page. The [style guide](https://github.com/caronc/apprise-docs/blob/master/STYLE_GUIDE.md) covers tone, headings and lists.
 
-3. Run validation:
-
-   ```bash
-   pnpm lint
-   ```
-
-   Most formatting issues can be fixed automatically with:
+3. Let the formatter tidy up your changes:
 
    ```bash
    pnpm lint:fix
    ```
 
-4. Open a pull request 🎉
+4. Check that nothing is left to fix. If something is, it tells you exactly where:
 
-> If linting fails, it will tell you exactly what needs attention.
+   ```bash
+   pnpm lint
+   ```
+
+5. Commit and push your branch, then open a pull request from the link GitHub prints:
+
+   ```bash
+   git add locales
+   git commit -m "Describe your change"
+   git push -u origin my-change
+   ```
+
+Once merged, your change appears on [dev.appriseit.com](https://dev.appriseit.com/) first, then on [appriseit.com](https://appriseit.com/) with the next release.
+
+:::tip
+For a small fix such as a typo, you can skip all of this. Open the file on GitHub and select the pencil icon. GitHub creates the fork and the branch for you.
+:::
 
 ## Adding or Improving a Service
 
@@ -368,7 +384,7 @@ Capability flags are frontmatter booleans named `has_<feature>`. Set them to `tr
 > **Do not add or modify sponsorship fields** unless you are the project maintainer
 > or have been explicitly asked to do so. These fields have commercial significance.
 > An empty `sponsor_message: ""` is intentional. It suppresses the banner message
-> without removing the sponsor's banner slot. See [CONTRIBUTING.md](../../../CONTRIBUTING.md)
+> without removing the sponsor's banner slot. See [CONTRIBUTING.md](https://github.com/caronc/apprise-docs/blob/master/CONTRIBUTING.md)
 > for the full sponsorship level table and validation rules.
 
 ## Localization and Translations

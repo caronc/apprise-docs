@@ -1,0 +1,464 @@
+---
+title: "Core Library"
+description: "Contribute to the Apprise core library and CLI: work with tox or bare metal, try your changes, test and lint them, and follow the pull request guidelines."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+## Contributing to the Apprise Core Library
+
+Thank you for your interest in contributing to Apprise.
+
+Contributions are welcome across code, bug fixes, CLI improvements, documentation, and deployment tooling.
+
+This repository is the core application and CLI layer that makes up the heart of Apprise.
+
+## Development Requirements
+
+### Supported Python Versions
+
+Apprise supports **Python 3.9 and newer**. All contributions must remain compatible with the lowest supported version unless explicitly discussed.
+
+### Tooling Expectations
+
+Apprise development uses a small toolchain:
+
+- **tox** for environment orchestration. It leverages the following:
+  - **pytest** for testing;
+  - **ruff** for linting and formatting
+  - **coverage** for reporting
+- **pyproject.toml** as the authoritative project definition
+
+Local development environments are expected to mirror CI behaviour.
+
+## Retrieve from GitHub
+
+[Fork the repository](https://github.com/caronc/apprise/fork) on GitHub, then clone your fork and create a branch for your change:
+
+```bash
+git clone https://github.com/<your-username>/apprise.git
+cd apprise
+git checkout -b my-change
+```
+
+If you only want to try the code out, clone `https://github.com/caronc/apprise.git` instead.
+
+When your change is ready, push the branch and open a pull request from the link GitHub prints:
+
+```bash
+git push -u origin my-change
+```
+
+## Set Up Your Tools
+
+There are two ways to work. Where a command differs between them, this page has a tab for each:
+
+- **Tox** creates a separate environment for each task and installs what it needs. It is the closest match to what GitHub runs on your pull request.
+- **Bare Metal** calls each tool directly from one environment you set up yourself. It starts faster when you run the same command often.
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+pip install tox
+```
+
+If you use [uv](https://docs.astral.sh/uv/), install tox this way instead. Every `tox` command below works the same:
+
+```bash
+uv tool install tox --with tox-uv
+```
+
+Run `tox list` to see every task available.
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install Apprise from your copy of the code, with every development
+# tool and optional plugin library
+pip install -e '.[dev,all-plugins]'
+```
+
+If you use [uv](https://docs.astral.sh/uv/), this does the same in one step:
+
+```bash
+uv sync
+source .venv/bin/activate
+```
+
+On Windows, activate it with `.venv\Scripts\activate`. Activate it again whenever you open a new terminal.
+
+</TabItem>
+</Tabs>
+
+## Development Environment
+
+Run the `apprise` CLI from your copy of the code to try your changes:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+# Print version and exit
+tox -e apprise -- -V
+
+# Test a new or modified plugin (example: foobar://)
+tox -e apprise -- -t "my title" -b "my body" \
+    "foobar://credentials/direction?options="
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Print version and exit
+apprise -V
+
+# Test a new or modified plugin (example: foobar://)
+apprise -t "my title" -b "my body" \
+    "foobar://credentials/direction?options="
+```
+
+</TabItem>
+</Tabs>
+
+With Tox, everything after `--` is passed to the `apprise` command.
+
+### Running Tests
+
+Run the full test suite, with every optional plugin library installed:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e qa
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pytest -n auto --maxprocesses=8
+
+# With coverage
+pytest -n auto --maxprocesses=8 --cov=apprise --cov-report=term-missing
+```
+
+</TabItem>
+</Tabs>
+
+There are a lot of tests, and Apprise aims to maintain 100% test coverage. Use `-k` to only run the ones you are working on:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e qa -- -k "test_foobar"
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pytest -k "test_foobar"
+```
+
+</TabItem>
+</Tabs>
+
+Apprise must also work without the optional plugin libraries. Check this when your change uses one of them:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e minimal
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Use a second environment that leaves the optional libraries out
+python3 -m venv .venv-minimal
+.venv-minimal/bin/pip install -e '.[dev]'
+.venv-minimal/bin/pytest -n auto --maxprocesses=8
+```
+
+</TabItem>
+</Tabs>
+
+:::note
+`-k test_foobar` performs substring matching and would match:
+
+```text "test_foobar"
+- tests/test_plugin_foobar.py
+    ├── def test_foobar_urls():
+    └── def test_foobar_advance():
+```
+
+You could add `-k test_foobar_urls` to just test 1 specific test:
+
+```text "test_foobar_urls"
+- tests/test_plugin_foobar.py
+    ├── def test_foobar_urls():
+    └── def test_foobar_advance():
+```
+
+:::
+
+:::tip
+Tox runs tests in parallel across up to 8 of your CPU cores, so a full run only takes a few minutes. When you need to step through a test with `print()` or a debugger, add `-n 0` to run everything in one process, such as `tox -e qa -- -n 0 -k "test_foobar"`. On bare metal, leave out `-n auto`.
+:::
+
+### Other Python Versions
+
+Containers are available for Python 3.9 to 3.12, and need Docker with Compose:
+
+```bash
+docker compose run --rm test.py39 bash
+```
+
+Use `test.py310`, `test.py311` or `test.py312` for the others. Inside, run `bin/test.sh` for the tests or `bin/apprise` for the CLI.
+
+## Quality Assurance and Testing
+
+Keep linting and formatting consistent across contributor environments:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e lint
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+ruff check .
+ruff format --check .
+```
+
+</TabItem>
+</Tabs>
+
+If you get an error with the above, you can use the auto-formatting which fixes most mistakes.
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e format
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+ruff check . --fix
+ruff format .
+```
+
+</TabItem>
+</Tabs>
+
+Before you open a pull request, run the lint checks and the full test suite together:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e checkdone
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+./bin/checkdone.sh
+```
+
+</TabItem>
+</Tabs>
+
+## Test Expectations
+
+Changes to core behaviour **must** include tests unless there is a strong justification.
+
+General expectations:
+
+- Test coverage for Apprise to remain at 100%
+- Tests should reflect actual runtime behaviour
+- Edge cases should be explicitly covered
+- Existing test patterns should be followed
+- Logging noise should be avoided in tests
+
+Tests are part of the public contract of the project.
+
+## Translations
+
+Labels people read, such as the name of a plugin setting, are wrapped in `_()` in the code. Each language keeps its translations in `apprise/i18n/<language>/LC_MESSAGES/apprise.po`.
+
+Every label must be translated in every language, or the tests fail. Reuse the wording of an existing label where you can, since it is already translated.
+
+List what is missing, and the file to edit for each language:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e i18n-status
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+python packaging/i18n_status.py
+```
+
+</TabItem>
+</Tabs>
+
+Add the label to each file listed, then run the report again until every language reads `complete`. To try the translations out, build the files Apprise loads:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e compile
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pybabel compile --domain=apprise -d apprise/i18n
+```
+
+</TabItem>
+</Tabs>
+
+Only commit the `.po` files. The compiled `.mo` files are ignored by git.
+
+:::tip
+`tox -e i18n` adds missing labels to every language for you, and needs GNU gettext installed. It also updates the source line numbers in every file, which makes for a very large change to review. For a few labels, adding them by hand is easier to review.
+:::
+
+### Improving a Translation
+
+You do not need to know Python to help with these.
+
+1. Open `apprise/i18n/<language>/LC_MESSAGES/apprise.po` for your language.
+2. Fill in the `msgstr ""` under each `msgid` you want to translate. Leave the `msgid` lines alone, since they are the English source text.
+3. Remove any `#, fuzzy` comment once you have confirmed the translation below it. A fuzzy entry is a machine guess and Apprise ignores it.
+4. Run the report again to check your work.
+
+### Starting a New Language
+
+Let Babel create the file for you. Use the language code, such as `de` or `ja`, and add a region only when the language needs one (`pt_BR`). This needs GNU gettext and Babel installed:
+
+```bash
+tox -e i18n
+pybabel init --domain=apprise -i apprise/i18n/apprise.pot \
+    -d apprise/i18n -l <language>
+```
+
+Then translate it the same way as above. Only text a person reads gets translated. Anything a program reads, such as a status code or a key in a JSON response, stays in English.
+
+## Man Page
+
+Update the man page when you add or change an `apprise` command line option. Edit `packaging/man/apprise.md`, then rebuild it. This needs Docker with Compose:
+
+```bash
+tox -e man
+```
+
+Commit `apprise.md` with the two files it generates, `apprise.1` and `apprise.1.html`.
+
+## Using VS Code
+
+The repository includes settings for VS Code that turn on `pytest` for testing and Ruff for linting.
+
+1. Open the repository with `code .`
+2. Press `Ctrl+Shift+P` and choose **Python: Select Interpreter**.
+3. Pick the one in `.venv`, if you followed the Bare Metal setup above.
+4. Press `Ctrl+Shift+P` and choose **Python: Discover Tests**.
+
+## Building Packages
+
+Build the Python source package and wheel into `dist/`:
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e build
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pip install build
+pybabel compile --domain=apprise -d apprise/i18n
+python -m build
+```
+
+</TabItem>
+</Tabs>
+
+RPMs are built inside a container, so they need Docker with Compose. The result is placed in `dist/rpm/`:
+
+```bash
+# Start fresh, or the build reuses the earlier source package
+tox -e clean
+
+# Red Hat, Rocky and Alma Linux 10 (use build-el9-rpm for version 9)
+tox -e build-el10-rpm
+```
+
+If you changed `pyproject.toml` or the RPM spec file, check them with `tox -e validate`.
+
+## Pull Request Guidelines
+
+Before submitting a pull request:
+
+- Tests pass locally for relevant environments
+- Linting and formatting checks pass
+- Changes are scoped and well-described
+- Behavioural changes include rationale
+
+If you added a new plugin, ensure that:
+
+- The `README.md` in the root of the Apprise Repository is updated to reflect the change if necessary.
+- The `packaging/redhat/python-apprise.spec` is updated to reflect the new service
+- The `pyproject.toml` section called `keywords` includes the name of the new plugin
+- Documentation has been prepared for the [Apprise Docs](https://github.com/caronc/apprise-docs) Repository (later reflected on [appriseit.com](https://appriseit.com)).
+
+Pull requests are reviewed for correctness, maintainability, and long-term impact.
+
+## Quick Checklist Before You Submit
+
+- Your change includes tests when practical.
+- `tox -e qa` passes locally.
+- `tox -e lint` passes locally.
+- You run `tox -e format` when formatting changes are needed.
+- `tox -e i18n-status` reports every language as `complete` when you add or change a label.
+- The man page is rebuilt when a command line option changed.
+- Your pull request description clearly explains what changed and why.
+
+## Licensing and Attribution
+
+Apprise is released under the BSD 2-Clause licence.
+
+All contributions must be compatible with this licence, and new files should include appropriate headers where required.

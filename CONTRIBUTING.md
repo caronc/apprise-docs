@@ -58,11 +58,13 @@ be reorganized later.
 
 ## Creating or Updating Pages
 
-1. Choose the appropriate directory
-2. Create or edit a Markdown file
-3. Ensure required frontmatter is present (see service template below)
-4. Write clear, concise documentation
-5. Run validation and open a pull request
+1. Fork and clone the repository, and create a branch (see
+   [Quick Start](README.md#quick-start))
+2. Choose the appropriate directory
+3. Create or edit a Markdown file
+4. Ensure required frontmatter is present (see service template below)
+5. Write clear, concise documentation
+6. Run validation and open a pull request
 
 ---
 

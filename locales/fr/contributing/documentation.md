@@ -11,10 +11,12 @@ Les améliorations de documentation sont les bienvenues ! Suivez les recommandat
 
 ## Récupérer depuis GitHub
 
-```bash
-# Récupérer les sources de la documentation depuis leur emplacement officiel sur GitHub
-git clone git@github.com:caronc/apprise-docs.git
+[Créez un fork du dépôt](https://github.com/caronc/apprise-docs/fork) sur GitHub, puis clonez votre fork et créez une branche pour votre changement :
 
+```bash
+git clone https://github.com/<votre-utilisateur>/apprise-docs.git
+cd apprise-docs
+git checkout -b mon-changement
 ```
 
 ## Organisation du Dépôt
@@ -26,16 +28,19 @@ Chaque locale reproduit la même structure afin que la navigation reste prévisi
 ```text
 locales/
   <locale>/
-    index.md
+    index.mdx
     getting-started/
     guides/
     services/
       <service>/
         index.md
         images/       # logos optionnels : logo.svg, logo-dark.svg, etc.
-    config/
+    server/
+    cli/
+    library/
+    mobile/
     qa/
-    dev/
+    tools/
     contributing/
     assets/
 sponsorships/
@@ -46,21 +51,20 @@ sponsorships/
 
 ### Guide des Répertoires
 
-- **Getting Started** (`getting-started/`) Contenu introductif pour les nouveaux utilisateurs
+| Dossier            | Contenu                                                             |
+| ------------------ | ------------------------------------------------------------------- |
+| `getting-started/` | Introduction pour les nouveaux utilisateurs                         |
+| `guides/`          | Articles pratiques, workflows et bonnes pratiques                   |
+| `services/`        | Un dossier par service de notification, avec son URL et ses options |
+| `server/`          | Apprise Server, y compris son déploiement et son API                |
+| `cli/`             | La commande `apprise`                                               |
+| `library/`         | Utiliser et étendre Apprise depuis Python                           |
+| `mobile/`          | L'application Android et iOS                                        |
+| `qa/`              | Dépannage, diagnostics et FAQ                                       |
+| `tools/`           | Contenu du générateur d'URL                                         |
+| `contributing/`    | Comment aider à améliorer Apprise et son écosystème                 |
 
-- **Guides** (`guides/`) Articles pratiques, workflows, bonnes pratiques et dépannage
-
-- **Config** (`config/`) Syntaxe de configuration et documents de référence
-
-- **QA** (`qa/`) Dépannage, diagnostics et FAQ
-
-- **Dev** (`dev/`) Documentation orientée développement et fonctionnement interne
-
-- **Contributing** (`contributing/`) Comment aider à améliorer Apprise et son écosystème
-
-- **Services** (`services/`) Documentation spécifique à un service de notification, y compris la syntaxe d'URL, les options de configuration et des exemples
-
-- **Sponsorships** (`sponsorships/`) Entrées de sponsors d'entreprise, chacune contenant un fichier `meta.json` et des logos optionnels. Ce répertoire est **géré par les mainteneurs**. N'y ajoutez ou ne modifiez rien sans en avoir été expressément chargé. Consultez `sponsorships/README.md` pour le schéma complet et les conventions de nommage des logos.
+Le dossier `sponsorships/` est **géré par les mainteneurs**. N'y ajoutez ou ne modifiez rien sans en avoir été expressément chargé.
 
 ## Bien Débuter comme Contributeur
 
@@ -72,29 +76,41 @@ sponsorships/
 
 ### Démarrage Rapide
 
-1. Installer les dépendances :
+Il n'est pas nécessaire de construire le site web pour contribuer. Les vérifications ci-dessous suffisent.
+
+1. Installez les outils depuis la racine de votre clone :
 
    ```bash
    pnpm install
    ```
 
-2. Apporter vos changements dans la documentation Ajoutez, modifiez ou améliorez n'importe quel fichier Markdown.
+2. Ajoutez, modifiez ou améliorez n'importe quelle page. Le [guide de style](https://github.com/caronc/apprise-docs/blob/master/STYLE_GUIDE.md) présente le ton, les titres et les listes.
 
-3. Lancer la validation :
-
-   ```bash
-   pnpm lint
-   ```
-
-   La plupart des problèmes de formatage peuvent être corrigés automatiquement avec :
+3. Laissez l'outil de formatage mettre vos changements en ordre :
 
    ```bash
    pnpm lint:fix
    ```
 
-4. Ouvrir une pull request
+4. Vérifiez qu'il ne reste rien à corriger. Sinon, l'outil vous indique exactement où :
 
-> Si le lint échoue, il vous indiquera exactement ce qui doit être corrigé.
+   ```bash
+   pnpm lint
+   ```
+
+5. Validez et envoyez votre branche, puis ouvrez une pull request depuis le lien affiché par GitHub :
+
+   ```bash
+   git add locales
+   git commit -m "Décrivez votre changement"
+   git push -u origin mon-changement
+   ```
+
+Une fois fusionné, votre changement apparaît d'abord sur [dev.appriseit.com](https://dev.appriseit.com/), puis sur [appriseit.com](https://appriseit.com/) avec la prochaine version.
+
+:::tip
+Pour une petite correction, comme une faute de frappe, vous pouvez vous passer de tout cela. Ouvrez le fichier sur GitHub et sélectionnez l'icône en forme de crayon. GitHub crée le fork et la branche pour vous.
+:::
 
 ## Ajouter ou Améliorer un Service
 
@@ -368,7 +384,7 @@ Les indicateurs de capacité sont des booléens frontmatter nommés `has_<featur
 > **N'ajoutez ni ne modifiez les champs de parrainage** sauf si vous êtes mainteneur du projet
 > ou si vous en avez été explicitement chargé. Ces champs ont une portée commerciale.
 > Un `sponsor_message: ""` vide est intentionnel. Il supprime le message de bannière sans retirer
-> le créneau de bannière du sponsor. Consultez [CONTRIBUTING.md](../../../CONTRIBUTING.md)
+> le créneau de bannière du sponsor. Consultez [CONTRIBUTING.md](https://github.com/caronc/apprise-docs/blob/master/CONTRIBUTING.md)
 > pour le tableau complet des niveaux de parrainage et les règles de validation.
 
 ## Localisation et Traductions

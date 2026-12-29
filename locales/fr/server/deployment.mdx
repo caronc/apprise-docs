@@ -1414,7 +1414,7 @@ Cet endpoint convient pour :
 
 Si votre serveur est hébergé derrière un proxy inverse ou servi sous un sous-chemin, définissez `APPRISE_BASE_URL` en conséquence.
 
-Pour un exemple complet de proxy HTTPS avec un accès au conteneur limité à l'adresse locale, consultez **Démarrage Rapide -> Docker + Nginx externe** ci-dessus.
+Pour un exemple complet de proxy HTTPS avec un accès au conteneur limité à l'adresse locale, consultez l'onglet **Démarrage Rapide -> Déploiement derrière un proxy** ci-dessus.
 
 Exemple :
 
@@ -1427,6 +1427,66 @@ Cela garantit :
 - une génération correcte des URL ;
 - un routage correct de l'interface web ;
 - des liens OpenAPI corrects.
+
+### Adresses Réelles des Clients
+
+Derrière un proxy inverse, chaque requête parvient à Apprise Server depuis l'adresse du proxy. Tant que vous n'indiquez pas au serveur où trouver la vraie adresse :
+
+- les journaux affichent la même adresse pour tous les visiteurs ;
+- tout le monde partage une seule limite de débit en mode strict, si bien qu'un client très actif peut provoquer des erreurs `429` pour tous les autres.
+
+Pour vérifier, ouvrez le serveur à travers votre proxy, puis regardez la première valeur de chaque ligne du journal :
+
+```bash
+docker logs --tail 5 apprise
+```
+
+S'il s'agit de votre proxy ou de la passerelle Docker, comme `172.17.0.1`, enregistrez cette adresse dans un fichier nommé `nginx-server-override.conf` :
+
+```nginx
+# L'adresse de votre proxy, telle qu'affichée dans le journal
+set_real_ip_from 172.17.0.1;
+
+# Là où le proxy place l'adresse du visiteur
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+```
+
+Montez le fichier dans le conteneur, puis recréez le conteneur :
+
+<Tabs syncKey="container-tool">
+<TabItem label="Docker">
+
+Ajoutez ceci à votre commande `docker run` :
+
+```bash
+--volume "$PWD/nginx-server-override.conf:/etc/nginx/server-override.conf:ro"
+```
+
+</TabItem>
+<TabItem label="Docker Compose">
+
+```yaml
+services:
+  apprise:
+    volumes:
+      - ./nginx-server-override.conf:/etc/nginx/server-override.conf:ro
+```
+
+</TabItem>
+</Tabs>
+
+Votre proxy doit aussi transmettre l'adresse du visiteur. Avec Nginx :
+
+```nginx
+proxy_set_header X-Forwarded-For $remote_addr;
+```
+
+:::caution
+N'indiquez que votre propre proxy dans `set_real_ip_from`. Tout ce qui y figure peut se faire passer pour n'importe quelle adresse ; n'ajoutez donc pas un réseau entier, sauf si vous faites confiance à chacun de ses appareils.
+:::
+
+Si le proxy fonctionne dans son propre conteneur, donnez-lui une adresse fixe afin que ce réglage reste valable après un redémarrage.
 
 ## Authentification et Contrôle d'Accès
 
@@ -1576,6 +1636,24 @@ services:
 ```
 
 N'activez ce réglage que si toutes les personnes qui peuvent joindre le serveur sont de confiance, car un aperçu renvoie le fichier téléchargé à l'appelant. Voir [`APPRISE_ATTACH_PREVIEW_INTERNAL`](../reference/environment/) pour la liste complète des réglages de pièces jointes.
+
+### Hôtes avec SELinux
+
+Sur un hôte où Docker applique SELinux, le démarrage du conteneur en tant que root ou avec `PUID` et `PGID` peut échouer. Le journal répète `error making dispatchers` et `EACCES`, et la page web ne se charge jamais.
+
+Utilisez plutôt `--user`. Le conteneur ne s'exécute alors jamais en tant que root, ce qui est préférable sur tous les hôtes. Le `:z` à la fin de chaque volume permet aux conteneurs de lire et d'écrire dans ce dossier :
+
+```bash
+docker run -d \
+  --name apprise \
+  --user "$(id -u):$(id -g)" \
+  --publish 8000:8000 \
+  --volume "$PWD/config:/config:z" \
+  --volume "$PWD/attach:/attach:z" \
+  caronc/apprise:latest
+```
+
+Avec Docker Compose, utilisez `user: "1000:1000"` à la place de `PUID` et `PGID`. Les dossiers doivent appartenir à l'utilisateur choisi. Il n'est pas nécessaire de désactiver SELinux.
 
 ## Étapes Suivantes
 
