@@ -54,6 +54,7 @@ Valid syntax is as follows:
   - `?to=extra1@example.com,extra2@example.com`
   - `?cc=cc1@example.com,cc2@example.com`
   - `?bcc=bcc1@example.com,bcc2@example.com`
+  - `?name=Display Name`
   - `?reply=Reply Name <reply@example.com>`
 
 The plugin URL template is:
@@ -66,26 +67,29 @@ The plugin URL template is:
 The `FromEmail` and `reply` addresses may be written as:
 
 - `user@example.com`
-- `Dsiplay Name<user@example.com>`
+- `Display Name<user@example.com>`
 
 If you need spaces inside a URL, encode them as `%20`. For an inline `FromEmail` URL, use the shorthand without a closing `>`:
 
 ```text
-Dsiplay%20Name<user@example.com
+Display%20Name<user@example.com
 ```
+
+The sender's name can also be set with `?name=`, which accepts any character once it is URL encoded.
 
 ## Parameter Breakdown
 
-| Variable    | Required | Description                                                                                                                          |
-| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                                                                           |
-| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`). Accepts an optional display name (`sender.name`), limited to 70 characters. |
-| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                                                               |
-| `to`        | No       | Additional recipients as a comma-separated list in the query string.                                                                 |
-| `cc`        | No       | Carbon-copy recipients, comma-separated.                                                                                             |
-| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                                                                       |
-| `reply`     | No       | Reply-To header, optionally including a display name. Display names are limited to 70 characters.                                    |
-| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead.                                                |
+| Variable    | Required | Description                                                                                                                                      |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `APIToken`  | Yes      | Your Brevo transactional API key (`api-key` header value).                                                                                       |
+| `FromEmail` | Yes      | Verified sender email address in Brevo (`sender.email`). Accepts an optional display name (`sender.name`), for example `Alice<user@example.com`. |
+| `name`      | No       | Display name for the sender (`?name=Alice`). It is used over a name given in `FromEmail`. Only the first 70 characters are sent.                 |
+| `ToEmail`   | No       | One or more recipient email addresses in the URL path.                                                                                           |
+| `to`        | No       | Additional recipients as a comma-separated list in the query string.                                                                             |
+| `cc`        | No       | Carbon-copy recipients, comma-separated.                                                                                                         |
+| `bcc`       | No       | Blind carbon-copy recipients, comma-separated.                                                                                                   |
+| `reply`     | No       | Reply-To header, optionally including a display name. Only the first 70 characters of the name are sent.                                         |
+| `format`    | No       | Brevo sends HTML by default. Set this to `text` to send a plain-text message instead.                                                            |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
