@@ -1,0 +1,291 @@
+---
+title: "Apprise Server"
+description: "Contribuer à Apprise Server : cloner le dépôt, le lancer en local avec tox ou Docker Compose, lancer tests et lint, puis tout vérifier avant une pull request."
+sidebar:
+  order: 3
+head:
+  - tag: title
+    content: "Contribuer : Apprise Server | Apprise Documentation"
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+## Contribuer à Apprise Server
+
+Merci pour votre intérêt à contribuer à Apprise Server.
+
+Ce dépôt correspond à l'application web et à la couche API qui encapsulent la bibliothèque principale d'Apprise. Les contributions sont bienvenues pour le code, les corrections de bugs, les améliorations d'interface, la documentation et l'outillage de déploiement.
+
+## Récupérer Depuis GitHub
+
+[Créez un fork du dépôt](https://github.com/caronc/apprise-api/fork) sur GitHub, puis clonez votre fork et créez une branche pour votre changement :
+
+```bash
+git clone https://github.com/<votre-utilisateur>/apprise-api.git
+cd apprise-api
+git checkout -b mon-changement
+```
+
+Si vous voulez seulement essayer le code, clonez plutôt `https://github.com/caronc/apprise-api.git`.
+
+Lorsque votre changement est prêt, envoyez la branche et ouvrez une pull request depuis le lien affiché par GitHub :
+
+```bash
+git push -u origin mon-changement
+```
+
+## Environnement de Développement
+
+Il y a trois façons de lancer votre copie du code. Chacune la rend disponible à l'adresse [http://localhost:8000](http://localhost:8000).
+
+| Méthode            | Idéale pour                                            | Après un changement                                |
+| ------------------ | ------------------------------------------------------ | -------------------------------------------------- |
+| Tox                | Le travail quotidien sur le code et l'interface web    | Redémarre tout seul                                |
+| Docker Compose     | Essayer votre code avec Nginx devant                   | Redémarrez le conteneur après un changement Python |
+| Votre Propre Image | Vérifier l'image exacte que les utilisateurs lanceront | Construisez l'image de nouveau                     |
+
+### Lancer le Serveur
+
+<Tabs syncKey="server-dev">
+<TabItem label="Tox">
+
+Il vous faut Python 3.14 et [tox](https://tox.wiki/) :
+
+```bash
+pip install tox
+```
+
+Démarrez le serveur de développement en mode debug :
+
+```bash
+tox -e runserver
+```
+
+Vous pouvez aussi utiliser une autre adresse ou un autre port :
+
+```bash
+tox -e runserver -- "localhost:8080"
+tox -e runserver -- "0.0.0.0:8080"
+```
+
+Pour le lancer avec une branche précise de la bibliothèque principale Apprise :
+
+```bash
+tox -e runserver -- --branch=1341-retries-and-priorities
+```
+
+Relancez la même commande pour récupérer les derniers changements de cette branche. Retirez `--branch` pour revenir à la version publiée d'Apprise.
+
+</TabItem>
+<TabItem label="Docker Compose">
+
+Compose construit une image depuis votre copie locale, puis y monte votre code source :
+
+```bash
+# Précréer les chemins que vous allez monter
+mkdir -p attach config plugin
+
+# Lancer la stack
+PUID=$(id -u) PGID=$(id -g) docker compose up --build
+```
+
+Cette commande utilise `docker-compose.yml` avec `docker-compose.override.yml`, que Compose détecte tout seul.
+
+L'interface web s'affiche en anglais tant que vous n'avez pas généré les traductions une fois avec `tox -e translations -- --compile`.
+
+Sur Fedora, RHEL et les autres systèmes qui utilisent SELinux, le conteneur peut s'arrêter avec `Permission denied`. Autorisez d'abord les conteneurs à lire les dossiers :
+
+```bash
+chcon -R -t container_file_t apprise_api attach config plugin
+```
+
+</TabItem>
+<TabItem label="Votre Propre Image">
+
+Construisez une image depuis votre copie locale et donnez-lui votre propre nom :
+
+```bash
+docker build -t apprise-api:dev .
+```
+
+Puis lancez-la :
+
+```bash
+mkdir -p attach config plugin
+
+docker run --rm --name apprise-dev \
+  --user "$(id -u):$(id -g)" \
+  --publish 127.0.0.1:8000:8000 \
+  --env APPRISE_STATEFUL_MODE=simple \
+  --env APPRISE_WORKER_COUNT=1 \
+  --volume "$PWD/config:/config:z" \
+  --volume "$PWD/attach:/attach:z" \
+  --volume "$PWD/plugin:/plugin:z" \
+  apprise-api:dev
+```
+
+Appuyez sur `Ctrl+C` pour l'arrêter. Vos configurations enregistrées restent dans `config/`.
+
+Utilisez `apprise-api:dev` partout où la documentation indique `caronc/apprise:latest`. Par exemple, suivez l'onglet **Déploiement derrière un proxy** dans [Déploiement](/server/deployment/#démarrage-rapide) pour tester votre image avec HTTPS.
+
+</TabItem>
+</Tabs>
+
+### Tester avec l'Authentification
+
+Activez l'authentification pour tester les pages d'administration et les configurations enregistrées :
+
+<Tabs syncKey="server-dev">
+<TabItem label="Tox">
+
+```bash
+APPRISE_STATEFUL_MODE=simple \
+  APPRISE_AUTH_REQUIRED=yes \
+  APPRISE_USER=admin \
+  APPRISE_PASSWORD=changeme \
+  tox -e runserver -- 127.0.0.1:8000
+```
+
+</TabItem>
+<TabItem label="Votre Propre Image">
+
+```bash
+docker run --rm --name apprise-dev \
+  --user "$(id -u):$(id -g)" \
+  --publish 127.0.0.1:8000:8000 \
+  --env APPRISE_STATEFUL_MODE=simple \
+  --env APPRISE_WORKER_COUNT=1 \
+  --env STRICT_MODE=yes \
+  --env APPRISE_AUTH_REQUIRED=yes \
+  --env APPRISE_USER=admin \
+  --env APPRISE_PASSWORD=changeme \
+  --volume "$PWD/config:/config:z" \
+  --volume "$PWD/attach:/attach:z" \
+  --volume "$PWD/plugin:/plugin:z" \
+  apprise-api:dev
+```
+
+`STRICT_MODE=yes` active aussi le routage et les limites de débit plus stricts, propres au conteneur.
+
+</TabItem>
+</Tabs>
+
+Ouvrez [http://127.0.0.1:8000/cfg](http://127.0.0.1:8000/cfg), connectez-vous avec le nom d'utilisateur `admin` et le mot de passe `changeme`, puis créez une configuration de test.
+
+:::caution
+Réservez ces identifiants à votre propre ordinateur. Consultez [Sécurité](/server/security/) avant de permettre à quelqu'un d'autre d'accéder au serveur.
+:::
+
+### Parcourir l'API
+
+L'API est décrite dans `swagger.yaml`. Pour lire votre copie dans Swagger UI à l'adresse [http://localhost:8001](http://localhost:8001) :
+
+```bash
+docker compose -f docker-compose.swagger.yml up
+```
+
+## Assurance Qualité et Tests
+
+Voici les vérifications à lancer avant de soumettre un changement :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+# Lancer les tests unitaires
+tox -e test
+
+# Ne lancer que les tests qui correspondent à un nom, sans la couverture
+tox -e test -- -k "some_test_name" --no-cov
+
+# Signaler les problèmes, sans rien modifier
+tox -e lint
+
+# Corriger ce qui peut l'être automatiquement
+tox -e format
+
+# Lint, tests et couverture ensemble
+tox -e qa
+```
+
+:::note
+Tox a besoin de Python 3.14 ici. Sans lui, tox ignore la tâche au lieu de l'exécuter ; vérifiez donc que le résumé indique `OK`.
+:::
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+Python 3.12 ou plus récent est nécessaire :
+
+```bash
+# Créer et activer un environnement virtuel
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+
+# Lancer les tests unitaires
+pytest apprise_api
+
+# Ne lancer que les tests qui correspondent à un nom, sans la couverture
+pytest apprise_api -k "some_test_name" --no-cov
+
+# Signaler les problèmes, sans rien modifier
+ruff check apprise_api scripts
+ruff format --check apprise_api scripts
+
+# Corriger ce qui peut l'être automatiquement
+ruff check --fix apprise_api scripts
+ruff format apprise_api scripts
+```
+
+`tox -e lint` vérifie aussi les modèles de pages web et `swagger.yaml`. Exécutez-le si vous avez modifié l'un d'eux.
+
+</TabItem>
+</Tabs>
+
+Quelques tests pilotent l'interface Web dans un vrai navigateur. Ils utilisent Google Chrome s'il est installé, ou le Chromium que Playwright télécharge, et sont ignorés si aucun des deux n'est disponible :
+
+```bash
+.tox/test/bin/python -m playwright install chromium
+```
+
+## Traductions de l'Interface
+
+Les langues prises en charge par l'interface sont définies dans `apprise_api/core/settings/__init__.py`. La mise à jour et la compilation des catalogues nécessitent les outils GNU gettext (`xgettext`, `msgmerge` et `msgfmt`) dans votre PATH ; les dépendances de développement Python ne suffisent pas. Lorsque vous ajoutez un texte Python destiné aux utilisateurs, enveloppez-le avec les fonctions `gettext` de Django. Dans les templates, utilisez `{% trans %}` pour une chaîne courte ou `{% blocktrans %}` pour un passage plus long. Ne traduisez pas les clés JSON, les valeurs d'énumération, les codes d'état ni les autres valeurs que les logiciels clients doivent interpréter de manière stable. Une valeur analysée par l'API, comme `success` ou `text`, reste en anglais même si les mots qui l'entourent sont traduits. Dans les traductions, écrivez les apostrophes `’` et jamais `'` : de nombreuses traductions se trouvent dans des chaînes JavaScript, où une apostrophe droite casse la page, et le rapport de traduction le signale.
+
+Après avoir modifié un texte source, mettez à jour tous les catalogues :
+
+```bash
+tox -e translations -- --update
+```
+
+La commande affiche chaque langue prise en charge et une puce pour chaque traduction manquante ou approximative (« fuzzy »). Modifiez le fichier correspondant sous `apprise_api/locale/<langue>/LC_MESSAGES/django.po`, puis relancez le rapport en lecture seule jusqu'à ce qu'il soit propre :
+
+```bash
+tox -e translations
+```
+
+Les entrées approximatives ne sont pas acceptées. Lorsque le rapport est propre, compilez les catalogues pour les vérifier et les essayer localement :
+
+```bash
+tox -e translations -- --compile
+```
+
+Ne validez que les fichiers `.po`. Les fichiers `.mo` compilés sont ignorés par git et sont reconstruits automatiquement par `tox -e runserver`, par la suite de tests et à chaque construction de l'image Docker, si bien que chaque image publiée contient toutes les langues. Avec `docker compose up` en développement, votre dossier local `apprise_api/` est monté par-dessus l'image : lancez donc d'abord la commande de compilation ci-dessus une fois, sinon toutes les pages s'affichent en anglais.
+
+Lorsque vous modifiez la mise en page commune, testez une langue écrite de gauche à droite et l'arabe sur ordinateur ainsi que sur un téléphone étroit. La direction du texte peut changer, mais la marque et les contrôles associés dans l'en-tête doivent rester réunis.
+
+## Checklist Rapide Avant Soumission
+
+- Votre changement inclut des tests lorsque c'est pertinent.
+- `tox -e test` passe localement.
+- `tox -e lint` passe localement.
+- Vous avez exécuté `tox -e format` lorsque des changements de formatage étaient nécessaires.
+- Le rapport de traduction est propre lorsque des textes destinés aux utilisateurs ont changé.
+- La description de votre pull request explique clairement ce qui a changé et pourquoi.
+
+## Licence et Attribution
+
+Apprise Server est publié sous licence MIT.
+
+Toutes les contributions doivent être compatibles avec cette licence, et les nouveaux fichiers doivent inclure les en-têtes appropriés lorsque cela est requis.

@@ -1414,7 +1414,7 @@ This endpoint is suitable for:
 
 If your server is hosted behind a reverse proxy or served under a subpath, set `APPRISE_BASE_URL` to accommodate this.
 
-For a complete HTTPS proxy example with loopback-only container access, see **Quick Start -> Docker + External Nginx** above.
+For a complete HTTPS proxy example with loopback-only container access, see the **Quick Start -> Deployment Behind a Proxy** tab above.
 
 Example:
 
@@ -1427,6 +1427,66 @@ This ensures:
 - correct URL generation
 - correct web UI routing
 - correct OpenAPI links
+
+### Real Client Addresses
+
+Behind a reverse proxy, every request reaches Apprise Server from the proxy's address. Unless you tell the server where to find the real one:
+
+- the logs show the same address for every visitor
+- everyone shares one rate limit in strict mode, so one busy client can cause `429` errors for all of them
+
+To check, open the server through your proxy, then look at the first value on each line of the log:
+
+```bash
+docker logs --tail 5 apprise
+```
+
+If it is your proxy or Docker gateway, such as `172.17.0.1`, save that address in a file named `nginx-server-override.conf`:
+
+```nginx
+# The address of your proxy, as shown in the log
+set_real_ip_from 172.17.0.1;
+
+# Where the proxy puts the visitor's address
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+```
+
+Mount the file into the container, then recreate the container:
+
+<Tabs syncKey="container-tool">
+<TabItem label="Docker">
+
+Add this to your `docker run` command:
+
+```bash
+--volume "$PWD/nginx-server-override.conf:/etc/nginx/server-override.conf:ro"
+```
+
+</TabItem>
+<TabItem label="Docker Compose">
+
+```yaml
+services:
+  apprise:
+    volumes:
+      - ./nginx-server-override.conf:/etc/nginx/server-override.conf:ro
+```
+
+</TabItem>
+</Tabs>
+
+Your proxy must also send the visitor's address. With Nginx:
+
+```nginx
+proxy_set_header X-Forwarded-For $remote_addr;
+```
+
+:::caution
+Only list your own proxy in `set_real_ip_from`. Anything listed there can claim to be any address, so do not add a whole network unless you trust every device on it.
+:::
+
+If the proxy runs in a container of its own, give it a fixed address so this setting keeps working after a restart.
 
 ## Authentication and Access Control
 

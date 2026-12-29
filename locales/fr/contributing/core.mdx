@@ -1,0 +1,464 @@
+---
+title: "Bibliothèque Principale"
+description: "Contribuer à la bibliothèque et à la CLI d'Apprise : utiliser tox ou bare metal, essayer vos changements, les tester et respecter les règles des PR."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+## Contribuer à la Bibliothèque Principale d'Apprise
+
+Merci pour votre intérêt à contribuer à Apprise.
+
+Les contributions sont bienvenues pour le code, les corrections de bugs, les améliorations de la CLI, la documentation et l'outillage de déploiement.
+
+Ce dépôt correspond à l'application cœur et à la couche CLI qui constituent le cœur d'Apprise.
+
+## Exigences de Développement
+
+### Versions Python Prises en Charge
+
+Apprise prend en charge **Python 3.9 et plus récent**. Toutes les contributions doivent rester compatibles avec la version minimale prise en charge, sauf discussion explicite.
+
+### Attentes Côté Outillage
+
+Le développement d'Apprise s'appuie sur une petite chaîne d'outils :
+
+- **tox** pour l'orchestration des environnements. Il s'appuie sur :
+  - **pytest** pour les tests ;
+  - **ruff** pour le linting et le formatage ;
+  - **coverage** pour les rapports ;
+- **pyproject.toml** comme définition de projet faisant autorité.
+
+Les environnements de développement locaux doivent refléter le comportement de la CI.
+
+## Récupérer depuis GitHub
+
+[Créez un fork du dépôt](https://github.com/caronc/apprise/fork) sur GitHub, puis clonez votre fork et créez une branche pour votre changement :
+
+```bash
+git clone https://github.com/<votre-utilisateur>/apprise.git
+cd apprise
+git checkout -b mon-changement
+```
+
+Si vous voulez seulement essayer le code, clonez plutôt `https://github.com/caronc/apprise.git`.
+
+Lorsque votre changement est prêt, envoyez la branche et ouvrez une pull request depuis le lien affiché par GitHub :
+
+```bash
+git push -u origin mon-changement
+```
+
+## Préparer vos Outils
+
+Il y a deux façons de travailler. Lorsque la commande diffère, cette page propose un onglet pour chacune :
+
+- **Tox** crée un environnement distinct pour chaque tâche et y installe le nécessaire. C'est ce qui ressemble le plus à ce que GitHub exécute sur votre pull request.
+- **Bare Metal** appelle chaque outil directement depuis un seul environnement que vous préparez vous-même. Le démarrage est plus rapide lorsque vous relancez souvent la même commande.
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+pip install tox
+```
+
+Si vous utilisez [uv](https://docs.astral.sh/uv/), installez plutôt tox de cette façon. Toutes les commandes `tox` ci-dessous fonctionnent de la même manière :
+
+```bash
+uv tool install tox --with tox-uv
+```
+
+Exécutez `tox list` pour voir toutes les tâches disponibles.
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Créer et activer un environnement virtuel
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Installer Apprise depuis votre copie du code, avec tous les outils de
+# développement et toutes les bibliothèques optionnelles des plugins
+pip install -e '.[dev,all-plugins]'
+```
+
+Si vous utilisez [uv](https://docs.astral.sh/uv/), ceci fait la même chose en une étape :
+
+```bash
+uv sync
+source .venv/bin/activate
+```
+
+Sous Windows, activez-le avec `.venv\Scripts\activate`. Activez-le de nouveau à chaque ouverture d'un terminal.
+
+</TabItem>
+</Tabs>
+
+## Environnement de Développement
+
+Exécutez la CLI `apprise` depuis votre copie du code pour essayer vos changements :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+# Afficher la version et quitter
+tox -e apprise -- -V
+
+# Tester un plugin nouveau ou modifié (exemple : foobar://)
+tox -e apprise -- -t "mon titre" -b "mon corps" \
+    "foobar://credentials/direction?options="
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Afficher la version et quitter
+apprise -V
+
+# Tester un plugin nouveau ou modifié (exemple : foobar://)
+apprise -t "mon titre" -b "mon corps" \
+    "foobar://credentials/direction?options="
+```
+
+</TabItem>
+</Tabs>
+
+Avec Tox, tout ce qui suit `--` est transmis à la commande `apprise`.
+
+### Exécuter les Tests
+
+Exécutez toute la suite de tests, avec toutes les bibliothèques optionnelles des plugins :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e qa
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pytest -n auto --maxprocesses=8
+
+# Avec la couverture
+pytest -n auto --maxprocesses=8 --cov=apprise --cov-report=term-missing
+```
+
+</TabItem>
+</Tabs>
+
+Il y a beaucoup de tests, et Apprise vise à maintenir une couverture de 100 %. Utilisez `-k` pour ne lancer que ceux sur lesquels vous travaillez :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e qa -- -k "test_foobar"
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pytest -k "test_foobar"
+```
+
+</TabItem>
+</Tabs>
+
+Apprise doit aussi fonctionner sans les bibliothèques optionnelles des plugins. Vérifiez-le lorsque votre changement utilise l'une d'elles :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e minimal
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+# Utiliser un second environnement sans les bibliothèques optionnelles
+python3 -m venv .venv-minimal
+.venv-minimal/bin/pip install -e '.[dev]'
+.venv-minimal/bin/pytest -n auto --maxprocesses=8
+```
+
+</TabItem>
+</Tabs>
+
+:::note
+`-k test_foobar` effectue un filtrage par sous-chaîne et correspondrait à :
+
+```text "test_foobar"
+- tests/test_plugin_foobar.py
+    ├── def test_foobar_urls():
+    └── def test_foobar_advance():
+```
+
+Vous pouvez utiliser `-k test_foobar_urls` pour ne lancer qu'un seul test précis :
+
+```text "test_foobar_urls"
+- tests/test_plugin_foobar.py
+    ├── def test_foobar_urls():
+    └── def test_foobar_advance():
+```
+
+:::
+
+:::tip
+Tox exécute les tests en parallèle sur un maximum de 8 cœurs de votre processeur, si bien qu'une exécution complète ne prend que quelques minutes. Lorsque vous devez suivre un test pas à pas avec `print()` ou un débogueur, ajoutez `-n 0` pour tout exécuter dans un seul processus, par exemple `tox -e qa -- -n 0 -k "test_foobar"`. En bare metal, retirez `-n auto`.
+:::
+
+### Autres Versions de Python
+
+Des conteneurs sont disponibles pour Python 3.9 à 3.12, et nécessitent Docker avec Compose :
+
+```bash
+docker compose run --rm test.py39 bash
+```
+
+Utilisez `test.py310`, `test.py311` ou `test.py312` pour les autres. À l'intérieur, exécutez `bin/test.sh` pour les tests ou `bin/apprise` pour la CLI.
+
+## Assurance Qualité et Tests
+
+Gardez un linting et un formatage cohérents d'un environnement contributeur à l'autre :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e lint
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+ruff check .
+ruff format --check .
+```
+
+</TabItem>
+</Tabs>
+
+Si la commande ci-dessus échoue, vous pouvez utiliser le formatage automatique qui corrige la plupart des erreurs.
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e format
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+ruff check . --fix
+ruff format .
+```
+
+</TabItem>
+</Tabs>
+
+Avant d'ouvrir une pull request, exécutez ensemble les vérifications de lint et toute la suite de tests :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e checkdone
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+./bin/checkdone.sh
+```
+
+</TabItem>
+</Tabs>
+
+## Attentes Concernant les Tests
+
+Les changements touchant au comportement du cœur **doivent** inclure des tests, sauf justification solide.
+
+Attentes générales :
+
+- maintenir la couverture de test d'Apprise à 100 % ;
+- faire en sorte que les tests reflètent le comportement réel à l'exécution ;
+- couvrir explicitement les cas limites ;
+- suivre les patterns de test existants ;
+- éviter le bruit de logs dans les tests.
+
+Les tests font partie du contrat public du projet.
+
+## Traductions
+
+Les libellés lus par les utilisateurs, comme le nom d'un réglage de plugin, sont placés dans `_()` dans le code. Chaque langue conserve ses traductions dans `apprise/i18n/<langue>/LC_MESSAGES/apprise.po`.
+
+Chaque libellé doit être traduit dans toutes les langues, sinon les tests échouent. Reprenez la formulation d'un libellé existant lorsque c'est possible, puisqu'il est déjà traduit.
+
+Affichez ce qui manque, ainsi que le fichier à modifier pour chaque langue :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e i18n-status
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+python packaging/i18n_status.py
+```
+
+</TabItem>
+</Tabs>
+
+Ajoutez le libellé à chaque fichier indiqué, puis relancez le rapport jusqu'à ce que chaque langue affiche `complete`. Pour essayer les traductions, générez les fichiers qu'Apprise charge :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e compile
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pybabel compile --domain=apprise -d apprise/i18n
+```
+
+</TabItem>
+</Tabs>
+
+Ne validez que les fichiers `.po`. Les fichiers `.mo` compilés sont ignorés par git.
+
+:::tip
+`tox -e i18n` ajoute pour vous les libellés manquants dans toutes les langues, et nécessite GNU gettext. La commande met aussi à jour les numéros de ligne du code source dans tous les fichiers, ce qui produit un changement très volumineux à relire. Pour quelques libellés, un ajout à la main est plus facile à relire.
+:::
+
+### Améliorer une Traduction
+
+Il n'est pas nécessaire de connaître Python pour aider ici.
+
+1. Ouvrez `apprise/i18n/<langue>/LC_MESSAGES/apprise.po` pour votre langue.
+2. Remplissez le `msgstr ""` sous chaque `msgid` que vous voulez traduire. Ne modifiez pas les lignes `msgid`, car elles contiennent le texte source en anglais.
+3. Retirez tout commentaire `#, fuzzy` après avoir confirmé la traduction qui le suit. Une entrée « fuzzy » est une supposition automatique et Apprise l'ignore.
+4. Relancez le rapport pour vérifier votre travail.
+
+### Commencer une Nouvelle Langue
+
+Laissez Babel créer le fichier pour vous. Utilisez le code de la langue, comme `de` ou `ja`, et n'ajoutez une région que si la langue en a besoin (`pt_BR`). GNU gettext et Babel doivent être installés :
+
+```bash
+tox -e i18n
+pybabel init --domain=apprise -i apprise/i18n/apprise.pot \
+    -d apprise/i18n -l <langue>
+```
+
+Traduisez-le ensuite de la même façon que ci-dessus. Seul le texte lu par une personne est traduit. Ce qu'un programme lit, comme un code d'état ou une clé dans une réponse JSON, reste en anglais.
+
+## Page de Manuel
+
+Mettez à jour la page de manuel lorsque vous ajoutez ou modifiez une option de la ligne de commande `apprise`. Modifiez `packaging/man/apprise.md`, puis régénérez-la. Docker avec Compose est nécessaire :
+
+```bash
+tox -e man
+```
+
+Validez `apprise.md` avec les deux fichiers générés, `apprise.1` et `apprise.1.html`.
+
+## Utiliser VS Code
+
+Le dépôt contient des réglages pour VS Code qui activent `pytest` pour les tests et Ruff pour le linting.
+
+1. Ouvrez le dépôt avec `code .`
+2. Appuyez sur `Ctrl+Shift+P` et choisissez **Python: Select Interpreter**.
+3. Prenez celui de `.venv`, si vous avez suivi la préparation Bare Metal ci-dessus.
+4. Appuyez sur `Ctrl+Shift+P` et choisissez **Python: Discover Tests**.
+
+## Construire les Paquets
+
+Construisez le paquet source Python et le wheel dans `dist/` :
+
+<Tabs syncKey="dev-tooling">
+<TabItem label="Tox">
+
+```bash
+tox -e build
+```
+
+</TabItem>
+<TabItem label="Bare Metal">
+
+```bash
+pip install build
+pybabel compile --domain=apprise -d apprise/i18n
+python -m build
+```
+
+</TabItem>
+</Tabs>
+
+Les RPM sont construits dans un conteneur et nécessitent donc Docker avec Compose. Le résultat est placé dans `dist/rpm/` :
+
+```bash
+# Repartir de zéro, sinon le paquet source précédent est réutilisé
+tox -e clean
+
+# Red Hat, Rocky et Alma Linux 10 (build-el9-rpm pour la version 9)
+tox -e build-el10-rpm
+```
+
+Si vous avez modifié `pyproject.toml` ou le fichier spec RPM, vérifiez-les avec `tox -e validate`.
+
+## Recommandations pour les Pull Requests
+
+Avant de soumettre une pull request :
+
+- les tests passent localement dans les environnements pertinents ;
+- les vérifications de linting et de formatage passent ;
+- les changements sont bien cadrés et correctement décrits ;
+- les changements de comportement incluent leur justification.
+
+Si vous avez ajouté un nouveau plugin, assurez-vous que :
+
+- le `README.md` à la racine du dépôt Apprise est mis à jour si nécessaire ;
+- `packaging/redhat/python-apprise.spec` est mis à jour pour refléter le nouveau service ;
+- la section `keywords` de `pyproject.toml` inclut le nom du nouveau plugin ;
+- la documentation a été préparée pour le dépôt [Apprise Docs](https://github.com/caronc/apprise-docs) (puis reflétée sur [appriseit.com](https://appriseit.com)).
+
+Les pull requests sont évaluées sur la correction, la maintenabilité et l'impact à long terme.
+
+## Checklist Rapide Avant Soumission
+
+- Votre changement inclut des tests lorsque c'est pertinent.
+- `tox -e qa` passe localement.
+- `tox -e lint` passe localement.
+- Vous exécutez `tox -e format` lorsque des changements de formatage sont nécessaires.
+- `tox -e i18n-status` indique `complete` pour chaque langue lorsque vous ajoutez ou modifiez un libellé.
+- La page de manuel est régénérée lorsqu'une option de la ligne de commande a changé.
+- La description de votre pull request explique clairement ce qui a changé et pourquoi.
+
+## Licence et Attribution
+
+Apprise est publié sous licence BSD 2-Clause.
+
+Toutes les contributions doivent être compatibles avec cette licence, et les nouveaux fichiers doivent inclure les en-têtes appropriés lorsque cela est requis.
