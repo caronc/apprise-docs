@@ -1637,6 +1637,24 @@ services:
 
 Only turn this on when everyone who can reach the server is trusted, since a preview returns the downloaded file to the caller. See [`APPRISE_ATTACH_PREVIEW_INTERNAL`](/server/reference/environment/) for the full list of attachment settings.
 
+### SELinux Hosts
+
+On a host where Docker enforces SELinux, starting the container as root or with `PUID` and `PGID` can fail. The log repeats `error making dispatchers` and `EACCES`, and the web page never loads.
+
+Use `--user` instead. The container then never runs as root, which is the better choice on any host. The `:z` at the end of each volume lets containers read and write that folder:
+
+```bash
+docker run -d \
+  --name apprise \
+  --user "$(id -u):$(id -g)" \
+  --publish 8000:8000 \
+  --volume "$PWD/config:/config:z" \
+  --volume "$PWD/attach:/attach:z" \
+  caronc/apprise:latest
+```
+
+In Docker Compose, use `user: "1000:1000"` in place of `PUID` and `PGID`. The folders must belong to the user you choose. There is no need to turn SELinux off.
+
 ## Next Steps
 
 - **[Address Destinations](/server/usage/):** Save configuration keys using the web UI or provide notification URLs with each request.

@@ -1637,6 +1637,24 @@ services:
 
 N'activez ce réglage que si toutes les personnes qui peuvent joindre le serveur sont de confiance, car un aperçu renvoie le fichier téléchargé à l'appelant. Voir [`APPRISE_ATTACH_PREVIEW_INTERNAL`](../reference/environment/) pour la liste complète des réglages de pièces jointes.
 
+### Hôtes avec SELinux
+
+Sur un hôte où Docker applique SELinux, le démarrage du conteneur en tant que root ou avec `PUID` et `PGID` peut échouer. Le journal répète `error making dispatchers` et `EACCES`, et la page web ne se charge jamais.
+
+Utilisez plutôt `--user`. Le conteneur ne s'exécute alors jamais en tant que root, ce qui est préférable sur tous les hôtes. Le `:z` à la fin de chaque volume permet aux conteneurs de lire et d'écrire dans ce dossier :
+
+```bash
+docker run -d \
+  --name apprise \
+  --user "$(id -u):$(id -g)" \
+  --publish 8000:8000 \
+  --volume "$PWD/config:/config:z" \
+  --volume "$PWD/attach:/attach:z" \
+  caronc/apprise:latest
+```
+
+Avec Docker Compose, utilisez `user: "1000:1000"` à la place de `PUID` et `PGID`. Les dossiers doivent appartenir à l'utilisateur choisi. Il n'est pas nécessaire de désactiver SELinux.
+
 ## Étapes Suivantes
 
 - **[Ciblez les Destinations](../usage/) :** enregistrez des clés de configuration via l'interface web ou fournissez les URL de notification avec chaque requête.
