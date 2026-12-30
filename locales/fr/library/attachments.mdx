@@ -360,7 +360,7 @@ apobj.notify(
 
 **Comportements Clés :**
 
-- Accepte `bytes` et `str` (encodé en UTF-8 par défaut), mais **pas** directement un `BytesIO` : appelez d'abord `.read()` ou `.getvalue()`.
+- Accepte `bytes`, `bytearray`, `memoryview` et `str` (encodé en UTF-8 par défaut), mais **pas** directement un `BytesIO` : appelez d'abord `.read()` ou `.getvalue()`.
 - `name=` prend par défaut un nom de fichier fondé sur un UUID s'il est omis ; définissez-le toujours explicitement pour que le service reçoive un nom parlant.
 - `mimetype=` vaut par défaut `text/plain` pour les chaînes et `application/octet-stream` pour les octets si rien n'est fourni ; définissez-le explicitement lorsque le service en amont inspecte le type MIME.
 - Aucune E/S disque n'a lieu à aucun moment. `attachment.open()` renvoie directement le `BytesIO` interne.

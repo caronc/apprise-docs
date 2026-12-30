@@ -360,7 +360,7 @@ apobj.notify(
 
 **Key Behaviours:**
 
-- Accepts `bytes`, `str` (encoded to UTF-8 by default), but **not** a `BytesIO` directly. Call `.read()` or `.getvalue()` first.
+- Accepts `bytes`, `bytearray`, `memoryview` and `str` (encoded to UTF-8 by default), but **not** a `BytesIO` directly. Call `.read()` or `.getvalue()` first.
 - `name=` defaults to a UUID-based filename if omitted; always set it explicitly so the service receives a meaningful filename.
 - `mimetype=` defaults to `text/plain` for strings and `application/octet-stream` for bytes if not set; set it explicitly when the upstream service inspects MIME type (e.g. Telegram routes images and documents differently).
 - No disk I/O occurs at any point. `attachment.open()` returns the internal `BytesIO` directly.
