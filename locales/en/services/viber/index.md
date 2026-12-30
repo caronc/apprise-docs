@@ -16,7 +16,7 @@ sample_urls:
   - viber://{token}/{receiver1}/{receiver2}/{receiverN}
 
 limits:
-  max_chars: 30000
+  max_chars: 7000
 ---
 
 <!-- SPONSORS:BANNER -->
