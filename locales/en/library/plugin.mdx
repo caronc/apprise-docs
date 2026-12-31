@@ -51,11 +51,8 @@ class NotifyDemo(NotifyBase):
     )
 
     def url(self, *args, **kwargs):
-        params = self.url_parameters(*args, **kwargs)
-        return "{schema}://?{params}".format(
-            schema=self.protocol,
-            params=self.urlencode(params),
-        )
+        # Return our constructed URL (there is nothing of our own to add)
+        return self.construct_url(host="")
 
     def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
         self.throttle()
@@ -86,7 +83,6 @@ import requests
 
 from ..common import NotifyType
 from ..exception import AppriseImproperlyConfigured
-from ..utils import parse_bool
 from ..locale import gettext_lazy as _
 from .base import NotifyBase
 
@@ -168,26 +164,11 @@ class NotifyDemoHTTP(NotifyBase):
         )
 
     def url(self, privacy=False, *args, **kwargs):
-        params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-        # Determine Authentication
-        auth = self.url_auth(privacy)
-
-        default_port = 443 if self.secure else 80
-        schema = self.secure_protocol if self.secure else self.protocol
-        port = (
-            ""
-            if self.port is None or self.port == default_port
-            else f":{self.port}"
-        )
-
-        return "{schema}://{auth}{hostname}{port}/{apikey}?{params}".format(
-            schema=schema,
-            auth=auth,
-            hostname=self.host,
-            port=port,
-            apikey=self.quote(self.apikey, safe=""),
-            params=self.urlencode(params),
+        # Return our constructed URL
+        return self.construct_url(
+            # Our user, password, host and port are added for us
+            targets=self.pprint(self.apikey, privacy, quote=False),
+            privacy=privacy,
         )
 
     def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
@@ -205,12 +186,15 @@ class NotifyDemoHTTP(NotifyBase):
 
         self.throttle()
 
+        # Use https:// when the URL started with demos://
+        schema = "https" if self.secure else "http"
+
         # prepare our port formatting
         port = f":{self.port}" if self.port else ""
 
         try:
             r = requests.post(
-                f"http://{self.host}{port}",
+                f"{schema}://{self.host}{port}",
                 data=json.dumps(payload),
                 headers=headers,
                 verify=self.verify_certificate,
@@ -320,15 +304,12 @@ class NotifyDemoTargets(NotifyBase):
         return not has_error
 
     def url(self, privacy=False, *args, **kwargs):
-        return "{schema}://{token}/{targets}?{params}".format(
-            schema=self.secure_protocol,
-            token=self.pprint(self.token, privacy, safe=""),
-            targets="/".join(
-                NotifyDemoTargets.quote(x, safe="") for x in self.targets
-            ),
-            params=NotifyDemoTargets.urlencode(
-                self.url_parameters(privacy=privacy, *args, **kwargs)
-            ),
+        # Return our constructed URL
+        return self.construct_url(
+            # Our token is in place of the host
+            host=self.pprint(self.token, privacy, quote=False),
+            targets=self.targets,
+            privacy=privacy,
         )
 
     def __len__(self):
@@ -340,7 +321,7 @@ class NotifyDemoTargets(NotifyBase):
         if not results:
             return results
 
-        results["token"] = NotifyDemoTargets.unquote(results["host"])
+        results["token"] = results["host"]
         results["targets"] = NotifyDemoTargets.split_path(
             results["fullpath"]
         )
@@ -365,6 +346,7 @@ from ..common import NotifyType
 from ..exception import AppriseImproperlyConfigured
 from ..locale import gettext_lazy as _
 from ..url import PrivacyMode
+from ..utils.parse import parse_bool
 from .base import NotifyBase
 
 
@@ -501,32 +483,20 @@ class NotifyMyService(NotifyBase):
             "batch": "yes" if self.batch else "no",
         }
 
-        # Add common URL parameters (format, overflow, emojis, store, tz, verify, rto, cto, etc.)
-        params.update(self.url_parameters(privacy=privacy, *args, **kwargs))
-
         # Add key/value injections (optional)
         params.update(self.url_kwargs("+", self.headers, privacy))
         params.update(self.url_kwargs("-", self.params, privacy))
         params.update(self.url_kwargs(":", self.payload, privacy))
 
-        # Determine Authentication
-        auth = self.url_auth(privacy)
-
-        default_port = 443 if self.secure else 80
-        schema = self.secure_protocol if self.secure else self.protocol
-        port = (
-            ""
-            if self.port is None or self.port == default_port
-            else f":{self.port}"
-        )
-
-        return "{schema}://{auth}{host}{port}/{token}?{params}".format(
-            schema=schema,
-            auth=auth,
-            host=self.host,
-            port=port,
-            token=self.pprint(self.token, privacy, mode=PrivacyMode.Secret, safe=""),
-            params=self.urlencode(params),
+        # Return our constructed URL
+        return self.construct_url(
+            # The user, password, host, port and common parameters (format,
+            # overflow, verify, rto, cto, etc.) are added for us
+            targets=self.pprint(
+                self.token, privacy, mode=PrivacyMode.Secret, quote=False
+            ),
+            params=params,
+            privacy=privacy,
         )
 
     def send(
@@ -567,36 +537,36 @@ class NotifyMyService(NotifyBase):
         # Example: consume query string args
         qsd = results.get("qsd", {})
         if "mode" in qsd:
-            results["mode"] = NotifyMyService.unquote(qsd.get("mode"))
+            results["mode"] = qsd.get("mode")
 
         if "batch" in qsd:
             results["batch"] = parse_bool(qsd.get("batch"))
 
-      # We allow for 't=' as defined in our kwargs as a token
+        # We allow for 't=' as defined in our kwargs as a token
         # The general rule of thumb is kwargs trump everything - always
         # so even if a token is defined above, we'll over-ride it now
         if "t" in qsd:
-            results["token"] = NotifyMyService.unquote(qsd.get("t"))
+            results["token"] = qsd.get("t")
 
         # Consume key/value injections, if you support them
-        results["headers"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd+", {}).items()
-        }
-        results["params"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd-", {}).items()
-        }
-        results["payload"] = {
-            NotifyMyService.unquote(k): NotifyMyService.unquote(v)
-            for k, v in results.get("qsd:", {}).items()
-        }
+        results["headers"] = results.get("qsd+", {})
+        results["params"] = results.get("qsd-", {})
+        results["payload"] = results.get("qsd:", {})
 
         return results
 ```
 
 </TabItem>
 </Tabs>
+
+:::note
+`parse_url()` decodes everything for you, except the path:
+
+- `host`, `user`, `password`, and all the `qsd` values are ready to use. For example, `p%40ss` in the URL arrives as `p@ss`.
+- `fullpath`, `path`, and `query` stay encoded, so a slash inside an entry (`%2F`) is not mistaken for the start of the next one. Use `split_path()`, which splits the path and decodes each entry.
+
+The `unquote()`, `parse_list()`, and `parse_phone_no()` methods that plugins inherit are deprecated. Plugins that still call them keep working, and text that is already decoded is not decoded twice. In new code, import `parse_list()` and `parse_phone_no()` from `apprise.utils.parse` instead. For text you read from a URL yourself, the same module has `url_decode()`. The `url_auth()` method is deprecated as well, since `construct_url()` writes the user and password itself.
+:::
 
 ## Model Overview
 
@@ -659,17 +629,17 @@ A new plugin should not need `unquote(value, normalize=True)`. It is for the few
 When your service uses the URL's `user` and `password` as HTTP Basic credentials, let `URLBase` handle both directions instead of building them yourself:
 
 - Pass `auth=self.request_auth` into each `requests.*` call. It is `None` when the URL has no credentials.
-- In `url()`, write them back with `self.url_auth(privacy)`. It returns the `user:password@` part, with the password hidden when `privacy=True`, or an empty string.
+- In `url()`, `self.construct_url()` writes them back for you, with the password hidden when `privacy=True`.
 
 Both follow [RFC 7617](https://www.rfc-editor.org/rfc/rfc7617), where the user or the password may be empty:
 
-| URL              | Sent as Basic Auth | Written Back by `url_auth()` |
-| ---------------- | ------------------ | ---------------------------- |
-| `user:pass@host` | `user:pass`        | `user:pass@`                 |
-| `user@host`      | `user:`            | `user@`                      |
-| `user:@host`     | `user:`            | `user@`                      |
-| `:pass@host`     | `:pass`            | `:pass@`                     |
-| `host`           | nothing            | an empty string              |
+| URL              | Sent as Basic Auth | Written Back by `construct_url()` |
+| ---------------- | ------------------ | --------------------------------- |
+| `user:pass@host` | `user:pass`        | `user:pass@`                      |
+| `user@host`      | `user:`            | `user@`                           |
+| `user:@host`     | `user:`            | `user:@`                          |
+| `:pass@host`     | `:pass`            | `:pass@`                          |
+| `host`           | nothing            | nothing                           |
 
 ```python
 def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
@@ -685,19 +655,87 @@ def send(self, body, title="", notify_type=NotifyType.INFO, **kwargs):
 
 
 def url(self, privacy=False, *args, **kwargs):
-    params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-    return "{schema}://{auth}{host}/?{params}".format(
-        schema=self.secure_protocol,
-        auth=self.url_auth(privacy),
-        host=self.host,
-        params=self.urlencode(params),
-    )
+    # Return our constructed URL (our user, password, host and port are
+    # added for us)
+    return self.construct_url(privacy=privacy)
 ```
 
 :::caution
 Skip these helpers when the URL's password holds something else, such as an API key, or when your plugin sets its own `Authorization` header. `requests` replaces that header with Basic auth whenever `auth=` is set.
 :::
+
+## Writing the URL Back in `url()`
+
+`url()` has to return a URL that loads the same plugin again. `self.construct_url()` does this for you in most cases:
+
+```python
+def url(self, privacy=False, *args, **kwargs):
+    # Return our constructed URL
+    return self.construct_url(
+        targets=self.targets,
+        params={"mode": self.mode},
+        privacy=privacy,
+    )
+```
+
+Pass every value as plain text, or as a number. A value may hold a character that means something in a URL, such as `@`, `#` or `/`, and each one is encoded for you.
+
+What you leave out is taken from the plugin. Use `""` for a value that should not be written at all.
+
+| Argument           | When You Leave It Out                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `schema`           | `secure_protocol` or `protocol`, depending on `self.secure`. The first one is used of many.                                                                  |
+| `user`, `password` | `self.user` and `self.password`. The password is hidden when `privacy` is set.                                                                               |
+| `host`, `port`     | `self.host` and `self.port`. A port is written whenever there is one, even `0`. Only `None` means there is none.                                             |
+| `path`             | Nothing is written. Set it to a path on the server, which keeps its slashes.                                                                                 |
+| `fullpath`         | Nothing is written. Set it to a path that is still encoded, such as `self.fullpath`. It is written exactly as it is, so `/hook` and `/hook/` stay different. |
+| `targets`          | Nothing is written. Set it to one target or a list of them.                                                                                                  |
+| `params`           | Only the common options, such as `overflow` and `retry`. They are always added for you.                                                                      |
+| `privacy`          | Nothing is hidden. Always pass along what `url()` was given.                                                                                                 |
+| `password_privacy` | `PrivacyMode.Secret`, which hides all of the password.                                                                                                       |
+| `target_privacy`   | Targets stay visible. Set it to a `PrivacyMode` when every target is a secret.                                                                               |
+
+- When you set `host` yourself, such as to a token, `self.user`, `self.password` and `self.port` are not added to it.
+- When the targets come first, as in `myservice://target1/target2`, set `host=""`. The first target takes its place.
+- When a token has a colon in it, such as `123:abc`, pass it as `host="123"` and `port="abc"` to keep the colon readable.
+- Symbols often used in targets, such as `@`, `+`, `-`, `:` and a leading `#`, stay as they are typed. A `#` further in is encoded, since it would end the URL.
+- Targets are separated by a `/`. A slash inside of a target is encoded, so `a/b` is still one target when it is read back.
+- Hide a token yourself with `self.pprint(self.token, privacy, quote=False)`. If every target is a secret, set `target_privacy=PrivacyMode.Outer` instead. See [Hiding Secrets](#hiding-secrets-in-url).
+
+If your URL needs a different layout, put it together yourself and encode each part:
+
+| What You Are Writing         | Use                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| Host                         | `self.quote(self.host, safe="")`                                                          |
+| User                         | `self.quote(self.user, safe="")`                                                          |
+| Token or password            | `self.pprint(self.token, privacy, safe="")`                                               |
+| Target or other single value | `self.quote(target, safe="")`                                                             |
+| Path that is still encoded   | `self.quote(self.fullpath, safe=URL_ENCODED_PATH_SAFE_CHARS)`, from `apprise.utils.parse` |
+| Options after the `?`        | `self.urlencode(params)`, which encodes every value                                       |
+
+### Keeping a Path on the Server
+
+When part of the path belongs to the server, `join_path()` puts the remaining entries back together. It is the reverse of `split_path()`:
+
+```python
+@staticmethod
+def parse_url(url):
+    results = NotifyBase.parse_url(url)
+    if not results:
+        return results
+
+    # myservice://localhost/a/path/token
+    entries = NotifyMyService.split_path(results["fullpath"])
+
+    # The token is the last entry
+    results["token"] = entries.pop() if entries else None
+
+    # What is left is the path on the server: /a/path/
+    results["fullpath"] = NotifyMyService.join_path(entries)
+    return results
+```
+
+The entries are decoded already, so do not build this path with `"/".join()`. The result would be decoded a second time.
 
 ## Hiding Secrets in `url()`
 
@@ -716,16 +754,17 @@ from ..url import PrivacyMode
 
 
 def url(self, privacy=False, *args, **kwargs):
-    params = self.url_parameters(privacy=privacy, *args, **kwargs)
-
-    return "{schema}://{user}:{password}@{token}/?{params}".format(
-        schema=self.secure_protocol,
-        user=self.quote(self.user, safe=""),
-        password=self.pprint(
-            self.password, privacy, mode=PrivacyMode.Secret, safe=""
+    # Return our constructed URL
+    return self.construct_url(
+        user=self.user,
+        # The password is always hidden for us
+        password=self.password,
+        # Our token is in place of the host
+        host=self.pprint(self.token, privacy, quote=False),
+        targets=self.pprint(
+            self.secret, privacy, mode=PrivacyMode.Secret, quote=False
         ),
-        token=self.pprint(self.token, privacy, safe=""),
-        params=self.urlencode(params),
+        privacy=privacy,
     )
 ```
 
@@ -734,7 +773,7 @@ def url(self, privacy=False, *args, **kwargs):
 | `url()`             | `myservice://joe:pass123@abcdef1234/?...` |
 | `url(privacy=True)` | `myservice://joe:****@a...4/?...`         |
 
-When the user and password are Basic auth credentials, `self.url_auth(privacy)` already masks the password this way. See [Basic Authentication](#basic-authentication).
+When the user and password are Basic auth credentials, `self.construct_url()` already masks the password this way. See [Basic Authentication](#basic-authentication).
 
 Mark the same values with `"private": True` in `template_tokens` or `template_args`. That is what tells the [URL Builder](#private-flag-matters) to hide them, and the [unit tests](#testing-your-plugin) check that nothing marked private shows up in the privacy URL.
 
@@ -1360,7 +1399,7 @@ If you define a `template_token`, `template_arg`, or `template_kwarg`, you shoul
 ```python
 import re
 
-from apprise.utils import parse_bool  # example helper
+from apprise.utils.parse import parse_bool  # example helper
 
 class MyPlugin(NotifyBase):
     ## Plugin variables here (intentionally omitted)
@@ -1403,7 +1442,7 @@ class MyPlugin(NotifyBase):
         results = NotifyBase.parse_url(url, verify_host=False)
 
         # Token is in the host position in this example
-        results["token"] = MyPlugin.unquote(results["host"])
+        results["token"] = results["host"]
 
         results["include_image"] = parse_bool(results["qsd"].get(
             "image", MyPlugin.template_args['image']['default']))
@@ -1417,9 +1456,7 @@ class MyPlugin(NotifyBase):
 Multiple token names can map to the same `__init__()` argument using `map_to`. Tests ensure all map_to values are valid `__init__()` arguments (or one of the framework-recognized keywords).
 
 ```python
-import re
-
-from apprise.utils import parse_bool  # example helper
+from apprise.utils.parse import parse_list
 
 class MyPlugin(NotifyBase):
     ## Plugin variables here (intentionally omitted)
@@ -1466,18 +1503,16 @@ class MyPlugin(NotifyBase):
     def parse_url(url):
         results = NotifyBase.parse_url(url, verify_host=False)
 
+        if not results:
+            return results
+
         # Store our targets
-        results["targets"] = [MyPlugin.unquote(results["host"])]
+        results["targets"] = [results["host"]]
         results["targets"].extend(MyPlugin.split_path(results["fullpath"]))
 
         # Support an alias that is easier to express in YAML
         if "to" in results["qsd"] and len(results["qsd"]["to"]):
-            results["targets"] += list(
-                filter(
-                    bool,
-                    re.split(r"[ \t\r\n,#\\/]+", MyPlugin.unquote(results["qsd"]["to"])),
-                )
-            )
+            results["targets"] += parse_list(results["qsd"]["to"])
 
         return results
 ```

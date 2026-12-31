@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Le serveur démarre ouvert pour être facile à essayer sur un réseau domestique. Avant que d'autres personnes ou Internet puissent l'atteindre, parcourez cette page.
+Par défaut, Apprise Server accepte les requêtes sans authentification. Configurez les contrôles d'accès avant de rendre le serveur accessible sur un réseau partagé ou sur Internet.
 
 ## Liste de Contrôle
 
@@ -14,6 +14,7 @@ Le serveur démarre ouvert pour être facile à essayer sur un réseau domestiqu
   - Pour une nouvelle configuration, utilisez **Nouvelle configuration** pour générer un ID au hasard.
   - Pour une configuration déjà utilisée, déplacez-la vers un nouvel ID au hasard avec **Déplacer la configuration** sur sa page **Accès et gestion de la configuration**, ou le bouton de déplacement dans la **Liste des configurations**. Mettez ensuite à jour les applications qui utilisaient l'ancien ID.
 - **Bloquez les adresses internes pour les pièces jointes.** Définissez `APPRISE_REJECT_URLS=internal`, sauf si vous avez besoin de pièces jointes provenant de votre propre réseau. Voir [Pièces jointes par adresse web](#pièces-jointes-par-adresse-web).
+- **Limitez l’accès aux fichiers locaux.** Laissez `APPRISE_ALLOW_PATHS` vide sauf si les utilisateurs ont besoin de [fichiers locaux](#accès-aux-fichiers-locaux).
 - **Verrouillez la configuration une fois installée.** Définissez `APPRISE_CONFIG_LOCK=yes`. Voir [Compromis](#compromis) pour ce qu'il masque.
 - **Facultatif : retirez l'identifiant administrateur après l'installation.** Laissez `APPRISE_PASSWORD` vide ; les identifiants des configurations existantes continuent de fonctionner. Voir [Compromis](#compromis).
 - **Désactivez ce que vous n'utilisez pas.** Voir [Configuration d'exécution](/server/reference/environment/#configuration-dexécution) et [Paramètres supplémentaires d'Apprise Server](/server/reference/environment/#paramètres-supplémentaires-dapprise-server).
@@ -31,6 +32,7 @@ Le serveur démarre ouvert pour être facile à essayer sur un réseau domestiqu
 - **Limitez les rappels.** Vérifiez `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` et `APPRISE_REMINDER_ATTACH_QUOTA`, et définissez `APPRISE_REMINDER_STORE_MAX` pour plafonner l'espace disque que les pièces jointes stockées des rappels peuvent occuper ensemble. Il s'applique aux identifiants des configurations et aux appelants sans identifiant ; les fichiers envoyés par l'administrateur n'y sont pas soumis. Les adresses web sont téléchargées à chaque envoi d'un rappel et ne comptent pas. Voir [Paramètres supplémentaires d'Apprise Server](/server/reference/environment/#paramètres-supplémentaires-dapprise-server).
 - **Gardez `/config` privé.** En plus de vos configurations, il contient les jetons de connexion et les clés que les services gardent entre deux envois. Voir [Protection des identifiants stockés](/server/persistent-storage/#protection-des-identifiants-stockés).
 - **Utilisez HTTPS et un routage strict.** Placez le serveur derrière un proxy inverse avec HTTPS, et utilisez `STRICT_MODE=yes` (voir l'onglet de déploiement derrière un proxy dans [Déploiement](/server/deployment/#démarrage-rapide)).
+- **Pour un serveur public, limitez les origines de confiance.** Indiquez l’adresse HTTPS publique du serveur dans `ALLOWED_HOSTS`. N’ajoutez que les sites autorisés à soumettre des modifications et à intégrer l’interface web. Voir [Vérification de l’origine du navigateur](/server/deployment/#vérification-de-lorigine-du-navigateur).
 - **Transmettez les adresses réelles des clients.** Derrière un proxy, indiquez au serveur à quelle adresse se fier, afin que les limites de débit et les journaux s'appliquent à chaque visiteur plutôt qu'au proxy. Voir [Adresses réelles des clients](/server/deployment/#adresses-réelles-des-clients).
 - **Bannissez les récidivistes.** Utilisez Fail2ban pour bloquer les clients qui échouent sans cesse à se connecter ou qui sondent les routes. Voir [Protéger Apprise Server avec Fail2ban](/guides/fail2ban/).
 
@@ -53,7 +55,7 @@ Verrouiller la configuration et retirer la connexion administrateur fonctionnent
 
 ## Pièces Jointes par Adresse Web
 
-Une notification peut joindre un fichier depuis une adresse web. Le serveur le télécharge ; les règles d'adresse décident donc de ce que le serveur peut atteindre. Les mêmes règles s'appliquent à `/notify`, à l'aperçu `/attach/{KEY}` et aux adresses web enregistrées avec un rappel, téléchargées à chaque envoi.
+Apprise Server télécharge les pièces jointes pour `/notify`, les aperçus via `/attach/{KEY}` et chaque envoi programmé. Par défaut, les aperçus [bloquent aussi les adresses du réseau local](/server/deployment/#adresses-de-pièces-jointes-bloquées).
 
 - `APPRISE_REJECT_URLS` est vérifiée en premier. Tout ce qu'elle reconnaît est refusé.
 - `APPRISE_ALLOW_URLS` est vérifiée ensuite. Tout ce qu'elle ne reconnaît pas est refusé. La valeur par défaut, `*`, autorise tout ce que la liste de refus n'a pas refusé.
@@ -79,6 +81,17 @@ Choisissez l'une de ces options :
   APPRISE_REJECT_URLS="127.0.* localhost* 169.254.*"
   ```
 
-Ces règles couvrent toutes les adresses web que le serveur télécharge : les pièces jointes, et les configurations qu'il lit depuis une adresse web, comme une ligne `include`. Elles ne changent pas les services de notification vers lesquels on peut envoyer.
+Ces règles s’appliquent aussi aux fichiers distants indiqués dans les URL de notification (par exemple `template=`) et aux directives `include` des configurations. Utilisez `APPRISE_ALLOW_SERVICES` pour limiter les services de notification.
 
 Les anciens noms `APPRISE_ATTACH_REJECT_URL` et `APPRISE_ATTACH_ALLOW_URL` fonctionnent encore pour l'instant, et le serveur écrit un avertissement qui demande de passer aux nouveaux.
+
+## Accès aux fichiers locaux
+
+Par défaut, les utilisateurs ne peuvent pas lire de fichiers locaux via les URL de notification ou les directives `include` des configurations. Si un service utilise un modèle local, réservez un dossier à cet usage. Toute personne pouvant envoyer ou enregistrer une URL de notification peut lire les fichiers de ce dossier.
+
+```bash
+APPRISE_ALLOW_PATHS=/srv/apprise/templates
+APPRISE_REJECT_PATHS=/srv/apprise/templates/private
+```
+
+Avec Docker, indiquez les chemins dans le conteneur. Les URL définies par l’administrateur dans `APPRISE_STATELESS_URLS` peuvent lire des fichiers en dehors des dossiers autorisés. Les [chemins bloqués](/server/reference/environment/#paramètres-supplémentaires-dapprise-server) restent exclus.

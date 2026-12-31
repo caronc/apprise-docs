@@ -187,7 +187,9 @@ On the **Notifications** tab, write the message and select **Add Reminder**. Cho
 
 Select **Make recurring** to repeat by seconds, minutes, hours, days, weeks, months, or years. You can limit the schedule to selected weekdays or months and add an end date. **Drift** moves each scheduled time later, or earlier when you enter a negative value.
 
-Use **Nudges** to send up to 10 short messages before or after the reminder. Select a suggestion beside the heading, such as **1 day before**, to add it, and select it again to remove it. For any other time, open **Nudges** and select **Add Nudge**, enter how far off it is, then choose **Before** or **After**. They are listed in the order they are sent. Their titles are in the reminder's **Language**, chosen beside its name. To give a nudge its own message or services, use the [API](/server/endpoints/#nudges).
+Use **Nudges** to be notified up to 10 times before or after the reminder. Select a suggestion beside the heading, such as **1 day before**, to add it, and select it again to remove it. For any other time, open **Nudges** and select **Add Nudge**, enter how far off it is, then choose **Before** or **After**. They are listed in the order they are sent. Their titles are in the reminder's **Language**, chosen beside its name. To give a nudge its own message or services, use the [API](/server/endpoints/#nudges).
+
+Turn off **Enabled** in the **Reminder** heading to save a reminder paused. Its nudges are paused too.
 
 Uploaded files are stored with the reminder. Web addresses are downloaded at send time, so a link to a changing file, such as a camera snapshot, retrieves its current content.
 
@@ -277,7 +279,20 @@ curl -X POST \
   http://localhost:8000/reminder/my-alerts
 ```
 
-It is sent every year at 9 AM. `GET /reminder/my-alerts/holidays` lists the countries, regions and names.
+It is sent every year at 9 AM. You do not need to know the date: the holiday sets the month and day.
+
+To send it in one year only, give any date in that year as `start` and add `"count": 1`:
+
+```json
+"start": "2028-01-01 09:00",
+"count": 1,
+```
+
+To find a holiday's `name`, list those of a country and region for a year. Leave everything after `?` out to list the countries and regions.
+
+```bash
+curl "http://localhost:8000/reminder/my-alerts/holidays?country=CA&region=ON&year=2028"
+```
 
 </TabItem>
 <TabItem label="Attachments">
@@ -380,6 +395,8 @@ A nudge with a `tag` or `urls` is sent only where they say, not to the reminder'
 </TabItem>
 </Tabs>
 
+The answer includes the new reminder's `id`, which you can store to change or remove it later. It is in `reminder.id` when you send JSON, and always in the `X-Apprise-Reminder-ID` header.
+
 See [Reminders](/server/endpoints/#reminders) in the API reference for every option.
 
 #### View and Manage Reminders
@@ -393,7 +410,9 @@ The **Reminders** tab provides calendar and **All** views. From either view, you
 
 Paused reminders remain visible. Finished reminders stay in the **All** view until they are removed. In every view, the **Status** menu beside the search lists only the reminders in one state, such as **Active** or **Failed**. A reminder with nudges shows how many it has and when the next one is sent. Every reminder also shows a code such as **EN** beside its status, for the language its nudges are written in.
 
-While you edit a reminder, **Save Reminder** turns amber when there are unsaved changes. Selecting an empty calendar day starts a reminder for that date. Selecting a reminder in a list, or its card in **All**, opens it for editing.
+In the calendar's list, select a day's heading to collapse or expand it, or use the button beside **Status** for every day at once. The heading counts the day's reminders in each state, such as active or paused. Past days start collapsed. Filtering by **Status** expands every day; clearing it restores them, except those you collapsed or expanded while filtering.
+
+While you edit a reminder, **Save Reminder** turns amber when there are unsaved changes. Use the bin at the top of the page to delete it. Selecting an empty calendar day starts a reminder for that date. Selecting a reminder in a list, or its card in **All**, opens it for editing.
 
 The tab is available to the administrator and to a configuration login while its access is `user`. When `APPRISE_ADMIN` is enabled in simple stateful mode, **Reminder List** shows reminders from every Config ID.
 
@@ -918,6 +937,15 @@ Mapping keys are passed in the query string and must be URL encoded if they cont
 curl -X POST \
   -d '{"message": "Server Down", "severity": "high"}' \
   "http://localhost:8000/notify/my-alerts?:message=body&:severity=type"
+```
+
+Send a private value, such as a signed attachment URL, in the POST body and map its field. Proxies often log query strings. The container's nginx leaves them out of its access log for notifications, but its error log still shows them when a request fails:
+
+```bash
+curl -X POST \
+  -F "body=Server Down" \
+  -F "image=https://example.com/graph.png?signature=abc123" \
+  "http://localhost:8000/notify/my-alerts?:image=attachment"
 ```
 
 ### Nested Field Mapping

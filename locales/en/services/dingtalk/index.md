@@ -43,11 +43,11 @@ Valid syntax is as follows:
 
 ## Parameter Breakdown
 
-| Variable  | Required | Description                                                                                               |
-| --------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| ApiKey    | Yes      | The _API Key_ associated with your DingTalk account. This is available to you via the DingTalk Dashboard. |
-| ToPhoneNo | No       | A phone number to send your notification to                                                               |
-| Secret    | No       | The optional secret key to associate with the message signing                                             |
+| Variable  | Required | Description                                                                                                            |
+| --------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| ApiKey    | Yes      | The _API Key_ associated with your DingTalk account. This is available to you via the DingTalk Dashboard.              |
+| ToPhoneNo | No       | The phone number of a group member to mention. The message itself is always posted to the group your robot belongs to. |
+| Secret    | No       | The optional secret key to associate with the message signing                                                          |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 

@@ -18,11 +18,11 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
   }
 `}</style>
 
-La bibliothèque Apprise vous permet d'envoyer des notifications vers la quasi-totalité des services de notification populaires d'aujourd'hui (Telegram, Discord, Slack, email, etc.) à l'aide d'une API Python unique et unifiée.
+La bibliothèque Python Apprise fournit une interface commune pour envoyer des notifications aux [services pris en charge](../services/), notamment Telegram, Discord, Slack et les services de messagerie électronique.
 
 ## La place de la bibliothèque dans l'écosystème Apprise
 
-Le schéma met en évidence la bibliothèque Python sur laquelle reposent la CLI et Apprise Server. Apprise Mobile utilise cette bibliothèque par l'intermédiaire d'Apprise Server. Sélectionnez une section du schéma pour en savoir plus.
+Apprise CLI et Apprise Server utilisent directement la bibliothèque. Apprise Mobile envoie ses requêtes à Apprise Server.
 
 <AppriseOverview
   highlight="library"
@@ -30,6 +30,25 @@ Le schéma met en évidence la bibliothèque Python sur laquelle reposent la CLI
 />
 
 Pour les utilitaires communs utilisés dans les plugins, consultez la [référence des utilitaires](./utilities/).
+
+## Choix du mode d'intégration
+
+Pour les applications qui envoient des notifications pour le compte de leurs utilisateurs, nous recommandons [Apprise Server avec une configuration enregistrée](../server/integrations/#sans-état-ou-avec-état). Les utilisateurs saisissent leurs URL de notification directement sur le serveur. L'application envoie un message et un tag à l'aide de l'ID de configuration. Elle peut ainsi envoyer des notifications sans recueillir les mots de passe, les clés d'API ni les jetons de webhook des services.
+
+Utilisez directement la bibliothèque Python si l'application doit gérer elle-même les destinations. Elle traite alors les URL de notification complètes, qui peuvent contenir des identifiants.
+
+### Gestion des URL de notification en Python
+
+- Chiffrez les URL enregistrées et excluez-les des journaux, des exports, des messages d'erreur et des fichiers d'assistance.
+- Utilisez `privacy=True` pour afficher une URL enregistrée. Par défaut, `url()` et `urls()` renvoient les valeurs en clair. Masquez les identifiants avant de transmettre l'URL au navigateur.
+
+  ```python
+  for url in apobj.urls(privacy=True):
+      print(url)
+  ```
+
+- Demandez à l'utilisateur de saisir le nouvel identifiant en cas de modification. L'URL masquée ne permet pas de retrouver la valeur d'origine.
+- Si les utilisateurs fournissent des URL, limitez les plugins disponibles avec [`enable_only()`](./extending/notification-manager/#enable_only). Certains plugins peuvent accéder à des ressources locales.
 
 ## Installation
 

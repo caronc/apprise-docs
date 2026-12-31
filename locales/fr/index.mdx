@@ -1,6 +1,6 @@
 ---
-title: Bienvenue dans Apprise
-description: "Notifications et rappels auto-hébergés. Envoyez vers plus de 200 services depuis la ligne de commande, votre code ou votre Apprise Server, et planifiez des rappels."
+title: Documentation d’Apprise
+description: "Envoyez des notifications avec Apprise CLI, la bibliothèque Python, Apprise Server ou Apprise Mobile et planifiez des rappels sur Apprise Server."
 head:
   - tag: title
     content: "Apprise : notifications et rappels auto-hébergés"
@@ -71,7 +71,7 @@ import "~/styles/landing.css";
     </div>
 
     <p class="apprise-tagline">
-      <em>Apprise</em> vous permet d'envoyer une notification vers presque tous les <a href="./services/">services de notification</a> les plus populaires d'aujourd'hui, comme Telegram, Discord, Slack, ntfy et Gotify, avec un seul format d'URL simple.
+      <em>Apprise</em> utilise un format d'URL commun pour les <a href="./services/">services de notification</a> comme Telegram, Discord, Slack, ntfy et Gotify.
     </p>
 
     <div class="apprise-cta">
@@ -107,7 +107,7 @@ import "~/styles/landing.css";
 <Tabs>
 <TabItem label="Envoyer Directement">
 
-Envoyez depuis la ligne de commande ou votre propre code Python. Apprise le transmet à tous les destinataires du tag.
+Apprise CLI et la bibliothèque Python peuvent envoyer un message directement à toutes les destinations associées à un tag.
 
 <AppriseDiagram
   name="family"
@@ -117,7 +117,7 @@ Envoyez depuis la ligne de commande ou votre propre code Python. Apprise le tran
 </TabItem>
 <TabItem label="Passer par un Serveur">
 
-Vos applications et automatisations envoient via un seul serveur que vous contrôlez. Il garde chaque adresse et chaque secret, et sait où va chaque message.
+Les applications transmettent les messages à Apprise Server par HTTP. Le serveur recherche les destinations dans une configuration enregistrée.
 
 <AppriseDiagram
   name="server-hub"
@@ -127,7 +127,7 @@ Vos applications et automatisations envoient via un seul serveur que vous contr�
 </TabItem>
 <TabItem label="Envoyer du Mobile">
 
-Connectez [Apprise Mobile](./mobile/) à vos serveurs et envoyez depuis votre téléphone. Votre serveur le transmet à tous ceux qui ont l'étiquette.
+[Apprise Mobile](./mobile/) transmet le message et les tags sélectionnés à votre instance auto-hébergée d’Apprise Server, qui se charge de l’envoi.
 
 <AppriseDiagram
   name="mobile-send"
@@ -137,7 +137,7 @@ Connectez [Apprise Mobile](./mobile/) à vos serveurs et envoyez depuis votre t�
 </TabItem>
 <TabItem label="Planifier des Rappels">
 
-Votre serveur envoie un message plus tard, une fois ou de façon répétée.
+Apprise Server peut envoyer un rappel ponctuel ou récurrent.
 
 <AppriseDiagram
   name="server-reminders"
@@ -164,15 +164,13 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
           Apprise Server
         </a>
       </h2>
-      <p class="apprise-server-lede">
-        Votre hub de notifications auto-hébergé.
-      </p>
+      <p class="apprise-server-lede">Notifications auto-hébergées via HTTP</p>
       <p>
-        Connectez vos services de notification une seule fois, puis envoyez-leur
-        des messages depuis vos applications, vos scripts, vos outils de
-        surveillance et tout ce qui peut faire une requête HTTP. Apprise Server
-        garde les réglages des destinations et les identifiants sur votre
-        serveur et s'occupe de la livraison.
+        Les applications, les scripts et les outils de supervision peuvent
+        envoyer des messages à partir d'une configuration enregistrée sur
+        Apprise Server. L'application indique l'ID de configuration et peut
+        sélectionner les destinations par tag sans manipuler les identifiants
+        des services.
       </p>
       <ul class="apprise-server-points">
         <li>
@@ -249,8 +247,8 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
       </div>
 
       <div class="apprise-card-body">
-        Connectez-vous à vos Apprise Server depuis Android ou iOS. Envoyez des messages et des fichiers, planifiez des
-        rappels, gérez vos destinations et consultez les résultats d'envoi depuis votre téléphone ou votre tablette.
+        Envoyez des photos et des fichiers, gérez vos destinations, planifiez des rappels et vérifiez les envois depuis votre appareil Android ou iOS.
+        Apprise Mobile nécessite une instance d’<a href="./server/">Apprise Server</a> en service pour transmettre les notifications.
       </div>
 
       <div class="apprise-mobile-foot">
@@ -396,7 +394,7 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
     <ul class="apprise-why-list">
       <li class="apprise-why-item">
         <FeatureIcon name="link" class="apprise-why-icon" />
-        <span class="apprise-why-term">Universel</span>
+        <span class="apprise-why-term">Format d'URL</span>
         <span class="apprise-why-text">Configurez différents services de notification avec le même format d'URL.</span>
       </li>
       <li class="apprise-why-item">
@@ -411,8 +409,8 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="bolt" class="apprise-why-icon" />
-        <span class="apprise-why-term">Léger</span>
-        <span class="apprise-why-text">Envoyez des notifications de façon asynchrone depuis du code Python.</span>
+        <span class="apprise-why-term">Envoi asynchrone</span>
+        <span class="apprise-why-text">Apprise peut envoyer des notifications à plusieurs services à la fois, même si l’un d’eux tarde à répondre.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="file" class="apprise-why-icon" />
@@ -421,7 +419,7 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="phone" class="apprise-why-icon" />
-        <span class="apprise-why-term">Application Mobile</span>
+        <span class="apprise-why-term">Application mobile</span>
         <span class="apprise-why-text">Connectez-vous à vos Apprise Server depuis Android ou iOS. Envoyez des notifications, planifiez des rappels et suivez leur livraison.</span>
       </li>
       <li class="apprise-why-item">
@@ -431,13 +429,13 @@ D'autres exemples se trouvent sur les pages [Apprise Server](./server/#cas-dutil
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="shield" class="apprise-why-icon" />
-        <span class="apprise-why-term">Sécurisé</span>
-        <span class="apprise-why-text">Authentification sur Apprise Server, une connexion par configuration et des mots de passe masqués.</span>
+        <span class="apprise-why-term">Contrôle d'accès</span>
+        <span class="apprise-why-text">Apprise Server prend en charge l'authentification et les droits d'accès par configuration.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="lock" class="apprise-why-icon" />
-        <span class="apprise-why-term">Privé</span>
-        <span class="apprise-why-text">Les messages partent directement de votre machine vers chaque service, sans intermédiaire.</span>
+        <span class="apprise-why-term">Envoi</span>
+        <span class="apprise-why-text">La machine qui exécute Apprise se connecte directement à chaque service de notification.</span>
       </li>
     </ul>
 

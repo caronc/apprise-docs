@@ -1,6 +1,6 @@
 ---
-title: Welcome to Apprise
-description: "Self-hosted notifications and reminders. Send to over 200 services from the command line, your code or your own Apprise Server, and plan reminders it sends on time."
+title: Apprise Documentation
+description: "Send notifications with Apprise CLI, the Python library, Apprise Server, or Apprise Mobile and schedule reminders on Apprise Server."
 head:
   - tag: title
     content: "Apprise: Self-Hosted Notifications and Reminders"
@@ -71,7 +71,7 @@ import "~/styles/landing.css";
     </div>
 
     <p class="apprise-tagline">
-      <em>Apprise</em> lets you send a notification to almost all of the most popular <a href="/services/">notification services</a> available today, such as Telegram, Discord, Slack, ntfy and Gotify, all with one simple URL format.
+      <em>Apprise</em> uses a common URL format for <a href="/services/">notification services</a> such as Telegram, Discord, Slack, ntfy, and Gotify.
     </p>
 
     <div class="apprise-cta">
@@ -107,7 +107,7 @@ import "~/styles/landing.css";
 <Tabs>
 <TabItem label="Send Directly">
 
-Send from the command line or your own Python code. Apprise passes it on to everyone on the tag.
+Apprise CLI and the Python library can deliver a message directly to all destinations associated with a tag.
 
 <AppriseDiagram
   name="family"
@@ -117,7 +117,7 @@ Send from the command line or your own Python code. Apprise passes it on to ever
 </TabItem>
 <TabItem label="Use a Server">
 
-Let your apps and automation send through one server you control. It keeps every address and secret, and knows where each message goes.
+Applications send messages to Apprise Server over HTTP. The server looks up the destinations in a saved configuration.
 
 <AppriseDiagram
   name="server-hub"
@@ -127,7 +127,7 @@ Let your apps and automation send through one server you control. It keeps every
 </TabItem>
 <TabItem label="Send from Mobile">
 
-Connect [Apprise Mobile](/mobile/) to your servers and send from your phone. Your server passes it on to everyone on the tag.
+[Apprise Mobile](/mobile/) sends the message and selected tags to your hosted Apprise Server for delivery.
 
 <AppriseDiagram
   name="mobile-send"
@@ -137,7 +137,7 @@ Connect [Apprise Mobile](/mobile/) to your servers and send from your phone. You
 </TabItem>
 <TabItem label="Schedule Reminders">
 
-Let your server deliver a message later, once or on a repeating schedule.
+Apprise Server can send a reminder once or on a recurring schedule.
 
 <AppriseDiagram
   name="server-reminders"
@@ -164,12 +164,12 @@ More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobil
           Apprise Server
         </a>
       </h2>
-      <p class="apprise-server-lede">Your self-hosted notification hub.</p>
+      <p class="apprise-server-lede">Self-hosted notifications over HTTP</p>
       <p>
-        Connect your notification services once, then send to them from apps,
-        scripts, monitoring tools, and anything else that can make an HTTP
-        request. Apprise Server keeps the destination settings and credentials
-        on your server and handles delivery.
+        Applications, scripts, and monitoring tools can send messages using a
+        configuration stored on Apprise Server. The application identifies the
+        configuration and can select destinations by tag without handling
+        service credentials.
       </p>
       <ul class="apprise-server-points">
         <li>Route each message to one destination, a group, or all of them.</li>
@@ -240,8 +240,8 @@ More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobil
       </div>
 
       <div class="apprise-card-body">
-        Connect to your Apprise Servers from Android or iOS. Send messages and files, schedule reminders, manage
-        destinations, and review delivery results from your phone or tablet.
+        Send photos and files, manage destinations, schedule reminders, and check delivery from your Android or iOS device.
+        Apprise Mobile requires a running <a href="/server/">Apprise Server</a> to deliver notifications.
       </div>
 
       <div class="apprise-mobile-foot">
@@ -387,7 +387,7 @@ More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobil
     <ul class="apprise-why-list">
       <li class="apprise-why-item">
         <FeatureIcon name="link" class="apprise-why-icon" />
-        <span class="apprise-why-term">Universal</span>
+        <span class="apprise-why-term">URL Format</span>
         <span class="apprise-why-text">Configure different notification services using the same URL format.</span>
       </li>
       <li class="apprise-why-item">
@@ -397,13 +397,13 @@ More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobil
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="webhook" class="apprise-why-icon" />
-        <span class="apprise-why-term">Any Webhook</span>
+        <span class="apprise-why-term">Webhooks</span>
         <span class="apprise-why-text">Send JSON, form data, or XML to a webhook endpoint.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="bolt" class="apprise-why-icon" />
-        <span class="apprise-why-term">Lightweight</span>
-        <span class="apprise-why-text">Send notifications asynchronously from Python code.</span>
+        <span class="apprise-why-term">Asynchronous Delivery</span>
+        <span class="apprise-why-text">Apprise can send to multiple services at once, even if one is slow to respond.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="file" class="apprise-why-icon" />
@@ -422,13 +422,13 @@ More examples are on the [Apprise Server](/server/#use-cases) and [Apprise Mobil
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="shield" class="apprise-why-icon" />
-        <span class="apprise-why-term">Secure</span>
-        <span class="apprise-why-text">Authentication on Apprise Server, a login per configuration, and saved passwords kept hidden.</span>
+        <span class="apprise-why-term">Access Control</span>
+        <span class="apprise-why-text">Apprise Server supports authentication and separate permissions for each configuration.</span>
       </li>
       <li class="apprise-why-item">
         <FeatureIcon name="lock" class="apprise-why-icon" />
-        <span class="apprise-why-term">Private</span>
-        <span class="apprise-why-text">Messages go straight to each service from your own machine, with no third party in between.</span>
+        <span class="apprise-why-term">Delivery</span>
+        <span class="apprise-why-text">The host running Apprise connects directly to each notification service.</span>
       </li>
     </ul>
 

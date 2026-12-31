@@ -8,33 +8,25 @@ sidebar:
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import AppriseDiagram from "~/components/AppriseDiagram.astro";
 
-Apprise Server is meant to be a single notification gateway. Instead of building direct webhooks to Discord, Slack, email, and SMS in every project, send to your server and let it route the message.
+Applications can send notifications through Apprise Server over HTTP from any programming language. The client does not need Python or the Apprise core library.
 
 <AppriseDiagram
   name="server-hub"
   alt="Home Assistant, Immich, the Apprise CLI and your own scripts all send to one Apprise Server, which delivers to Discord, email, Home Assistant, ntfy and Telegram."
 />
 
-## Endpoints
+## Stateless or Stateful
 
-:::note
-**Apprise does not require you to add Python in your application.**  
-Apprise itself is written in Python, but most integrations interact with it purely over HTTP using the Apprise REST API. Applications in any language can send notifications without embedding Python or managing notification logic locally.
-:::
+For applications that send notifications on behalf of users, we recommend **stateful notifications**. Users or administrators configure destinations directly on Apprise Server. They can rotate a service token or change a destination without updating the application.
 
-| If you want to...                                   | Recommended Approach                                                                                  |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Avoid embedding Python in your application          | Apprise Server (Stateful or Stateless)                                                                |
-| Keep notification logic out of your codebase        | Apprise Server (Stateful)                                                                             |
-| Use Apprise as a simple HTTP gateway                | Apprise Server (Stateless)                                                                            |
-| Send notifications from scripts or the command line | [Apprise CLI](../../cli/getting-started/) or [Apprise Python Library](../../library/getting-started/) |
+For example, an administrator can save a Telegram URL under the `admin` tag in the `home` configuration. The application sends `POST /notify/home` with `{"body":"Backup complete","tag":"admin"}`. The request contains no Telegram bot token.
 
-### Stateless or Stateful
+To prevent the application from reading the saved URLs, enable [authentication](/server/deployment/#authentication-and-access-control) and assign the configuration login `locked` access. This login requires a specific tag and cannot use `all`. Use HTTPS and protect the application's server credentials.
 
 <Tabs>
 <TabItem label="Stateful (Recommended)">
 
-`POST /notify/{KEY}`: the server keeps the URLs in a saved configuration, and your app only names a tag. Passwords never leave the server.
+`POST /notify/{KEY}` selects a saved configuration by its Config ID (`KEY`). The server uses the message tags to select destinations within that configuration.
 
 <AppriseDiagram
   name="server-stateful"
@@ -46,7 +38,7 @@ More in [Stateful Notifications](../usage/#stateful-notifications).
 </TabItem>
 <TabItem label="Stateless">
 
-`POST /notify`: your app sends the URLs with every message, and the server keeps nothing.
+With `POST /notify`, the application can supply notification URLs in the `urls` field. In this mode, the application handles any credentials in those URLs.
 
 <AppriseDiagram
   name="server-stateless"
@@ -85,7 +77,7 @@ The server accepts both form and JSON payloads in many cases. For integrations, 
 - `title` (optional): message title
 - `type` (optional): `info` (default), `success`, `warning`, or `failure`
 - `format` (optional): `text`, `markdown`, or `html` -- omitting it skips automatic format conversion unless the server sets `APPRISE_DEFAULT_FORMAT`; blank or `null` forces pass-through even over that default, while limits, overflow, and service-safe packaging still apply
-- `tag` (optional, stateful): route to a subset of saved URLs
+- `tag` (stateful) selects destinations within the configuration. Required for `locked` and `public` access.
 
 ### Tags
 
@@ -129,6 +121,15 @@ If a third-party tool cannot change its JSON keys, the server can map incoming f
 
 ```text
 POST /notify/{KEY}?:message=body
+```
+
+Send a private value, such as a signed attachment URL, in the POST body and map its field. Proxies often log query strings. The container's nginx leaves them out of its access log for notifications, but its error log still shows them when a request fails:
+
+```bash
+curl -X POST \
+  -F "body=Server Down" \
+  -F "image=https://example.com/graph.png?signature=abc123" \
+  "http://localhost:8000/notify/my-alerts?:image=attachment"
 ```
 
 ### Nested / Subfield Mapping

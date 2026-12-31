@@ -322,6 +322,10 @@ or replace characters manually:
 - `=` -> `%3D`
 - `/` -> `%2F`
 
+A `+` in the `to`, `cc`, `bcc` and `reply_to` options is read as a space. Write
+it as `%2B` when it is part of an email address, such as
+`?to=sam%2Balerts@example.com`.
+
 :::
 
 ## Personal Examples
@@ -527,6 +531,9 @@ Valid syntax is as follows (both `o365://` and `azure://` are accepted aliases):
   - `?` -> `%3F`
   - `@` -> `%40`
   - `/` -> `%2F`
+- A `+` in the `to`, `cc`, `bcc` and `reply_to` options is read as a space.
+  Write it as `%2B` when it is part of an email address, such as
+  `?to=sam%2Balerts@example.com`.
 
 :::
 

@@ -54,14 +54,15 @@ For a secure connection, just use `apprises` instead.
 
 ## Parameter Breakdown
 
-| Variable | Required | Description                                                                                                                       |
-| -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| hostname | Yes      | Web server hostname                                                                                                               |
-| port     | No       | Web server port. The default is **80** for **apprise://** and **443** for **apprises://**.                                        |
-| user     | No       | Username used when the server requires HTTP Basic Auth.                                                                           |
-| password | No       | Password used when the server requires HTTP Basic Auth.                                                                           |
-| tags     | No       | Optional tags sent with the request.                                                                                              |
-| version  | No       | Version `2` sends the token in `X-Apprise-Config-ID` and is the default. Version `1` keeps it in the HTTP path for older servers. |
+| Variable | Required | Description                                                                                                                                     |
+| -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| hostname | Yes      | Web server hostname                                                                                                                             |
+| port     | No       | Web server port. The default is **80** for **apprise://** and **443** for **apprises://**.                                                      |
+| user     | No       | Username used when the server requires HTTP Basic Auth.                                                                                         |
+| password | No       | Password used when the server requires HTTP Basic Auth.                                                                                         |
+| token    | Yes      | The Config ID on the server: letters, numbers, dashes and underscores. Percent-encode letters outside of ASCII, such as `caf%C3%A9` for `café`. |
+| tags     | No       | Optional tags sent with the request.                                                                                                            |
+| version  | No       | Version `2` sends the token in `X-Apprise-Config-ID` and is the default. Version `1` keeps it in the HTTP path for older servers.               |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 

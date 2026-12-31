@@ -97,8 +97,7 @@ APPRISE_AUTH_REQUIRED=yes
 APPRISE_WEB_AUTH_SECRET=${web_secret}
 APPRISE_USER=admin
 APPRISE_PASSWORD=replace-with-a-strong-password
-APPRISE_TRUSTED_ORIGINS=https://apprise.example.com
-ALLOWED_HOSTS=apprise.example.com
+ALLOWED_HOSTS=https://apprise.example.com
 TZ=Etc/UTC
 EOF
 chmod 600 apprise/apprise.env
@@ -1547,11 +1546,19 @@ Les anciens verrous sans configuration sont supprimés après `APPRISE_AUTH_PRUN
 
 ### Vérification de l'Origine du Navigateur
 
-Les navigateurs ajoutent un en-tête `Origin` lorsqu'une page modifie des données. Le serveur vérifie cet en-tête et refuse les modifications envoyées depuis un autre site. Les requêtes provenant du même site sont autorisées.
+Pour les requêtes qui modifient des données, Apprise Server vérifie que l’en-tête `Origin` correspond à une origine de confiance. Cette vérification ne s’applique pas aux requêtes sans cet en-tête, comme la plupart des appels de `curl` et des applications mobiles. Aucun jeton CSRF de Django n’est requis.
 
-Le serveur n'exige pas l'échange de jeton CSRF de Django. Les appels directs depuis `curl`, les applications mobiles et les autres programmes omettent normalement `Origin` et continuent de fonctionner.
+**Réseau domestique.** Vous pouvez laisser les variables `ALLOWED_HOSTS` et `APPRISE_TRUSTED_ORIGINS` non définies et vous connecter avec l’adresse IP locale ou le nom d’hôte. Par défaut, les modifications depuis un navigateur doivent provenir du même hôte et du même port. Tout site peut intégrer l’interface dans une `iframe`.
 
-Pour un site HTTPS derrière un proxy inverse, définissez `APPRISE_TRUSTED_ORIGINS` avec l'adresse publique complète, par exemple `https://apprise.example.com`. Séparez plusieurs adresses par des virgules.
+**Hébergement public.** Indiquez l’adresse publique dans `ALLOWED_HOSTS`, avec le protocole HTTPS et le port s’il est non standard. Un nom d’hôte sans protocole autorise HTTP et HTTPS.
+
+```bash
+ALLOWED_HOSTS=https://apprise.example.com
+```
+
+**Tableau de bord facultatif.** Pour autoriser un tableau de bord à soumettre des modifications, ajoutez `APPRISE_TRUSTED_ORIGINS=https://dashboard.example.com` à l’exemple ci-dessus. S’il doit aussi intégrer l’interface, ajoutez plutôt son adresse complète à `ALLOWED_HOSTS`. Séparez les adresses par des espaces ou des virgules.
+
+Si vous conservez la valeur par défaut `ALLOWED_HOSTS=*` et définissez `APPRISE_TRUSTED_ORIGINS`, seules les origines indiquées peuvent soumettre des modifications. Incluez l’origine du serveur dans cette liste.
 
 Pour une défense en profondeur, vous pouvez ajouter des protections en dehors de l'application :
 
@@ -1655,7 +1662,7 @@ docker run -d \
 
 Avec Docker Compose, utilisez `user: "1000:1000"` à la place de `PUID` et `PGID`. Les dossiers doivent appartenir à l'utilisateur choisi. Il n'est pas nécessaire de désactiver SELinux.
 
-## Étapes Suivantes
+## Pages Associées
 
 - **[Ciblez les Destinations](../usage/) :** enregistrez des clés de configuration via l'interface web ou fournissez les URL de notification avec chaque requête.
 - **[Envoyez des Notifications](../endpoints/) :** utilisez `/notify` ou `/notify/{KEY}` depuis n'importe quel client HTTP.

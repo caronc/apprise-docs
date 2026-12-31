@@ -54,14 +54,15 @@ Pour une connexion sécurisée, utilisez plutôt `apprises`.
 
 ## Détail des Paramètres
 
-| Variable | Obligatoire | Description                                                                                                                                                      |
-| -------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| hostname | Oui         | Nom d'hôte du serveur Web.                                                                                                                                       |
-| port     | Non         | Port du serveur Web. La valeur par défaut est **80** pour **apprise://** et **443** pour **apprises://**.                                                        |
-| user     | Non         | Nom d'utilisateur employé lorsque le serveur exige HTTP Basic Auth.                                                                                              |
-| password | Non         | Mot de passe employé lorsque le serveur exige HTTP Basic Auth.                                                                                                   |
-| tags     | Non         | Tags facultatifs envoyés avec la requête.                                                                                                                        |
-| version  | Non         | La version `2` envoie le jeton dans `X-Apprise-Config-ID` et est utilisée par défaut. La version `1` le conserve dans le chemin HTTP, pour les anciens serveurs. |
+| Variable | Obligatoire | Description                                                                                                                                                                             |
+| -------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| hostname | Oui         | Nom d'hôte du serveur Web.                                                                                                                                                              |
+| port     | Non         | Port du serveur Web. La valeur par défaut est **80** pour **apprise://** et **443** pour **apprises://**.                                                                               |
+| user     | Non         | Nom d'utilisateur employé lorsque le serveur exige HTTP Basic Auth.                                                                                                                     |
+| password | Non         | Mot de passe employé lorsque le serveur exige HTTP Basic Auth.                                                                                                                          |
+| token    | Oui         | L'identifiant de configuration sur le serveur : lettres, chiffres, tirets et traits de soulignement. Encodez en pourcentage les lettres hors de l'ASCII, comme `caf%C3%A9` pour `café`. |
+| tags     | Non         | Tags facultatifs envoyés avec la requête.                                                                                                                                               |
+| version  | Non         | La version `2` envoie le jeton dans `X-Apprise-Config-ID` et est utilisée par défaut. La version `1` le conserve dans le chemin HTTP, pour les anciens serveurs.                        |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 

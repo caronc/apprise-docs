@@ -25,7 +25,7 @@ Ce guide transmet ces e-mails à Apprise, pour qu'ils vous parviennent plutôt s
 - Les fichiers de l'e-mail sont envoyés en pièces jointes, jusqu'à 50 par e-mail. `--email-attach-max` permet de changer cela, et `--email-attach-max=0` n'en envoie aucun.
 
 :::note[Rien d'Envoyé ?]
-Si Apprise n'a pas pu envoyer de notification, le serveur de messagerie garde l'e-mail et réessaie plus tard. Voir [Quand un Service Est Indisponible](#quand-un-service-est-indisponible).
+Si Apprise n'a pas pu envoyer de notification, le serveur de messagerie garde l'e-mail et réessaie plus tard. Voir [Interruptions de Service](#interruptions-de-service).
 :::
 
 Ce guide suppose un seul serveur Linux sur lequel vous pouvez utiliser `sudo`. Les exemples utilisent le nom d'utilisateur `user` ; utilisez le vôtre.
@@ -255,7 +255,7 @@ endif
 </TabItem>
 </Tabs>
 
-Donnez les tags correspondants à vos URL dans `~/apprise.yaml`. Le courrier pour une adresse sans URL correspondante est renvoyé à son expéditeur (voir [Quand un Service Est Indisponible](#quand-un-service-est-indisponible)).
+Donnez les tags correspondants à vos URL dans `~/apprise.yaml`. Le courrier pour une adresse sans URL correspondante est renvoyé à son expéditeur (voir [Interruptions de Service](#interruptions-de-service)).
 
 :::tip[E-mails Longs]
 La sortie de cron peut dépasser ce qu'un service accepte. Ajoutez `?overflow=split` à une URL pour l'envoyer en plusieurs messages, `?overflow=truncate` pour la couper, ou `?overflow=attach` pour l'envoyer sous forme de fichier. Sinon, le service peut la refuser, et le serveur de messagerie réessaie pendant des jours. Voir [Débordement de Données](/qa/data-overflow/).
@@ -270,7 +270,7 @@ printf 'Subject: Hello from %s\n\nSystem mail now reaches Apprise.\n' \
 
 Remplacez `root` par votre nom d'utilisateur, ou par `disk`, pour tester ces routes. La notification devrait arriver en quelques secondes.
 
-## Quand un Service Est Indisponible
+## Interruptions de Service
 
 Apprise indique au serveur de messagerie ce qui s'est passé :
 

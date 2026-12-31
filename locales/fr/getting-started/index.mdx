@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "Ce qu'est Apprise : il envoie vos messages sur les applications que chacun utilise déjà, depuis la ligne de commande, votre code ou votre Apprise Server, et envoie vos rappels."
+description: "Présentation d’Apprise CLI, de la bibliothèque Python, d’Apprise Server et d’Apprise Mobile, avec des exemples d’URL de notification et de tags."
 sidebar:
   label: Qu'est-ce qu'Apprise ?
   order: 1
@@ -80,7 +80,7 @@ import AppriseOverview from "~/components/AppriseOverview.astro";
 
 Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu comme _surprise_ ou _arise_, avec l'accent sur la deuxième syllabe.
 
-**Apprise** envoie vos messages sur les applications que chacun utilise déjà, parmi [{/* SERVICES:COUNT */} services](../services/). Il fait trois choses :
+**Apprise** utilise un format d'URL commun pour envoyer des notifications à [{/* SERVICES:COUNT */} services](../services/).
 
 <div class="apprise-three">
   <div class="apprise-three__item">
@@ -92,7 +92,7 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
     <FeatureIcon name="server" class="apprise-three__icon" />
     <strong>Relayer</strong>
     <span>
-      Tout ce que vous utilisez envoie via votre propre{" "}
+      Les applications envoient des requêtes HTTP à{" "}
       <a href="../server/">Apprise Server</a>.
     </span>
   </div>
@@ -100,8 +100,7 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
     <FeatureIcon name="clock" class="apprise-three__icon" />
     <strong>Rappeler</strong>
     <span>
-      Créez un <a href="../server/reminders/">rappel</a> et laissez{" "}
-      <a href="../server/">Apprise Server</a> le suivre et l'envoyer à l'heure.
+      Planifiez un <a href="../server/reminders/">rappel</a> sur Apprise Server.
     </span>
   </div>
 </div>
@@ -111,19 +110,17 @@ Le nom **Apprise** (/əˈpraɪz/) se prononce comme « uh-prise », un peu c
   alt="Une personne envoie « Le dîner est prêt! » à l'étiquette famille. Apprise le transmet au salon Discord des enfants, à l'e-mail du conjoint, à l'enceinte du salon dans Home Assistant et au Signal de mamie."
 />
 
-Apprise ne remplace ni votre messagerie, ni vos e-mails, ni vos outils d'alerte. Il vous donne une seule façon de les joindre tous.
-
 ## L'écosystème Apprise
 
 Le schéma montre comment les applications et les outils envoient des notifications via Apprise aux services que vous utilisez. Sélectionnez une section du schéma pour en savoir plus.
 
 <AppriseOverview alt="Les sources à gauche passent par Apprise Server ou la bibliothèque au centre, qui distribuent vers les services de notification à droite." />
 
-Comme le format d'URL est le même partout, une URL testée en ligne de commande fonctionne telle quelle dans un script, sur votre Apprise Server ou sur votre téléphone.
+Une même URL de notification fonctionne avec Apprise CLI, la bibliothèque Python et Apprise Server.
 
 ## Envoyer une notification
 
-Chaque exemple utilise un outil différent pour envoyer la même notification.
+Chaque exemple envoie la même notification. Pour les applications qui envoient des notifications pour le compte de leurs utilisateurs, nous recommandons [une configuration enregistrée sur Apprise Server](../server/integrations/). L'application peut ainsi envoyer un message sans recevoir les identifiants des services.
 
 <Tabs>
 <TabItem label="Ligne de Commande">
@@ -151,7 +148,7 @@ apobj.notify(
 </TabItem>
 <TabItem label="Apprise Server">
 
-Le serveur garde l'URL, il suffit de nommer une étiquette :
+Cet exemple suppose que le webhook Discord est associé au tag `admin` dans la configuration `mes-alertes`.
 
 ```bash
 curl -d tag=admin -d "title=Sauvegarde terminée" \
@@ -257,7 +254,7 @@ Apprise utilise la même structure d'URL pour des services comme Discord, l'e-ma
 
 Pour changer de service plus tard, modifiez l'URL. Votre code et vos scripts restent les mêmes. La page [Syntaxe URL Universelle](/getting-started/universal-syntax/) détaille chaque partie, et le [Générateur d'URL](/url-builder/) peut écrire une URL pour vous.
 
-## Par Où Commencer
+## Composants et services d’Apprise
 
 <div class="apprise-pick apprise-pick--grid not-content">
   <a class="apprise-pick__card" href="../server/">
@@ -267,7 +264,7 @@ Pour changer de service plus tard, modifiez l'URL. Votre code et vos scripts res
     <FeatureIcon name="server" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Apprise Server</span>
     <span class="apprise-pick__text">
-      Faites passer tout ce que vous utilisez par un seul serveur privé.
+      Acheminez les notifications de plusieurs applications via HTTP.
     </span>
   </a>
   <a class="apprise-pick__card" href="../server/reminders/">
@@ -277,7 +274,7 @@ Pour changer de service plus tard, modifiez l'URL. Votre code et vos scripts res
     <FeatureIcon name="clock" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Rappels</span>
     <span class="apprise-pick__text">
-      Créez un rappel et laissez votre serveur l'envoyer à l'heure.
+      Planifiez des notifications ponctuelles ou récurrentes.
     </span>
   </a>
   <a class="apprise-pick__card" href="../mobile/">
@@ -318,8 +315,7 @@ Pour changer de service plus tard, modifiez l'URL. Votre code et vos scripts res
     <FeatureIcon name="apps" class="apprise-pick__icon" />
     <span class="apprise-pick__title">Services pris en charge</span>
     <span class="apprise-pick__text">
-      Toutes les applications vers lesquelles Apprise peut envoyer, et comment
-      configurer chacune.
+      Instructions de configuration pour chaque service de notification.
     </span>
   </a>
 </div>
