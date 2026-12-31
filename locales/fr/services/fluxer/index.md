@@ -46,13 +46,16 @@ Les deux dernières parties sont les jetons nécessaires pour envoyer des notifi
 
 ### Mentionner des rôles, tags et utilisateurs
 
-Fluxer prend en charge les mentions de style Discord. Vous pouvez les placer directement dans le corps du message :
+Utilisez `<@123>` pour un utilisateur, `<@&456>` pour un rôle et `@everyone` ou `@here` pour un groupe.
 
-- **user** : `<@123>`
-- **role** : `<@&456>`
-- **tag** : `@everyone` ou `@here`
+- Par défaut, les mentions peuvent déclencher une notification. Avec `format=markdown`, Apprise les recopie sur une ligne séparée pour avertir les personnes mentionnées.
+- Utilisez `ping=<@123>,<@%26456>` pour ajouter un utilisateur et un rôle. Dans l’URL, écrivez `%26` à la place de `&`. Si le message est découpé, Apprise ajoute ces mentions uniquement à la première partie.
+- Utilisez `parse=no` pour limiter les notifications aux mentions de `ping=`. Omettez alors `ping=` pour désactiver toutes les mentions.
+- Les noms des pièces jointes ne déclenchent aucune notification.
 
-Vous pouvez également forcer des pings via le paramètre URL `ping=` (voir ci-dessous).
+:::note
+Autoriser `@here` ou `@everyone` autorise les deux. Avec `parse=no`, si vous ajoutez aussi un identifiant d’utilisateur dans `ping=`, Fluxer autorise toutes les mentions d’utilisateurs du message. La même règle s’applique aux rôles.
+:::
 
 ## Syntaxe
 
@@ -121,7 +124,8 @@ Les chemins ne s'appliquent qu'aux serveurs auto-hébergés. Le mode cloud utili
 | href         | Non    | Identifier une URL vers laquelle le titre doit pointer lors de la publication. Vous pouvez également utiliser `url=` comme alias                       |
 | thread       | Non    | Définir éventuellement le `thread_id` auquel vous souhaitez que votre message soit appliqué                                                            |
 | thread_name  | Non    | Définir éventuellement le nom du fil de discussion lors de l'utilisation de `thread=`                                                                  |
-| ping         | Non    | Une liste séparée par des virgules d'utilisateurs, de rôles ou de jetons tels que `everyone` qui doivent toujours être mentionnés                      |
+| ping         | Non    | Mentions à ajouter à la première partie du message, séparées par des virgules.                                                                         |
+| parse        | Non    | Autorise les notifications liées aux mentions du message (**Yes** par défaut). Voir les exceptions ci-dessus pour `parse=no`.                          |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 

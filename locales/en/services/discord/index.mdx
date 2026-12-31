@@ -46,17 +46,15 @@ The last part of the URL you're given make up the 2 tokens you need to send noti
 
 ### Pinging Roles, Tags, and Users
 
-Mentions are written the same way as in Discord:
+Use `<@123>` for a user, `<@&456>` for a role, or `@everyone` and `@here` for group mentions.
 
-- **user**: `<@123>`
-- **role**: `<@&456>`
-- **tag**: `@everyone` or `@here`
+- By default, mentions in your message can notify people. With `format=markdown`, Apprise copies mentions from the body to a separate line so they can ping.
+- Use `ping=<@123>,<@%26456>` to add a user and a role. Write `&` as `%26` in the URL. Apprise adds these mentions only to the first part of a split message.
+- Use `parse=no` to limit pings to `ping=`. Leave out `ping=` to silence all mentions.
 
-How they ping depends on how the message is sent:
+Discord treats `@here` and `@everyone` as a pair. Allowing either allows both.
 
-- **Normal messages** (the default): your message is sent as-is, so any mention you write in it pings as usual.
-- **Embeds** (`format=markdown`, or when `url=` or `thread=` is set): text inside an embed cannot ping, so Apprise copies the mentions it finds in your message onto a `👉` line that does.
-- **`ping=`**: always pings the mentions you list, in either mode, using that same `👉` line. Separate several with a comma, and write the `&` of a role as `%26` in the URL, for example `ping=<@123>,<@%26456>,@here`.
+With `template=`, include mentions in the template’s `content`. Apprise skips the extra ping line. The template’s `allowed_mentions` takes precedence over `parse=no`.
 
 ### Emoji
 
@@ -93,9 +91,10 @@ Discord can also support a variety of website arguments, the below identifies th
 | avatar       | No       | Over-ride the default discord avatar icon and replace it with one identify the notification type (by default is is set to **Yes**)                                                                                                                                                                                                                                                                                              |
 | avatar_url   | No       | Over-ride the default discord avatar icon URL. By default this is not set and Apprise chooses the URL dynamically based on the type of message (info, success, warning, or error).                                                                                                                                                                                                                                              |
 | format       | No       | Discord sends plain text by default. Set this to `markdown` when you want Apprise to use Discord embeds for a richer layout.                                                                                                                                                                                                                                                                                                    |
-| href         | No       | Identify a URL the title should link to when posting the Discord Notification. This forces the post into `markdown` format in order to leverage the `embeds` section of Discord. You can also use `url=` as an alias of this as well.                                                                                                                                                                                           |
+| href         | No       | Link the embed title to this URL with `format=markdown`. You can also use `url=`.                                                                                                                                                                                                                                                                                                                                               |
 | thread       | No       | Optionally set the `thread_id` you wish your message to be applied to.                                                                                                                                                                                                                                                                                                                                                          |
-| ping         | No       | Mentions to ping with every message, such as a user, a role, `@everyone` or `@here`. See [Pinging Roles, Tags, and Users](#pinging-roles-tags-and-users) for the format.                                                                                                                                                                                                                                                        |
+| ping         | No       | Mentions to add to the first part of a message, separated by commas.                                                                                                                                                                                                                                                                                                                                                            |
+| parse        | No       | Allow mentions in the message to ping (default **Yes**). See the exceptions above for `parse=no`.                                                                                                                                                                                                                                                                                                                               |
 | batch        | No       | When set to **Yes** (the default), multiple attachments are grouped into a single Discord message where the per-message count and total size limits allow. Set to **No** to send one attachment per message, which was the only supported behaviour prior to this feature being added.                                                                                                                                          |
 | template     | No       | Provide a path to a JSON file you would prefer to use instead of the default Discord payload constructed by Apprise. Use double `\{\{token\}\}` curly braces to identify tokens you wish to have substituted in the template before submission (e.g. `\{\{app_body\}\}` or `\{\{app_title\}\}`). The template must produce a valid Discord webhook JSON object with a non-empty `content` string or a non-empty `embeds` array. |
 
@@ -276,6 +275,15 @@ Always ping `@here`, without writing it in the message:
 # Assuming our {WebhookToken} is JHMHI8qBe7bk2ZwO5U711o3dV_js
 apprise -vv -t "Heads Up" -b "Deployment finished" \
    "discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js?ping=@here"
+```
+
+Only ping one user, even if the message mentions others:
+
+```bash
+# Assuming our {WebhookID} is 4174216298
+# Assuming our {WebhookToken} is JHMHI8qBe7bk2ZwO5U711o3dV_js
+apprise -vv -t "Backup" -b "@everyone the backup failed" \
+   "discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js?ping=<@123>&parse=no"
 ```
 
 Turn emoji off so addresses such as `2001:db8:100::1` show exactly as written instead of turning `:100:` into 💯:

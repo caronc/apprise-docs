@@ -46,13 +46,16 @@ The last two parts are the tokens needed to send notifications:
 
 ### Pinging Roles, Tags, and Users
 
-Fluxer supports Discord-style mentions. You can place these directly in the message body:
+Use `<@123>` for a user, `<@&456>` for a role, or `@everyone` and `@here` for group mentions.
 
-- **user**: `<@123>`
-- **role**: `<@&456>`
-- **tag**: `@everyone` or `@here`
+- By default, mentions in your message can notify people. With `format=markdown`, Apprise copies mentions from the body to a separate line so they can ping.
+- Use `ping=<@123>,<@%26456>` to add a user and a role. Write `&` as `%26` in the URL. Apprise adds these mentions only to the first part of a split message.
+- Use `parse=no` to limit pings to `ping=`. Leave out `ping=` to silence all mentions.
+- Attachment filenames never trigger pings.
 
-You can also force pings via the `ping=` URL parameter (see below).
+:::note
+Allowing `@here` or `@everyone` allows both. With `parse=no`, combining either with a user ID in `ping=` also allows all user mentions in that message. The same applies to roles.
+:::
 
 ## Syntax
 
@@ -121,7 +124,8 @@ Paths apply only to self-hosted servers. Cloud mode always uses `https://api.flu
 | href         | No       | Identify a URL the title should link to when posting. You can also use `url=` as an alias                        |
 | thread       | No       | Optionally set the `thread_id` you wish your message to be applied to                                            |
 | thread_name  | No       | Optionally set the thread name when using `thread=`                                                              |
-| ping         | No       | A comma-separated list of users, roles, or tokens such as `everyone` that should always be pinged                |
+| ping         | No       | Mentions to add to the first part of a message, separated by commas.                                             |
+| parse        | No       | Allow mentions in the message to ping (default **Yes**). See the exceptions above for `parse=no`.                |
 
 <!-- TEMPLATE:SERVICE-PARAMS -->
 
