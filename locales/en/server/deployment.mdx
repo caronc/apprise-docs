@@ -177,8 +177,7 @@ APPRISE_AUTH_REQUIRED=yes
 APPRISE_WEB_AUTH_SECRET=${web_secret}
 APPRISE_USER=admin
 APPRISE_PASSWORD=replace-with-a-strong-password
-APPRISE_TRUSTED_ORIGINS=https://apprise.example.com
-ALLOWED_HOSTS=apprise.example.com
+ALLOWED_HOSTS=https://apprise.example.com
 TZ=Etc/UTC
 EOF
 chmod 600 apprise/apprise.env
@@ -1547,15 +1546,19 @@ Old locks without configuration are removed after `APPRISE_AUTH_PRUNE_SECONDS` (
 
 ### Browser Origin Checks
 
-For requests that change data, Apprise Server checks the `Origin` header against its own host and port. Requests without this header, including most calls from `curl` and mobile apps, skip this check. No Django CSRF token is required.
+For requests that change data, Apprise Server checks the `Origin` header against the trusted origins. Requests without this header, including most calls from `curl` and mobile apps, skip this check. No Django CSRF token is required.
 
-Behind a reverse proxy, set `APPRISE_TRUSTED_ORIGINS` to the server’s public origin, including the scheme and any nonstandard port. When set, only listed origins pass the check.
+**Home network.** You can leave `ALLOWED_HOSTS` and `APPRISE_TRUSTED_ORIGINS` unset and connect by local IP address or hostname. By default, browser changes must come from the same host and port. Any site can embed the interface in an `iframe`.
 
-By default, only pages on the same origin can embed the web interface in an `iframe`. To embed it in a dashboard on another origin, list both origins. This also allows the dashboard to submit changes.
+**Public hosting.** Set `ALLOWED_HOSTS` to the public address, including HTTPS and any nonstandard port. A hostname without a scheme allows both HTTP and HTTPS.
 
 ```bash
-APPRISE_TRUSTED_ORIGINS="https://apprise.example.com,https://dashboard.example.com"
+ALLOWED_HOSTS=https://apprise.example.com
 ```
+
+**Optional dashboard.** To let a dashboard submit changes, add `APPRISE_TRUSTED_ORIGINS=https://dashboard.example.com` to the example above. If it also needs to embed the interface, add its full address to `ALLOWED_HOSTS` instead. Separate addresses with spaces or commas.
+
+If you keep the default `ALLOWED_HOSTS=*` and set `APPRISE_TRUSTED_ORIGINS`, only the listed origins can submit changes. Include the server’s own origin in that list.
 
 For defense in depth, you can add controls outside the application:
 

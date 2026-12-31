@@ -14,6 +14,7 @@ By default, Apprise Server accepts requests without authentication. Configure ac
   - For a new configuration, use **New Configuration** to generate a random ID.
   - For one you already use, move it to a new random ID with **Move Configuration** on its **Configuration Access & Management** page, or the move button in the **Configuration List**. Then update the apps that used the old ID.
 - **Block internal addresses for attachments.** Set `APPRISE_REJECT_URLS=internal`, unless you need attachments from your own network. See [Web Address Attachments](#web-address-attachments).
+- **Limit local file access.** Leave `APPRISE_ALLOW_PATHS` empty unless callers need [local files](#local-file-access).
 - **Lock the configuration once it is set up.** Set `APPRISE_CONFIG_LOCK=yes`. See [Trade-offs](#trade-offs) for what it hides.
 - **Optional: remove the administrator login after setup.** Leave `APPRISE_PASSWORD` unset; existing configuration logins keep working. See [Trade-offs](#trade-offs).
 - **Turn off what you do not use.** See [Runtime Configuration](/server/reference/environment/#runtime-configuration) and [Additional Apprise Server Settings](/server/reference/environment/#additional-apprise-server-settings).
@@ -31,7 +32,7 @@ By default, Apprise Server accepts requests without authentication. Configure ac
 - **Limit reminders.** Review `APPRISE_REMINDER_MAX`, `APPRISE_REMINDER_USER_MIN_INTERVAL` and `APPRISE_REMINDER_ATTACH_QUOTA`, and set `APPRISE_REMINDER_STORE_MAX` to cap the disk space stored reminder attachments may take together. It applies to configuration logins and callers without a login; files the administrator uploads are not held to it. Web addresses are downloaded each time a reminder is sent and do not count. See [Additional Apprise Server Settings](/server/reference/environment/#additional-apprise-server-settings).
 - **Keep `/config` private.** Besides your configurations, it holds the sign-in tokens and keys services save between sends. See [Protecting Stored Credentials](/server/persistent-storage/#protecting-stored-credentials).
 - **Use HTTPS and strict routing.** Put the server behind a reverse proxy with HTTPS, and use `STRICT_MODE=yes` (see the **Deployment Behind a Proxy** tab in [Deployment](/server/deployment/#quick-start)).
-- **Restrict trusted origins.** Include the server’s public origin in `APPRISE_TRUSTED_ORIGINS`. Add other sites only if you trust them to submit changes and embed the web interface. See [Browser Origin Checks](/server/deployment/#browser-origin-checks).
+- **For public hosting, restrict trusted origins.** Set `ALLOWED_HOSTS` to the server’s public HTTPS address. Add other sites only if you trust them to submit changes and embed the web interface. See [Browser Origin Checks](/server/deployment/#browser-origin-checks).
 - **Pass on real client addresses.** Behind a proxy, tell the server which address to trust, so rate limits and logs apply to each visitor rather than to the proxy. See [Real Client Addresses](/server/deployment/#real-client-addresses).
 - **Ban repeat offenders.** Use Fail2ban to block clients that keep failing to log in or probing for routes. See [Protecting Apprise Server with Fail2ban](/guides/fail2ban/).
 
@@ -54,7 +55,7 @@ Locking the configuration and removing the administrator login work best once yo
 
 ## Web Address Attachments
 
-A notification can attach a file from a web address. The server downloads it, so the address rules decide what the server may reach. The same rules apply to `/notify`, to the `/attach/{KEY}` preview, and to web addresses saved with a reminder, which are downloaded each time it is sent.
+Apprise Server downloads attachments for `/notify`, previews at `/attach/{KEY}` and each scheduled delivery. Previews also [block local network addresses](/server/deployment/#blocked-attachment-addresses) by default.
 
 - `APPRISE_REJECT_URLS` is checked first. Anything it matches is refused.
 - `APPRISE_ALLOW_URLS` is checked next. Anything it does not match is refused. The default, `*`, allows everything the deny list did not refuse.
@@ -80,6 +81,17 @@ Choose one of these:
   APPRISE_REJECT_URLS="127.0.* localhost* 169.254.*"
   ```
 
-These rules cover every web address the server downloads: attachments, and configurations it reads from a web address, such as an `include` line. They do not change which notification services can be sent to.
+These rules also apply to remote files referenced by notification URLs (such as `template=`) and configuration `include` directives. Use `APPRISE_ALLOW_SERVICES` to limit notification services.
 
 The old names `APPRISE_ATTACH_REJECT_URL` and `APPRISE_ATTACH_ALLOW_URL` still work for now, and the server logs a warning asking you to switch.
+
+## Local File Access
+
+By default, callers cannot read local files through notification URLs or configuration `include` directives. If a service needs a local template, share only a dedicated directory. Anyone who can submit or save a notification URL can read files there.
+
+```bash
+APPRISE_ALLOW_PATHS=/srv/apprise/templates
+APPRISE_REJECT_PATHS=/srv/apprise/templates/private
+```
+
+Use paths inside the container when running Docker. URLs set by the administrator in `APPRISE_STATELESS_URLS` can read files outside the allowed directories. [Blocked paths](/server/reference/environment/#additional-apprise-server-settings) still apply.
