@@ -1,22 +1,20 @@
 ---
 title: Spécification OpenAPI
-description: "Où trouver la spécification OpenAPI 3 (Swagger) d'Apprise Server et comment la parcourir en local dans une Swagger UI autonome avec Docker Compose."
+description: "Consultez la spécification OpenAPI 3.2 d’Apprise Server en local avec Swagger UI."
 sidebar:
   order: 3
 ---
 
-Le dépôt du serveur inclut une spécification OpenAPI 3 dans le fichier `swagger.yaml` à la racine du dépôt, [ici](https://github.com/caronc/apprise-api/blob/master/swagger.yaml).
+La [spécification OpenAPI 3.2](https://github.com/caronc/apprise-api/blob/master/openapi.yaml) décrit les requêtes et les réponses d’Apprise Server. Le champ `openapi` indique la version du format et `info.version` celle du serveur.
 
-## Exécuter Swagger UI
+## Consulter l’API en local
 
-Pour le développement local ou l'exploration de l'API, vous pouvez lancer une instance autonome de Swagger UI qui lit le fichier de spécification sans modifier le fonctionnement de votre serveur principal.
-
-### Via Docker Compose
-
-Utilisez le fichier compose Swagger fourni dans le dépôt :
+Exécutez cette commande à la racine du dépôt du serveur.
 
 ```bash
-docker compose -f docker-compose.swagger.yml up -d
+docker compose -f docker-compose.openapi.yml up -d
 ```
 
-Accédez ensuite à : `http://localhost:8001`
+Ouvrez [Swagger UI](http://127.0.0.1:8001/). Cette commande lance uniquement l’interface de documentation. Après **Try it out**, le bouton **Execute** envoie une requête réelle au serveur sélectionné. Utilisez des identifiants et des données de test.
+
+Pour arrêter l’interface, exécutez `docker compose -f docker-compose.openapi.yml down`.

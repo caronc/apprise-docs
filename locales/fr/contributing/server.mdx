@@ -178,10 +178,10 @@ Réservez ces identifiants à votre propre ordinateur. Consultez [Sécurité](/s
 
 ### Parcourir l'API
 
-L'API est décrite dans `swagger.yaml`. Pour lire votre copie dans Swagger UI à l'adresse [http://localhost:8001](http://localhost:8001) :
+Exécutez cette commande à la racine du dépôt pour consulter `openapi.yaml` dans [Swagger UI](http://127.0.0.1:8001/).
 
 ```bash
-docker compose -f docker-compose.swagger.yml up
+docker compose -f docker-compose.openapi.yml up
 ```
 
 ## Assurance Qualité et Tests
@@ -238,7 +238,7 @@ ruff check --fix apprise_api scripts
 ruff format apprise_api scripts
 ```
 
-`tox -e lint` vérifie aussi les modèles de pages web et `swagger.yaml`. Exécutez-le si vous avez modifié l'un d'eux.
+`tox -e lint` vérifie aussi les modèles de pages web et `openapi.yaml`. Exécutez-le si vous avez modifié l'un d'eux.
 
 </TabItem>
 </Tabs>
