@@ -1747,6 +1747,25 @@ Full details on attachment handling, lifecycle management, size limits, and comm
 
 Authors are strongly encouraged to review the attachment documentation before implementing support, as incorrect handling can easily lead to excessive memory usage or failed deliveries.
 
+## Local Files and Web Addresses
+
+Every plugin inherits two checks that follow the rules set in the [Apprise asset](./assets.mdx). Each returns `True` or `False`.
+
+| Method                  | Follows                        | Accepts                             |
+| ----------------------- | ------------------------------ | ----------------------------------- |
+| `is_allowed_path(path)` | `allow_path` and `reject_path` | A local file path                   |
+| `is_allowed_url(url)`   | `allow_url` and `reject_url`   | A web address, or a host on its own |
+
+```python
+# The full address about to be requested
+url = f"https://{self.host}/api/notify"
+if not self.is_allowed_url(url):
+    self.logger.warning("The Example server address is not allowed.")
+    return False
+```
+
+To read a file named in a URL (such as `template=`), load it with `AppriseAttachment(asset=self.asset)`. It applies these rules for you.
+
 ## URL Builder Integration
 
 The [Apprise URL Builder](../url-builder/) generates its form entirely from the metadata exported by your plugin. Well-formed metadata leads to a polished, user-friendly experience.
