@@ -178,10 +178,10 @@ Use these credentials only on your own computer. See [Security](/server/security
 
 ### Browsing the API
 
-The API is described in `swagger.yaml`. To read your copy in Swagger UI at [http://localhost:8001](http://localhost:8001):
+Run this command from the repository root to view `openapi.yaml` in [Swagger UI](http://127.0.0.1:8001/).
 
 ```bash
-docker compose -f docker-compose.swagger.yml up
+docker compose -f docker-compose.openapi.yml up
 ```
 
 ## Quality Assurance and Testing
@@ -238,7 +238,7 @@ ruff check --fix apprise_api scripts
 ruff format apprise_api scripts
 ```
 
-`tox -e lint` also checks the web page templates and `swagger.yaml`. Run it if you changed either.
+`tox -e lint` also checks the web page templates and `openapi.yaml`. Run it if you changed either.
 
 </TabItem>
 </Tabs>
