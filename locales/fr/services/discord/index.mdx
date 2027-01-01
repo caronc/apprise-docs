@@ -46,17 +46,15 @@ La dernière partie de l'URL fournie constitue les 2 jetons dont vous avez besoi
 
 ### Mentionner des rôles, tags et utilisateurs
 
-Les mentions s'écrivent de la même façon que dans Discord :
+Utilisez `<@123>` pour un utilisateur, `<@&456>` pour un rôle et `@everyone` ou `@here` pour un groupe.
 
-- **utilisateur** : `<@123>`
-- **rôle** : `<@&456>`
-- **tag** : `@everyone` ou `@here`
+- Par défaut, les mentions peuvent déclencher une notification. Avec `format=markdown`, Apprise les recopie sur une ligne séparée pour avertir les personnes mentionnées.
+- Utilisez `ping=<@123>,<@%26456>` pour ajouter un utilisateur et un rôle. Dans l’URL, écrivez `%26` à la place de `&`. Si le message est découpé, Apprise ajoute ces mentions uniquement à la première partie.
+- Utilisez `parse=no` pour limiter les notifications aux mentions de `ping=`. Omettez alors `ping=` pour désactiver toutes les mentions.
 
-Leur effet dépend de la façon dont le message est envoyé :
+Discord autorise à la fois `@here` et `@everyone` dès que vous autorisez l’une de ces mentions.
 
-- **Messages normaux** (par défaut) : votre message est envoyé tel quel, donc toute mention que vous y écrivez notifie normalement.
-- **Embeds** (`format=markdown`, ou lorsque `url=` ou `thread=` est défini) : le texte d'un embed ne peut pas notifier, donc Apprise recopie les mentions trouvées dans votre message sur une ligne `👉` qui, elle, notifie.
-- **`ping=`** : notifie toujours les mentions que vous indiquez, dans les deux modes, au moyen de cette même ligne `👉`. Séparez-les par une virgule et, dans l'URL, écrivez le `&` d'un rôle sous la forme `%26`, par exemple `ping=<@123>,<@%26456>,@here`.
+Avec `template=`, indiquez les mentions dans le champ `content` du gabarit. Apprise n’ajoute pas de ligne de mentions. Le champ `allowed_mentions` du gabarit a priorité sur `parse=no`.
 
 ### Émojis
 
@@ -93,9 +91,10 @@ Discord prend également en charge différents arguments web. Les valeurs ci-des
 | avatar       | Non         | Remplace l'icône d'avatar Discord par défaut par une icône identifiant le type de notification. La valeur par défaut est **Yes**.                                                                                                                                                                                                                                                                                 |
 | avatar_url   | Non         | Remplace l'URL de l'icône d'avatar Discord par défaut. Si elle n'est pas définie, Apprise choisit dynamiquement l'URL en fonction du type de message (info, success, warning ou error).                                                                                                                                                                                                                           |
 | format       | Non         | Discord envoie du texte brut par défaut. Définissez cette valeur sur `markdown` lorsque vous voulez qu'Apprise utilise les embeds Discord pour une mise en page plus riche.                                                                                                                                                                                                                                       |
-| href         | Non         | Définit une URL vers laquelle le titre doit pointer lors de la publication de la notification Discord. Cela force le message au format `markdown` afin de tirer parti de la section `embeds` de Discord. Vous pouvez aussi utiliser `url=` comme alias.                                                                                                                                                           |
+| href         | Non         | Avec `format=markdown`, associe ce lien au titre de l’embed. Vous pouvez aussi utiliser `url=`.                                                                                                                                                                                                                                                                                                                   |
 | thread       | Non         | Permet facultativement de définir le `thread_id` auquel appliquer votre message.                                                                                                                                                                                                                                                                                                                                  |
-| ping         | Non         | Mentions à notifier avec chaque message, comme un utilisateur, un rôle, `@everyone` ou `@here`. Consultez [Mentionner des rôles, tags et utilisateurs](#mentionner-des-rôles-tags-et-utilisateurs) pour le format.                                                                                                                                                                                                |
+| ping         | Non         | Mentions à ajouter à la première partie du message, séparées par des virgules.                                                                                                                                                                                                                                                                                                                                    |
+| parse        | Non         | Autorise les notifications liées aux mentions du message (**Yes** par défaut). Voir les exceptions ci-dessus pour `parse=no`.                                                                                                                                                                                                                                                                                     |
 | batch        | Non         | Lorsque défini sur **Yes** (valeur par défaut), plusieurs pièces jointes sont regroupées en un seul message Discord dans la limite du nombre de pièces jointes par message et de la taille totale autorisés. Définir sur **No** pour envoyer une pièce jointe par message, ce qui correspondait au seul comportement pris en charge avant l'ajout de cette fonctionnalité.                                        |
 | template     | Non         | Fournit le chemin vers un fichier JSON à utiliser à la place du payload Discord construit par défaut par Apprise. Utilisez des doubles accolades `\{\{jeton\}\}` pour indiquer les valeurs à substituer avant l'envoi (par exemple `\{\{app_body\}\}` ou `\{\{app_title\}\}`). Le fichier doit produire un objet JSON de webhook Discord valide avec un champ `content` non vide ou un tableau `embeds` non vide. |
 
@@ -276,6 +275,15 @@ Toujours notifier `@here`, sans l'écrire dans le message :
 # Supposons que notre {WebhookToken} soit JHMHI8qBe7bk2ZwO5U711o3dV_js
 apprise -vv -t "Attention" -b "Déploiement terminé" \
    "discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js?ping=@here"
+```
+
+Ne notifier qu'un seul utilisateur, même si le message en mentionne d'autres :
+
+```bash
+# Supposons que notre {WebhookID} soit 4174216298
+# Supposons que notre {WebhookToken} soit JHMHI8qBe7bk2ZwO5U711o3dV_js
+apprise -vv -t "Sauvegarde" -b "@everyone la sauvegarde a échoué" \
+   "discord://4174216298/JHMHI8qBe7bk2ZwO5U711o3dV_js?ping=<@123>&parse=no"
 ```
 
 Désactiver les émojis pour qu'une adresse comme `2001:db8:100::1` s'affiche exactement comme écrite, au lieu de transformer `:100:` en 💯 :
