@@ -40,7 +40,6 @@
   "choiceNo": "No",
   "choiceNotSet": "Not set",
   "listPlaceholder": "One per line or comma-separated",
-  "hostPortPlaceholder": "{name} (or host:port)",
   "listCommaSeparated": "Comma-separated",
   "options": "Options",
   "advancedOptions": "Advanced Options",
