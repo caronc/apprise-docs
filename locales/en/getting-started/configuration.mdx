@@ -110,7 +110,7 @@ include https://my-config-server.com/get/my-key/
 ```
 
 :::note
-Apprise Server will not `include` files identified as being stored local to the server for security reasons.
+Apprise Server refuses to include local files by default. To allow a folder, add it to `APPRISE_ALLOW_PATHS`. See [Local File Access](/server/security/#local-file-access).
 :::
 
 </TabItem>

@@ -1748,6 +1748,25 @@ Les détails complets sur la gestion des pièces jointes, le cycle de vie, les l
 
 Il est fortement recommandé aux auteurs de consulter cette documentation avant d'implémenter cette prise en charge, car une gestion incorrecte peut facilement entraîner une consommation mémoire excessive ou des envois échoués.
 
+## Fichiers Locaux et Adresses Web
+
+Chaque plugin hérite de deux vérifications qui suivent les règles définies dans les [ressources Apprise](./assets.mdx). Chacune renvoie `True` ou `False`.
+
+| Méthode                 | Règles suivies                | Valeur acceptée                  |
+| ----------------------- | ----------------------------- | -------------------------------- |
+| `is_allowed_path(path)` | `allow_path` et `reject_path` | Le chemin d'un fichier local     |
+| `is_allowed_url(url)`   | `allow_url` et `reject_url`   | Une adresse web, ou un hôte seul |
+
+```python
+# L'adresse complète à contacter
+url = f"https://{self.host}/api/notify"
+if not self.is_allowed_url(url):
+    self.logger.warning("The Example server address is not allowed.")
+    return False
+```
+
+Pour lire un fichier indiqué dans une URL (comme `template=`), chargez-le avec `AppriseAttachment(asset=self.asset)`. Ces règles sont alors appliquées automatiquement.
+
 ## Intégration avec le Générateur d'URL
 
 Le [générateur d'URL Apprise](../url-builder/) construit son formulaire entièrement à partir des métadonnées exportées par votre plugin. Des métadonnées bien formées offrent une expérience plus propre et conviviale.
